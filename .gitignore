@@ -3,3 +3,4 @@ newsletter/guia/guia.html
 newsletter/guia/*.pdf
 newsletter/guia/*.xlsx
 *.mp4
+__pycache__/
