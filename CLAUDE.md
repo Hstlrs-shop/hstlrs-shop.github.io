@@ -93,7 +93,7 @@ Productos digitales en el bot, cobrados con Telegram Stars:
 | **Alertas del canal gratis** | 15 min después, máx. 8 al día, una cada 40 min | Automático |
 | **Newsletter (edición diaria)** | Lunes a viernes 5:17 a.m. | Automático: Claude Opus la redacta, se guarda en el sitio y se avisa en Telegram. **Por correo no sale** hasta configurar `DIGEST_WEBHOOK_URL` (Beehiiv, Buttondown o Make) |
 | **Kit de contenido** (guion y captions) | 6:30 a.m., solo al dueño | Automático |
-| **Videos en redes** | Producción a las 6:40, 11:40 y viernes 16:40; revisión a las 7:40, 12:40 y 19:40 | Semiautomático: la tarea produce el video y lo manda a Telegram; **el dueño aprueba con ✅** y solo entonces se publica |
+| **Videos en redes** | Producción a las 6:30, 11:30 y viernes 16:30; revisión a las 8:30, 12:30 y 19:30 (horario del dueño desde el 28/11; el ✅ del video de las 8:30 vale hasta las 8:30) | Semiautomático: la tarea produce el video y lo manda a Telegram; **el dueño aprueba con ✅** y solo entonces se publica |
 | **YouTube → Telegram** | Cada 15 min | Automático: anuncia los videos nuevos del canal |
 | **Inflación** | Cada mes (~día 9) | **Manual**: cambiar `INFLATION_PCT` y `INFLATION_PERIOD` y desplegar |
 | **Comercial y piezas especiales** | Cuando se piden | Manual, con Claude |
@@ -105,7 +105,7 @@ Todo se corre desde `newsletter/worker/`. En las sesiones en la nube de Claude, 
 ```bash
 cd newsletter/worker
 npm install                 # instalar dependencias (pide permiso antes)
-npm test                    # pruebas automáticas (19 pruebas, deben pasar todas)
+npm test                    # pruebas automáticas (23 pruebas, deben pasar todas)
 npm run typecheck           # revisa que el código no tenga errores de tipos
 npm run dev                 # correr el Worker en local (simula los horarios con --test-scheduled)
 npm run deploy              # publicar el Worker y el sitio en Cloudflare (pide permiso antes)

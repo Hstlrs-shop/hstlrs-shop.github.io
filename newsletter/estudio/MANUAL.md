@@ -7,12 +7,12 @@ Manual que siguen las tareas programadas de producción. Los IDs de cuentas y la
 
 | Hora | Pieza | Se produce en |
 |---|---|---|
-| 08:30 | **Dato curioso o educativo** (evergreen) | corrida de las 06:40 |
-| 13:30 | **Noticia del día** (lunes a viernes) · educativo en fin de semana | corrida de las 11:40 |
-| 20:00 | **Educativo** (lunes a jueves y fin de semana) · **Cierre de semana** los viernes | 06:40 · viernes 16:40 |
+| 08:30 | **Dato curioso o educativo** (evergreen) | corrida de las 06:30 |
+| 13:30 | **Noticia del día** (lunes a viernes) · educativo en fin de semana | corrida de las 11:30 |
+| 20:00 | **Educativo** (lunes a jueves y fin de semana) · **Cierre de semana** los viernes | 06:30 · viernes 16:30 |
 
-Una sola tarea programada corre a las 06:40, 07:40, 11:40, 12:40, 16:40 y 19:40 y hace lo que toque a esa hora.
-El bot pide el ✅ antes de la última revisión previa al slot: 07:40 (para 08:30), 12:40 (para 13:30) y 19:40 (para 20:00).
+Una sola tarea programada corre a las 06:30, 08:30, 11:30, 12:30, 16:30 y 19:30 (horario del dueño desde el 28/11/2026) y hace lo que toque a esa hora.
+El bot pide el ✅ antes de la última revisión a la hora del video o antes: 08:30 (para 08:30; sale ~08:40), 12:30 (para 13:30) y 19:30 (para 20:00). El cálculo está en `newsletter/worker/src/schedule.ts`.
 
 Cada video sale en **Instagram y TikTok** a la misma hora, desde un solo borrador de vidIQ con dos destinos.
 
@@ -112,5 +112,5 @@ Cada Reel diario se publica también como **YouTube Short** desde el mismo borra
 ### Segmento semanal "IA y tu dinero" (domingo 20:00)
 Reel de 65–75 s sobre lo que pasó en la semana (lunes a domingo) con las empresas y el dinero de la inteligencia artificial: acciones de IA y chips (Nvidia, AMD, Intel, Microsoft, Alphabet, Meta, Amazon, TSMC, Broadcom, índice SOX), resultados, inversiones en centros de datos, regulación, y **qué significa para alguien que invierte desde México** (fondos, ETFs, tipo de cambio). Gancho con el dato más sorprendente de la semana (menos de 3 s), 2–3 datos con su número y fecha, un "¿por qué?" en lenguaje simple y "lo que viene" con una fecha concreta. Tono alegre y directo. Solo cifras leídas en una fuente; nunca decir que algo va a subir ni qué comprar.
 
-### Video largo semanal (se produce el domingo a las 06:40 y sale a las 12:00; aprobación antes de las 11:40)
+### Video largo semanal (se produce el domingo a las 06:30 y sale a las 12:00; aprobación antes de las 11:30)
 "La semana en tu bolsillo" (8–12 min): las 5 noticias de la semana para México, qué significan para tu dinero, la tasa de CETES y el dólar, y lo que viene. Capítulos en la descripción (00:00 …), miniatura con una cifra grande. Mismo flujo de aprobación por Telegram.
