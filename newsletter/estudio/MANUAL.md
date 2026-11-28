@@ -33,6 +33,21 @@ Cada video sale en **Instagram y TikTok** a la misma hora, desde un solo borrado
 - **Educativo:** fondo de emergencia; CETES paso a paso; rendimiento real vs inflación; qué protege el IPAB y el Prosofipo; GAT y CAT; ser totalero; aportaciones voluntarias a la Afore; cómo detectar fraudes (SIPRES); qué es un ETF; interés compuesto; cómo leer tu estado de cuenta.
 - Cuando un educativo trata un tema de la guía, cierra con: "Esto y más está en la guía *Tu primera inversión en México*, capítulo 1 gratis en el bot" (en el video, no como promesa).
 
+### Plan de diciembre 2026 (aprobado por el administrador el 28/11/2026; tiene prioridad sobre la rotación de arriba)
+
+En los slots de **educativo** y **dato curioso** usa estos temas **en este orden**, uno por slot, hasta agotarlos; luego vuelve a la rotación normal. Las noticias del día (13:30) no cambian. Cada cifra con su fuente oficial; si una no está publicada todavía, ese tema espera.
+
+| Semana | Temas (en orden) |
+|---|---|
+| **1–7 dic · Aguinaldo** | 1) "¿Cuánto te toca de aguinaldo?": la ley dice que se paga "antes del día 20 de diciembre" y son mínimo 15 días de salario (LFT art. 87; verifica el texto en la fuente), fórmula y un ejemplo con números. 2) "Tu aguinaldo en 3 cubetas": emergencia, deudas caras, meta 2027 (ejemplos con $8,000 y $15,000) |
+| **8–14 dic · Trampas de diciembre** | 3) "Lo que no te dicen de los meses sin intereses": cómo se acumulan y por qué duelen en enero. 4) "Tarjeta vs. CETES": CAT de una tarjeta contra la tasa de CETES vigente; gancho "pagar tu tarjeta es tu mejor inversión" |
+| **15–20 dic · Regalos y cuesta de enero** | 5) "La cuesta de enero empieza hoy": 3 cosas para hacer en diciembre. 6) "Regalos sin endeudarte": presupuesto total ÷ número de personas |
+| **21–31 dic · Tu dinero en 2027** | 7) "Lo que cambia para tu dinero en 2027": UMA, retención de ISR por intereses (propuesta de bajar a 0.68%: solo si ya se aprobó, con fuente) y salario mínimo 2027 (solo con la cifra oficial publicada). 8) "$100 en CETES: así se ve por dentro" (recorrido de la app, sin datos personales). 9) "Tandas: ¿sí o no?" (riesgos y alternativas reguladas, tono amable). 10) "Cafecito responde": una duda real de los comentarios |
+
+Cierre de estos Reels: el canal gratis de Telegram, como siempre. **No anuncies la guía "Tu plan de inversión en 30 días" ni su precio hasta que el administrador confirme que el cobro funciona.**
+
+**Carruseles e historias de diciembre** (no los produce la tarea; los hace el administrador con Claude cuando quiera): carruseles "Checklist de tu aguinaldo", "5 trampas financieras de diciembre", "Glosario de bolsillo", "Tu 2026 financiero en 6 preguntas", "Cómo leer tu estado de cuenta de la tarjeta", "Calendario de dinero 2027"; historias: encuesta del aguinaldo, quiz del IPAB, termómetro de la cuesta de enero, caja "Pregúntale a Cafecito", dato del día, cuenta regresiva al aguinaldo, reto de 7 días registrando gastos en efectivo, detrás de cámaras.
+
 ## Estilo de edición (aprobado por el administrador el 22/11/2026, para todos los videos)
 
 Referencia: el comercial v5–v7 (comerciales de Apple, Tesla y Nvidia como **estilo**, nunca como material). **Colores, tipografía y zonas seguras:** skill `.claude/skills/estudio-video/SKILL.md` (se carga sola). Reglas:

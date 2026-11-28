@@ -79,7 +79,7 @@ Productos digitales en el bot, cobrados con Telegram Stars:
 | `newsletter/worker/scripts/` | Empaquetado del sitio y laboratorios de backtest de Bitcoin |
 | `newsletter/site/` | La web estática (portada, precios, ediciones, mercados). Se empaqueta dentro del Worker al desplegar |
 | `newsletter/bot/` | Bot de Telegram (`worker.js`). Los `*.original.js`, `*.v8.js` y el `.diff` son copias viejas |
-| `newsletter/estudio/` | Producción de videos: `MANUAL.md` (las reglas que sigue la tarea programada), `lecciones.md`, `aprobaciones.py` (cola de ✅/❌) y `scripts/` (motor de video, clips de Mixkit, QR, voz) |
+| `newsletter/estudio/` | Producción de videos: `MANUAL.md` (las reglas que sigue la tarea programada, con el plan de temas de diciembre), `lecciones.md`, `aprobaciones.py` (cola de ✅/❌) y `scripts/` (motor de video, Cafecito la presentadora `presentadora.py`, intro de las 8:30, clips de Mixkit, QR, voz) |
 | `newsletter/guia/` | Generador de las guías en PDF y de la hoja de cálculo (el texto de la guía de pago no se sube) |
 | `newsletter/docs/` | Documentos: modelo de negocio, despliegue, operación diaria y señales |
 | `newsletter/media/` | Render de imágenes para redes |
@@ -204,7 +204,7 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
    - Regla: toda consulta que corra cada minuto **o en cada visita de página** debe usar un índice por fecha y un `LIMIT`. Para ver qué consulta gasta más, usa el conjunto `d1QueriesAdaptiveGroups` de la analítica de Cloudflare.
 2. **Plan Pro sin cobro.** Faltan los secretos `MP_ACCESS_TOKEN` y `MP_WEBHOOK_SECRET`, los planes `MP_PLAN_PRO` y `MP_PLAN_API` de Mercado Pago, y crear el canal Pro privado (`TELEGRAM_PRO_CHAT` y `PRO_CANAL_ID` en el bot).
 3. **Newsletter sin correo.** Falta `DIGEST_WEBHOOK_URL` para mandarlo por email.
-4. **Guía premium "Plan 30 días" sin escribir.** El cobro existe; la lista de espera se avisa cuando esté lista.
+4. **Guía premium "Plan 30 días": escrita (28/11, 19 páginas, fuera del repositorio) y en pausa** hasta que el dueño configure Mercado Pago (pago único: $199 hasta el 15/01/2027, luego $299, reembolso 7 días; Stars ≈ 500). Falta: subirla al KV del bot, el botón de compra de Mercado Pago y avisar a la lista de espera. No se anuncia en videos hasta que el cobro funcione.
 5. **Inflación manual** cada mes (ver arriba).
 6. **Fase 2 de eficiencia en curso:** medir el costo real por tarea con la tabla `ai_usage`, revisar si la tarea de videos rinde bien con Sonnet 5.5 y quitar conectores que no se usan en claude.ai.
 7. **Publicación automática en X y Threads:** en pausa.
