@@ -45,8 +45,15 @@ Reglas:
 - **Gradación cálida** y gráficas con datos reales en tarjeta oscura.
 - **Música con licencia** debajo de la voz (`MUSIC=` al hacer `join`). Pistas revisadas en el MANUAL.
 
+## Cafecito, la presentadora
+
+- Taza mascota de la marca (imagen hecha con IA, aprobada el 28/11/2026). Sale en **todos** los Reels, abajo a la derecha (caja x 660–960, y 1325–1625), la dibuja el motor solo.
+- Va debajo del contenido y con la etiqueta "Imagen hecha con IA" pegada: nunca la quites.
+- Abajo de y = 1320, los textos sin fondo no deben pasar de x = 660.
+
 ## Antes de entregar
 
 - [ ] Una hoja de stills; contraste y zonas seguras revisados.
 - [ ] Cada cifra con su fuente en pantalla; "Información, no asesoría financiera".
+- [ ] Cafecito visible con su etiqueta "Imagen hecha con IA" y sin tapar ningún dato.
 - [ ] Nada se publica sin el ✅ del dueño en Telegram.

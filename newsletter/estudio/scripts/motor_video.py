@@ -266,8 +266,15 @@ def durs():
         a = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f"{D}/v{i}.wav"]))
         out.append(round((a + (1.1 if i == len(SC) - 1 else 0.3) + 0.25) * FPS) / FPS)
     return out
+PRES = None  # Cafecito, la presentadora (presentadora.py): abajo a la derecha, debajo del contenido. PRESENTADORA=0 la quita.
+if os.environ.get("PRESENTADORA", "1") == "1" and os.path.exists(D + "/presentadora.webm"):
+    sys.path.insert(0, D); import presentadora; PRES = presentadora.Presentadora()
 def base(si, t, T):
-    fn, key, focus = SC[si]; im = bg(key, t, T, focus); im.alpha_composite(GRAD); fn(im, ImageDraw.Draw(im, "RGBA"), t, T); return im
+    fn, key, focus = SC[si]; im = bg(key, t, T, focus); im.alpha_composite(GRAD)
+    if PRES:  # aparece al inicio y se despide al entrar la última escena (la del QR)
+        vis = 1 - cl(t / 0.4) if si == len(SC) - 1 else (cl(t / 0.4) if si == 0 else 1.0)
+        if vis > 0: PRES.draw(im, f"{D}/v{si}.wav", si, t, vis)
+    fn(im, ImageDraw.Draw(im, "RGBA"), t, T); return im
 _nx = {}
 def frame(si, t, Ds):
     T = Ds[si]; im = base(si, t, T)
