@@ -269,23 +269,25 @@ def durs():
 PRES = None  # Cafecito, la presentadora (presentadora.py): abajo a la derecha, debajo del contenido. PRESENTADORA=0 la quita.
 if os.environ.get("PRESENTADORA", "1") == "1" and os.path.exists(D + "/presentadora.png"):
     sys.path.insert(0, D); import presentadora; PRES = presentadora.Presentadora()
-def base(si, t, T):
+def pres(im, si, t):  # dibuja a Cafecito en el cuadro (se llama antes del contenido, o encima durante el zoom de transición)
+    vis = 1 - cl(t / 0.4) if si == len(SC) - 1 else (cl(t / 0.4) if si == 0 else 1.0)
+    if vis > 0: PRES.draw(im, f"{D}/v{si}.wav", si, t, vis)
+def base(si, t, T, con_pres=True):
     fn, key, focus = SC[si]; im = bg(key, t, T, focus); im.alpha_composite(GRAD)
-    if PRES:  # aparece al inicio y se despide al entrar la última escena (la del QR)
-        vis = 1 - cl(t / 0.4) if si == len(SC) - 1 else (cl(t / 0.4) if si == 0 else 1.0)
-        if vis > 0: PRES.draw(im, f"{D}/v{si}.wav", si, t, vis)
+    if PRES and con_pres: pres(im, si, t)  # aparece al inicio y se despide al entrar la última escena (la del QR)
     fn(im, ImageDraw.Draw(im, "RGBA"), t, T); return im
 _nx = {}
 def frame(si, t, Ds):
-    T = Ds[si]; im = base(si, t, T)
-    r = T - t
-    if r < TR and si < len(SC) - 1:  # zoom a través: la escena sale acercándose y la siguiente entra desde lejos
+    T = Ds[si]; r = T - t; zoom = r < TR and si < len(SC) - 1
+    im = base(si, t, T, con_pres=not zoom)
+    if zoom:  # zoom a través: la escena sale acercándose y la siguiente entra desde lejos
         p = eo(1 - r / TR); z = 1 + 0.6 * p
         cw, ch = W / z, H / z; im = im.crop((int((W - cw) / 2), int((H - ch) / 2), int((W + cw) / 2), int((H + ch) / 2))).resize((W, H), Image.BILINEAR)
-        if si not in _nx: _nx[si] = base(si + 1, 0.0, Ds[si + 1])
+        if si not in _nx: _nx[si] = base(si + 1, 0.0, Ds[si + 1], con_pres=False)
         nz = 0.75 + 0.25 * p; nx = _nx[si].resize((int(W * nz), int(H * nz)), Image.BILINEAR)
         lay = Image.new("RGBA", (W, H), (18, 11, 7, 255)); lay.paste(nx, ((W - nx.width) // 2, (H - nx.height) // 2))
         im = Image.blend(im, lay, cl((p - 0.15) / 0.85))
+        if PRES: im = im.convert("RGBA"); pres(im, si, t)  # una sola Cafecito, quieta, durante el zoom
     return im.convert("RGB")
 def render(si, Ds):
     T = Ds[si]; tmp = f"{D}/scene{si}.tmp.mp4"
