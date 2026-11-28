@@ -267,7 +267,7 @@ def durs():
         out.append(round((a + (1.1 if i == len(SC) - 1 else 0.3) + 0.25) * FPS) / FPS)
     return out
 PRES = None  # Cafecito, la presentadora (presentadora.py): abajo a la derecha, debajo del contenido. PRESENTADORA=0 la quita.
-if os.environ.get("PRESENTADORA", "1") == "1" and os.path.exists(D + "/presentadora.webm"):
+if os.environ.get("PRESENTADORA", "1") == "1" and os.path.exists(D + "/presentadora.png"):
     sys.path.insert(0, D); import presentadora; PRES = presentadora.Presentadora()
 def base(si, t, T):
     fn, key, focus = SC[si]; im = bg(key, t, T, focus); im.alpha_composite(GRAD)

@@ -1,116 +1,154 @@
 # Cafecito, la presentadora de Lana con Café (aprobada por el dueño el 28/11/2026).
 # Es una imagen hecha con IA (vidIQ), por eso siempre va con la etiqueta "Imagen hecha con IA".
 #
-#   python3 presentadora.py prep <clip.mp4>     → crea presentadora.webm (recorte con transparencia, ida y vuelta)
+# Está "armada" como un títere a partir de una sola imagen (presentadora.png):
+#   · la boca se abre y se cierra con cada sílaba de la voz (volumen cuadro por cuadro),
+#   · parpadea cada 2–5 s, respira, se estira un poquito al hablar fuerte
+#   · y mueve el brazo al ritmo de lo que dice.
+#
 #   python3 presentadora.py demo <video.mp4> <voz.wav> <salida.mp4>   → prueba encima de un video ya hecho
 #
 # motor_video.py la dibuja en cada cuadro (PRESENTADORA=0 para quitarla): abajo a la derecha, DEBAJO de los textos
-# y tarjetas de la escena (nunca tapa un dato), rebota al ritmo de la voz y se despide al entrar la última escena (QR).
+# y tarjetas de la escena (nunca tapa un dato), y se despide al entrar la última escena (QR).
 import os, subprocess, sys, wave
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 D = os.path.dirname(os.path.abspath(__file__))
-ASSET = os.path.join(D, "presentadora.webm")
-FPS, W, H = 30, 1080, 1920
-BW, BH = 300, 300            # caja de la presentadora (personaje + etiqueta)
-BX, BY = 960 - BW, 1625 - BH # abajo a la derecha: deja libres los 120 px de los botones de Instagram/TikTok,
-                             # termina arriba de los créditos (y=1640) y no tapa títulos, pastillas ni gráficas
-PH = 230                     # alto del personaje en pantalla
+ASSET = os.path.join(D, "presentadora.png")
+FPS = 30
+BW, BH = 300, 330            # caja de la presentadora (personaje + etiqueta)
+BX, BY = 960 - BW, 1630 - BH # abajo a la derecha: deja libres los 120 px de los botones de Instagram/TikTok
+PW = 290                     # ancho del personaje en pantalla
 MUT = (207, 198, 186)
-
-def _mask(im):
-    import cv2
-    hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); h, s, v = hsv[:, :, 0], hsv[:, :, 1], hsv[:, :, 2]
-    fondo = ((h <= 14) & (s > 150) & (v < 140)) | (v < 45)  # fondo café rojizo y el vapor encima
-    a = (~fondo).astype(np.uint8) * 255
-    a = cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
-    n, lab, st, _ = cv2.connectedComponentsWithStats(a); a = np.where(lab == 1 + np.argmax(st[1:, 4]), 255, 0).astype(np.uint8)
-    hh, ww = a.shape; ff = a.copy(); cv2.floodFill(ff, np.zeros((hh + 2, ww + 2), np.uint8), (0, 0), 255); holes = cv2.bitwise_not(ff)
-    ys, xs = np.where(a > 0); y0, y1 = ys.min(), ys.max(); area = (y1 - y0) * (xs.max() - xs.min())
-    n, lab, st, cen = cv2.connectedComponentsWithStats(holes)
-    for i in range(1, n):  # rellena ojos, boca y café; deja abierto el hueco del asa
-        if st[i, 4] < 0.01 * area or cen[i][1] < y0 + 0.3 * (y1 - y0): a[lab == i] = 255
-    a = cv2.erode(a, np.ones((3, 3), np.uint8)); return cv2.GaussianBlur(a, (5, 5), 0)
-
-def prep(clip):
-    import cv2
-    cap = cv2.VideoCapture(clip); fr = []
-    while True:
-        ok, im = cap.read()
-        if not ok: break
-        r = cv2.cvtColor(im, cv2.COLOR_BGR2RGBA); r[:, :, 3] = _mask(im); fr.append(r)
-    al = np.stack([f[:, :, 3] for f in fr]).max(0); ys, xs = np.where(al > 10)
-    box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
-    seq = [Image.fromarray(f).crop(box) for f in fr]; seq = seq + seq[-2:0:-1]  # ida y vuelta: el bucle no brinca
-    w = round(seq[0].width * PH / seq[0].height) // 2 * 2
-    os.makedirs(os.path.dirname(ASSET), exist_ok=True)
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{w}x{PH}", "-r", "24", "-i", "-",
-                          "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0", "-crf", "30", "-auto-alt-ref", "0", ASSET], stdin=subprocess.PIPE)
-    for im in seq: p.stdin.write(im.resize((w, PH), Image.LANCZOS).tobytes())
-    p.stdin.close(); p.wait(); print(ASSET, len(seq), "cuadros", f"{w}x{PH}", os.path.getsize(ASSET) // 1024, "KB")
-
-def _frames():
-    info = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", ASSET]).decode().strip()
-    w, h = map(int, info.split(","))
-    raw = subprocess.check_output(["ffmpeg", "-loglevel", "error", "-c:v", "libvpx-vp9", "-i", ASSET, "-f", "rawvideo", "-pix_fmt", "rgba", "-"])
-    n = len(raw) // (w * h * 4); a = np.frombuffer(raw, np.uint8)[: n * w * h * 4].reshape(n, h, w, 4)
-    return [Image.fromarray(x) for x in a]
-
-def _envelope(wav, n):  # volumen de la voz por cuadro (0..1), suavizado
-    with wave.open(wav) as f:
-        sr, ch = f.getframerate(), f.getnchannels(); x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(np.float32)
-    if ch > 1: x = x.reshape(-1, ch).mean(1)
-    hop = sr / FPS; e = np.array([np.sqrt(np.mean(x[int(i * hop):int((i + 1) * hop)] ** 2)) if int(i * hop) < len(x) else 0 for i in range(n)])
-    e = e / (np.percentile(e[e > 0], 95) if (e > 0).any() else 1); e = np.clip(e, 0, 1)
-    out = np.zeros(n); k = 0.0
-    for i in range(n): k = max(e[i], k * 0.75); out[i] = k  # sube rápido, baja suave
-    return out
+# Puntos de la imagen original (640×604)
+OJOS = [(234, 233), (356, 255)]; OJO_R = (29, 33)
+BOCA = (289, 311); BOCA_CAJA = (240, 287, 338, 334)
+HOMBRO = (150, 232)
+DARK = (58, 28, 16, 255); LENGUA = (226, 118, 110, 255); DIENTES = (250, 246, 238, 255)
 
 def _font():
     try:
         f = ImageFont.truetype(os.environ.get("FONT", os.path.join(D, "font", "bg.ttf")), 28); f.set_variation_by_name("SemiBold"); return f
     except Exception: return ImageFont.load_default()
 
-def caja(fr, font, t, e, vis):
-    """Imagen BW×BH con la presentadora en el instante t (s), volumen de voz e (0..1) y visibilidad vis (0..1)."""
-    box = Image.new("RGBA", (BW, BH))
-    if vis <= 0: return box
-    m = fr[int(t * 24) % len(fr)]
-    sx, sy = 1 - 0.02 * e, 1 + 0.045 * e          # se estira un poquito cuando habla
-    m = m.resize((int(m.width * sx), int(m.height * sy)), Image.BILINEAR).rotate(2.5 * np.sin(t * 2.1) * (0.4 + e), Image.BICUBIC, expand=True)
-    box.alpha_composite(m, ((BW - m.width) // 2, max(0, BH - 44 - m.height - int(8 * e))))
-    d = ImageDraw.Draw(box); tw = d.textlength("Imagen hecha con IA", font=font)
-    d.text(((BW - tw) / 2, BH - 34), "Imagen hecha con IA", font=font, fill=MUT, stroke_width=2, stroke_fill=(18, 11, 7))
-    if vis < 1: box.putalpha(Image.eval(box.getchannel("A"), lambda a: int(a * vis)))
-    return box
+def _envelopes(wav, n):
+    """Por cuadro: 'boca' (rápida, sigue las sílabas) y 'cuerpo' (lenta, sigue la energía de la frase). 0..1"""
+    with wave.open(wav) as f:
+        sr, ch = f.getframerate(), f.getnchannels(); x = np.frombuffer(f.readframes(f.getnframes()), np.int16).astype(np.float32)
+    if ch > 1: x = x.reshape(-1, ch).mean(1)
+    hop = sr / FPS
+    e = np.array([np.sqrt(np.mean(x[int(i * hop):int((i + 1) * hop)] ** 2)) if int((i + 1) * hop) <= len(x) else 0.0 for i in range(n)])
+    ref = np.percentile(e[e > 0], 90) if (e > 0).any() else 1.0; e = np.clip(e / ref, 0, 1.2)
+    boca, cuerpo = np.zeros(n), np.zeros(n); b = c = 0.0
+    for i in range(n):
+        tgt = np.clip((e[i] - 0.10) / 0.75, 0, 1)
+        b += (tgt - b) * (0.75 if tgt > b else 0.55); boca[i] = b      # abre rápido, cierra rápido: se ven las sílabas
+        c += (e[i] - c) * 0.08; cuerpo[i] = min(c, 1)                 # energía lenta de la frase
+    return boca, cuerpo
 
-class Presentadora:  # la usa motor_video.py: se dibuja entre el fondo y el contenido de cada escena
-    def __init__(s): s.fr, s.font, s.env = _frames(), _font(), {}
+class Presentadora:
+    def __init__(s):
+        import cv2
+        im = Image.open(ASSET).convert("RGBA"); s.W, s.H = im.size; s.font = _font(); s.env = {}
+        a = np.array(im)
+        # 1) brazo en su propia capa (todo lo que está a la izquierda del cuerpo, arriba del plato)
+        yy, xx = np.mgrid[0:s.H, 0:s.W]; edge = np.where(yy < 190, 148, 148 + (yy - 190) * 0.2)
+        arm = (xx < edge) & (yy < 255); s.arm = Image.fromarray(np.where(arm[..., None], a, 0).astype(np.uint8))
+        body = a.copy(); body[arm] = 0
+        # 2) borrar la sonrisa pintada (se rellena con la cerámica de alrededor) para dibujar la boca que habla
+        x0, y0, x1, y1 = BOCA_CAJA; rgb = cv2.cvtColor(np.ascontiguousarray(body[:, :, :3]), cv2.COLOR_RGB2BGR)
+        hsv = cv2.cvtColor(rgb, cv2.COLOR_BGR2HSV); m = np.zeros((s.H, s.W), np.uint8)
+        m[y0:y1, x0:x1] = (hsv[y0:y1, x0:x1, 2] < 170).astype(np.uint8) * 255
+        m = cv2.dilate(m, np.ones((7, 7), np.uint8)); rgb = cv2.inpaint(rgb, m, 9, cv2.INPAINT_TELEA)
+        body[:, :, :3] = cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB); s.body = Image.fromarray(body)
+        # 3) ojos en su propia capa: el cuerpo queda "sin ojos" (rellenado) y al parpadear el ojo se aplasta hacia abajo
+        s.ojos = []
+        for x, y in OJOS:
+            rx, ry = OJO_R[0] + 5, OJO_R[1] + 5
+            em = Image.new("L", (s.W, s.H)); ImageDraw.Draw(em).ellipse((x - rx, y - ry, x + rx, y + ry), fill=255)
+            patch = s.body.crop((x - rx, y - ry, x + rx, y + ry)); pm = em.crop((x - rx, y - ry, x + rx, y + ry)).filter(ImageFilter.GaussianBlur(1.5))
+            patch.putalpha(pm); s.ojos.append((x, y, rx, ry, patch))
+            m = cv2.dilate(np.array(em), np.ones((5, 5), np.uint8)); rgb = cv2.inpaint(rgb, m, 15, cv2.INPAINT_TELEA)
+        s.sin_ojos = Image.fromarray(np.dstack([cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB), body[:, :, 3]]))
+        s.blinks = s._blinks()
+
+    def _blinks(s):  # parpadeos a intervalos naturales (2–5 s), a veces dobles
+        rng = np.random.default_rng(7); t, out = 0.8, []
+        while t < 600:
+            out.append(t)
+            if rng.random() < 0.18: out.append(t + 0.32)
+            t += rng.uniform(2.0, 5.0)
+        return np.array(out)
+
+    def _cierre(s, t):
+        k = np.searchsorted(s.blinks, t) - 1
+        if k < 0: return 0.0
+        d = t - s.blinks[k]; return float(np.clip(1 - abs(d - 0.08) / 0.08, 0, 1)) if d < 0.16 else 0.0
+
+    def _boca(s, d, o, var):
+        cx, cy = BOCA
+        if o < 0.08:  # boca cerrada: la sonrisa de siempre
+            d.arc((cx - 42, cy - 34, cx + 42, cy + 18), 25, 155, fill=DARK, width=10); return
+        w = 70 - 16 * var * o; h = 8 + 34 * o
+        top = [(cx - w / 2 + w * i / 20, cy - 6 + 5 * np.sin(np.pi * i / 20)) for i in range(21)]
+        bot = [(cx + w / 2 - w * i / 20, cy - 6 + h * np.sin(np.pi * i / 20) ** 0.8) for i in range(21)]
+        d.polygon(top + bot, fill=DARK)
+        if o > 0.35: d.ellipse((cx - w * 0.28, cy - 6 + h * 0.55, cx + w * 0.28, cy - 6 + h * 1.02), fill=LENGUA)
+        if o > 0.5: d.polygon([(x, y + 1) for x, y in top] + [(x, y + 6) for x, y in reversed(top)], fill=DIENTES)
+        d.line(top + bot + [top[0]], fill=DARK, width=4, joint="curve")
+
+    def _ojos(s, im, c):
+        if c <= 0: return
+        base = s.sin_ojos; d = ImageDraw.Draw(im)
+        for x, y, rx, ry, patch in s.ojos:
+            im.paste(base.crop((x - rx, y - ry, x + rx, y + ry)), (x - rx, y - ry))          # quita el ojo abierto
+            if c < 0.75:                                                                     # se aplasta hacia abajo
+                h = max(2, int(patch.height * (1 - c))); sq = patch.resize((patch.width, h), Image.BICUBIC)
+                im.alpha_composite(sq, (x - rx, y + ry - h - int(ry * 0.35 * c)))
+            else:                                                                            # ojito cerrado
+                d.arc((x - rx + 8, y - 6, x + rx - 8, y + 22), 200, 340, fill=DARK, width=5)
+
+    def pose(s, t, o, e):
+        """Personaje (640×604) en el instante t con boca o (0..1) y energía e (0..1)."""
+        im = s.body.copy(); d = ImageDraw.Draw(im)
+        var = 0.5 + 0.5 * np.sin(t * 7.3) * np.sin(t * 3.1)            # la forma de la boca cambia entre sílabas
+        s._boca(d, o, var); s._ojos(im, s._cierre(t))
+        ang = 9 * np.sin(t * 2.4) * (0.35 + 0.65 * e) + 6 * o * np.sin(t * 5.0)   # el brazo acompaña lo que dice
+        out = Image.new("RGBA", (s.W, s.H)); out.alpha_composite(s.arm.rotate(ang, Image.BICUBIC, center=HOMBRO)); out.alpha_composite(im)
+        return out
+
+    def caja(s, t, o, e, vis):
+        box = Image.new("RGBA", (BW, BH))
+        if vis <= 0: return box
+        p = s.pose(t, o, e)
+        resp = 0.012 * np.sin(t * 2 * np.pi / 3.2)                     # respira
+        sx = PW / s.W * (1 - 0.6 * resp); sy = PW / s.W * (1 + resp + 0.025 * e)
+        p = p.resize((int(s.W * sx), int(s.H * sy)), Image.LANCZOS)
+        box.alpha_composite(p, ((BW - p.width) // 2, max(0, BH - 40 - p.height - int(4 * e))))
+        dd = ImageDraw.Draw(box); tw = dd.textlength("Imagen hecha con IA", font=s.font)
+        dd.text(((BW - tw) / 2, BH - 34), "Imagen hecha con IA", font=s.font, fill=MUT, stroke_width=2, stroke_fill=(18, 11, 7))
+        if vis < 1: box.putalpha(Image.eval(box.getchannel("A"), lambda v: int(v * vis)))
+        return box
+
     def draw(s, im, wav, key, t, vis, delay=0.25):
         if key not in s.env:
             with wave.open(wav) as f: n = int(f.getnframes() / f.getframerate() * FPS) + FPS
-            s.env[key] = _envelope(wav, n)
-        env = s.env[key]; i = int(round((t - delay) * FPS)); e = env[i] if 0 <= i < len(env) else 0.0
-        im.alpha_composite(caja(s.fr, s.font, t + 3.1 * hash(key) % 7, e, vis), (BX, BY))
+            s.env[key] = _envelopes(wav, n)
+        boca, cuerpo = s.env[key]; i = int(round((t - delay) * FPS))
+        o, e = (boca[i], cuerpo[i]) if 0 <= i < len(boca) else (0.0, 0.0)
+        im.alpha_composite(s.caja(t + 1.7 * (key % 5), o, e, vis), (BX, BY))
 
-def overlay(wav, total, hide_from, out):
-    """Video con transparencia (caja BW×BH) de la presentadora para encimarlo en (BX, BY): solo para la demo."""
-    fr, font = _frames(), _font(); n = int(round(total * FPS)); env = _envelope(wav, n)
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{BW}x{BH}", "-r", str(FPS), "-i", "-",
-                          "-c:v", "qtrle", out], stdin=subprocess.PIPE)
+def demo(video, wav, out, hide_from):
+    P = Presentadora(); T = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
+    n = int(T * FPS); boca, cuerpo = _envelopes(wav, n)
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{BW}x{BH}", "-r", str(FPS), "-i", "-", "-c:v", "qtrle", out + ".mov"], stdin=subprocess.PIPE)
     for i in range(n):
         t = i / FPS; vis = min(1, t / 0.4) * (1 - min(1, max(0, (t - hide_from) / 0.4)))
-        p.stdin.write(caja(fr, font, t, env[i], vis).tobytes())
+        p.stdin.write(P.caja(t, boca[i], cuerpo[i], vis).tobytes())
     p.stdin.close(); p.wait()
-
-def encima(video, mov, out):
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", mov, "-filter_complex", f"[0:v][1:v]overlay={BX}:{BY}:shortest=1[v]",
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", out + ".mov", "-filter_complex", f"[0:v][1:v]overlay={BX}:{BY}:shortest=1[v]",
                     "-map", "[v]", "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", "-pix_fmt", "yuv420p", out], check=True)
 
 if __name__ == "__main__":
-    if sys.argv[1] == "prep": prep(sys.argv[2])
-    elif sys.argv[1] == "demo":
-        video, wav, out = sys.argv[2:5]
-        T = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video]))
-        hide = float(os.environ.get("HIDE", T - 6)); overlay(wav, T, hide, out + ".mov"); encima(video, out + ".mov", out)
+    if sys.argv[1] == "demo": demo(sys.argv[2], sys.argv[3], sys.argv[4], float(os.environ.get("HIDE", "1e9")))
