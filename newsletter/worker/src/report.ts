@@ -64,3 +64,13 @@ export async function weeklyReport(env: Env, force = false): Promise<{ sent: boo
   await tgCall(env, "sendMessage", { chat_id: admin, text, parse_mode: "HTML", link_preview_options: { is_disabled: true } });
   return { sent: true, text };
 }
+
+// Mensaje pendiente para el administrador (lo deja una sesión de Claude en flags 'admin:msg'; sale en el siguiente minuto).
+// Así Claude puede mandarte un resumen a Telegram sin tener la llave del bot. Una lectura de D1 por minuto.
+export async function flushAdminMsg(env: Env): Promise<void> {
+  if (!env.ADMIN_CHAT_ID) return;
+  const r = await env.DB.prepare("DELETE FROM flags WHERE k = 'admin:msg' RETURNING v").first<{ v: string }>();
+  if (!r?.v) return;
+  if (r.v === "reporte") { await weeklyReport(env, true); return; }
+  await tgCall(env, "sendMessage", { chat_id: env.ADMIN_CHAT_ID, text: r.v.slice(0, 4000), parse_mode: "HTML", link_preview_options: { is_disabled: true } });
+}

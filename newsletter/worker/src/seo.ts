@@ -89,6 +89,7 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin"): Promise<Re
 
   const body = `<main class="wrap seo">
   <nav class="crumbs"><a href="/">Inicio</a> › <a href="/mercados.html">Mercados</a> › <span>${h(k.h1)}</span></nav>
+  <div class="photo-band" style="background-image:url(/assets/cat-${key === "bitcoin" ? "cripto" : "divisas"}.jpg)"><small>Foto: Mixkit</small></div>
   <section class="quote panel">
     <div>
       <h1>${h(k.h1)}</h1>

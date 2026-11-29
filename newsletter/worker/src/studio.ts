@@ -258,6 +258,7 @@ ${env.YT_CHANNEL_ID ? `<a class="b" href="https://www.youtube.com/channel/${env.
 // ---------- Página de la guía ----------
 export function guidePage(env: Env): Response {
   const body = `<main class="wrap" style="max-width:780px;padding:40px 16px 60px">
+<div class="photo-band" style="background-image:url(/assets/hero-cafe.jpg)" role="img" aria-label=""><small>Foto: Mixkit</small></div>
 <p class="eyebrow">Guía gratuita · Lana con Café</p>
 <h1 style="font-family:Fraunces,serif;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:.2em 0">${h(GUIDE.title)}</h1>
 <p style="font-size:20px;opacity:.85">${h(GUIDE.subtitle)}. 20 páginas, 8 capítulos.</p>

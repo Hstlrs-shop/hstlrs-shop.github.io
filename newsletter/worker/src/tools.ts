@@ -65,6 +65,7 @@ export async function cetesPage(env: Env, ctx: ExecutionContext): Promise<Respon
     ["¿Por qué cambian las tasas de los CETES?", `Siguen de cerca a la tasa objetivo del Banco de México (${isFinite(r.target) ? r.target + "%" : "consulta Banxico"}). Cuando Banxico baja su tasa, los CETES suelen pagar menos en las siguientes subastas.`],
   ];
   const body = `<main class="wrap" style="max-width:860px;padding:32px 16px 60px">
+<div class="photo-band" style="background-image:url(/assets/cat-bancos-centrales-2.jpg)" role="img" aria-label=""><small>Foto: Mixkit</small></div>
 <p class="eyebrow">Herramienta · datos oficiales</p>
 <h1 style="font-family:Fraunces,serif;font-size:clamp(30px,5.5vw,48px);line-height:1.05;margin:.2em 0">CETES hoy: tasas y calculadora</h1>
 <p style="font-size:18px;opacity:.85">Tasas de la última subasta (<b>${h(r.date)}</b>), según el ${h(r.source)}. Calcula cuánto ganas con tu dinero, cuánto se retiene de ISR y si le ganas a la inflación.</p>
@@ -115,6 +116,7 @@ export async function inflationPage(env: Env, ctx: ExecutionContext): Promise<Re
     ["¿Qué inversiones le ganan a la inflación?", `Hoy los CETES a 28 días pagan ${r.c28}% anual (subasta del ${r.date}), un rendimiento real aproximado de ${mx(real(r.c28, inf.pct))}%. Compara siempre la GAT real de cualquier cuenta o pagaré.`],
   ];
   const body = `<main class="wrap" style="max-width:860px;padding:32px 16px 60px">
+<div class="photo-band" style="background-image:url(/assets/cat-inflacion.jpg)" role="img" aria-label=""><small>Foto: Mixkit</small></div>
 <p class="eyebrow">Herramienta · datos oficiales</p>
 <h1 style="font-family:Fraunces,serif;font-size:clamp(30px,5.5vw,48px);line-height:1.05;margin:.2em 0">Calculadora de inflación y rendimiento real</h1>
 <p style="font-size:18px;opacity:.85">Inflación anual en México: <b>${inf.pct}%</b> (INEGI, ${h(inf.period)}). Descubre cuánto pierde tu dinero guardado y si tu inversión de verdad le gana a la inflación.</p>

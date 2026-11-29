@@ -267,3 +267,8 @@ header.top nav a{white-space:nowrap}
   header.top nav a[href="/cetes-hoy"] { display: none; }
   .logo { font-size: 18px; } .logo img { width: 26px; height: 26px; }
 }
+
+/* Banda de foto en páginas internas (29/11/2026) */
+.photo-band { position: relative; height: clamp(150px, 24vw, 250px); border-radius: var(--radius); background: #2B1A12 center / cover no-repeat; margin: 18px 0 22px; overflow: hidden; box-shadow: var(--shadow); }
+.photo-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,17,11,0) 55%, rgba(28,17,11,.45) 100%); }
+.photo-band small { position: absolute; right: 10px; bottom: 6px; z-index: 1; font-size: 11px; color: rgba(255,252,247,.75); }
