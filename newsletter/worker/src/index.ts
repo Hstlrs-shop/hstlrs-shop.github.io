@@ -2,6 +2,7 @@ import { buildDigest } from "./digest";
 import { num, type Env } from "./env";
 import { backfillImages, enrichRecent, flushFreeQueue, ingest, syncBotNoticias } from "./ingest";
 import { handleAccess, handleChatMember, handleMercadoPago } from "./payments";
+import { handleCafecito } from "./cafecito";
 import { flushOutbox, handleBotApi, morningBriefing, proTick } from "./pro";
 import { articlePage, catSlug, newsPath, robots, sitemap } from "./pages";
 import { affiliateRedirect } from "./growth";
@@ -242,6 +243,7 @@ export default {
       return new Response(r.body, { status: r.status, headers: h });
     }
 
+    if (p === "/api/cafecito" && req.method === "POST") return handleCafecito(req, env, ctx);
     if (p === "/mp/webhook" && req.method === "POST") return handleMercadoPago(req, env);
     if (p === "/telegram/chat-member" && req.method === "POST") return handleChatMember(req, env);
 

@@ -57,13 +57,13 @@ Para cada titular recibido devuelve:
 - brief_es: una o dos frases propias en español explicando por qué importa al inversor. No copies texto de la fuente.
 Es información, no asesoría: nunca digas "compra" o "vende".`;
 
-function client(env: Env): Anthropic {
+export function client(env: Env): Anthropic {
   return new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
 }
 
 /** Fase 1 (medir): guarda tokens y duración de cada llamada en D1. Nunca rompe la llamada si falla. */
 type Usage = { input_tokens?: number | null; output_tokens?: number | null; cache_read_input_tokens?: number | null; cache_creation_input_tokens?: number | null };
-async function track(env: Env, task: string, t0: number, r: { model?: string; usage?: Usage; stop_reason?: string | null }): Promise<void> {
+export async function track(env: Env, task: string, t0: number, r: { model?: string; usage?: Usage; stop_reason?: string | null }): Promise<void> {
   try {
     const u = r.usage ?? {};
     await env.DB.prepare("INSERT INTO ai_usage (ts, task, model, input_tokens, output_tokens, cache_read, cache_write, ms, stop) VALUES (?,?,?,?,?,?,?,?,?)")
