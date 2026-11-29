@@ -180,9 +180,33 @@ export default {
     return new Response("ok");
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(Promise.allSettled([revisarAlertas(env), revisarSenales(env), revisarCanal(env), revisarDifusion(env), webhookAlDia(env)]));
+    ctx.waitUntil(Promise.allSettled([revisarAlertas(env), revisarSenales(env), revisarCanal(env), revisarDifusion(env), webhookAlDia(env), revisarSitio(env)]));
   },
 };
+
+// ---------- Alarma del sitio ----------
+// Cada 5 min revisa que las páginas principales respondan. Si fallan 2 veces seguidas (~10 min) avisa al
+// administrador UNA vez y, cuando vuelven, avisa que ya se recuperaron. Solo escribe en KV si algo falla.
+const PAGINAS_VIGILADAS = ["/", "/dolar-hoy", "/cetes-hoy", "/api/kit"];
+async function revisarSitio(env) {
+  if (!env.ADMIN_ID || !env.NEWS_URL) return;
+  const malas = [];
+  for (const p of PAGINAS_VIGILADAS) {
+    try {
+      const r = await fetch(env.NEWS_URL + p, { headers: { "user-agent": "lanaconcafe-alarma" }, signal: AbortSignal.timeout(15000) });
+      if (r.status !== 200) malas.push(`${p} → error ${r.status}`);
+    } catch (e) { malas.push(`${p} → no respondió`); }
+  }
+  const prev = (await env.DB.get("mon:sitio", "json")) || { fallas: 0, caido: false };
+  if (malas.length) {
+    const fallas = prev.fallas + 1, caido = prev.caido || fallas >= 2;
+    if (caido && !prev.caido) await enviar(env, env.ADMIN_ID, `🚨 <b>El sitio tiene problemas</b> (desde hace ~10 min):\n${malas.map(esc).join("\n")}\n\nAbre una sesión de Claude y dile: "el sitio está fallando".`);
+    await env.DB.put("mon:sitio", JSON.stringify({ fallas, caido, desde: prev.desde || Date.now() }));
+  } else if (prev.fallas || prev.caido) {
+    if (prev.caido) await enviar(env, env.ADMIN_ID, `✅ <b>El sitio ya responde bien</b> (estuvo con fallas ~${Math.max(1, Math.round((Date.now() - (prev.desde || Date.now())) / 60000))} min).`);
+    await env.DB.delete("mon:sitio");
+  }
+}
 
 // ---------- Telegram ----------
 async function tg(env, metodo, datos) {
