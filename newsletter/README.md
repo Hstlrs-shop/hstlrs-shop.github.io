@@ -1,5 +1,7 @@
 # Lana con Café
 
+> **Ojo:** este documento describe el diseño original (noviembre 2026). Lo que existe hoy (Telegram Stars, videos diarios con Cafecito, carruseles, asistente del sitio, reporte semanal, alarma) y los pendientes están en [`../CLAUDE.md`](../CLAUDE.md), que es la fuente de verdad.
+
 Newsletter + alertas de Telegram con las noticias que mueven los mercados (globales y nacionales), en español, con modelo de monetización freemium.
 
 ```
