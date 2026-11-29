@@ -340,6 +340,11 @@ async function manejarBoton(q, env) {
     const [, id, voto] = String(q.data).split(":");
     const r = await news(env, "/bot/approve", { tg: from, id, ok: voto === "ok" });
     if (r.error) return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: r.error, show_alert: true });
+    if (id === "todos") {
+      const etq = r.count ? `✅ ${r.count} aprobado(s): salen a las ${(r.slots || []).join(", ")}${r.late ? ` (${r.late} tarde: en la siguiente revisión)` : ""}` : "Ya no había videos esperando";
+      if (chat && q.message) await tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: q.message.message_id, reply_markup: { inline_keyboard: [[{ text: etq, callback_data: "noop" }]] } });
+      return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: etq });
+    }
     const etiqueta = r.status === "approved" ? (r.late ? "✅ Aprobado (tarde: sale en la siguiente revisión)" : `✅ Aprobado: sale a las ${r.slot}`) : "❌ Descartado: no se publicará";
     if (chat && q.message) await tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: q.message.message_id, reply_markup: { inline_keyboard: [
       [{ text: etiqueta, callback_data: "noop" }],

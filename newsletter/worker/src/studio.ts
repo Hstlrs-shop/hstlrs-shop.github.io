@@ -72,10 +72,28 @@ export async function sendApprovals(env: Env) {
     if (r.ok) await env.DB.prepare("UPDATE approvals SET status = 'sent', sent_at = ?2 WHERE id = ?1").bind(a.id, now).run();
     else console.warn("aprobación", a.id, r?.description);
   }
+  // Si hay 2 o más videos esperando, un solo botón para aprobarlos todos (mejora 6, 29/11/2026)
+  if (q.results.length) {
+    const p = await env.DB.prepare("SELECT title, slot FROM approvals WHERE status = 'sent' ORDER BY publish_at LIMIT 10").all<any>();
+    if (p.results.length >= 2) {
+      const lista = p.results.map((x: any) => `• <b>${x.slot} h</b> · ${esc(x.title)}`).join("\n");
+      await tgCall(env, "sendMessage", {
+        chat_id: admin, parse_mode: "HTML",
+        text: `🗂️ <b>${p.results.length} videos esperan tu revisión</b>\n${lista}\n\nSi ya los viste, apruébalos todos de una vez. Para descartar uno, usa el ❌ de su mensaje.`,
+        reply_markup: { inline_keyboard: [[{ text: `✅ Publicar los ${p.results.length}`, callback_data: "ap:todos:ok" }]] },
+      }).catch((e) => console.warn("aprobar todos", e));
+    }
+  }
 }
 
 async function decide(env: Env, tg: number, id: string, ok: boolean) {
   if (String(tg) !== String(env.ADMIN_CHAT_ID)) return { error: "Solo el administrador aprueba videos." };
+  if (id === "todos") {  // aprueba de una vez todos los que esperan respuesta (los ya descartados no se tocan)
+    if (!ok) return { error: "Para descartar, usa el ❌ de cada video." };
+    const r = await env.DB.prepare("UPDATE approvals SET status = 'approved', decided_at = ?1 WHERE status = 'sent' RETURNING slot, publish_at").bind(Date.now()).all<any>();
+    const late = r.results.filter((x: any) => Date.now() > approvalDeadline(Number(x.publish_at))).length;
+    return { ok: true, status: "approved", count: r.results.length, late, slots: r.results.map((x: any) => x.slot) };
+  }
   const a = await env.DB.prepare("SELECT * FROM approvals WHERE id = ?1").bind(id).first<any>();
   if (!a) return { error: "No encontré ese video." };
   if (!["new", "sent", "approved", "rejected"].includes(a.status)) return { error: `Ya no se puede cambiar (estado: ${a.status}).`, status: a.status };
