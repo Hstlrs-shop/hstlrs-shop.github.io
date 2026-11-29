@@ -194,6 +194,17 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 | Telegram Stars | Cobro de guías | Comisión por venta | Revisar la comisión vigente antes de calcular ingresos |
 | Mercado Pago | Cobro del plan Pro (pendiente) | Comisión por venta | Revisar la comisión vigente al configurarlo |
 
+## Mejoras del 29/11/2026 (en vivo)
+
+- **Cafecito en el sitio** (`worker/src/cafecito.ts` + `site/cafecito.js`): asistente con Haiku, 3 preguntas al día por persona y 300 al día en total; gasto en `ai_usage` como "cafecito".
+- **Reporte semanal** (`worker/src/report.ts`): lunes 8:00 CDMX al admin; también con `/reporte` en el bot.
+- **Alarma del sitio** (bot, cada 5 min): avisa si `/`, `/dolar-hoy`, `/cetes-hoy` o `/api/kit` fallan ~10 min, y cuando se recuperan. Respaldo de D1: Time Travel de Cloudflare (automático).
+- **Clics sin robots** (`worker/src/robots.ts`): desde el 29/11 los clics de la bio no cuentan robots ni vistas previas; los números anteriores están inflados.
+- **Capítulo 1 directo** (`/go/pdf`): se abre sin Telegram; la guía completa sigue en el bot.
+- **Aprobar todos** los videos/carruseles pendientes con un botón, y **carrusel diario** a las 18:00 (`estudio/scripts/carrusel.py`, sección del MANUAL).
+- **Cafecito presentadora** en todos los Reels e **intro "¡Buenos días!"** en el de las 8:30.
+- **Correo** `hola@lanaconcafe.com` (Email Routing de Cloudflare, reenvía al correo personal del dueño). Páginas `nosotros.html` y `reembolsos.html` publicadas; `privacidad` espera la SAS (borrador en `newsletter/borradores/`).
+
 ## Pendientes y problemas conocidos (al 26/11/2026)
 
 1. **Límite de lecturas de D1 (plan gratis, 5 millones al día).**
@@ -208,8 +219,5 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 5. **Inflación manual** cada mes (ver arriba).
 6. **Fase 2 de eficiencia en curso:** medir el costo real por tarea con la tabla `ai_usage`, revisar si la tarea de videos rinde bien con Sonnet 5.5 y quitar conectores que no se usan en claude.ai.
 7. **Publicación automática en X y Threads:** en pausa.
-8. **Limpieza:**
-   - `README.md` de la raíz casi vacío; `newsletter/README.md` describe el plan original (Mercado Pago, antes de Stars y videos).
-   - Copias viejas del bot en `newsletter/bot/`.
-   - Dos videos del comercial (53 MB) sueltos en la raíz: no se suben al repositorio, pero ocupan espacio.
+8. **Limpieza (29/11):** README nuevo y fuera las copias viejas del bot. Quedan los dos videos del comercial (53 MB) sueltos en la raíz de la sesión (no están en el repositorio) y quitar los 11 conectores que no usa la tarea programada (lo hace el dueño en claude.ai).
 9. **La rama de trabajo** es `claude/optimistic-tesla-xe9m8k`. La tarea programada clona esa rama: si cambia, hay que actualizar su prompt.

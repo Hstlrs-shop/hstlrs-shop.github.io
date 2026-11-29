@@ -215,7 +215,8 @@ const DEST: Record<string, string> = { canal: CANAL, guia: `${BOT}?start=guia`, 
 
 export async function go(env: Env, dest: string, src: string, ctx: ExecutionContext, req?: Request): Promise<Response> {
   const s = SRC.has(src) ? src : "web";
-  const to = DEST[dest];
+  // "pdf": el capítulo 1 se abre directo en el sitio, sin pasar por Telegram (mejora 3 del embudo, 29/11/2026)
+  const to = dest === "pdf" ? `${env.SITE_URL}/guia/guia-basica.pdf` : DEST[dest];
   if (!to) return new Response("No encontrado", { status: 404 });
   ctx.waitUntil(count(env, s, dest, req));
   return Response.redirect(to, 302);
@@ -260,8 +261,8 @@ export function guidePage(env: Env): Response {
 <p class="eyebrow">Guía gratuita · Lana con Café</p>
 <h1 style="font-family:Fraunces,serif;font-size:clamp(32px,6vw,52px);line-height:1.05;margin:.2em 0">${h(GUIDE.title)}</h1>
 <p style="font-size:20px;opacity:.85">${h(GUIDE.subtitle)}. 20 páginas, 8 capítulos.</p>
-<p><a class="btn" href="/go/guia?s=web">Descárgala gratis en Telegram</a></p>
-<p style="opacity:.75">Te la manda nuestro bot al unirte al canal gratuito de Lana con Café, donde publicamos cada día las noticias que mueven tu dinero.</p>
+<p><a class="btn" href="/go/pdf?s=web">Lee el capítulo 1 ahora (PDF)</a> &nbsp; <a class="btn ghost" href="/go/guia?s=web">Recibe la guía completa en Telegram</a></p>
+<p style="opacity:.75">El capítulo 1 se abre directo, sin registrarte. La guía completa (8 capítulos) te la manda gratis nuestro bot de Telegram, donde además publicamos cada día las noticias que mueven tu dinero.</p>
 <h2>Qué incluye</h2>
 <ol>
 <li><b>Antes de invertir:</b> presupuesto, fondo de emergencia y deudas caras.</li>

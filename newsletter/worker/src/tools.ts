@@ -49,7 +49,7 @@ function faqLd(faq: [string, string][]) {
 const cta = `<div class="panel" style="margin:28px 0;padding:20px;border-radius:16px;background:#2B1A12;color:#F6EBDD">
   <b style="font-size:18px">¿Primera vez invirtiendo?</b>
   <p style="margin:6px 0 14px;opacity:.9">Lee gratis el capítulo 1 de la guía <i>Tu primera inversión en México</i> y únete al canal de Telegram con las noticias que mueven tu dinero.</p>
-  <a class="btn" style="background:#E2B33C;color:#2B1A12;border-color:#E2B33C" href="/go/guia?s=web">Capítulo 1 gratis</a> &nbsp; <a class="btn ghost" style="color:#F6EBDD" href="/go/canal?s=web">Canal de Telegram</a></div>`;
+  <a class="btn" style="background:#E2B33C;color:#2B1A12;border-color:#E2B33C" href="/go/pdf?s=web">Lee el capítulo 1 gratis</a> &nbsp; <a class="btn ghost" style="color:#F6EBDD" href="/go/canal?s=web">Canal de Telegram</a></div>`;
 
 // ---------- /cetes-hoy ----------
 export async function cetesPage(env: Env, ctx: ExecutionContext): Promise<Response> {
