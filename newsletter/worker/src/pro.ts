@@ -5,6 +5,7 @@ import { handleStudioApi, sendApprovals } from "./studio";
 
 import { answerQuestion } from "./ai";
 import { contentKit, handleAffiliateApi } from "./growth";
+import { weeklyReport } from "./report";
 import { num, type Env } from "./env";
 import { newsPath } from "./pages";
 import { askLink, esc, proChatId, tgCall } from "./telegram";
@@ -366,6 +367,7 @@ export async function proTick(env: Env) {
   await morningBriefing(env).catch((e) => console.warn("briefing", e));
   await runDrip(env).catch((e) => console.warn("bienvenida", e));
   await contentKit(env).catch((e) => console.warn("kit", e));
+  await weeklyReport(env).catch((e) => console.warn("reporte", e));
   await sendApprovals(env).catch((e) => console.warn("aprobaciones", e));
   await flushOutbox(env).catch((e) => console.warn("outbox", e));
 }

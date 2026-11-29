@@ -6,6 +6,7 @@ import { num, type Env } from "./env";
 import { catImage, newsPath } from "./pages";
 import { esc, tgCall } from "./telegram";
 import { sameStory } from "./textutil";
+import { weeklyReport } from "./report";
 
 const CDMX = 6 * 3600_000;
 const cdmxDate = (ms = Date.now()) => new Date(ms - CDMX).toISOString().slice(0, 10);
@@ -128,6 +129,8 @@ export async function handleAffiliateApi(env: Env, path: string, b: Record<strin
     }
     case "/bot/kit":
       return Response.json(await contentKit(env, true, !!b.silent));
+    case "/bot/reporte":  // el administrador lo pide con /reporte en el bot
+      return Response.json(await weeklyReport(env, true));
     case "/bot/kit-data": {
       const r = await env.DB.prepare("SELECT v FROM flags WHERE k = 'kit:last'").first<{ v: string }>();
       return r ? new Response(r.v, { headers: { "content-type": "application/json" } }) : Response.json({ error: "sin kit" }, { status: 404 });

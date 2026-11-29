@@ -653,6 +653,12 @@ async function manejar(update, env) {
       return r.sent ? undefined : enviar(env, chat, `No se pudo generar: ${esc(r.reason || r.error || "error")}`);
     }
 
+    case "/reporte": {  // los números de la semana (también llega solo cada lunes a las 8:00)
+      if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
+      const r = await news(env, "/bot/reporte", {});
+      return r.sent ? undefined : enviar(env, chat, `No se pudo generar el reporte: ${esc(r.reason || r.error || "error")}`);
+    }
+
     case "/afiliado": {
       if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
       // /afiliado codigo [pct] [id_telegram] [Nombre del creador]
