@@ -74,6 +74,7 @@ ${o.body}
   <p class="legal">Información, no asesoría de inversión. Titulares y fotos enlazan a sus fuentes originales; resúmenes de redacción propia. Datos de mercado: TradingView.</p>
 </div></footer>
 <script src="/app.js?v=${ASSET_V}"></script>
+<script src="/cafecito.js?v=${ASSET_V}" defer></script>
 </body>
 </html>`;
 }
