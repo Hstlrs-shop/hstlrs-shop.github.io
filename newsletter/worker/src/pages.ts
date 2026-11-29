@@ -17,7 +17,10 @@ const CAT_SLUG: [RegExp, string][] = [
   [/cripto|bitcoin/i, "cripto"],
 ];
 export const catSlug = (c: string | null | undefined) => CAT_SLUG.find(([re]) => re.test(c ?? ""))?.[1] ?? "general";
-export const catImage = (env: Env, c: string | null | undefined) => `${env.SITE_URL}/assets/cat-${catSlug(c)}.jpg`;
+// Foto por tema (tomas reales de Mixkit). Cada tema tiene 2 fotos; el id de la noticia elige una para no repetir.
+export const catVariant = (id?: string | null) => { let x = 0; for (const ch of String(id ?? "")) x = (x * 31 + ch.charCodeAt(0)) >>> 0; return id && (x >>> 7) & 1 ? "-2" : ""; };
+export const catFile = (c: string | null | undefined, id?: string | null) => `/assets/cat-${catSlug(c)}${catVariant(id)}.jpg`;
+export const catImage = (env: Env, c: string | null | undefined, id?: string | null) => `${env.SITE_URL}${catFile(c, id)}`;
 
 export function slugify(s: string): string {
   return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70);
@@ -113,7 +116,7 @@ export async function articlePage(env: Env, id: string, req: Request, ctx: Execu
   const title = n.headline_es ?? n.title;
   const brief = n.brief_es ?? n.summary ?? "";
   const url = `${env.SITE_URL}${newsPath(n)}`;
-  const img = n.image ?? catImage(env, n.category);
+  const img = n.image ?? catImage(env, n.category, n.id);
   const assets: string[] = JSON.parse(n.assets ?? "[]");
   const related = { results: pickRelated(await recentForRelated(env), id, n.category) };
   const ask = await askLink(env, id);
@@ -125,7 +128,7 @@ export async function articlePage(env: Env, id: string, req: Request, ctx: Execu
   <article>
     <h1>${h(title)}</h1>
     <div class="meta"><span class="impact i${n.impact}">Impacto ${IMPACT[n.impact] ?? ""}</span><span>${h(n.source_name)}</span><span>${fecha(n.detected_at)}</span>${n.views > 5 ? `<span>👁 ${n.views}</span>` : ""}</div>
-    <figure class="hero-img"><img src="${h(img)}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${h(catImage(env, n.category))}'"><figcaption>${n.image ? `Foto: ${h(n.source_name)}` : "Lana con Café"}</figcaption></figure>
+    <figure class="hero-img"><img src="${h(img)}" alt="" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${h(catImage(env, n.category, n.id))}'"><figcaption>${n.image ? `Foto: ${h(n.source_name)}` : "Lana con Café"}</figcaption></figure>
     <p class="lede">${h(brief)}</p>
     ${assets.length ? `<section class="assets"><h2>Qué puede moverse</h2><div>${assets.map((a) => `<span class="asset ${h(n.bias ?? "")}">${h(a)} <b>${h(BIAS[n.bias] ?? "")}</b></span>`).join("")}</div><p class="note">Sesgo probable según el análisis de la noticia. No es una recomendación.</p></section>` : ""}
     ${n.title !== title ? `<p class="orig">Titular original: <i>${h(n.title)}</i></p>` : ""}
@@ -148,7 +151,7 @@ export async function articlePage(env: Env, id: string, req: Request, ctx: Execu
     <form class="sub"><input type="email" required placeholder="tu@email.com" aria-label="Email"><button class="btn ghost">Newsletter</button></form>
   </aside>
   ${related.results.length ? `<section class="related"><h2>Más noticias</h2><div class="cards">${related.results.map((r) => `
-    <a class="card" href="${newsPath(r)}"><img src="${h(r.image ?? catImage(env, r.category))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${h(catImage(env, r.category))}'"><div><span class="chip cat-${catSlug(r.category)}">${h(r.category)}</span><h3>${h(r.headline_es ?? r.title)}</h3><small>${h(r.source_name)}</small></div></a>`).join("")}</div></section>` : ""}
+    <a class="card" href="${newsPath(r)}"><img src="${h(r.image ?? catImage(env, r.category, r.id))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${h(catImage(env, r.category))}'"><div><span class="chip cat-${catSlug(r.category)}">${h(r.category)}</span><h3>${h(r.headline_es ?? r.title)}</h3><small>${h(r.source_name)}</small></div></a>`).join("")}</div></section>` : ""}
 </main>
 <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "NewsArticle", headline: title, description: brief, image: [img],

@@ -4,7 +4,7 @@ import { backfillImages, enrichRecent, flushFreeQueue, ingest, syncBotNoticias }
 import { handleAccess, handleChatMember, handleMercadoPago } from "./payments";
 import { handleCafecito } from "./cafecito";
 import { flushOutbox, handleBotApi, morningBriefing, proTick } from "./pro";
-import { articlePage, catSlug, newsPath, robots, sitemap } from "./pages";
+import { articlePage, catFile, catSlug, newsPath, robots, sitemap } from "./pages";
 import { affiliateRedirect } from "./growth";
 import { marketPage } from "./seo";
 import { SITE } from "./site-files";
@@ -51,7 +51,7 @@ function mapNews(n: any) {
     published_at: n.published_at,
     detected_at: n.detected_at,
     image: n.image ?? null,
-    cat_img: `/assets/cat-${catSlug(n.category)}.jpg`,
+    cat_img: catFile(n.category, n.id),
     url: newsPath(n),
     views: n.views ?? 0,
     likes: n.likes ?? 0,

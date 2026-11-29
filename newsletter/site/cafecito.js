@@ -3,6 +3,7 @@
   if (window.__cafecito) return; window.__cafecito = true;
   var css = "#cf-btn{position:fixed;right:16px;bottom:16px;z-index:9999;width:68px;height:68px;border-radius:50%;border:0;background:#2B1A12;box-shadow:0 6px 20px #0005;cursor:pointer;padding:6px}" +
     "#cf-btn img{width:100%;height:100%;object-fit:contain}#cf-btn span{position:absolute;right:62px;bottom:46px;background:#E2B33C;color:#2B1A12;font:600 13px Inter,system-ui,sans-serif;padding:6px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 3px 10px #0003}" +
+    "@media(max-width:640px){#cf-btn span{display:none}#cf-btn{width:58px;height:58px}}" +
     "#cf-box{position:fixed;right:16px;bottom:96px;z-index:9999;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 130px));display:none;flex-direction:column;background:#F6EFE6;border-radius:18px;box-shadow:0 12px 40px #0006;overflow:hidden;font:15px/1.45 Inter,system-ui,sans-serif;color:#2B1A12}" +
     "#cf-box.open{display:flex}#cf-head{display:flex;align-items:center;gap:10px;background:#2B1A12;color:#F6EFE6;padding:10px 12px}#cf-head img{width:40px;height:40px}#cf-head b{font:800 17px Fraunces,Georgia,serif}#cf-head small{display:block;opacity:.75;font-size:12px}" +
     "#cf-head button{margin-left:auto;background:none;border:0;color:#F6EFE6;font-size:22px;cursor:pointer}#cf-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}" +

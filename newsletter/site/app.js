@@ -76,7 +76,7 @@ tv($("#tv-calendar"), "events", { width: "100%", height: "100%", importanceFilte
 
 // ---------- Noticias ----------
 const img = (n, cls = "") => `<img ${cls} src="${esc(n.image || n.cat_img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${esc(n.cat_img)}'">`;
-const chip = (n) => `<span class="chip cat-${esc((n.cat_img || "").replace(/^.*cat-|\.jpg$/g, ""))}">${esc(n.category || "mercados")}</span>`;
+const chip = (n) => `<span class="chip cat-${esc((n.cat_img || "").replace(/^.*cat-|(-2)?\.jpg$/g, ""))}">${esc(n.category || "mercados")}</span>`;
 const card = (n) => `<a class="card" href="${esc(n.url)}">${img(n)}<div>${chip(n)}<h3>${esc(n.title)}</h3>${n.brief ? `<p>${esc(n.brief)}</p>` : ""}
   <div class="foot"><span class="dot i${n.impact}" title="Impacto ${n.impact}/5"></span>${esc(n.source)} · ${ago(n.detected_at)}${n.views > 5 ? ` · 👁 ${n.views}` : ""}</div></div></a>`;
 

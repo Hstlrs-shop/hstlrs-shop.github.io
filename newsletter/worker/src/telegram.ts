@@ -90,7 +90,7 @@ export async function sendAlert(env: Env, chatId: string, n: AlertNews, opts: { 
     ...(opts.pro ? [] : [[{ text: "⚡ Recíbelas al instante con Pro", url: (await env.BOT_KV?.get("pro_link")) ?? `${env.SITE_URL}/precios.html` }]]),
   ];
   const reply_markup = buttons.length ? { inline_keyboard: buttons } : undefined;
-  const photo = n.image ?? (n.category !== undefined ? catImage(env, n.category) : null);
+  const photo = n.image ?? (n.category !== undefined ? catImage(env, n.category, n.id) : null);
   if (photo && caption.length <= 1024) {
     try {
       return await call(env, "sendPhoto", { chat_id: chatId, photo, caption, parse_mode: "HTML", disable_notification: silent, reply_markup });

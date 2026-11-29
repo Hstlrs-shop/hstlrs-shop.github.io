@@ -109,7 +109,7 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin"): Promise<Re
     <section>
       <h2>Lo que está moviendo el ${k.unit}</h2>
       <div class="cards">${news.results.map((n) => `
-        <a class="card" href="${newsPath(n)}"><img src="${h(n.image ?? catImage(env, n.category))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${h(catImage(env, n.category))}'"><div><h3>${h(n.headline_es ?? n.title)}</h3>${n.brief_es ? `<p>${h(n.brief_es)}</p>` : ""}<small>${h(n.source_name)}</small></div></a>`).join("") || `<p class="note">Sin noticias relevantes en los últimos días.</p>`}</div>
+        <a class="card" href="${newsPath(n)}"><img src="${h(n.image ?? catImage(env, n.category, n.id))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${h(catImage(env, n.category))}'"><div><h3>${h(n.headline_es ?? n.title)}</h3>${n.brief_es ? `<p>${h(n.brief_es)}</p>` : ""}<small>${h(n.source_name)}</small></div></a>`).join("") || `<p class="note">Sin noticias relevantes en los últimos días.</p>`}</div>
       <h2>¿Por qué sube o baja?</h2>
       <p>${h(k.explainer)}</p>
       <h2>Preguntas frecuentes</h2>
