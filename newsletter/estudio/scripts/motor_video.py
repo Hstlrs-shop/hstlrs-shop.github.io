@@ -316,14 +316,16 @@ if __name__ == "__main__":
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", D + "/alist.txt", "-c:a", "pcm_s16le", D + "/voice_full.wav"], check=True)
         # loudnorm guarda ~3 s y los perdía al final (el cierre con el QR se cortaba): se rellena la voz con silencio y se recorta al largo exacto
         TT = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", D + "/voice_full.wav"]))
-        fin = f"atrim=0:{TT:.3f},afade=t=out:st={TT - 0.6:.3f}:d=0.6"
+        # Al final: limitador (nunca satura), recorte al largo exacto y 48 kHz (loudnorm sube a 192 kHz y el AAC
+        # quedaba a 96 kHz con poca calidad: "se escuchaba mal" el 29/11/2026).
+        fin = f"alimiter=limit=0.79:level=false,atrim=0:{TT:.3f},afade=t=out:st={TT - 0.6:.3f}:d=0.6,aresample=48000"
         aud = ["-i", D + "/voice_full.wav"]; af = ["-af", f"apad=pad_dur=4,loudnorm=I=-14:TP=-1.5,{fin}"]; amap = ["-map", "1:a"]
         if os.environ.get("MUSIC"):  # pista con licencia libre (Mixkit), abajo de la voz y con ducking
             aud += ["-i", os.environ["MUSIC"]]; af = []; amap = ["-map", "[a]"]
             af = ["-filter_complex", "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,apad=pad_dur=4,loudnorm=I=-16:TP=-2,asplit=2[v][sc];"
                   "[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.22,afade=t=in:d=0.3[m];[m][sc]sidechaincompress=threshold=0.02:ratio=4:attack=20:release=400[md];"
-                  f"[v][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5,alimiter=limit=0.79:level=false,{fin}[a]"]
+                  f"[v][md]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5,{fin}[a]"]
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", D + "/v.mp4", *aud, "-map", "0:v", *amap, "-vf", "scale=720:1280:flags=lanczos",
-                        "-c:v", "libx264", "-crf", "34", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", *af,
+                        "-c:v", "libx264", "-crf", "34", "-preset", "slow", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "64k", "-ar", "48000", *af,
                         "-movflags", "+faststart", "-shortest", D + "/final.mp4"], check=True)
         print(Ds, sum(Ds), os.path.getsize(D + "/final.mp4") / 1e6, "MB")
