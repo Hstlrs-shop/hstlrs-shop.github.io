@@ -9,10 +9,11 @@ Manual que siguen las tareas programadas de producción. Los IDs de cuentas y la
 |---|---|---|
 | 08:30 | **Dato curioso o educativo** (evergreen) | corrida de las 06:30 |
 | 13:30 | **Noticia del día** (lunes a viernes) · educativo en fin de semana | corrida de las 11:30 |
+| 18:00 | **Carrusel** del educativo o dato curioso del día (Instagram y TikTok fotos) | corrida de las 06:30 |
 | 20:00 | **Educativo** (lunes a jueves y fin de semana) · **Cierre de semana** los viernes | 06:30 · viernes 16:30 |
 
 Una sola tarea programada corre a las 06:30, 08:30, 11:30, 12:30, 16:30 y 19:30 (horario del dueño desde el 28/11/2026) y hace lo que toque a esa hora.
-El bot pide el ✅ antes de la última revisión a la hora del video o antes: 08:30 (para 08:30; sale ~08:40), 12:30 (para 13:30) y 19:30 (para 20:00). El cálculo está en `newsletter/worker/src/schedule.ts`.
+El bot pide el ✅ antes de la última revisión a la hora del video o antes: 08:30 (para 08:30; sale ~08:40), 12:30 (para 13:30), 16:30 (para el carrusel de las 18:00) y 19:30 (para 20:00). El cálculo está en `newsletter/worker/src/schedule.ts`.
 
 Cada video sale en **Instagram y TikTok** a la misma hora, desde un solo borrador de vidIQ con dos destinos.
 
@@ -77,6 +78,15 @@ Copia `scripts/` a una carpeta de trabajo nueva (el motor espera `credits.json`,
 9. **Subida:** Drive `create_file` (base64Content = `sha256:<hash>:<ruta absoluta>`, `video/mp4`, `disableConversionToGoogleType: true`, carpeta del prompt) → `vidiq_video_upload` con la URL de Drive → `uploadId`.
 10. **Borrador vidIQ** (`vidiq_social_post_draft_create`): media `{type: "video", id: uploadId}`, `publishAt` a la hora del slot, destinos Instagram y TikTok (IDs del prompt; TikTok con `privacyLevel: "PUBLIC_TO_EVERYONE"`, `allowComment: true`, `musicUsageConfirmed: true`, elegidos por el administrador el 20/11/2026). Guarda `postId` y `revision`.
 11. **Aprobación** (requiere `export STUDIO_TOKEN=...`, que viene en el prompt de la tarea; nunca lo escribas en el repo): `python3 newsletter/estudio/aprobaciones.py add '<json>'` con id `AAAA-MM-DD-HHMM`, slot, `publish_at` (ISO con zona), kind, title, caption, `video_url` (URL directa al mp4: la que devuelve `vidiq_video_upload`, o `https://drive.google.com/uc?export=download&id=<id>`), drive_url, post_id, revision.
+
+## Carrusel diario (aprobado por el administrador el 29/11/2026: "un video, varias publicaciones")
+
+En la corrida de las **06:30**, después de los Reels, convierte el **educativo o dato curioso del día** en un carrusel. Mismo tema, mismas cifras ya verificadas, mismas fuentes: no investigues de nuevo.
+1. `FONT=<carpeta>/font/bg.ttf python3 scripts/carrusel.py <carpeta>/carrusel '<json>'` con `titulo`, `subtitulo`, 3 a 5 `laminas` (`titulo`, `cifra` opcional, `texto` de máximo 2 frases y `fuente` con fecha) y una `pregunta` para comentarios. Sin emojis (la tipografía no los tiene). Revisa la hoja de láminas antes de seguir.
+2. Sube cada JPG con `vidiq_upload_image` (sin `image`: te da un enlace para `curl -X PUT --data-binary @lamina_01.jpg`, luego llámalo otra vez con el `transferId`) y la portada a la carpeta de Drive.
+3. **Un** borrador de vidIQ con las imágenes en orden: Instagram (carrusel) y TikTok (fotos: `title` de máx. 90 caracteres y los mismos `privacyLevel`, `allowComment` y `musicUsageConfirmed` de los Reels). `publishAt` a las **18:00**. Caption corto con la pregunta, "Información, no asesoría financiera" y "Cafecito (nuestra presentadora) es una imagen hecha con IA".
+4. Regístralo para aprobación con id `AAAA-MM-DD-1800`, `slot` "18:00", **`kind` "carrusel"**, `video_url` = enlace directo a la **portada** en Drive (`https://drive.google.com/uc?export=view&id=<id>`), `drive_url` = la carpeta con las láminas. El bot se lo manda al administrador como foto con ✅/❌. Su hora límite es la revisión de las 16:30.
+Si el día no tiene educativo ni dato curioso, o algo falla, no hagas carrusel ese día (no es obligatorio) y dilo en el resumen.
 
 ## Revisión y publicación (en cada corrida de la tarea, al final)
 

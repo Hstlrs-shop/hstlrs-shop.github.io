@@ -44,7 +44,7 @@ export const guideStars = (env: Env) => num(env.PLAN_STARS, 875);   // precio de
 export const guideMxn = (env: Env) => num(env.PLAN_MXN, 349);
 
 // ---------- Aprobaciones ----------
-const KIND: Record<string, string> = { educativo: "📚 Educativo", curioso: "🤓 Dato curioso", noticia: "📰 Noticia", cierre: "📉 Cierre de semana" };
+const KIND: Record<string, string> = { carrusel: "🖼️ Carrusel", educativo: "📚 Educativo", curioso: "🤓 Dato curioso", noticia: "📰 Noticia", cierre: "📉 Cierre de semana" };
 
 export async function sendApprovals(env: Env) {
   const admin = env.ADMIN_CHAT_ID;
@@ -59,16 +59,19 @@ export async function sendApprovals(env: Env) {
   const q = await env.DB.prepare("SELECT * FROM approvals WHERE status = 'new' ORDER BY publish_at LIMIT 3").all<any>();
   for (const a of q.results) {
     const deadline = hhmm(approvalDeadline(Number(a.publish_at)));
-    const caption = `${KIND[a.kind] ?? "🎬"} · <b>${a.slot} h</b> (Instagram, TikTok y YouTube)\n<b>${esc(a.title)}</b>\n\n` +
+    const caption = `${KIND[a.kind] ?? "🎬"} · <b>${a.slot} h</b> (${a.kind === "carrusel" ? "Instagram y TikTok" : "Instagram, TikTok y YouTube"})\n<b>${esc(a.title)}</b>\n\n` +
       `${esc(String(a.caption).slice(0, 600))}${String(a.caption).length > 600 ? "…" : ""}\n\n` +
       `Toca ✅ antes de las <b>${deadline}</b> para que salga a su hora. Si no respondes, no se publica.` +
       (a.drive_url ? `\n<a href="${h(a.drive_url)}">Ver en Drive</a>` : "");
     const markup = { inline_keyboard: [[{ text: "✅ Publicar", callback_data: `ap:${a.id}:ok` }, { text: "❌ Descartar", callback_data: `ap:${a.id}:no` }]] };
     const send = (m: string, body: Record<string, unknown>) => tgCall(env, m, body).then(() => ({ ok: true, description: "" }), (e) => ({ ok: false, description: String(e) }));
+    const foto = a.kind === "carrusel";  // carrusel: video_url es la portada (imagen) y drive_url tiene todas las láminas
     let r = a.video_url
-      ? await send("sendVideo", { chat_id: admin, video: a.video_url, caption: caption.slice(0, 1024), parse_mode: "HTML", supports_streaming: true, reply_markup: markup })
+      ? await send(foto ? "sendPhoto" : "sendVideo", foto
+        ? { chat_id: admin, photo: a.video_url, caption: caption.slice(0, 1024), parse_mode: "HTML", reply_markup: markup }
+        : { chat_id: admin, video: a.video_url, caption: caption.slice(0, 1024), parse_mode: "HTML", supports_streaming: true, reply_markup: markup })
       : { ok: false, description: "sin video" };
-    if (!r.ok) r = await send("sendMessage", { chat_id: admin, text: caption + (a.video_url ? `\n<a href="${h(a.video_url)}">▶️ Ver video</a>` : ""), parse_mode: "HTML", reply_markup: markup });
+    if (!r.ok) r = await send("sendMessage", { chat_id: admin, text: caption + (a.video_url ? `\n<a href="${h(a.video_url)}">${foto ? "🖼️ Ver portada" : "▶️ Ver video"}</a>` : ""), parse_mode: "HTML", reply_markup: markup });
     if (r.ok) await env.DB.prepare("UPDATE approvals SET status = 'sent', sent_at = ?2 WHERE id = ?1").bind(a.id, now).run();
     else console.warn("aprobación", a.id, r?.description);
   }
