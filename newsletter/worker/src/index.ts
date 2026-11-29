@@ -104,9 +104,9 @@ export default {
     if (p === "/robots.txt") return robots(env);
     // Bio de redes (/ig, /tt, /yt), clics por red y guía
     const bio = p.match(/^\/(ig|tt|yt|x|links)$/);
-    if (bio && req.method === "GET") return bioPage(env, bio[1] === "links" ? "web" : bio[1], ctx);
+    if (bio && req.method === "GET") return bioPage(env, bio[1] === "links" ? "web" : bio[1], ctx, req);
     const goTo = p.match(/^\/go\/([a-z]+)$/);
-    if (goTo) return go(env, goTo[1], url.searchParams.get("s") ?? "web", ctx);
+    if (goTo) return go(env, goTo[1], url.searchParams.get("s") ?? "web", ctx, req);
     // Videos propios (comerciales) guardados en KV, con soporte de Range para reproducir en iPhone/Safari y Telegram
     const media = p.match(/^\/media\/([a-z0-9_-]{6,80})\.mp4$/);
     if (media && (req.method === "GET" || req.method === "HEAD")) {

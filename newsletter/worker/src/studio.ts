@@ -8,6 +8,7 @@
 
 import { num, type Env } from "./env";
 import { approvalDeadline } from "./schedule";
+import { isRobot } from "./robots";
 import { layout } from "./pages";
 import { esc, tgCall } from "./telegram";
 
@@ -183,23 +184,24 @@ export async function freeChapter(env: Env): Promise<Response> {
 }
 
 // ---------- Enlaces de la bio ----------
-async function count(env: Env, src: string, dest: string) {
+async function count(env: Env, src: string, dest: string, req?: Request) {
+  if (isRobot(req)) return;
   await env.DB.prepare("INSERT INTO clicks (day, src, dest, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, src, dest) DO UPDATE SET n = n + 1")
     .bind(cdmxDay(), src, dest).run().catch(() => {});
 }
 const SRC = new Set(["ig", "tt", "yt", "x", "igdm", "web"]);
 const DEST: Record<string, string> = { canal: CANAL, guia: `${BOT}?start=guia`, plan: `${BOT}?start=plan`, pro: `${BOT}?start=pro`, bot: `${BOT}?start=ayuda`, prueba: `${BOT}?start=prueba` };
 
-export async function go(env: Env, dest: string, src: string, ctx: ExecutionContext): Promise<Response> {
+export async function go(env: Env, dest: string, src: string, ctx: ExecutionContext, req?: Request): Promise<Response> {
   const s = SRC.has(src) ? src : "web";
   const to = DEST[dest];
   if (!to) return new Response("No encontrado", { status: 404 });
-  ctx.waitUntil(count(env, s, dest));
+  ctx.waitUntil(count(env, s, dest, req));
   return Response.redirect(to, 302);
 }
 
-export async function bioPage(env: Env, src: string, ctx: ExecutionContext): Promise<Response> {
-  ctx.waitUntil(count(env, src, "view"));
+export async function bioPage(env: Env, src: string, ctx: ExecutionContext, req?: Request): Promise<Response> {
+  ctx.waitUntil(count(env, src, "view", req));
   const g = (d: string) => `/go/${d}?s=${src}`;
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lana con Café · enlaces</title><meta name="description" content="Las noticias que mueven tu dinero, con el primer café. Canal gratis de Telegram, guía para empezar a invertir y alertas Pro.">
