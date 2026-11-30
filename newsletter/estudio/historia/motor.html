@@ -2,9 +2,9 @@
 <!-- Motor "La historia del día" (estilo oficial de los Reels desde el 30/11/2026).
      Lee escenas.json (?data=ruta) y dibuja cada escena: textos a máquina de escribir, dibujos a mano (Rough.js),
      stickers, fotos tipo polaroid y la captura del sitio. build.py calcula los tiempos con la voz y lo graba. -->
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<script src="rough.js"></script>  <!-- Rough.js 4.6.6 (MIT), copia local -->
 <style>
+@font-face{font-family:Caveat;src:url(caveat.ttf)}  /* Caveat (OFL), copia local */
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBF6EC}
 #stage{position:relative;width:1080px;height:1920px}
 .scene{position:absolute;inset:0;opacity:0}
