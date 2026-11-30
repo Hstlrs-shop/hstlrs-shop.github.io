@@ -65,6 +65,15 @@ Referencia: el comercial v5–v7 (comerciales de Apple, Tesla y Nvidia como **es
 - **Voz**: Valeria (Speko) como hasta ahora. La voz del administrador solo con su clon aprobado (pendiente); no simules su voz con otra.
 - **Ahorro de uso** (el administrador lo pidió): una sola hoja de stills por video, sin 4K, sin re-renders salvo error real, escenas en paralelo, clips de 12 s a 1080p máx. y borrados al terminar.
 
+## ⭐ Estilo oficial desde el 1/12/2026: "La historia del día" (decisión del dueño del 30/11/2026)
+
+**Todos los Reels** (dato curioso, educativo, noticia, cierre de semana, IA y tu dinero) se hacen con el motor de `historia/`
+(lee `historia/LEEME.md` y síguelo al pie de la letra): caricatura que cuenta una historia, textos de máquina de escribir, stickers,
+fotos polaroid de Mixkit, el sitio lanaconcafe.com en pantalla, voz **Daniela** (Cartesia vía Speko) con guion humano y música de Mixkit.
+Esto **reemplaza** al motor anterior (`scripts/motor_video.py`, Cafecito 3D, clips a pantalla completa y voz Valeria), que queda solo de respaldo.
+Todo lo demás de este manual sigue igual: datos verificados con fuente, temas del calendario, captions, borrador de vidIQ, aprobación con ✅,
+revisión de audio. En las noticias, prefiere las de las **últimas horas** que más llamen la atención y di "¿y eso a ti qué?".
+
 ## Producción de cada Reel
 
 Copia `scripts/` a una carpeta de trabajo nueva (el motor espera `credits.json`, `px.json`, `font/` e `img/` junto a él).

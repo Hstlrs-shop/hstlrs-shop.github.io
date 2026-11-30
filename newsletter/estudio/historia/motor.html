@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Motor "La historia del día" (estilo oficial de los Reels desde el 30/11/2026).
+     Lee escenas.json (?data=ruta) y dibuja cada escena: textos a máquina de escribir, dibujos a mano (Rough.js),
+     stickers, fotos tipo polaroid y la captura del sitio. build.py calcula los tiempos con la voz y lo graba. -->
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBF6EC}
+#stage{position:relative;width:1080px;height:1920px}
+.scene{position:absolute;inset:0;opacity:0}
+.t{position:absolute;font-family:Caveat,cursive;color:#2B1D16;font-weight:700;line-height:1.02;margin:0;white-space:pre-wrap}
+.st{position:absolute;line-height:1;filter:drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.bub{position:absolute;background:#fff;border:5px solid #2B1D16;border-radius:46px;padding:26px 34px;font-family:Caveat,cursive;font-weight:700;font-size:60px;color:#2B1D16;line-height:1.05;box-shadow:8px 8px 0 #2B1D16;white-space:pre-wrap}
+.pol{position:absolute;background:#fff;padding:18px 18px 70px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.pol img{display:block;width:100%;height:100%;object-fit:cover}
+.pol span{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-family:Caveat,cursive;font-size:42px;color:#2B1D16;font-weight:700}
+.pol small{position:absolute;right:10px;bottom:-30px;font:20px Caveat,cursive;color:#7A6152}
+.phone{position:absolute;border:10px solid #2B1D16;border-radius:46px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 #2B1D16}
+.phone img{display:block;width:100%}
+svg.layer{position:absolute;inset:0;overflow:visible}
+</style></head><body><div id="stage"></div>
+<script>
+const W = 1080, H = 1920, NS = "http://www.w3.org/2000/svg";
+const C = { ink: "#2B1D16", gold: "#C9952A", red: "#C0392B", green: "#2E8B57", muted: "#7A6152", blue: "#3B7DD8" };
+const col = (c) => C[c] || c || C.ink;
+const stage = document.getElementById("stage"), TW = [];
+function el(cls, html, x, y, css = "") { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; e.style.cssText = `left:${x}px;top:${y}px;${css}`; return e; }
+function pop(S, e, at, rot = 0) {
+  S.d.appendChild(e);
+  e.animate([{ transform: `scale(0) rotate(${rot - 20}deg)`, opacity: 0 }, { transform: `scale(1.15) rotate(${rot + 4}deg)`, opacity: 1, offset: .7 }, { transform: `scale(1) rotate(${rot}deg)`, opacity: 1 }], { duration: 450, delay: (S.a + at) * 1000, fill: "both", easing: "ease-out" });
+  e.animate([{ transform: `scale(1) rotate(${rot}deg)` }, { transform: `scale(1.04) rotate(${rot + 2}deg)` }, { transform: `scale(1) rotate(${rot}deg)` }], { duration: 1400, delay: (S.a + at + .45) * 1000, iterations: 40 });
+  return e;
+}
+function type(S, e, at, cps) { S.d.appendChild(e); const full = e.textContent; e.textContent = ""; e.style.opacity = 0; TW.push({ e, full, start: S.a + at, cps }); }
+function draw(S, node, at, dur = .7) {
+  S.svg.appendChild(node);
+  node.querySelectorAll("path").forEach((p) => {
+    const L = p.getTotalLength(); if (!L) return;
+    if (p.getAttribute("stroke") === "none") { p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 1000, delay: (S.a + at) * 1000, fill: "both" }); return; }
+    p.style.strokeDasharray = L;
+    p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur * 1000, delay: (S.a + at) * 1000, fill: "both", easing: "ease-out" });
+  });
+}
+function cafecito(S, x, y, at, s = 1) {
+  const r = S.rc, k = (v) => v * s, ink = C.ink;
+  draw(S, r.rectangle(x, y, k(220), k(240), { fill: "#F5F1EA", fillStyle: "cross-hatch", roughness: 1.6, strokeWidth: 4, stroke: ink }), at);
+  draw(S, r.ellipse(x + k(110), y, k(220), k(44), { fill: "#6F4E37", fillStyle: "solid", stroke: ink, strokeWidth: 3 }), at + .2);
+  draw(S, r.arc(x + k(220), y + k(120), k(110), k(140), -Math.PI / 2, Math.PI / 2, false, { strokeWidth: 6, stroke: ink }), at + .3);
+  draw(S, r.circle(x + k(75), y + k(95), k(26), { fill: ink, fillStyle: "solid" }), at + .5, .3);
+  draw(S, r.circle(x + k(145), y + k(95), k(26), { fill: ink, fillStyle: "solid" }), at + .5, .3);
+  draw(S, r.arc(x + k(110), y + k(140), k(80), k(50), 0, Math.PI, false, { strokeWidth: 5, stroke: ink }), at + .6, .4);
+}
+// Tipos de elemento que puede usar escenas.json
+const KIND = {
+  titulo: (S, o) => type(S, el("t", o.texto, o.x ?? 70, o.y, `font-size:${o.size ?? 88}px;color:${col(o.color)};width:${o.w ?? 940}px`), o.at, 22),
+  texto: (S, o) => type(S, el("t", o.texto, o.x ?? 70, o.y, `font-size:${o.size ?? 62}px;color:${col(o.color)};width:${o.w ?? 940}px`), o.at, 26),
+  cifra: (S, o) => type(S, el("t", o.texto, o.x ?? 70, o.y, `font-size:${o.size ?? 210}px;color:${col(o.color ?? "red")}`), o.at, 10),
+  globo: (S, o) => type(S, el("bub", o.texto, o.x ?? 80, o.y, `width:${o.w ?? 860}px;transform:rotate(-1.5deg)`), o.at, 26),
+  fuente: (S, o) => type(S, el("t", "Fuente: " + o.texto, 70, 1610, `font-size:38px;color:${C.muted};font-weight:600;width:900px`), o.at, 70),
+  sticker: (S, o) => pop(S, el("st", o.emoji, o.x, o.y, `font-size:${o.size ?? 170}px`), o.at, o.rot ?? 0),
+  foto: (S, o) => pop(S, el("pol", `<img src="${o.src}"><span>${o.pie ?? ""}</span><small>Foto: Mixkit</small>`, o.x ?? 120, o.y, `width:${o.w ?? 560}px;height:${o.h ?? 400}px`), o.at, o.rot ?? -3),
+  sitio: (S, o) => pop(S, el("phone", `<img src="${o.src}">`, o.x ?? 250, o.y, `width:${o.w ?? 580}px;height:${o.h ?? 900}px`), o.at, o.rot ?? 2),
+  cafecito: (S, o) => cafecito(S, o.x, o.y, o.at, o.s ?? 1),
+  mar: (S, o) => draw(S, S.rc.curve([[60, o.y], [300, o.y - 60], [560, o.y + 30], [800, o.y - 40], [1020, o.y]], { stroke: C.blue, strokeWidth: 6 }), o.at, 1),
+  barras: (S, o) => o.items.forEach(([k, v, txt], i) => { const y = o.y + i * 210, at = o.at + i * 0.5, max = Math.max(...o.items.map((x) => Math.abs(x[1])));
+    type(S, el("t", k, 80, y - 70, "font-size:66px"), at, 24);
+    draw(S, S.rc.rectangle(430, y - 60, Math.abs(v) / max * 380, 80, { fill: v >= 0 ? "#8FD3A8" : "#F0A8A0", fillStyle: "hachure", stroke: v >= 0 ? C.green : C.red, strokeWidth: 4 }), at + .1, .6);
+    type(S, el("t", txt, 450 + Math.abs(v) / max * 380, y - 70, `font-size:66px;color:${v >= 0 ? C.green : C.red}`), at + .4, 20); }),
+  lista: (S, o) => o.items.forEach(([emoji, a, b], i) => { const y = o.y + i * 250, at = o.at + i * .6;
+    pop(S, el("st", emoji, 80, y - 40, "font-size:120px"), at, -6); type(S, el("t", a, 250, y - 10, `font-size:86px;color:${C.gold}`), at + .2, 20); type(S, el("t", b, 250, y + 85, "font-size:62px"), at + .4, 26); }),
+};
+(async () => {
+  const data = window.DATA || await (await fetch(new URLSearchParams(location.search).get("data") || "escenas.json")).json();
+  for (const sc of data.escenas) {
+    const [a, b] = sc.t;  // inicio y fin (segundos), los pone build.py
+    const d = document.createElement("div"); d.className = "scene"; stage.appendChild(d);
+    d.animate([{ opacity: 0 }, { opacity: 1, offset: .4 / (b - a + .6) }, { opacity: 1, offset: (b - a + .2) / (b - a + .6) }, { opacity: 0 }], { duration: (b - a + .6) * 1000, delay: Math.max(0, a - .2) * 1000, fill: "both" });
+    const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "layer"); svg.setAttribute("width", W); svg.setAttribute("height", H); d.appendChild(svg);
+    const S = { d, svg, rc: rough.svg(svg), a: a + .3 };
+    d.appendChild(el("t", data.marca ?? "LANA CON CAFÉ · LA HISTORIA DEL DÍA", 70, 175, `font-size:44px;color:${C.gold}`));
+    d.appendChild(el("t", "lanaconcafe.com", 70, 1690, `font-size:44px;color:${C.ink}`));
+    const k = (b - a - .8) / (sc.base ?? (b - a - .8));  // estira los tiempos si la voz dura más que lo planeado
+    for (const o of sc.elementos) KIND[o.tipo](S, { ...o, at: (o.at ?? 0) * k });
+  }
+  document.getAnimations().forEach((x) => x.pause());
+  window.seek = (t) => {
+    document.getAnimations().forEach((x) => (x.currentTime = t * 1000));
+    for (const w of TW) {
+      const n = Math.max(0, Math.min(w.full.length, Math.floor((t - w.start) * w.cps)));
+      w.e.style.opacity = t >= w.start ? 1 : 0;
+      const typing = n < w.full.length && t >= w.start, blink = Math.floor(t * 2.5) % 2 === 0;
+      w.e.textContent = w.full.slice(0, n) + (typing || (t - w.start < w.full.length / w.cps + .8 && blink) ? "|" : "");
+    }
+  };
+  await document.fonts.ready; await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+  seek(0); window.TOTAL = data.total; window.done = true;
+})();
+</script></body></html>

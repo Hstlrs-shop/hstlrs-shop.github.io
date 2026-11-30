@@ -1,13 +1,29 @@
-# Sección "La historia del día" (prueba del 30/11/2026)
+# "La historia del día": motor oficial de los Reels (desde el 30/11/2026, decisión del dueño)
 
-Video vertical tipo caricatura hecho solo con código: dibujos a mano (Rough.js) que se van trazando,
-stickers (emoji con borde blanco que "saltan"), globos de cómic y letra Caveat. Textos con efecto de máquina de escribir (letra por letra, cursor) al ritmo de la voz.
-Voz: Daniela (Cartesia sonic-3, voz `5c5ad5e7-1020-476b-8b91-fdcbe9cc313c`, mexicana, cálida) vía Speko con crédito gratis;
-una toma por escena y cada escena dura lo que su voz + 0.8 s. Música de Mixkit abajo con ducking. 48 kHz y limitador.
-(ElevenLabs exige recargar Speko desde 5 USD: no se usa sin permiso del dueño.)
+Video vertical tipo caricatura que cuenta las noticias como una historia: textos de **máquina de escribir**, dibujos a mano
+que se trazan solos (Rough.js), **stickers**, **fotos tipo polaroid** (Mixkit, de `site/assets`), la **captura del sitio**
+lanaconcafe.com en un celular dibujado, y "lanaconcafe.com" siempre abajo. Voz **Daniela** y música libre de Mixkit con ducking.
 
-- `ejemplo_30nov.html`: la historia del 30/11 (peso, Wall Street, Ormuz, lo que viene). Las escenas y sus tiempos están en `SC`.
-- `render.js <desde> <hasta>`: captura cuadros a 30 fps en `fr/` (córrelo en 3 partes en paralelo). Luego ffmpeg con la música.
-- Reglas: cifras solo de fuentes verificadas con su fuente en pantalla; nada de gráficas decorativas sin datos;
-  evitar stickers que traen fechas u otros datos dibujados (📅 dice "17 de julio"); "Información, no asesoría financiera" al final.
-- Pendiente (decisión del dueño): volverla sección fija y automatizarla en la tarea programada.
+## Pasos
+1. **Noticias:** las de impacto alto de las últimas horas (`https://lanaconcafe.com/api/news?limit=40`) + datos oficiales
+   (FIX: `https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=sp`). Cada cifra con su fuente; si una cifra no se puede
+   confirmar (ej. "el peso cayó 16% en 3 meses"), no se usa. Elige las que más llamen la atención y explica "¿y a ti qué?".
+2. **Guion humano** (una frase por escena, 5–7 escenas, 45–60 s): como una amiga que te cuenta el chisme del día. Reacciones
+   ("¡Ay!", "o sea", "ojo"), preguntas ("¿Y eso a ti qué?"), pausas con "...", cifras dichas como se dicen ("diecinueve setenta y tres").
+   Nunca "compra"/"vende". La última escena: "Todo esto, con sus fuentes, está en lana con café punto com… Información, no asesoría financiera."
+3. **Voz** (Speko `audio_synthesize`, una llamada por escena): `voice` `5c5ad5e7-1020-476b-8b91-fdcbe9cc313c`, `model` `sonic-3`,
+   `constraints.allowedProviders.tts` `["cartesia"]`, `intent.language` `es-MX`. Luego `python3 voces.py <carpeta> <resultados…>`.
+   (ElevenLabs pide recargar Speko desde 5 USD: no se usa sin permiso del dueño.)
+4. **escenas.json** (ver `ejemplo_escenas.json`): `{"escenas":[{"voz": "...", "elementos":[...]}]}`. Tipos: `titulo`, `texto`,
+   `cifra`, `globo`, `fuente`, `sticker` (emoji, x, y, size, rot), `foto` (src, x, y, w, h, pie, rot), `sitio` (`"src":"auto"`),
+   `cafecito`, `mar`, `barras` (items `[etiqueta, valor, texto]`, proporcionales), `lista` (items `[emoji, título, texto]`).
+   `at` = segundo dentro de la escena (se estira solo a la voz). Contenido entre y≈250 y 1600; deja libres ~120 px a la derecha abajo.
+5. `python3 build.py <carpeta> <musica.mp3> <segundo_inicio>` → `<carpeta>/final.mp4`. Revisa una hoja de cuadros y el audio
+   (48 kHz, `max_volume` ≤ −0.3 dB).
+
+## Reglas
+- El **pie de una foto describe la foto** (ej. "Ciudad de México", "puerto de carga"), nunca la noticia: no hacer creer que una foto
+  de archivo es del hecho.
+- Nada de gráficas sin datos reales; barras proporcionales a sus valores.
+- Stickers sin datos dibujados (📅 trae "17 de julio": no usar).
+- Fotos: solo las de `site/assets` (Mixkit) o clips de Mixkit; nunca fotos de medios o de personas reales identificables.
