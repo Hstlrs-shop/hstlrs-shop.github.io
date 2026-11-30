@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBF6EC}
+#stage{position:relative;width:1080px;height:1920px}
+.scene{position:absolute;inset:0;opacity:0}
+.t{position:absolute;font-family:Caveat,cursive;color:#2B1D16;font-weight:700;line-height:1.02;margin:0}
+.st{position:absolute;font-size:170px;filter:drop-shadow(0 0 0 #fff) drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.bub{position:absolute;background:#fff;border:5px solid #2B1D16;border-radius:46px;padding:26px 34px;font-family:Caveat,cursive;font-weight:700;font-size:62px;color:#2B1D16;line-height:1.05;box-shadow:8px 8px 0 #2B1D16}
+.src{position:absolute;left:70px;top:1620px;font-family:Caveat,cursive;font-size:40px;color:#7A6152}
+svg{position:absolute;inset:0;overflow:visible}
+</style></head><body><div id="stage"></div>
+<script>
+const W = 1080, H = 1920, NS = "http://www.w3.org/2000/svg", INK = "#2B1D16", GOLD = "#C9952A", RED = "#C0392B", GRN = "#2E8B57", MUT = "#7A6152";
+const stage = document.getElementById("stage");
+// Escenas: [inicio, fin] en segundos
+const SC = [[0, 4.5], [4.5, 11.5], [11.5, 17.5], [17.5, 24], [24, 30], [30, 35]];
+const TOTAL = 35;
+function scene(i) {
+  const d = document.createElement("div"); d.className = "scene"; stage.appendChild(d);
+  const [a, b] = SC[i];
+  d.animate([{ opacity: 0 }, { opacity: 1, offset: 0.4 / (b - a + .6) }, { opacity: 1, offset: (b - a + .2) / (b - a + .6) }, { opacity: 0 }],
+    { duration: (b - a + .6) * 1000, delay: Math.max(0, a - .2) * 1000, fill: "both" });
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("width", W); svg.setAttribute("height", H); d.appendChild(svg);
+  return { d, svg, rc: rough.svg(svg), a };
+}
+// Dibuja una forma de Rough.js con efecto "se va trazando"
+function draw(S, node, at, dur = .7) {
+  S.svg.appendChild(node);
+  node.querySelectorAll("path").forEach((p) => {
+    const L = p.getTotalLength(); if (!L) return;
+    const filled = p.getAttribute("stroke") === "none";
+    if (filled) { p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 1000, delay: (S.a + at) * 1000, fill: "both" }); return; }
+    p.style.strokeDasharray = L;
+    p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur * 1000, delay: (S.a + at) * 1000, fill: "both", easing: "ease-out" });
+  });
+}
+function pop(S, el, at, rot = 0) {  // sticker o texto que "salta"
+  S.d.appendChild(el);
+  el.animate([{ transform: `scale(0) rotate(${rot - 20}deg)`, opacity: 0 }, { transform: `scale(1.15) rotate(${rot + 4}deg)`, opacity: 1, offset: .7 }, { transform: `scale(1) rotate(${rot}deg)`, opacity: 1 }],
+    { duration: 450, delay: (S.a + at) * 1000, fill: "both", easing: "ease-out" });
+  el.animate([{ transform: `scale(1) rotate(${rot}deg)` }, { transform: `scale(1.04) rotate(${rot + 2}deg)` }, { transform: `scale(1) rotate(${rot}deg)` }],
+    { duration: 1400, delay: (S.a + at + .45) * 1000, iterations: 20, composite: "replace" });
+  return el;
+}
+function el(cls, html, x, y, extra = "") { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; e.style.cssText = `left:${x}px;top:${y}px;${extra}`; return e; }
+const T = (S, txt, x, y, size, at, color = INK, rot = 0) => pop(S, el("t", txt, x, y, `font-size:${size}px;color:${color};transform-origin:left center`), at, rot);
+const ST = (S, emo, x, y, at, rot = 0, size = 170) => pop(S, el("st", emo, x, y, `font-size:${size}px`), at, rot);
+const BUB = (S, txt, x, y, at, w = 600) => pop(S, el("bub", txt, x, y, `width:${w}px`), at, -2);
+const SRC = (S, txt, at) => pop(S, el("src", "Fuente: " + txt, 70, 1620), at);
+function cafecito(S, x, y, at, s = 1) {  // la taza dibujada a mano
+  const r = S.rc, k = (v) => v * s;
+  draw(S, r.rectangle(x, y, k(220), k(240), { fill: "#F5F1EA", fillStyle: "cross-hatch", roughness: 1.6, strokeWidth: 4, stroke: INK }), at);
+  draw(S, r.ellipse(x + k(110), y, k(220), k(44), { fill: "#6F4E37", fillStyle: "solid", stroke: INK, strokeWidth: 3 }), at + .2);
+  draw(S, r.arc(x + k(220), y + k(120), k(110), k(140), -Math.PI / 2, Math.PI / 2, false, { strokeWidth: 6, stroke: INK }), at + .3);
+  draw(S, r.circle(x + k(75), y + k(95), k(26), { fill: INK, fillStyle: "solid" }), at + .5, .3);
+  draw(S, r.circle(x + k(145), y + k(95), k(26), { fill: INK, fillStyle: "solid" }), at + .5, .3);
+  draw(S, r.arc(x + k(110), y + k(140), k(80), k(50), 0, Math.PI, false, { strokeWidth: 5, stroke: INK }), at + .6, .4);
+}
+const header = (S) => { T(S, "LANA CON CAFÉ · LA HISTORIA DEL DÍA", 70, 180, 46, 0, GOLD); };
+
+// ---- 1. Portada
+{ const S = scene(0); header(S);
+  T(S, "Así fue tu lunes", 70, 300, 150, .1); T(S, "30 de noviembre ☕", 70, 470, 90, .5, GOLD);
+  cafecito(S, 400, 820, .8, 1.3);
+  BUB(S, "Te lo cuento en 30 segundos", 100, 1260, 1.6, 640);
+  ST(S, "📰", 760, 640, 1.2, 12); }
+// ---- 2. El peso
+{ const S = scene(1); header(S);
+  T(S, "Capítulo 1: el peso se cansó", 70, 280, 84, 0);
+  ST(S, "🪙", 120, 470, .4, -10, 200); ST(S, "😓", 230, 450, .7, 8, 110);
+  ST(S, "💵", 640, 430, .6, 10, 220); ST(S, "💪", 860, 560, .9, -8, 120);
+  T(S, "$19.78", 120, 760, 230, 1.3, RED); T(S, "por dólar · 11:12 a. m.", 140, 1000, 64, 1.6, INK);
+  BUB(S, "El peso perdía 0.76% en el día… y aún no cerraba", 90, 1130, 2.4, 860);
+  T(S, "+97 centavos vs. el 30 de octubre (18.80)", 90, 1420, 58, 3.6, RED);
+  SRC(S, "Excélsior (ref. LSEG); cierre 30/10: Banxico vía El Mañana", 1.5); }
+// ---- 3. Wall Street
+{ const S = scene(2); header(S);
+  T(S, "Capítulo 2: Wall Street", 70, 280, 90, 0); T(S, "amaneció con ganas", 70, 380, 90, .2, GRN);
+  ST(S, "🚀", 800, 300, .5, 15, 200);
+  [["Nasdaq-100", 1.01, 640], ["S&P 500", .51, 860], ["Dow Jones", .27, 1080]].forEach(([k, v, y], i) => {
+    T(S, k, 80, y - 70, 70, .8 + i * .5);
+    draw(S, S.rc.rectangle(420, y - 60, v * 380, 80, { fill: "#8FD3A8", fillStyle: "hachure", stroke: GRN, strokeWidth: 4, roughness: 1.6 }), .9 + i * .5, .6);
+    T(S, "+" + v.toFixed(2) + "%", 450 + v * 380, y - 70, 70, 1.3 + i * .5, GRN);
+  });
+  BUB(S, "Eran futuros a las 4:33 a. m.: el día apenas empezaba", 90, 1240, 2.8, 880);
+  SRC(S, "TipRanks", 1.0); }
+// ---- 4. Ormuz
+{ const S = scene(3); header(S);
+  T(S, "Capítulo 3: mientras tanto,", 70, 280, 84, 0); T(S, "en el Estrecho de Ormuz…", 70, 375, 84, .2);
+  draw(S, S.rc.curve([[60, 760], [300, 700], [560, 790], [800, 720], [1020, 760]], { stroke: "#3B7DD8", strokeWidth: 6 }), .5, 1);
+  ST(S, "🚢", 380, 560, .9, -6, 200); ST(S, "🛢️", 120, 860, 1.4, 8, 160);
+  T(S, "Brent $92.32", 320, 880, 120, 1.8); T(S, "+1.6% en la mañana", 330, 1010, 66, 2.1, GRN);
+  BUB(S, "Irán propuso reabrir el estrecho. Por ahí pasa buena parte del petróleo del mundo", 90, 1150, 2.8, 880);
+  SRC(S, "TRT Haber vía Euribor.com.es; Al Jazeera", 1.8); }
+// ---- 5. Lo que viene
+{ const S = scene(4); header(S);
+  T(S, "Capítulo 4: lo que viene", 70, 280, 90, 0); ST(S, "👀", 820, 250, .3, 10, 170);
+  [["1 dic", "remesas (Banxico)", "💸"], ["4 dic", "empleo en EE.UU.", "👷"], ["9 dic", "decisión de la Fed", "🏦"]].forEach(([d, s, e], i) => {
+    const y = 560 + i * 260; ST(S, e, 80, y - 40, .6 + i * .6, -6, 130); T(S, d, 260, y - 10, 90, .8 + i * .6, GOLD); T(S, s, 260, y + 90, 66, 1 + i * .6);
+  }); }
+// ---- 6. Cierre
+{ const S = scene(5); header(S);
+  cafecito(S, 120, 560, .1, 1.1);
+  BUB(S, "¿Te gustó la historia? Mañana hay más ☕", 430, 520, .8, 560);
+  T(S, "Cada mañana, gratis en Telegram", 90, 1040, 74, 1.4); T(S, "@LanaconCafe", 90, 1140, 140, 1.7, GOLD);
+  T(S, "Información, no asesoría financiera.", 90, 1420, 62, 2.2); }
+
+document.getAnimations().forEach((a) => a.pause());
+window.seek = (t) => document.getAnimations().forEach((a) => (a.currentTime = t * 1000));
+window.TOTAL = TOTAL; seek(0); window.done = true;
+</script></body></html>
