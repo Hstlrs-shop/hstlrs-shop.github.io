@@ -15,15 +15,16 @@ svg{position:absolute;inset:0;overflow:visible}
 const W = 1080, H = 1920, NS = "http://www.w3.org/2000/svg", INK = "#2B1D16", GOLD = "#C9952A", RED = "#C0392B", GRN = "#2E8B57", MUT = "#7A6152";
 const stage = document.getElementById("stage");
 // Escenas: [inicio, fin] en segundos
-const SC = [[0, 4.5], [4.5, 11.5], [11.5, 17.5], [17.5, 24], [24, 30], [30, 35]];
-const TOTAL = 35;
+const SC = [[0, 5.68], [5.68, 15.68], [15.68, 23.4], [23.4, 31.86], [31.86, 39.02], [39.02, 47.81]];
+const OLD = [4.5, 7, 6, 6.5, 6, 5];  // duración original de cada escena: los tiempos se estiran a la voz
+const TOTAL = 47.81;
 function scene(i) {
   const d = document.createElement("div"); d.className = "scene"; stage.appendChild(d);
   const [a, b] = SC[i];
   d.animate([{ opacity: 0 }, { opacity: 1, offset: 0.4 / (b - a + .6) }, { opacity: 1, offset: (b - a + .2) / (b - a + .6) }, { opacity: 0 }],
     { duration: (b - a + .6) * 1000, delay: Math.max(0, a - .2) * 1000, fill: "both" });
   const svg = document.createElementNS(NS, "svg"); svg.setAttribute("width", W); svg.setAttribute("height", H); d.appendChild(svg);
-  return { d, svg, rc: rough.svg(svg), a };
+  return { d, svg, rc: rough.svg(svg), a, k: (b - a) / OLD[i] };
 }
 // Dibuja una forma de Rough.js con efecto "se va trazando"
 function draw(S, node, at, dur = .7) {
@@ -31,24 +32,31 @@ function draw(S, node, at, dur = .7) {
   node.querySelectorAll("path").forEach((p) => {
     const L = p.getTotalLength(); if (!L) return;
     const filled = p.getAttribute("stroke") === "none";
-    if (filled) { p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 1000, delay: (S.a + at) * 1000, fill: "both" }); return; }
+    if (filled) { p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 1000, delay: (S.a + at * S.k) * 1000, fill: "both" }); return; }
     p.style.strokeDasharray = L;
-    p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur * 1000, delay: (S.a + at) * 1000, fill: "both", easing: "ease-out" });
+    p.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: dur * 1000, delay: (S.a + at * S.k) * 1000, fill: "both", easing: "ease-out" });
   });
 }
 function pop(S, el, at, rot = 0) {  // sticker o texto que "salta"
   S.d.appendChild(el);
   el.animate([{ transform: `scale(0) rotate(${rot - 20}deg)`, opacity: 0 }, { transform: `scale(1.15) rotate(${rot + 4}deg)`, opacity: 1, offset: .7 }, { transform: `scale(1) rotate(${rot}deg)`, opacity: 1 }],
-    { duration: 450, delay: (S.a + at) * 1000, fill: "both", easing: "ease-out" });
+    { duration: 450, delay: (S.a + at * S.k) * 1000, fill: "both", easing: "ease-out" });
   el.animate([{ transform: `scale(1) rotate(${rot}deg)` }, { transform: `scale(1.04) rotate(${rot + 2}deg)` }, { transform: `scale(1) rotate(${rot}deg)` }],
-    { duration: 1400, delay: (S.a + at + .45) * 1000, iterations: 20, composite: "replace" });
+    { duration: 1400, delay: (S.a + at * S.k + .45) * 1000, iterations: 20, composite: "replace" });
   return el;
 }
 function el(cls, html, x, y, extra = "") { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; e.style.cssText = `left:${x}px;top:${y}px;${extra}`; return e; }
-const T = (S, txt, x, y, size, at, color = INK, rot = 0) => pop(S, el("t", txt, x, y, `font-size:${size}px;color:${color};transform-origin:left center`), at, rot);
+
+// ---- Máquina de escribir: el texto aparece letra por letra con cursor
+const TW = [];
+function type(S, e, at, cps) {
+  S.d.appendChild(e); const full = e.textContent; e.textContent = ""; e.style.opacity = 0;
+  TW.push({ e, full, start: S.a + at * S.k + 0.3, cps });
+}
+const T = (S, txt, x, y, size, at, color = INK, rot = 0) => type(S, el("t", txt, x, y, `font-size:${size}px;color:${color};transform:rotate(${rot}deg)`), at, size > 120 ? 14 : 24);
 const ST = (S, emo, x, y, at, rot = 0, size = 170) => pop(S, el("st", emo, x, y, `font-size:${size}px`), at, rot);
-const BUB = (S, txt, x, y, at, w = 600) => pop(S, el("bub", txt, x, y, `width:${w}px`), at, -2);
-const SRC = (S, txt, at) => pop(S, el("src", "Fuente: " + txt, 70, 1620), at);
+const BUB = (S, txt, x, y, at, w = 600) => type(S, el("bub", txt, x, y, `width:${w}px;transform:rotate(-1.5deg)`), at, 26);
+const SRC = (S, txt, at) => type(S, el("src", "Fuente: " + txt, 70, 1620), at, 60);
 function cafecito(S, x, y, at, s = 1) {  // la taza dibujada a mano
   const r = S.rc, k = (v) => v * s;
   draw(S, r.rectangle(x, y, k(220), k(240), { fill: "#F5F1EA", fillStyle: "cross-hatch", roughness: 1.6, strokeWidth: 4, stroke: INK }), at);
@@ -58,7 +66,7 @@ function cafecito(S, x, y, at, s = 1) {  // la taza dibujada a mano
   draw(S, r.circle(x + k(145), y + k(95), k(26), { fill: INK, fillStyle: "solid" }), at + .5, .3);
   draw(S, r.arc(x + k(110), y + k(140), k(80), k(50), 0, Math.PI, false, { strokeWidth: 5, stroke: INK }), at + .6, .4);
 }
-const header = (S) => { T(S, "LANA CON CAFÉ · LA HISTORIA DEL DÍA", 70, 180, 46, 0, GOLD); };
+const header = (S) => { S.d.appendChild(el("t", "LANA CON CAFÉ · LA HISTORIA DEL DÍA", 70, 180, `font-size:46px;color:${GOLD}`)); };
 
 // ---- 1. Portada
 { const S = scene(0); header(S);
@@ -108,6 +116,14 @@ const header = (S) => { T(S, "LANA CON CAFÉ · LA HISTORIA DEL DÍA", 70, 180, 
   T(S, "Información, no asesoría financiera.", 90, 1420, 62, 2.2); }
 
 document.getAnimations().forEach((a) => a.pause());
-window.seek = (t) => document.getAnimations().forEach((a) => (a.currentTime = t * 1000));
+window.seek = (t) => {
+  document.getAnimations().forEach((a) => (a.currentTime = t * 1000));
+  for (const w of TW) {
+    const n = Math.max(0, Math.min(w.full.length, Math.floor((t - w.start) * w.cps)));
+    w.e.style.opacity = t >= w.start ? 1 : 0;
+    const typing = n < w.full.length && t >= w.start, blink = Math.floor(t * 2.5) % 2 === 0;
+    w.e.textContent = w.full.slice(0, n) + (typing || (t - w.start < (w.full.length / w.cps) + 0.8 && blink) ? "|" : "");
+  }
+};
 window.TOTAL = TOTAL; seek(0); window.done = true;
 </script></body></html>
