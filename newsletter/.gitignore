@@ -1,4 +1,4 @@
 node_modules/
 .wrangler/
 .dev.vars
-src/site-files.ts
+worker/src/site-files.ts
