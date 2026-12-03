@@ -208,6 +208,7 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 ## Seguridad del sitio (03/12/2026)
 
 - `worker/src/security.ts`: encabezados de seguridad en todas las respuestas (CSP, HSTS, nosniff, sin iframes ajenos), claves comparadas en tiempo constante, cuerpos de máximo 1–2 KB en `/api/react` y `/api/subscribe`, freno por IP (30 y 5 por minuto) y rechazo de métodos raros (405).
+- `ADMIN_CHAT_ID`, `YT_CHANNEL_ID` (sitio) y `ADMIN_ID` (bot) ya no están en `wrangler.toml`: son secretos de Cloudflare (`npx wrangler secret put NOMBRE`). Los flujos viejos de GitHub se borraron y `src/site-files.ts` ya no se sube (se genera al desplegar).
 - Si agregas un widget o servicio externo nuevo en el sitio, añade su dominio a `CSP` en `security.ts` o el navegador lo bloqueará. Prueba con Playwright que no haya "Content Security Policy" en la consola.
 
 ## Pendientes y problemas conocidos (al 26/11/2026)

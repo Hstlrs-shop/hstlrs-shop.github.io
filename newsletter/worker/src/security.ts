@@ -30,12 +30,12 @@ export function headerOk(req: Request, name: string, secret: string | undefined)
 // - Marcos: solo TradingView y YouTube.
 export const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://s3.tradingview.com https://*.tradingview.com https://*.tradingview-widget.com",
+  "script-src 'self' 'unsafe-inline' https://s3.tradingview.com https://*.tradingview.com https://*.tradingview-widget.com https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob:",
-  "connect-src 'self' https://lanaconcafe.com",
+  "connect-src 'self' https://lanaconcafe.com https://cloudflareinsights.com",
   "frame-src https://*.tradingview.com https://*.tradingview-widget.com https://www.youtube.com https://www.youtube-nocookie.com",
   "object-src 'none'",
   "base-uri 'self'",
