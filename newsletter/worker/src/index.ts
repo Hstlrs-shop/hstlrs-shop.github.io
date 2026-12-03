@@ -13,6 +13,7 @@ import { scalpTick, trendTick } from "./scalp";
 import { cetesPage, inflationPage } from "./tools";
 import { latestVideos, syncYouTube } from "./youtube";
 import { bioPage, download, freeChapter, go, guidePage, studioApi } from "./studio";
+import { bearerOk, rateLimited, readSmallJson, withSecurityHeaders } from "./security";
 
 const DIGEST_CRON = "17 11 * * 1-5"; // debe coincidir con wrangler.toml
 const SCALP_CRON = "* 12-23 * * 1-5";
@@ -77,8 +78,7 @@ function rss(env: Env, items: ReturnType<typeof mapNews>[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(env.BRAND)}</title><link>${esc(env.SITE_URL)}</link><description>Noticias que mueven los mercados (con ${num(env.FREE_DELAY_MIN, 15)} min de retraso)</description>${it}</channel></rss>`;
 }
 
-export default {
-  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     const p = url.pathname;
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
@@ -88,7 +88,7 @@ export default {
       return Response.redirect(`https://${canon}${p}${url.search}`, 301);
     }
 
-    const page = req.method === "GET" ? SITE[p] : undefined;
+    const page = req.method === "GET" || req.method === "HEAD" ? SITE[p] : undefined;
     if (page) {
       const body = page.b64 ? Uint8Array.from(atob(page.b64), (c) => c.charCodeAt(0)) : page.body;
       return new Response(body, { headers: { "content-type": page.type, "cache-control": page.b64 ? "public, max-age=86400" : "public, max-age=300" } });
@@ -181,7 +181,8 @@ export default {
 
     // Reacciones 👍 / 👎 (una por persona y noticia; no se guarda la IP)
     if (p === "/api/react" && req.method === "POST") {
-      const b = (await req.json().catch(() => ({}))) as { id?: string; v?: number };
+      if (rateLimited(req, "react", 30)) return json({ error: "demasiadas peticiones, intenta en un minuto" }, 429, { "retry-after": "60" });
+      const b = (await readSmallJson<{ id?: string; v?: number }>(req, 1024)) ?? {};
       if (!b.id || !/^[0-9a-f]{32}$/.test(b.id) || (b.v !== 1 && b.v !== -1)) return json({ error: "inválido" }, 400);
       const who = await sha(`${req.headers.get("cf-connecting-ip") ?? ""}|${req.headers.get("user-agent") ?? ""}|${b.id}`);
       const r = await env.DB.prepare("INSERT OR IGNORE INTO reactions (news_id, who, value) VALUES (?1, ?2, ?3)").bind(b.id, who, b.v).run();
@@ -225,11 +226,12 @@ export default {
     }
 
     if (p === "/api/subscribe" && req.method === "POST") {
-      const body = (await req.json().catch(() => ({}))) as { email?: string; source?: string };
+      if (rateLimited(req, "subscribe", 5)) return json({ error: "demasiadas peticiones, intenta en un minuto" }, 429, { "retry-after": "60" });
+      const body = (await readSmallJson<{ email?: string; source?: string }>(req, 2048)) ?? {};
       const email = body.email?.trim().toLowerCase();
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) return json({ error: "email inválido" }, 400);
       await env.DB.prepare("INSERT OR IGNORE INTO leads (email, created_at, source) VALUES (?1, ?2, ?3)")
-        .bind(email, Date.now(), (body.source ?? "web").slice(0, 80)).run();
+        .bind(email, Date.now(), String(body.source ?? "web").slice(0, 80)).run();
       return json({ ok: true });
     }
 
@@ -248,7 +250,7 @@ export default {
     if (p === "/telegram/chat-member" && req.method === "POST") return handleChatMember(req, env);
 
     if (p === "/admin/run" && req.method === "POST") {
-      if (!env.ADMIN_TOKEN || req.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "no autorizado" }, 401);
+      if (!bearerOk(req, env.ADMIN_TOKEN)) return json({ error: "no autorizado" }, 401);
       const task = url.searchParams.get("task");
       if (task === "ingest") return json(await ingest(env));
       if (task === "free") return json({ sent: await flushFreeQueue(env) });
@@ -269,6 +271,13 @@ export default {
     }
 
     return json({ error: "no encontrado" }, 404);
+}
+
+export default {
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    // Métodos que el sitio no usa: se rechazan antes de tocar la base de datos.
+    if (!["GET", "HEAD", "POST", "OPTIONS"].includes(req.method)) return withSecurityHeaders(json({ error: "método no permitido" }, 405, { allow: "GET, HEAD, POST, OPTIONS" }));
+    return withSecurityHeaders(await handle(req, env, ctx));
   },
 
   async scheduled(event: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {

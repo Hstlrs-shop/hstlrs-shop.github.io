@@ -128,20 +128,29 @@ const MENU = [
   { command: "ayuda", description: "Ver todos los comandos" },
 ];
 
+// Compara claves tardando lo mismo aunque difieran pronto (evita adivinarlas midiendo tiempos).
+function secretOk(got, secret) {
+  if (!secret) return false;
+  const enc = new TextEncoder(), x = enc.encode(got || ""), y = enc.encode(secret);
+  let r = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) r |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return r === 0;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === "GET") return new Response("Lana con Café: bot activo ✅");
     // v9: el Worker de noticias envía a Telegram a través de este bot (así su token no se copia a otro sitio)
     if (url.pathname === "/internal/tg") {
-      if (!env.INTERNAL_SECRET || request.headers.get("x-internal-secret") !== env.INTERNAL_SECRET) return new Response("No autorizado", { status: 401 });
+      if (!secretOk(request.headers.get("x-internal-secret"), env.INTERNAL_SECRET)) return new Response("No autorizado", { status: 401 });
       const { method, body } = await request.json();
       if (!/^(sendMessage|sendPhoto|sendVideo|sendDocument|createChatInviteLink|revokeChatInviteLink|banChatMember|unbanChatMember|sendPoll|stopPoll|getChatMemberCount|getWebhookInfo)$/.test(method || ""))
         return Response.json({ ok: false, description: "método no permitido" }, { status: 400 });
       return Response.json(await tg(env, method, body || {}));
     }
     if (url.pathname !== "/telegram") return new Response("No encontrado", { status: 404 });
-    if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.WEBHOOK_SECRET)
+    if (!secretOk(request.headers.get("X-Telegram-Bot-Api-Secret-Token"), env.WEBHOOK_SECRET))
       return new Response("No autorizado", { status: 401 });
     let update;
     try { update = await request.json(); } catch { return new Response("ok"); }

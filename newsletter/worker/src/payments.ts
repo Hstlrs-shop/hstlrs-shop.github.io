@@ -10,6 +10,7 @@
 //        se confía en el cuerpo de la notificación.
 
 import type { Env } from "./env";
+import { headerOk } from "./security";
 import { verifyMercadoPago } from "./signature";
 import { createInvite, removeMember, revokeInvite } from "./telegram";
 
@@ -107,7 +108,7 @@ export async function handleAccess(url: URL, env: Env): Promise<Response> {
  * al cancelar). Ver docs/DESPLIEGUE.md.
  */
 export async function handleChatMember(req: Request, env: Env): Promise<Response> {
-  if (!env.TELEGRAM_FORWARD_SECRET || req.headers.get("x-forward-secret") !== env.TELEGRAM_FORWARD_SECRET) {
+  if (!headerOk(req, "x-forward-secret", env.TELEGRAM_FORWARD_SECRET)) {
     return new Response("no autorizado", { status: 401 });
   }
   const update = (await req.json()) as any;

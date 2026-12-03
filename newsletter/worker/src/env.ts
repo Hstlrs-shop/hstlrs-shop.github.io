@@ -13,18 +13,18 @@ export interface Env {
   AI_MIN_SCORE: string;        // puntuación heurística mínima para pasar por IA
   PRO_MIN_IMPACT: string;      // impacto mínimo para alerta instantánea al canal Pro
   FREE_MIN_IMPACT: string;     // impacto mínimo para el canal gratuito
-  FREE_DELAY_MIN: string;
+  FREE_DELAY_MIN: string;      // minutos de retraso para gratis (web, RSS y canal)
   FREE_DAILY_MAX?: string;     // máx. alertas al día en el canal gratis (8)
-  FREE_GAP_MIN?: string;       // minutos mínimos entre alertas del canal gratis (40)      // minutos de retraso para gratis (web, RSS y canal)
+  FREE_GAP_MIN?: string;       // minutos mínimos entre alertas del canal gratis (40)
   TELEGRAM_FREE_CHAT: string;  // @canal_publico o -100...
   TELEGRAM_PRO_CHAT: string;   // -100... (canal privado de pago)
   SCALP_ENABLED?: string;      // "0" apaga las señales de scalping
-  SCALP_UNITS?: string;
-  SCALP_FEE?: string;
-  SCALP_PULLBACK?: string;     // "1" activa también la señal experimental de retroceso en 1 min          // comisión por lado para el resultado neto (0.0005 = 0.05%)        // BTC por operación en demo (0.01)
+  SCALP_UNITS?: string;       // BTC por operación en demo (0.01)
+  SCALP_FEE?: string;          // comisión por lado para el resultado neto (0.0005 = 0.05%)
+  SCALP_PULLBACK?: string;     // "1" activa también la señal experimental de retroceso en 1 min
   STUDIO_TOKEN?: string;       // llave de la tarea programada de videos: solo lee/escribe la cola de aprobaciones
-  YT_CHANNEL_ID?: string;
-  YT_SINCE?: string;           // solo se muestran/anuncian videos publicados desde esta fecha (ISO)      // canal de YouTube (UC…): sus videos nuevos se anuncian en Telegram y salen en el sitio
+  YT_CHANNEL_ID?: string;      // canal de YouTube (UC…): sus videos nuevos se anuncian en Telegram y salen en el sitio
+  YT_SINCE?: string;           // solo se muestran/anuncian videos publicados desde esta fecha (ISO)
   INFLATION_PCT?: string;      // inflación anual (INEGI) para las calculadoras
   INFLATION_PERIOD?: string;   // periodo de ese dato, p. ej. "octubre de 2026"
   PLAN_STARS?: string;         // precio del plan premium en Telegram Stars
@@ -47,9 +47,9 @@ export interface Env {
   ANTHROPIC_API_KEY?: string;
   MP_ACCESS_TOKEN?: string;     // Mercado Pago: credencial de producción (APP_USR-…)
   MP_WEBHOOK_SECRET?: string;   // Mercado Pago: clave secreta de Webhooks
-  ADMIN_TOKEN?: string;
+  ADMIN_TOKEN?: string;         // llave de /admin/run (tareas manuales)
   DIGEST_WEBHOOK_URL?: string;  // opcional: tu ESP (Beehiiv/Buttondown/Make/Zapier)
-  TELEGRAM_FORWARD_SECRET?: string;
+  TELEGRAM_FORWARD_SECRET?: string; // el bot reenvía altas del canal Pro con esta llave
 }
 
 export const num = (v: string | undefined, d: number) => {

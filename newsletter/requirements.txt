@@ -1,0 +1,8 @@
+# Paquetes de Python para video, carruseles y guías (versiones probadas el 03/12/2026).
+# Instalar: pip install -r requirements.txt
+# Además hacen falta ffmpeg y Playwright con Chromium (programas aparte).
+pillow==12.3.0
+numpy==2.5.3
+opencv-contrib-python-headless==5.1.0.95
+openpyxl==3.1.5
+qrcode==8.2

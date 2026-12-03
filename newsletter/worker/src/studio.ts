@@ -10,6 +10,7 @@ import { num, type Env } from "./env";
 import { approvalDeadline } from "./schedule";
 import { isRobot } from "./robots";
 import { layout } from "./pages";
+import { bearerOk } from "./security";
 import { esc, tgCall } from "./telegram";
 
 const CDMX = 6 * 3600_000;
@@ -294,7 +295,7 @@ export function guidePage(env: Env): Response {
 
 // ---------- API de la cola para la tarea programada (Bearer STUDIO_TOKEN; solo la tabla approvals) ----------
 export async function studioApi(req: Request, env: Env): Promise<Response> {
-  if (!env.STUDIO_TOKEN || req.headers.get("authorization") !== `Bearer ${env.STUDIO_TOKEN}`) return Response.json({ error: "no autorizado" }, { status: 401 });
+  if (!bearerOk(req, env.STUDIO_TOKEN)) return Response.json({ error: "no autorizado" }, { status: 401 });
   const now = Date.now();
   if (req.method === "GET") {
     const which = new URL(req.url).searchParams.get("q") ?? "today";

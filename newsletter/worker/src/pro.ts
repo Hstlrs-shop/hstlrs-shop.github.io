@@ -8,6 +8,7 @@ import { contentKit, handleAffiliateApi } from "./growth";
 import { flushAdminMsg, weeklyReport } from "./report";
 import { num, type Env } from "./env";
 import { newsPath } from "./pages";
+import { headerOk } from "./security";
 import { askLink, esc, proChatId, tgCall } from "./telegram";
 import { matchesTerm, normalize, parseCdmx, validTerm } from "./textutil";
 
@@ -375,7 +376,7 @@ export async function proTick(env: Env) {
 
 // ---------- API interna para el bot ----------
 export async function handleBotApi(req: Request, env: Env, path: string): Promise<Response> {
-  if (!env.INTERNAL_SECRET || req.headers.get("x-internal-secret") !== env.INTERNAL_SECRET) {
+  if (!headerOk(req, "x-internal-secret", env.INTERNAL_SECRET)) {
     return Response.json({ error: "no autorizado" }, { status: 401 });
   }
   const b = (req.method === "POST" ? await req.json().catch(() => ({})) : {}) as Record<string, any>;
