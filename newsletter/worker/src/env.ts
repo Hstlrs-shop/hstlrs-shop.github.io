@@ -48,6 +48,7 @@ export interface Env {
   MP_ACCESS_TOKEN?: string;     // Mercado Pago: credencial de producción (APP_USR-…)
   MP_WEBHOOK_SECRET?: string;   // Mercado Pago: clave secreta de Webhooks
   ADMIN_TOKEN?: string;         // llave de /admin/run (tareas manuales)
+  MENTE_TOKEN?: string;         // llave de /mente/msg: el coordinador de "Mi Ecosistema" manda mensajes al admin
   DIGEST_WEBHOOK_URL?: string;  // opcional: tu ESP (Beehiiv/Buttondown/Make/Zapier)
   TELEGRAM_FORWARD_SECRET?: string; // el bot reenvía altas del canal Pro con esta llave
 }

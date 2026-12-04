@@ -14,6 +14,7 @@ import { cetesPage, inflationPage } from "./tools";
 import { latestVideos, syncYouTube } from "./youtube";
 import { bioPage, download, freeChapter, go, guidePage, studioApi } from "./studio";
 import { bearerOk, rateLimited, readSmallJson, withSecurityHeaders } from "./security";
+import { tgCall } from "./telegram";
 
 const DIGEST_CRON = "17 11 * * 1-5"; // debe coincidir con wrangler.toml
 const SCALP_CRON = "* 12-23 * * 1-5";
@@ -84,7 +85,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (req.method === "OPTIONS") return new Response(null, { headers: CORS });
     const canon = new URL(env.SITE_URL).hostname;
     if (req.method === "GET" && url.hostname !== canon && (url.hostname.endsWith("workers.dev") || url.hostname === `www.${canon}`) &&
-        !/^\/(api|bot|studio|telegram|mp|admin|dl|internal)\b/.test(p)) {
+        !/^\/(api|bot|studio|telegram|mp|admin|dl|internal|mente)\b/.test(p)) {
       return Response.redirect(`https://${canon}${p}${url.search}`, 301);
     }
 
@@ -248,6 +249,22 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (p === "/api/cafecito" && req.method === "POST") return handleCafecito(req, env, ctx);
     if (p === "/mp/webhook" && req.method === "POST") return handleMercadoPago(req, env);
     if (p === "/telegram/chat-member" && req.method === "POST") return handleChatMember(req, env);
+
+    // "Mi Ecosistema": el coordinador (tarea programada de Claude) manda el briefing al Telegram del dueño.
+    // Solo texto plano al ADMIN_CHAT_ID; llave propia MENTE_TOKEN (no da acceso a nada más).
+    if (p === "/mente/msg" && req.method === "POST") {
+      if (!bearerOk(req, env.MENTE_TOKEN)) return json({ error: "no autorizado" }, 401);
+      if (!env.ADMIN_CHAT_ID) return json({ error: "falta ADMIN_CHAT_ID" }, 503);
+      const b = (await readSmallJson<{ text?: string }>(req, 16384)) ?? {};
+      const text = String(b.text ?? "").trim();
+      if (!text) return json({ error: "falta text" }, 400);
+      try {
+        await tgCall(env, "sendMessage", { chat_id: env.ADMIN_CHAT_ID, text: text.slice(0, 4000), link_preview_options: { is_disabled: true } });
+        return json({ ok: true });
+      } catch (e) {
+        return json({ ok: false, error: (e as Error).message.slice(0, 200) }, 502);
+      }
+    }
 
     if (p === "/admin/run" && req.method === "POST") {
       if (!bearerOk(req, env.ADMIN_TOKEN)) return json({ error: "no autorizado" }, 401);
