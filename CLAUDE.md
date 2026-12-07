@@ -105,7 +105,7 @@ Todo se corre desde `newsletter/worker/`. En las sesiones en la nube de Claude, 
 ```bash
 cd newsletter/worker
 npm install                 # instalar dependencias (pide permiso antes)
-npm test                    # pruebas automáticas (46 pruebas, deben pasar todas)
+npm test                    # pruebas automáticas (48 pruebas, deben pasar todas)
 npm run typecheck           # revisa que el código no tenga errores de tipos
 npm run dev                 # correr el Worker en local (simula los horarios con --test-scheduled)
 npm run deploy              # publicar el Worker y el sitio en Cloudflare (pide permiso antes)
@@ -214,6 +214,8 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 - **📰 ¿Y eso a mí qué?** (`worker/src/explica.ts`, ruta `/bot/explica`): si alguien reenvía al bot una noticia (de cualquier canal o persona) o pega un link, Haiku explica qué significa para su dinero. Lee la página (máx. 400 KB, 7 s) o usa el texto reenviado; usa el cupo diario de preguntas y cita la fuente. Para registrar el canal Pro, el admin ahora manda primero `/registrarcanal` y luego reenvía un mensaje del canal.
 
 - **🗓️ Mi resumen del domingo** (`armarResumen` en `worker/src/textutil.ts`, `resumenDomingo` en `pro.ts`): cada domingo a las 10:00 CDMX, a quien tiene temas en su radar le llegan las noticias de la semana de esos temas (impacto 2+) y las 3 más fuertes. Sin IA; una consulta por índice (~2,000 lecturas a la semana). Cada quien lo ve cuando quiera con `/misemana`.
+
+- **🎧 Cafecito en audio** (`worker/src/audio.ts`): lunes a viernes entre 5:25 y 5:40 CDMX, Haiku resume la edición en un guion de ~1 min (revisado: largo, sin "compra/vende", con aviso), Speko lo graba con Valeria (~0.02 USD por audio) y llega al admin con ✅/❌. **Solo con el ✅ sale en el canal gratis**; luego cualquiera lo pide con `/audio`. El admin puede generar uno a mano con `/audioprueba` (gasta otra vez). Necesita el secreto `SPEKO_API_KEY` en `lanaconcafe-news`; sin él no hace nada. El archivo sube por la ruta interna del bot `/internal/tgfile`. Gasto en `ai_usage` como "audio".
 
 - **Sitio (7/12):** `/cetes-hoy#compara` tiene "Compara tu ahorro contra CETES" (misma fórmula que `/ahorro`, con `ISR_RETENCION_PCT`), y la portada un recuadro "🤖 Nuevo en el bot" con enlaces `/go/ahorro`, `/go/accion`, `/go/bot` y `/go/radar` (cuentan clics por red con `?s=`).
 

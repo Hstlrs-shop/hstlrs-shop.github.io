@@ -103,3 +103,21 @@ export function armarResumen(temas: Tema[], noticias: NoticiaSemana[], url: (n: 
   partes.push("🤖 ¿Quieres que te explique alguna? Reenvíamela o pregúntame.\n🎯 Cambia tus temas con /radar\n\n<i>Información, no asesoría financiera.</i>");
   return partes.join("\n\n");
 }
+
+// ---------- Cafecito en audio: utilidades puras ----------
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+export function fechaHablada(id: string): string {
+  const d = new Date(id + "T12:00:00Z");
+  return `${DIAS[d.getUTCDay()]} ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}`;
+}
+
+/** Filtro final: largo razonable, sin palabras prohibidas y con el aviso. Si no pasa, no hay audio. */
+export function revisarGuion(txt: string): string | null {
+  const limpio = txt.replace(/[*_#>`]/g, "").replace(/\s+/g, " ").trim();
+  const palabras = limpio.split(" ").length;
+  if (palabras < 60 || palabras > 220) return null;
+  if (/\b(compra|compren|vende|vendan|invierte en)\b/i.test(limpio.replace(/poder de compra/gi, ""))) return null;
+  if (!/no asesor[ií]a financiera/i.test(limpio)) return null;
+  return limpio;
+}

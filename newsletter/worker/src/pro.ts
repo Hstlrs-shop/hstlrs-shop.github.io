@@ -8,6 +8,7 @@ import { contentKit, handleAffiliateApi } from "./growth";
 import { flushAdminMsg, weeklyReport } from "./report";
 import { num, type Env } from "./env";
 import { newsPath } from "./pages";
+import { audioBot, audioDiario } from "./audio";
 import { headerOk } from "./security";
 import { AYUDA_AHORRO, leerAhorro, respuestaAhorro } from "./ahorro";
 import { getRates } from "./tools";
@@ -416,6 +417,7 @@ export async function proTick(env: Env) {
   await eventReminders(env).catch((e) => console.warn("eventos", e));
   await morningBriefing(env).catch((e) => console.warn("briefing", e));
   await resumenDomingo(env).catch((e) => console.warn("domingo", e));
+  await audioDiario(env).then((r) => r.error && console.warn("audio", r.error)).catch((e) => console.warn("audio", e));
   await runDrip(env).catch((e) => console.warn("bienvenida", e));
   await contentKit(env).catch((e) => console.warn("kit", e));
   await weeklyReport(env).catch((e) => console.warn("reporte", e));
@@ -509,6 +511,11 @@ export async function handleBotApi(req: Request, env: Env, path: string): Promis
       const fuentes = rel.map((n, i) => `[${i + 1}] <a href="${n.url.replace(/"/g, "%22")}">${esc(n.title)}</a> (${esc(n.source)})`).join("\n");
       return guardar({ text: `🤖 <b>¿Por qué se movió ${esc(q.name)}?</b>\n${esc(explicacion)}\n\n<b>Noticias:</b>\n${fuentes}\n\nInformación, no asesoría financiera.` });
     }
+    case "/bot/audio": {
+      if (!needTg()) break;
+      return Response.json(await audioBot(env, tg, String(b.op ?? "hoy"), String(b.id ?? "")));
+    }
+
     case "/bot/misemana": {
       if (!needTg()) break;
       return Response.json({ text: await resumenDe(env, tg) });

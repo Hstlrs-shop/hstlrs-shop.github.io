@@ -28,6 +28,7 @@ export interface Env {
   INFLATION_PCT?: string;      // inflación anual (INEGI) para las calculadoras
   TWELVE_DATA_KEY?: string;    // secreto: llave gratis de Twelve Data para /accion (acciones de EE.UU.)
   ISR_RETENCION_PCT?: string;  // retención provisional anual de ISR sobre el capital (LIF 2027: 0.68)
+  SPEKO_API_KEY?: string;     // secreto: voz de "Cafecito en audio" (Speko, api.speko.dev)
   ISR_PERIODO?: string;        // año de esa tasa, p. ej. "2027"
   INFLATION_PERIOD?: string;   // periodo de ese dato, p. ej. "octubre de 2026"
   PLAN_STARS?: string;         // precio del plan premium en Telegram Stars

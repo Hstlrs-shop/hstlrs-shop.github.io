@@ -71,6 +71,7 @@ Escríbeme cualquier duda y te respondo con las noticias de hoy (y recuerdo la c
 /ahorro · compara tu ahorro contra la inflación y CETES (ej. /ahorro Nu 8% 10000)
 /accion · precio de una acción de Wall Street (ej. /accion apple)
 /radar peso · te aviso cuando salga algo de lo que sigues
+/audio · la edición del día en 1 minuto, en audio 🎧
 /misemana · tu resumen de la semana con tus temas (te llega solo cada domingo a las 10:00)
 /dolar · dólar, euro y bitcoin en pesos
 /agenda · eventos importantes con recordatorio
@@ -149,9 +150,24 @@ export default {
     if (url.pathname === "/internal/tg") {
       if (!secretOk(request.headers.get("x-internal-secret"), env.INTERNAL_SECRET)) return new Response("No autorizado", { status: 401 });
       const { method, body } = await request.json();
-      if (!/^(sendMessage|sendPhoto|sendVideo|sendDocument|createChatInviteLink|revokeChatInviteLink|banChatMember|unbanChatMember|sendPoll|stopPoll|getChatMemberCount|getWebhookInfo)$/.test(method || ""))
+      if (!/^(sendMessage|sendPhoto|sendVideo|sendDocument|sendAudio|createChatInviteLink|revokeChatInviteLink|banChatMember|unbanChatMember|sendPoll|stopPoll|getChatMemberCount|getWebhookInfo)$/.test(method || ""))
         return Response.json({ ok: false, description: "método no permitido" }, { status: 400 });
       return Response.json(await tg(env, method, body || {}));
+    }
+    // v18: el Worker de noticias sube un archivo (audio de Cafecito) con el token del bot
+    if (url.pathname === "/internal/tgfile" && request.method === "POST") {
+      if (!secretOk(request.headers.get("x-internal-secret"), env.INTERNAL_SECRET)) return new Response("No autorizado", { status: 401 });
+      const metodo = url.searchParams.get("method") || "", campo = url.searchParams.get("field") || "";
+      if (!/^(sendAudio|sendVoice|sendDocument)$/.test(metodo) || !/^(audio|voice|document)$/.test(campo))
+        return Response.json({ ok: false, description: "método no permitido" }, { status: 400 });
+      let campos = {};
+      try { campos = JSON.parse(decodeURIComponent(request.headers.get("x-tg-fields") || "{}")); } catch { return Response.json({ ok: false, description: "campos inválidos" }, { status: 400 }); }
+      const form = new FormData();
+      for (const [k, v] of Object.entries(campos)) form.append(k, String(v));
+      const nombre = (url.searchParams.get("name") || "archivo.bin").replace(/[^\w.-]/g, "");
+      form.append(campo, new Blob([await request.arrayBuffer()], { type: url.searchParams.get("type") || "application/octet-stream" }), nombre);
+      const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${metodo}`, { method: "POST", body: form });
+      return Response.json(await r.json().catch(() => ({ ok: false, description: "respuesta inválida de Telegram" })));
     }
     if (url.pathname !== "/telegram") return new Response("No encontrado", { status: 404 });
     if (!secretOk(request.headers.get("X-Telegram-Bot-Api-Secret-Token"), env.WEBHOOK_SECRET))
@@ -362,6 +378,15 @@ async function manejarBoton(q, env) {
       return enviar(env, chat, `🎯 ${esc(r.error)}\nTu radar: ${esc((r.terms || []).join(", "))}${SUBE_A_PRO}`);
     }
     return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: `✅ ${etiqueta} agregado a tu radar (${(r.terms || []).length}/${r.limit})` });
+  }
+  // v18: aprobar / descartar el audio del día (solo admin)
+  if (tipo === "au" && from) {
+    const [, dia, voto] = String(q.data).split(":");
+    const r = await news(env, "/bot/audio", { tg: from, op: voto, id: dia });
+    if (r.error) return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: r.error, show_alert: true });
+    const etq = r.status === "publicado" ? "✅ Publicado en el canal" : "❌ Descartado";
+    if (chat && q.message) await tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: q.message.message_id, reply_markup: { inline_keyboard: [[{ text: etq, callback_data: "noop" }]] } });
+    return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: etq });
   }
   // v14: aprobar / descartar un video del día (solo admin)
   if (tipo === "ap" && from) {
@@ -642,6 +667,19 @@ async function manejar(update, env) {
     case "/prostats": {
       if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
       return enviar(env, chat, `<pre>${esc(JSON.stringify(await news(env, "/bot/stats"), null, 1))}</pre>`);
+    }
+
+    case "/audio": case "/escuchar": {
+      const r = await news(env, "/bot/audio", { tg: from, op: "hoy" });
+      if (!r.file_id) return enviar(env, chat, `🎧 ${esc(r.error || "No encontré el audio.")}`);
+      return tg(env, "sendAudio", { chat_id: chat, audio: r.file_id, parse_mode: "HTML", caption: `🎧 <b>Cafecito en audio · ${esc(r.fecha)}</b>${r.hoy ? "" : " (el más reciente)"}` + AVISO });
+    }
+
+    case "/audioprueba": {
+      if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
+      await tg(env, "sendChatAction", { chat_id: chat, action: "upload_voice" });
+      const r = await news(env, "/bot/audio", { tg: from, op: "generar" });
+      return r.ok ? null : enviar(env, chat, `⚠️ No salió el audio: ${esc(r.error || "error")}`);
     }
 
     case "/misemana": case "/resumen": {
