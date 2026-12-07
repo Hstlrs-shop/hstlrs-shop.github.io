@@ -9,6 +9,8 @@ import { flushAdminMsg, weeklyReport } from "./report";
 import { num, type Env } from "./env";
 import { newsPath } from "./pages";
 import { headerOk } from "./security";
+import { AYUDA_AHORRO, leerAhorro, respuestaAhorro } from "./ahorro";
+import { getRates } from "./tools";
 import { askLink, esc, proChatId, tgCall } from "./telegram";
 import { matchesTerm, normalize, parseCdmx, validTerm } from "./textutil";
 
@@ -402,6 +404,17 @@ export async function handleBotApi(req: Request, env: Env, path: string): Promis
         referrals: (refs.results[0] as any)?.n ?? 0,
         trial_used: !!(tr.results[0] as any)?.used_trial,
       });
+    }
+    case "/bot/ahorro": {
+      // "Compara mi ahorro": sin IA ni lecturas extra (las tasas de Banxico se guardan 3 horas).
+      const e = leerAhorro(String(b.texto ?? ""));
+      if (!e) return Response.json({ text: AYUDA_AHORRO });
+      const r = await getRates(env);
+      return Response.json({ text: respuestaAhorro(e, {
+        cetes28: r.c28, fechaCetes: r.date,
+        inflacion: num(env.INFLATION_PCT, 3.75), periodoInflacion: env.INFLATION_PERIOD ?? "octubre de 2026",
+        isr: num(env.ISR_RETENCION_PCT, 0.68), periodoIsr: env.ISR_PERIODO ?? "2027",
+      }) });
     }
     case "/bot/radar":
       if (!needTg()) break;
