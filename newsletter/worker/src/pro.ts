@@ -11,6 +11,7 @@ import { newsPath } from "./pages";
 import { headerOk } from "./security";
 import { AYUDA_AHORRO, leerAhorro, respuestaAhorro } from "./ahorro";
 import { getRates } from "./tools";
+import { consultarAccion } from "./acciones";
 import { askLink, esc, proChatId, tgCall } from "./telegram";
 import { matchesTerm, normalize, parseCdmx, validTerm } from "./textutil";
 
@@ -416,6 +417,8 @@ export async function handleBotApi(req: Request, env: Env, path: string): Promis
         isr: num(env.ISR_RETENCION_PCT, 0.68), periodoIsr: env.ISR_PERIODO ?? "2027",
       }) });
     }
+    case "/bot/accion":
+      return Response.json(await consultarAccion(env, String(b.texto ?? "")));
     case "/bot/radar":
       if (!needTg()) break;
       return Response.json(await radarOp(env, tg, String(b.op ?? "list"), String(b.term ?? "")));

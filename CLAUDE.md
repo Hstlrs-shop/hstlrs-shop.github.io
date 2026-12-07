@@ -105,7 +105,7 @@ Todo se corre desde `newsletter/worker/`. En las sesiones en la nube de Claude, 
 ```bash
 cd newsletter/worker
 npm install                 # instalar dependencias (pide permiso antes)
-npm test                    # pruebas automáticas (33 pruebas, deben pasar todas)
+npm test                    # pruebas automáticas (36 pruebas, deben pasar todas)
 npm run typecheck           # revisa que el código no tenga errores de tipos
 npm run dev                 # correr el Worker en local (simula los horarios con --test-scheduled)
 npm run deploy              # publicar el Worker y el sitio en Cloudflare (pide permiso antes)

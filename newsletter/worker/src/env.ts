@@ -26,6 +26,7 @@ export interface Env {
   YT_CHANNEL_ID?: string;      // canal de YouTube (UC…): sus videos nuevos se anuncian en Telegram y salen en el sitio
   YT_SINCE?: string;           // solo se muestran/anuncian videos publicados desde esta fecha (ISO)
   INFLATION_PCT?: string;      // inflación anual (INEGI) para las calculadoras
+  TWELVE_DATA_KEY?: string;    // secreto: llave gratis de Twelve Data para /accion (acciones de EE.UU.)
   ISR_RETENCION_PCT?: string;  // retención provisional anual de ISR sobre el capital (LIF 2027: 0.68)
   ISR_PERIODO?: string;        // año de esa tasa, p. ej. "2027"
   INFLATION_PERIOD?: string;   // periodo de ese dato, p. ej. "octubre de 2026"

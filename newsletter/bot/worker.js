@@ -68,6 +68,7 @@ Escríbeme cualquier duda y te respondo con las noticias de hoy (y recuerdo la c
 /noticias · las 5 noticias que mueven el mercado
 /termometro · qué tan agitado está el mercado hoy
 /ahorro · compara tu ahorro contra la inflación y CETES (ej. /ahorro Nu 8% 10000)
+/accion · precio de una acción de Wall Street (ej. /accion apple)
 /radar peso · te aviso cuando salga algo de lo que sigues
 /dolar · dólar, euro y bitcoin en pesos
 /agenda · eventos importantes con recordatorio
@@ -84,11 +85,11 @@ const BOTONES = {
   "🧭 Análisis BTC": "/analisis", "📅 Agenda": "/agenda",
   "🔔 Mis alertas": "/misalertas", "📡 Señales": "/senales",
   "🌡️ Termómetro": "/termometro", "🎯 Mi radar": "/radar",
-  "💵 Dólar": "/dolar", "⭐ Pro": "/pro", "💰 Mi ahorro": "/ahorro",
+  "💵 Dólar": "/dolar", "⭐ Pro": "/pro", "💰 Mi ahorro": "/ahorro", "📈 Acciones": "/accion",
   "❓ Ayuda": "/ayuda",
 };
 const TECLADO = {
-  keyboard: [["📰 Noticias", "💰 Mi ahorro"], ["🎯 Mi radar", "💵 Dólar"], ["📊 Mercado", "🌡️ Termómetro"], ["🧭 Análisis BTC", "📅 Agenda"], ["🔔 Mis alertas", "⭐ Pro"], ["❓ Ayuda"]],
+  keyboard: [["📰 Noticias", "💰 Mi ahorro"], ["📈 Acciones", "💵 Dólar"], ["🎯 Mi radar", "🌡️ Termómetro"], ["📊 Mercado", "🧭 Análisis BTC"], ["📅 Agenda", "🔔 Mis alertas"], ["⭐ Pro", "❓ Ayuda"]],
   resize_keyboard: true, is_persistent: true,
 };
 // Botones bajo cada publicación del canal: abren el bot con un comando (t.me/<bot>?start=<clave>)
@@ -506,6 +507,13 @@ async function manejar(update, env) {
       return enviar(env, chat, r.text || r.error || "No pude calcularlo ahora. Intenta en un minuto ☕");
     }
 
+    // v16 (7/12/2026): acciones de Wall Street (Twelve Data, plan gratis). Sin IA.
+    case "/accion": case "/acción": case "/acciones": {
+      if (!args.length) await env.DB.put(`esp:${chat}`, "accion", { expirationTtl: 600 });
+      const r = await news(env, "/bot/accion", { texto: args.join(" ") });
+      return enviar(env, chat, r.text || r.error || "No pude leer el precio ahora. Intenta en un minuto ☕");
+    }
+
     case "/termometro": case "/termómetro": {
       const r = await news(env, "/bot/thermo");
       return enviar(env, chat, (r.text || esc(r.error || "Sin datos")) + AVISO);
@@ -844,9 +852,10 @@ async function manejar(update, env) {
     default:
       if (cmd.startsWith("/")) return enviar(env, chat, "No conozco ese comando. Escribe /ayuda");
       // v9: texto libre en privado = pregunta para Lana
-      if (privado && (await env.DB.get(`esp:${chat}`)) === "ahorro") {
+      const espera = privado ? await env.DB.get(`esp:${chat}`) : null;
+      if (espera === "ahorro" || espera === "accion") {
         await env.DB.delete(`esp:${chat}`);
-        const r = await news(env, "/bot/ahorro", { texto: msg.text });
+        const r = await news(env, `/bot/${espera}`, { texto: msg.text });
         return enviar(env, chat, r.text || r.error || "No pude calcularlo ahora. Intenta en un minuto ☕");
       }
       if (privado && msg.text.trim().length >= 3) return preguntar(env, chat, from, msg.text);
