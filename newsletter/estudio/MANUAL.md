@@ -65,7 +65,22 @@ Referencia: el comercial v5–v7 (comerciales de Apple, Tesla y Nvidia como **es
 - **Voz**: Valeria (Speko) como hasta ahora. La voz del administrador solo con su clon aprobado (pendiente); no simules su voz con otra.
 - **Ahorro de uso** (el administrador lo pidió): una sola hoja de stills por video, sin 4K, sin re-renders salvo error real, escenas en paralelo, clips de 12 s a 1080p máx. y borrados al terminar.
 
-## ⭐ Estilo oficial desde el 1/12/2026: "La historia del día" (decisión del dueño del 30/11/2026)
+## ⭐⭐ Motor oficial desde el 7/12/2026: Citarivo v0.4 (decisión del dueño del 7/12/2026)
+
+**Todos los videos de Lana con Café** (dato curioso, educativo, noticia del día, cierre de semana, IA y tu dinero) se hacen con
+`citarivo/` (lee `citarivo/LEEME.md` y síguelo al pie de la letra).
+
+El estilo es editorial premium: titulares Fraunces, cifras y barras en 3D, cubos isométricos, luz y retícula, subtítulos automáticos y aviso legal al cierre.
+Lo demás del flujo no cambia:
+- voz Daniela (Speko, Cartesia sonic-3);
+- música de Mixkit con ducking;
+- cada cifra con su fuente (campo `fuentes` del reel, con URL y fecha; se ve en pantalla);
+- auditoría automática: no se manda a aprobación un reel con `bloqueos`;
+- borrador de vidIQ y ✅ del dueño en Telegram.
+
+"La historia del día" (sección siguiente) y `scripts/motor_video.py` quedan **solo de respaldo** si el motor Citarivo falla (dilo en el resumen).
+
+## Estilo anterior (1/12 al 6/12/2026, ahora de respaldo): "La historia del día" (decisión del dueño del 30/11/2026)
 
 **Todos los Reels** (dato curioso, educativo, noticia, cierre de semana, IA y tu dinero) se hacen con el motor de `historia/`
 (lee `historia/LEEME.md` y síguelo al pie de la letra): caricatura que cuenta una historia, textos de máquina de escribir, stickers,

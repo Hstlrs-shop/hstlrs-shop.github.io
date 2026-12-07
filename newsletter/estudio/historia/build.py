@@ -5,6 +5,7 @@
 # Elemento {"tipo": "sitio", "src": "auto"} = captura del celular de lanaconcafe.com hecha en el momento.
 import json, os, subprocess, sys, shutil
 D = os.path.dirname(os.path.abspath(__file__))
+MOTOR = os.path.abspath(os.environ.get("MOTOR", f"{D}/motor.html"))  # otro motor HTML con la misma interfaz (window.DATA, seek, done): citarivo/cine/cine.html
 work = os.path.abspath(sys.argv[1]); music = sys.argv[2] if len(sys.argv) > 2 else None; mss = sys.argv[3] if len(sys.argv) > 3 else "6"
 data = json.load(open(f"{work}/escenas.json"))
 dur = lambda f: float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f]))
@@ -34,14 +35,14 @@ const { chromium, devices } = require("playwright"); const fs = require("fs");
 open(f"{work}/_render.js", "w").write(NODE)
 if any(o.get("src", "").endswith("/auto") or o.get("src") == "auto" for sc in data["escenas"] for o in sc["elementos"]):
     json.dump(data, open(f"{work}/_build.json", "w"), ensure_ascii=False)
-    subprocess.run(["node", f"{work}/_render.js", work, f"{D}/motor.html", "0", "0", "1"], check=True, cwd=work)
+    subprocess.run(["node", f"{work}/_render.js", work, MOTOR, "0", "0", "1"], check=True, cwd=work)
     for sc in data["escenas"]:
         for o in sc["elementos"]:
             if o.get("src", "").endswith("/auto") or o.get("src") == "auto": o["src"] = f"file://{work}/sitio.jpg"
 json.dump(data, open(f"{work}/_build.json", "w"), ensure_ascii=False)
 shutil.rmtree(f"{work}/fr", ignore_errors=True); os.makedirs(f"{work}/fr")
 cuts = [0, t / 3, 2 * t / 3, t]
-ps = [subprocess.Popen(["node", f"{work}/_render.js", work, f"{D}/motor.html", f"{cuts[i]:.3f}", f"{cuts[i+1]:.3f}"], cwd=work) for i in range(3)]
+ps = [subprocess.Popen(["node", f"{work}/_render.js", work, MOTOR, f"{cuts[i]:.3f}", f"{cuts[i+1]:.3f}"], cwd=work) for i in range(3)]
 assert all(p.wait() == 0 for p in ps), "falló el render"
 n = len(data["escenas"]); ins, f = [], []
 for i, sc in enumerate(data["escenas"]):

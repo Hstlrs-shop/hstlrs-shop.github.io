@@ -1,0 +1,171 @@
+{
+ "_nota": "Presets por TIPO DE ESCENA (v0.3). Definen look (oscuro/papel), atmósfera, cámara, ritmo tipográfico y transición de entrada. No traen colores: los pone la marca. El director elige uno por escena según lo que dice la narración.",
+ "headline-impact": {
+  "nombre": "Headline Impact",
+  "uso": "Ganchos y cierres: titular enorme con revelado por máscara, fondo profundo o foto virada, barrido de luz.",
+  "look": "oscuro",
+  "atmosfera": {
+   "luz": [
+    78,
+    16
+   ],
+   "rejilla": false,
+   "polvo": 26,
+   "marco": true
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "deriva": 4,
+   "subida": 14
+  },
+  "movimiento": {
+   "stagger": 0.055,
+   "entrada": 0.8,
+   "curva": "outQuint"
+  },
+  "transicion": "luz"
+ },
+ "editorial-financial": {
+  "nombre": "Editorial Financial",
+  "uso": "Afirmaciones y conceptos: papel crema, rejilla fina, serif protagonista con itálica de acento e ilustración editorial.",
+  "look": "papel",
+  "atmosfera": {
+   "luz": [
+    22,
+    12
+   ],
+   "rejilla": true,
+   "polvo": 0,
+   "marco": false
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "deriva": 4,
+   "subida": 10
+  },
+  "movimiento": {
+   "stagger": 0.06,
+   "entrada": 0.75,
+   "curva": "outQuint"
+  },
+  "transicion": "cortina"
+ },
+ "explainer": {
+  "nombre": "Explainer",
+  "uso": "Desglosar partes de un todo: tarjetas de cristal con íconos que se trazan y una suma que aterriza en una cifra.",
+  "look": "oscuro",
+  "atmosfera": {
+   "luz": [
+    50,
+    28
+   ],
+   "rejilla": true,
+   "polvo": 14,
+   "marco": false
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "deriva": 4,
+   "subida": 12
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.7,
+   "curva": "outQuint"
+  },
+  "transicion": "deslizar"
+ },
+ "numeric-emphasis": {
+  "nombre": "Numeric Emphasis",
+  "uso": "Cuando la idea ES un número: cifra gigante con halo, bloques que se encienden y barras de comparación.",
+  "look": "oscuro",
+  "atmosfera": {
+   "luz": [
+    50,
+    42
+   ],
+   "rejilla": true,
+   "polvo": 10,
+   "marco": true
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "deriva": 4,
+   "subida": 10
+  },
+  "movimiento": {
+   "stagger": 0.045,
+   "entrada": 0.65,
+   "curva": "outQuint"
+  },
+  "transicion": "zoom"
+ },
+ "cinematic-breakdown": {
+  "nombre": "Cinematic Breakdown",
+  "uso": "Procesos y avances: escalera de metas en papel, cámara amplia y lenta, ritmo pausado.",
+  "look": "papel",
+  "atmosfera": {
+   "luz": [
+    82,
+    70
+   ],
+   "rejilla": false,
+   "polvo": 0,
+   "marco": false
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "deriva": 4,
+   "subida": 16
+  },
+  "movimiento": {
+   "stagger": 0.07,
+   "entrada": 0.85,
+   "curva": "outQuint"
+  },
+  "transicion": "cortina"
+ },
+ "comparison": {
+  "nombre": "Comparison",
+  "uso": "Separar o contrastar opciones: la tarjeta clave brilla y se aparta del resto.",
+  "look": "oscuro",
+  "atmosfera": {
+   "luz": [
+    16,
+    24
+   ],
+   "rejilla": false,
+   "polvo": 12,
+   "marco": false
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "deriva": 4,
+   "subida": 10
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.7,
+   "curva": "outQuint"
+  },
+  "transicion": "deslizar"
+ }
+}

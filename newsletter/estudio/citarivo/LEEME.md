@@ -1,0 +1,112 @@
+# Motor Citarivo (v0.4): motor oficial de los Reels de Lana con Café desde el 7/12/2026
+
+Decisión del dueño del 7/12/2026: **todos** los videos de Lana con Café (dato curioso, educativo, noticia del día,
+cierre de semana, "IA y tu dinero") se hacen con este motor. "La historia del día" (`../historia/motor.html`) y
+`../scripts/motor_video.py` quedan **solo de respaldo**: úsalos únicamente si este motor falla, y dilo en el resumen.
+
+Estilo: editorial premium. Papel cálido y escenas oscuras color café, titulares en **Fraunces** (incluida, licencia OFL),
+cifras en 3D, cubos isométricos, barras 3D, retícula, luz volumétrica, subtítulos automáticos, aviso legal al cierre.
+La voz es **Daniela** (Speko). Va con música de Mixkit bajo la voz, con ducking.
+
+## Pasos (una pieza)
+
+1. **Datos.** Igual que siempre (ver `../MANUAL.md`): noticias de `https://lanaconcafe.com/api/news?limit=40` y
+   `https://lanaconcafe.com/api/kit`, o fuentes oficiales para educativos (Banxico, INEGI, CONDUSEF, CNBV, IPAB, CONSAR, SAT).
+   **Cada cifra se lee en su fuente**: guarda el nombre, la URL `https://`, la frase citada y la fecha de consulta.
+2. **Guion.** De 5 a 7 escenas (el motor acepta de 4 a 9) y de 45 a 60 s. Una idea por escena, en tono humano:
+   como una amiga que te cuenta el chisme del día. Escribe las cifras como se dicen.
+   - Nunca digas "compra" ni "vende": el motor bloquea el video si aparecen.
+   - La última escena termina con "Información, no asesoría financiera" y lleva el componente `firma`.
+3. **Reel JSON.** Copia `demos/REEL-EJEMPLO.json` (es CIT-001, aprobado) y cámbialo:
+   - `id`: `LCC-AAAA-MM-DD-HHMM`. `marca`: `"lana-con-cafe"`. `portada`: `{"titular", "etiqueta"}`.
+   - `fuentes`: cada una con `nombre`, `url`, `cita`, `consultada`. Para que se vea en pantalla, agrega
+     `escena` (empieza en 1), `texto` (corto: "Fuente: Banxico · FIX 7/12/2026") y `y` (por defecto 1180).
+   - `escenas`: cada una con:
+     - `voz`: lo que dice Daniela;
+     - `intencion`: ver la tabla de abajo;
+     - `comp`: los componentes. Su `at` cuenta los segundos desde el inicio de la escena; si la voz dura más, la escena se estira.
+4. **Revisa antes de gastar voz:** `python3 engine.py validar-reel <reel.json>`. Si dice BLOQUEADO, corrige lo que indica.
+5. **Voz (Speko `audio_synthesize`, una llamada por escena):**
+   - `voice`: `5c5ad5e7-1020-476b-8b91-fdcbe9cc313c`;
+   - `model`: `sonic-3`;
+   - `constraints.allowedProviders.tts`: `["cartesia"]`;
+   - `intent.language`: `es-MX`.
+
+   Luego junta las voces con `python3 ../historia/voces.py voces/<id> <resultado_1> … <resultado_N>`, que deja `voces/<id>/voz_N.wav`.
+   Cuesta unos 0.06 USD por cada minuto de video. La carpeta `voces/` no se sube al repositorio.
+6. **Render + auditoría:** el comando es
+
+   ```bash
+   python3 engine.py reel <reel.json> --musica <pista.mp3> --inicio <seg>
+   ```
+
+   Las pistas de Mixkit ya revisadas están en `../MANUAL.md`, y la pista se descarga de `https://assets.mixkit.co/music/<id>/<id>.mp3`.
+
+   El comando deja en `salida/<id>/` el mp4 1080x1920, el `.srt`, la portada, la miniatura, la `hoja_cuadros.jpg` (un cuadro por escena) e `informe.json`. Además audita el video solo:
+   - determinismo;
+   - zona segura;
+   - textos cortados, tapados por el subtítulo o encimados;
+   - errores;
+   - audio a 48 kHz y `max_volume` ≤ −0.3 dB;
+   - duración.
+
+   Resultados:
+   - **Código 0** = `listo_para_aprobacion: true`.
+   - **Código 3** = hay `bloqueos` en el informe: corrígelos y vuelve a grabar. **Nunca mandes a aprobación un reel con bloqueos.**
+   - **Código 2** = el JSON no pasó la validación.
+7. **Mira la hoja de cuadros** (una sola) antes de subir. Si un cuadro se ve mal aunque la auditoría pase, corrígelo.
+8. **Subida, borrador de vidIQ y aprobación:** como siempre (`../MANUAL.md`, pasos 9–11). Nada sale sin el ✅ del dueño en Telegram.
+   Puedes comprimir para subir: `ffmpeg -i in.mp4 -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 128k -movflags +faststart out.mp4`.
+
+## Intenciones (fijan el look, la cámara, la atmósfera y la transición)
+
+| intencion | look | úsala para |
+|---|---|---|
+| `pregunta_inicial` | oscuro | el gancho (escena 1): pregunta o cifra en grande |
+| `titular_impacto` | papel | la noticia en una frase grande |
+| `explicacion_conceptual` | oscuro | explicar cómo funciona algo |
+| `visualizacion_cifras` | canela | la cifra protagonista (cifra 3D, barras 3D, cubos) |
+| `desarrollo_narrativo` | papel | "¿y eso a ti qué?", pasos, consecuencias |
+| `comparacion` | oscuro | A frente a B (cajas iso, barras) |
+| `contexto_historico` | papel | años y antecedentes |
+| `conclusion` | oscuro | cierre con `firma` y "Información, no asesoría financiera" |
+
+## Componentes más útiles (ejemplos completos en `demos/`)
+
+Zona segura: x de 96 a 900 y y de 180 a 1440. Abajo van los subtítulos: no pongas texto debajo de y ≈ 1440.
+Usa siempre `x: 120` y `w: 756` para los textos.
+Los colores son **roles de la marca** (`tinta`, `tenue`, `acento`, `enfasis`, `claro:fondo2`…), nunca `#hex`: el motor lo bloquea.
+`capa`: `fondo` | `medio` | `frente`.
+
+- `kicker` `{num:"01", texto:"Dólar hoy", x, y:300, at}`: el antetítulo numerado.
+- `texto` `{texto, fuente:"serif"|"display", size, x, y, w, fit, enfasis:[palabras], color, peso, at}`: cualquier texto.
+  `fit` es la altura máxima, y el tamaño se ajusta solo para caber.
+- `titular` `{lineas:[...], size:[...], x, y, w, enfasis, at}`: titular en varias líneas.
+- `cifra3d` `{valor | secuencia:[{valor, at}], prefijo:"$", sufijo:"%", decimales:2, x, y, w, size, etiqueta, at}`: la cifra en 3D.
+  Ejemplos: `$17.85` (`decimales: 2`) y `7.00%` (`prefijo: ""`, `sufijo: "%"`).
+- `barras3d` `{items:[{etiqueta, valor, prefijo, destacado}], x:498, y, escala, yaw:[a,b], elev:[a,b], alto, at}`: comparar valores. Las barras salen proporcionales.
+- `barras` `{items:[{etiqueta, valor, sufijo, decimales}], x, y, w, paso, at}`: barras planas.
+- `linea` `{serie:[...valores reales], x, y, w, h, at, dur}`: gráfica de línea. **Solo con datos reales.**
+- `iso` `{cajas:[{x, y, w, d, h, etiqueta, luz, encenderEn}], x:498, y, escala, yaw, elev, modo:"crecer", at}`: cubos isométricos.
+- `ilustracion` `{objetos:["casa","comida","foco","autobus",...], etiquetas, x, y, w, h, tam, at}`: íconos dibujados.
+- `monedas`, `recibo`, `reticula`, `luzvol`, `plano`, `enfoque`: ambientación (ver `demos/`).
+- `nota` `{texto, x, y, size:28, at}`: una pastilla corta ("Ejemplo ficticio", "Fuente: …"). No hace saltos de línea: si el texto es largo, se sale de la pantalla y la auditoría lo marca.
+- `foto` `{src:"file://…/newsletter/site/assets/<foto>.jpg", credito:"Foto: Mixkit"}`: foto de fondo, virada a color café. Solo fotos de Mixkit de `site/assets`.
+- `firma` `{y:740, at:3.4}`: el cierre de marca, con el logo, lanaconcafe.com y el aviso obligatorio.
+
+Si quieres partir de una composición automática, `python3 engine.py plantilla piezas/<pieza>.json` convierte una pieza
+del director (solo voz y elementos simples) en un reel editable.
+
+## Pruebas
+
+```bash
+python3 -m unittest discover tests     # 69 pruebas, sin render (rápidas)
+node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html /tmp/auditoria.json
+```
+
+## Licencias
+
+- Fraunces: SIL OFL 1.1 (`cine/fuentes/OFL-Fraunces.txt`).
+- Música y fotos: Mixkit (licencia libre de Mixkit).
+- Voz: Speko (Cartesia sonic-3), pagada por uso.
+- Sin servicios de IA de imagen ni de video.

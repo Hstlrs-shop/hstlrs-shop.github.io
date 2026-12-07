@@ -1,4 +1,7 @@
-# "La historia del día": motor oficial de los Reels (desde el 30/11/2026, decisión del dueño)
+# "La historia del día": motor de RESPALDO de los Reels
+
+> Desde el 7/12/2026 el motor oficial es `../citarivo/` (decisión del dueño). Este motor solo se usa si aquel falla.
+> `build.py` también graba el motor Citarivo: `MOTOR=../citarivo/cine/cine.html python3 build.py <carpeta>` (lo hace `citarivo/engine.py`).
 
 Video vertical tipo caricatura que cuenta las noticias como una historia: textos de **máquina de escribir**, dibujos a mano
 que se trazan solos (Rough.js), **stickers**, **fotos tipo polaroid** (Mixkit, de `site/assets`), la **captura del sitio**

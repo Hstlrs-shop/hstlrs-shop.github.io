@@ -79,7 +79,7 @@ Productos digitales en el bot, cobrados con Telegram Stars:
 | `newsletter/worker/scripts/` | Empaquetado del sitio y laboratorios de backtest de Bitcoin |
 | `newsletter/site/` | La web estática (portada, precios, ediciones, mercados). Se empaqueta dentro del Worker al desplegar |
 | `newsletter/bot/` | Bot de Telegram (`worker.js`). Los `*.original.js`, `*.v8.js` y el `.diff` son copias viejas |
-| `newsletter/estudio/` | Producción de videos: `MANUAL.md` (las reglas que sigue la tarea programada, con el plan de temas de diciembre), `lecciones.md`, `aprobaciones.py` (cola de ✅/❌) `historia/` (**motor oficial desde el 1/12: "La historia del día"**, `build.py` + `voces.py`) y `scripts/` (motor anterior, carrusel, QR, clips de Mixkit). Paquetes de Python en `newsletter/requirements.txt` |
+| `newsletter/estudio/` | Producción de videos: `MANUAL.md` (las reglas que sigue la tarea programada, con el plan de temas de diciembre), `lecciones.md`, `aprobaciones.py` (cola de ✅/❌) `citarivo/` (**motor oficial desde el 7/12: Citarivo v0.4**, `engine.py reel`, guía en `citarivo/LEEME.md`), `historia/` ("La historia del día", respaldo; su `build.py` graba ambos motores, `voces.py`) y `scripts/` (motor anterior, carrusel, QR, clips de Mixkit). Paquetes de Python en `newsletter/requirements.txt` |
 | `newsletter/guia/` | Generador de las guías en PDF y de la hoja de cálculo (el texto de la guía de pago no se sube) |
 | `newsletter/docs/` | Documentos: modelo de negocio, despliegue, operación diaria y señales |
 | `newsletter/media/` | Render de imágenes para redes |
@@ -202,7 +202,7 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 - **Clics sin robots** (`worker/src/robots.ts`): desde el 29/11 los clics de la bio no cuentan robots ni vistas previas; los números anteriores están inflados.
 - **Capítulo 1 directo** (`/go/pdf`): se abre sin Telegram; la guía completa sigue en el bot.
 - **Aprobar todos** los videos/carruseles pendientes con un botón, y **carrusel diario** a las 18:00 (`estudio/scripts/carrusel.py`, sección del MANUAL).
-- **Cafecito presentadora** e **intro "¡Buenos días!"** (estilo anterior; desde el 1/12 los Reels usan "La historia del día" en `estudio/historia/`).
+- **Cafecito presentadora** e **intro "¡Buenos días!"** (estilo anterior; del 1/12 al 6/12 los Reels usaron "La historia del día" en `estudio/historia/`; desde el 7/12 usan el motor Citarivo en `estudio/citarivo/`).
 - **Correo** `hola@lanaconcafe.com` (Email Routing de Cloudflare, reenvía al correo personal del dueño). Páginas `nosotros.html` y `reembolsos.html` publicadas; `privacidad` espera la SAS (borrador en `newsletter/borradores/`).
 
 ## Seguridad del sitio (03/12/2026)

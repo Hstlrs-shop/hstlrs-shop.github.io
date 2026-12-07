@@ -1,0 +1,201 @@
+{
+ "_nota": "Citarivo Motion v0.4: una dirección visual por INTENCIÓN NARRATIVA. Cada intención define look, atmósfera, cámara, ritmo, transición de entrada y el elemento protagonista. Sin colores: los pone la marca.",
+ "pregunta_inicial": {
+  "look": "oscuro",
+  "protagonista": "geometría (estructura isométrica que se enciende y se apaga)",
+  "atmosfera": {
+   "luz": [
+    62,
+    48
+   ],
+   "polvo": 14
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "deriva": 3,
+   "subida": 8
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.8,
+   "curva": "anticipa"
+  },
+  "transicion": null
+ },
+ "titular_impacto": {
+  "look": "papel",
+  "protagonista": "tipografía monumental serif",
+  "atmosfera": {
+   "luz": [
+    78,
+    18
+   ],
+   "rejilla": false
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.025
+   ],
+   "deriva": 3,
+   "subida": 8
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.8,
+   "curva": "anticipa"
+  },
+  "transicion": "mascara"
+ },
+ "explicacion_conceptual": {
+  "look": "oscuro",
+  "protagonista": "ilustración modular que se transforma",
+  "atmosfera": {
+   "luz": [
+    50,
+    30
+   ],
+   "polvo": 10
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "deriva": 3,
+   "subida": 8
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.8,
+   "curva": "anticipa"
+  },
+  "transicion": "enfoque"
+ },
+ "visualizacion_cifras": {
+  "look": "canela",
+  "protagonista": "cifra monumental con volumen",
+  "atmosfera": null,
+  "camara": {
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "deriva": 3,
+   "subida": 6
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.8,
+   "curva": "anticipa"
+  },
+  "transicion": "mascara",
+  "roles": {
+   "enfasis": "fondoProfundo",
+   "brillo": "claro:acento2"
+  }
+ },
+ "desarrollo_narrativo": {
+  "look": "papel",
+  "protagonista": "objetos que crecen (monedas apiladas)",
+  "atmosfera": {
+   "luz": [
+    30,
+    24
+   ],
+   "rejilla": false
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.025
+   ],
+   "deriva": 3,
+   "subida": 8
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.8,
+   "curva": "anticipa"
+  },
+  "transicion": "enfoque"
+ },
+ "comparacion": {
+  "look": "oscuro",
+  "protagonista": "compartimentos 3D: uno se ilumina y se separa",
+  "atmosfera": {
+   "luz": [
+    50,
+    58
+   ],
+   "polvo": 10
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "deriva": 3,
+   "subida": 6
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.8,
+   "curva": "anticipa"
+  },
+  "transicion": "mascara"
+ },
+ "contexto_historico": {
+  "look": "papel",
+  "protagonista": "retícula editorial con años",
+  "atmosfera": {
+   "luz": [
+    40,
+    30
+   ],
+   "rejilla": false
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.025
+   ],
+   "deriva": 3,
+   "subida": 8
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.8,
+   "curva": "anticipa"
+  },
+  "transicion": "mascara"
+ },
+ "conclusion": {
+  "look": "oscuro",
+  "protagonista": "firma de marca con luz",
+  "atmosfera": {
+   "luz": [
+    50,
+    40
+   ],
+   "polvo": 12
+  },
+  "camara": {
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "deriva": 3,
+   "subida": 8
+  },
+  "movimiento": {
+   "stagger": 0.05,
+   "entrada": 0.8,
+   "curva": "anticipa"
+  },
+  "transicion": "enfoque"
+ }
+}

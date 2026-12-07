@@ -1,0 +1,88 @@
+{
+ "id": "iahora",
+ "nombre": "¡AHORA? (IAhora?)",
+ "estado": "pendiente",
+ "nota": "Identidad propia aún no entregada: logo, paleta, tipografía, voz, transiciones y reglas gráficas. Estética prevista: irreverente, tecnológica, satírica. No reutiliza la identidad de Lana con Café. El motor se niega a exportar hasta tenerla.",
+ "encabezado": null,
+ "pie": null,
+ "cierre_obligatorio": null,
+ "colores": {},
+ "logo": null,
+ "raices_de_recursos": [],
+ "motor": {
+  "requiere_tema": true
+ },
+ "marcadores_ajenos": [
+  "Lana con Café",
+  "lanaconcafe",
+  "Cafecito",
+  "GLITCH CLUB",
+  "HSTLRS",
+  "Citarivo",
+  "GRID"
+ ],
+ "v02": {
+  "presets_permitidos": [
+   "technology-news",
+   "cartoon-satire",
+   "breaking-news"
+  ],
+  "regla": "Distinguir siempre hechos de sátira en pantalla."
+ },
+ "propuesta_v04": {
+  "estado": "propuesta (no aprobada)",
+  "concepto": "Tecnología irreverente: negro carbón, verde ácido y magenta; titulares monoespaciados; cortes secos y máscaras.",
+  "tipografia": {
+   "titulares": "'JetBrains Mono', monospace",
+   "texto": "Inter, sans-serif",
+   "display": "'JetBrains Mono', monospace"
+  },
+  "roles": {
+   "fondo": "#EEF2E6",
+   "fondo2": "#FFFFFF",
+   "fondoOscuro": "#0B0D10",
+   "fondoOscuro2": "#1A1F27",
+   "tinta": "#0B0D10",
+   "tenue": "#4A5260",
+   "acento": "#C6FF3D",
+   "acento2": "#E8FF9A",
+   "enfasis": "#FF3DA6",
+   "superficie": "#FFFFFF",
+   "superficieFuerte": "#FFFFFF",
+   "linea": "rgba(11,13,16,.14)",
+   "sombra": "rgba(11,13,16,.2)",
+   "negativo": "#FF5A3D",
+   "subFondo": "rgba(11,13,16,.9)",
+   "subTexto": "#EEF2E6",
+   "subActivo": "#C6FF3D",
+   "marcaFondo": "#C6FF3D",
+   "marcaTexto": "#0B0D10",
+   "fondoProfundo": "#050607",
+   "brillo": "rgba(198,255,61,.45)",
+   "papelSombra": "#D9DECF",
+   "cifraA": "#0B0D10",
+   "cifraB": "#FF3DA6"
+  },
+  "rolesOscuro": {
+   "tinta": "#F4F7EE",
+   "tenue": "#9AA3B2",
+   "enfasis": "#C6FF3D",
+   "linea": "rgba(244,247,238,.16)",
+   "superficie": "rgba(244,247,238,.06)",
+   "superficieFuerte": "rgba(244,247,238,.12)",
+   "marcaTexto": "#F4F7EE",
+   "cifraA": "#F4F7EE",
+   "cifraB": "#C6FF3D",
+   "brillo": "rgba(198,255,61,.45)"
+  },
+  "movimiento": {
+   "stagger": 0.03,
+   "entrada": 0.45,
+   "curva": "outExpo"
+  },
+  "transiciones": [
+   "mascara",
+   "escala"
+  ]
+ }
+}

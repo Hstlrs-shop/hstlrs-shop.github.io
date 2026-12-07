@@ -1,0 +1,66 @@
+{
+ "_nota": "Presets de dirección artística. Usan roles de color de la marca ({acento}, {fondo}…), nunca colores fijos, para no mezclar identidades. 'componentes' = los que el director prefiere; 'evitar' = los que no usa.",
+ "financial-documentary": {
+  "nombre": "Financial Documentary",
+  "uso": "Historias financieras con contexto: tono sobrio, fotografía, tipografía serif, cámara lenta.",
+  "fondo": {"gradiente": "radial-gradient(ellipse at 30% 20%, {fondoOscuro2} 0%, {fondoOscuro} 70%)", "orbes": [{"x": 820, "y": 380, "r": 520, "color": "{acento}", "op": 0.28, "v": 0.18, "a": 90}, {"x": 180, "y": 1500, "r": 600, "color": "{acento2}", "op": 0.16, "v": 0.13, "a": 120}], "grano": 0.07, "vineta": "rgba(0,0,0,.55)"},
+  "movimiento": {"stagger": 0.07, "entrada": 0.75, "curva": "outQuint", "desenfoque": true},
+  "camara": {"zoom": [1.0, 1.045], "deriva": 6, "subida": 12},
+  "transiciones": ["zoom", "empuje"],
+  "componentes": ["foto", "texto", "contador", "linea", "firma"], "evitar": ["pasos"]
+ },
+ "breaking-news": {
+  "nombre": "Breaking News",
+  "uso": "Noticias urgentes: ritmo alto, etiqueta de última hora, transiciones secas.",
+  "fondo": {"gradiente": "linear-gradient(180deg, {fondoOscuro} 0%, {fondoOscuro2} 100%)", "orbes": [{"x": 540, "y": 200, "r": 420, "color": "{negativo}", "op": 0.25, "v": 0.6, "a": 40}], "lineas": {"color": "rgba(255,255,255,.03)", "op": 1}, "grano": 0.05},
+  "movimiento": {"stagger": 0.04, "entrada": 0.45, "curva": "outExpo", "desenfoque": false},
+  "camara": {"zoom": [1.0, 1.02], "deriva": 3, "subida": 6},
+  "transiciones": ["empuje", "barrido"],
+  "componentes": ["texto", "nota", "contador", "foto"], "evitar": ["pasos", "comparacion"]
+ },
+ "market-analysis": {
+  "nombre": "Market Analysis",
+  "uso": "Mercados y cifras: rejilla técnica, gráficas progresivas, números tabulares.",
+  "fondo": {"gradiente": "linear-gradient(160deg, {fondoOscuro2}, {fondoOscuro})", "rejilla": {"color": "rgba(255,255,255,.05)", "paso": 90, "op": 1}, "orbes": [{"x": 900, "y": 300, "r": 450, "color": "{acento}", "op": 0.18, "v": 0.2, "a": 60}], "grano": 0.04},
+  "movimiento": {"stagger": 0.05, "entrada": 0.6, "curva": "outCubic", "desenfoque": false},
+  "camara": {"zoom": [1.0, 1.03], "deriva": 4, "subida": 8},
+  "transiciones": ["barrido", "empuje"],
+  "componentes": ["linea", "barras", "contador", "texto"], "evitar": ["pasos"]
+ },
+ "economic-explainer": {
+  "nombre": "Economic Explainer",
+  "uso": "Explicaciones de conceptos: papel claro, revelado progresivo, íconos, comparaciones y líneas de tiempo.",
+  "fondo": {"gradiente": "radial-gradient(ellipse at 70% 10%, {fondo2} 0%, {fondo} 60%)", "orbes": [{"x": 900, "y": 260, "r": 480, "color": "{acento}", "op": 0.14, "v": 0.2, "a": 70}, {"x": 120, "y": 1350, "r": 520, "color": "{acento2}", "op": 0.12, "v": 0.15, "a": 90}], "grano": 0.05, "vineta": "rgba(43,26,18,.12)"},
+  "movimiento": {"stagger": 0.06, "entrada": 0.65, "curva": "outQuint", "desenfoque": true},
+  "camara": {"zoom": [1.0, 1.03], "deriva": 5, "subida": 10},
+  "transiciones": ["empuje", "barrido", "zoom", "iris"],
+  "componentes": ["texto", "rejilla", "lineaTiempo", "comparacion", "pasos", "contador", "nota", "firma"], "evitar": []
+ },
+ "technology-news": {
+  "nombre": "Technology News",
+  "uso": "Noticias de tecnología: oscuro, líneas de escaneo, acentos brillantes, cortes rápidos.",
+  "fondo": {"gradiente": "radial-gradient(ellipse at 50% 0%, {fondoOscuro2}, {fondoOscuro} 70%)", "rejilla": {"color": "rgba(255,255,255,.04)", "paso": 60, "op": 1}, "lineas": {"color": "rgba(255,255,255,.035)", "op": 1}, "orbes": [{"x": 820, "y": 500, "r": 420, "color": "{acento}", "op": 0.3, "v": 0.35, "a": 80}], "grano": 0.05},
+  "movimiento": {"stagger": 0.035, "entrada": 0.5, "curva": "outExpo", "desenfoque": true},
+  "camara": {"zoom": [1.0, 1.04], "deriva": 8, "subida": 8},
+  "transiciones": ["iris", "empuje"],
+  "componentes": ["texto", "nota", "barras", "icono"], "evitar": ["firma"]
+ },
+ "cinematic-storytelling": {
+  "nombre": "Cinematic Storytelling",
+  "uso": "Narrativa con personajes: franjas de cine, cámara amplia, transiciones lentas.",
+  "fondo": {"gradiente": "linear-gradient(180deg, #000 0, #000 8%, {fondoOscuro} 8%, {fondoOscuro2} 92%, #000 92%)", "orbes": [{"x": 540, "y": 900, "r": 700, "color": "{acento}", "op": 0.18, "v": 0.08, "a": 140}], "grano": 0.09, "vineta": "rgba(0,0,0,.7)"},
+  "movimiento": {"stagger": 0.1, "entrada": 1.0, "curva": "inOutCubic", "desenfoque": true},
+  "camara": {"zoom": [1.0, 1.07], "deriva": 10, "subida": 18},
+  "transiciones": ["zoom", "iris"],
+  "componentes": ["foto", "texto"], "evitar": ["barras", "rejilla"]
+ },
+ "cartoon-satire": {
+  "nombre": "Cartoon Satire",
+  "uso": "Sátira: colores planos, rebotes exagerados, íconos grandes. Siempre separar hechos de sátira.",
+  "fondo": {"gradiente": "linear-gradient(180deg, {fondo}, {fondo2})", "orbes": [], "grano": 0.0, "vineta": "rgba(0,0,0,0)"},
+  "movimiento": {"stagger": 0.05, "entrada": 0.5, "curva": "outBack", "desenfoque": false},
+  "camara": {"zoom": [1.0, 1.06], "deriva": 12, "subida": 14},
+  "transiciones": ["iris", "empuje"],
+  "componentes": ["icono", "texto", "nota"], "evitar": ["linea"]
+ }
+}

@@ -1,0 +1,671 @@
+{
+ "id": "DEMO-MOTION-LCC",
+ "marca": "lana-con-cafe",
+ "preset": "financial-documentary",
+ "nota": "Demo visual de 4 escenas. Textos tomados del guion CIT-001-LCC-01 (sin cifras nuevas). Muestra silenciosa.",
+ "seguro": {
+  "x0": 96,
+  "x1": 900,
+  "y0": 180,
+  "y1": 1440
+ },
+ "escenas": [
+  {
+   "nombre": "Titular editorial con geometría",
+   "intencion": "pregunta_inicial",
+   "dur": 3.6,
+   "tono": "oscuro",
+   "atmosfera": {
+    "luz": [
+     62,
+     48
+    ],
+    "rejilla": false,
+    "polvo": 14
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "deriva": 3,
+    "subida": 8
+   },
+   "movimiento": {
+    "stagger": 0.05,
+    "entrada": 0.8,
+    "curva": "anticipa"
+   },
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3,
+     "dur": 1.2,
+     "perspectiva": {
+      "fy": 700,
+      "piso": 1300,
+      "n": 12
+     }
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "texto": "Fondo de emergencia",
+     "x": 120,
+     "y": 300,
+     "at": -0.3
+    },
+    {
+     "tipo": "titular",
+     "lineas": [
+      "¿Cuánto necesitas",
+      "si mañana dejas",
+      "de recibir ingresos?"
+     ],
+     "size": [
+      104,
+      104,
+      104
+     ],
+     "x": 120,
+     "y": 360,
+     "w": 760,
+     "enfasis": [
+      "ingresos"
+     ],
+     "at": -0.25,
+     "ritmo": 0.16
+    },
+    {
+     "tipo": "iso",
+     "x": 498,
+     "y": 1250,
+     "escala": 84,
+     "yaw": [
+      38,
+      50
+     ],
+     "elev": [
+      30,
+      33
+     ],
+     "cajas": [
+      {
+       "x": -1.94,
+       "y": -1.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.25,
+       "apagarEn": 1.75
+      },
+      {
+       "x": -1.94,
+       "y": -0.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.285,
+       "apagarEn": 1.82
+      },
+      {
+       "x": -1.94,
+       "y": 0.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 3,
+       "luz": 0.95,
+       "encenderEn": 0.32,
+       "apagarEn": 1.8900000000000001
+      },
+      {
+       "x": -1.94,
+       "y": 1.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.355,
+       "apagarEn": 1.96
+      },
+      {
+       "x": -0.94,
+       "y": -1.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.39,
+       "apagarEn": 2.0300000000000002
+      },
+      {
+       "x": -0.94,
+       "y": -0.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 3,
+       "luz": 0.95,
+       "encenderEn": 0.425,
+       "apagarEn": 2.1
+      },
+      {
+       "x": -0.94,
+       "y": 0.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.46,
+       "apagarEn": 2.17
+      },
+      {
+       "x": -0.94,
+       "y": 1.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.495,
+       "apagarEn": 1.75
+      },
+      {
+       "x": 0.06,
+       "y": -1.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 3,
+       "luz": 0.95,
+       "encenderEn": 0.53,
+       "apagarEn": 1.82
+      },
+      {
+       "x": 0.06,
+       "y": -0.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.565
+      },
+      {
+       "x": 0.06,
+       "y": 0.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.6,
+       "apagarEn": 1.96
+      },
+      {
+       "x": 0.06,
+       "y": 1.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.635,
+       "apagarEn": 2.0300000000000002
+      },
+      {
+       "x": 1.06,
+       "y": -1.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.67,
+       "apagarEn": 2.1
+      },
+      {
+       "x": 1.06,
+       "y": -0.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.705,
+       "apagarEn": 2.17
+      },
+      {
+       "x": 1.06,
+       "y": 0.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.74,
+       "apagarEn": 1.75
+      },
+      {
+       "x": 1.06,
+       "y": 1.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 3,
+       "luz": 0.95,
+       "encenderEn": 0.775,
+       "apagarEn": 1.82
+      }
+     ],
+     "at": 0.0,
+     "ritmo": 0.03,
+     "caida": 3.2,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "nombre": "Explicación con ilustración",
+   "intencion": "explicacion_conceptual",
+   "dur": 3.8,
+   "tono": null,
+   "transicion": "enfoque",
+   "atmosfera": {
+    "luz": [
+     78,
+     18
+    ],
+    "rejilla": false
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.025
+    ],
+    "deriva": 3,
+    "subida": 8
+   },
+   "movimiento": {
+    "stagger": 0.05,
+    "entrada": 0.8,
+    "curva": "anticipa"
+   },
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "horizontales": [
+      560
+     ],
+     "at": -0.3
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "texto": "Lo indispensable",
+     "x": 120,
+     "y": 300,
+     "at": -0.2
+    },
+    {
+     "tipo": "titular",
+     "lineas": [
+      "Empieza por",
+      "lo indispensable:"
+     ],
+     "size": [
+      112,
+      112
+     ],
+     "x": 120,
+     "y": 356,
+     "w": 760,
+     "enfasis": [
+      "indispensable"
+     ],
+     "at": -0.15
+    },
+    {
+     "tipo": "texto",
+     "texto": "¿cuánto gastas al mes?",
+     "fuente": "display",
+     "peso": 600,
+     "size": 50,
+     "color": "tenue",
+     "x": 120,
+     "y": 600,
+     "w": 760,
+     "at": 0.5
+    },
+    {
+     "tipo": "ilustracion",
+     "objetos": [
+      "casa",
+      "comida",
+      "foco",
+      "autobus"
+     ],
+     "etiquetas": [
+      "Vivienda",
+      "Comida",
+      "Servicios",
+      "Transporte"
+     ],
+     "x": 130,
+     "y": 720,
+     "w": 600,
+     "h": 560,
+     "tam": 240,
+     "at": 0.3,
+     "ritmo": 0.18,
+     "asimetria": 40,
+     "escalon": 36,
+     "fusionar": {
+      "at": 1.85,
+      "w": 720,
+      "h": 400,
+      "etiqueta": "Lo indispensable de 1 mes",
+      "size": 46,
+      "mini": 0.6
+     }
+    }
+   ]
+  },
+  {
+   "nombre": "Cifra monumental con volumen",
+   "intencion": "visualizacion_cifras",
+   "dur": 3.4,
+   "tono": "oscuro",
+   "transicion": "mascara",
+   "roles": {
+    "enfasis": "fondoProfundo",
+    "brillo": "claro:acento2"
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "deriva": 3,
+    "subida": 6
+   },
+   "movimiento": {
+    "stagger": 0.05,
+    "entrada": 0.8,
+    "curva": "anticipa"
+   },
+   "comp": [
+    {
+     "tipo": "plano",
+     "de": "claro:acento",
+     "a": "claro:enfasis",
+     "luz": [
+      30,
+      26
+     ]
+    },
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "color": "linea",
+     "at": -0.3
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "texto": "Ejemplo ficticio · MXN",
+     "x": 120,
+     "y": 300,
+     "at": -0.3
+    },
+    {
+     "tipo": "titular",
+     "lineas": [
+      "Tres meses",
+      "de esos gastos"
+     ],
+     "size": [
+      104,
+      104
+     ],
+     "x": 120,
+     "y": 360,
+     "w": 760,
+     "at": -0.2
+    },
+    {
+     "tipo": "cifra3d",
+     "secuencia": [
+      {
+       "valor": 8000,
+       "at": 0.05
+      },
+      {
+       "valor": 24000,
+       "at": 1.25
+      }
+     ],
+     "x": 110,
+     "y": 600,
+     "w": 780,
+     "size": 300,
+     "profundidad": 26,
+     "frente": "claro:fondo2",
+     "frente2": "claro:superficieFuerte",
+     "lado": "claro:enfasis",
+     "ladoFondo": "claro:fondoProfundo",
+     "etiqueta": "$8,000 al mes × 3 meses",
+     "etiquetaColor": "tinta",
+     "etiquetaSize": 46
+    },
+    {
+     "tipo": "iso",
+     "x": 498,
+     "y": 1300,
+     "escala": 120,
+     "yaw": [
+      -12,
+      -6
+     ],
+     "elev": [
+      22,
+      26
+     ],
+     "modo": "crecer",
+     "capa": "medio",
+     "at": 0.2,
+     "ritmo": 0.18,
+     "cajas": [
+      {
+       "x": -2.05,
+       "y": -0.45,
+       "w": 1.0,
+       "d": 1.0,
+       "h": 1.0,
+       "luz": 0.9,
+       "encenderEn": 1.25,
+       "color": "claro:enfasis",
+       "etiqueta": "Mes 1"
+      },
+      {
+       "x": -0.5999999999999999,
+       "y": -0.45,
+       "w": 1.0,
+       "d": 1.0,
+       "h": 1.0,
+       "luz": 0.9,
+       "encenderEn": 1.37,
+       "color": "claro:enfasis",
+       "etiqueta": "Mes 2"
+      },
+      {
+       "x": 0.8500000000000001,
+       "y": -0.45,
+       "w": 1.0,
+       "d": 1.0,
+       "h": 1.0,
+       "luz": 0.9,
+       "encenderEn": 1.49,
+       "color": "claro:enfasis",
+       "etiqueta": "Mes 3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Visualización financiera cinematográfica",
+   "intencion": "comparacion",
+   "dur": 4.0,
+   "tono": "oscuro",
+   "transicion": "escala",
+   "atmosfera": {
+    "luz": [
+     50,
+     62
+    ],
+    "rejilla": false,
+    "polvo": 10
+   },
+   "camara": {
+    "zoom": [
+     1.0,
+     1.03
+    ],
+    "deriva": 3,
+    "subida": 6
+   },
+   "movimiento": {
+    "stagger": 0.05,
+    "entrada": 0.8,
+    "curva": "anticipa"
+   },
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 520,
+     "y": -260,
+     "haces": 5,
+     "abanico": [
+      -16,
+      16
+     ],
+     "at": -0.3,
+     "fuerza": 0.9
+    },
+    {
+     "tipo": "reticula",
+     "columnas": 0,
+     "perspectiva": {
+      "fy": 760,
+      "piso": 1250,
+      "n": 14
+     },
+     "at": -0.3
+    },
+    {
+     "tipo": "enfoque",
+     "capa": "fondo",
+     "desde": 8,
+     "hasta": 2.5,
+     "at": -0.3,
+     "dur": 1.4
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "texto": "Ejemplo ficticio · MXN",
+     "x": 120,
+     "y": 300,
+     "at": -0.3
+    },
+    {
+     "tipo": "titular",
+     "lineas": [
+      "3 meses suman $24,000;",
+      "6 meses, $48,000"
+     ],
+     "fuentes": [
+      "serif",
+      "serif"
+     ],
+     "size": [
+      66,
+      66
+     ],
+     "x": 120,
+     "y": 360,
+     "w": 760,
+     "enfasis": [
+      "$48,000"
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "barras3d",
+     "x": 498,
+     "y": 1175,
+     "escala": 76,
+     "yaw": [
+      -30,
+      -22
+     ],
+     "elev": [
+      24,
+      29
+     ],
+     "alto": 5.4,
+     "ancho": 1.5,
+     "sep": 1.5,
+     "unidad": 8000,
+     "at": 0.2,
+     "piso": 4,
+     "items": [
+      {
+       "etiqueta": "3 meses",
+       "valor": 24000,
+       "at": 0.2
+      },
+      {
+       "etiqueta": "6 meses",
+       "valor": 48000,
+       "at": 0.9,
+       "destacado": true
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "texto": "1 bloque = 1 mes de gastos ($8,000)",
+     "x": 120,
+     "y": 1290,
+     "size": 30,
+     "at": 2.2
+    },
+    {
+     "tipo": "texto",
+     "texto": "Información, no asesoría financiera.",
+     "fuente": "display",
+     "peso": 500,
+     "size": 30,
+     "color": "tenue",
+     "x": 120,
+     "y": 1370,
+     "w": 760,
+     "at": 2.4
+    }
+   ]
+  }
+ ]
+}

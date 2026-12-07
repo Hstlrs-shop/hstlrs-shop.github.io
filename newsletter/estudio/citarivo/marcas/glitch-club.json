@@ -1,0 +1,85 @@
+{
+ "id": "glitch-club",
+ "nombre": "GLITCH CLUB",
+ "estado": "pendiente",
+ "nota": "Biblia visual, personajes y voz pendientes. Narrativa cinematográfica con continuidad de personajes. El motor se niega a exportar hasta tenerla.",
+ "encabezado": null,
+ "pie": null,
+ "cierre_obligatorio": null,
+ "colores": {},
+ "logo": null,
+ "raices_de_recursos": [],
+ "motor": {
+  "requiere_tema": true
+ },
+ "marcadores_ajenos": [
+  "Lana con Café",
+  "lanaconcafe",
+  "Cafecito",
+  "IAhora",
+  "HSTLRS",
+  "GRID"
+ ],
+ "v02": {
+  "presets_permitidos": [
+   "cinematic-storytelling",
+   "cartoon-satire"
+  ]
+ },
+ "propuesta_v04": {
+  "estado": "propuesta (no aprobada)",
+  "concepto": "Narrativa cinematográfica nocturna: violeta profundo, cian eléctrico, titulares display en mayúsculas, luz volumétrica fría.",
+  "tipografia": {
+   "titulares": "'Inter Display', Inter, sans-serif",
+   "texto": "Inter, sans-serif",
+   "display": "'Inter Display', Inter, sans-serif"
+  },
+  "roles": {
+   "fondo": "#ECE8F7",
+   "fondo2": "#FFFFFF",
+   "fondoOscuro": "#0E0A1F",
+   "fondoOscuro2": "#241A4A",
+   "tinta": "#0E0A1F",
+   "tenue": "#544B72",
+   "acento": "#8B5CF6",
+   "acento2": "#3DF2E0",
+   "enfasis": "#5B21B6",
+   "superficie": "#FFFFFF",
+   "superficieFuerte": "#FFFFFF",
+   "linea": "rgba(14,10,31,.13)",
+   "sombra": "rgba(14,10,31,.2)",
+   "negativo": "#F43F5E",
+   "subFondo": "rgba(8,6,20,.88)",
+   "subTexto": "#ECE8F7",
+   "subActivo": "#3DF2E0",
+   "marcaFondo": "#3DF2E0",
+   "marcaTexto": "#0E0A1F",
+   "fondoProfundo": "#07051A",
+   "brillo": "rgba(61,242,224,.38)",
+   "papelSombra": "#D6CFEA",
+   "cifraA": "#5B21B6",
+   "cifraB": "#8B5CF6"
+  },
+  "rolesOscuro": {
+   "tinta": "#F3F0FF",
+   "tenue": "#B3A8D9",
+   "enfasis": "#3DF2E0",
+   "linea": "rgba(243,240,255,.16)",
+   "superficie": "rgba(243,240,255,.06)",
+   "superficieFuerte": "rgba(243,240,255,.12)",
+   "marcaTexto": "#F3F0FF",
+   "cifraA": "#F3F0FF",
+   "cifraB": "#3DF2E0",
+   "brillo": "rgba(61,242,224,.38)"
+  },
+  "movimiento": {
+   "stagger": 0.07,
+   "entrada": 1.0,
+   "curva": "citarivo"
+  },
+  "transiciones": [
+   "enfoque",
+   "escala"
+  ]
+ }
+}

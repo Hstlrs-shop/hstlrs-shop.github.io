@@ -5,6 +5,8 @@ description: Producir o editar un video de Lana con Café (Reel, Short, video la
 
 # Estudio de video: estilo aprobado
 
+> **Desde el 7/12/2026 los Reels se hacen con el motor Citarivo v0.4** (`newsletter/estudio/citarivo/LEEME.md`): sus colores son roles de marca y su tipografía es Fraunces, ya incluidos en el motor. Lo de abajo (colores, Bricolage, zonas seguras) aplica al motor anterior y a piezas especiales; las reglas de contraste, cifras con signo y "una idea por pantalla" siguen valiendo siempre.
+
 Fuente de verdad del estilo: el comercial aprobado por el dueño el 22/11/2026. El procedimiento paso a paso está en `newsletter/estudio/MANUAL.md`; lee solo la sección que necesites.
 
 ## Colores (ya están en `newsletter/estudio/scripts/motor_video.py`)

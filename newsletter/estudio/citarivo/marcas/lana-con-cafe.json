@@ -1,0 +1,134 @@
+{
+ "id": "lana-con-cafe",
+ "nombre": "Lana con Café",
+ "estado": "activa",
+ "encabezado": "LANA CON CAFÉ",
+ "pie": "lanaconcafe.com",
+ "cierre_obligatorio": "Información, no asesoría financiera.",
+ "colores": {
+  "espresso": "#2B1A12",
+  "crema": "#F6EFE6",
+  "canela": "#C8742B",
+  "canela_texto": "#984611",
+  "verde": "#3DDC84"
+ },
+ "fuentes": {
+  "titulos": "Inter",
+  "acento": "Caveat",
+  "nota": "Fraunces no está instalada en el entorno de render; se usa Inter (kit: 'Fraunces/Inter si disponibles')."
+ },
+ "logo": "site/assets/logo-mark.svg",
+ "raices_de_recursos": [
+  "site/assets/",
+  "estudio/historia/",
+  "estudio/scripts/presentadora.png"
+ ],
+ "motor": {
+  "requiere_tema": false,
+  "nota": "La paleta fija de historia/motor.html ya es la de Lana con Café."
+ },
+ "carrusel": {
+  "script": "estudio/scripts/carrusel.py",
+  "fuente": "/usr/share/fonts/opentype/inter/Inter-Bold.otf"
+ },
+ "marcadores_ajenos": [
+  "IAhora",
+  "GLITCH CLUB",
+  "HSTLRS",
+  "Citarivo",
+  "GRID"
+ ],
+ "v02": {
+  "tipografia": {
+   "titulares": "Fraunces, 'Liberation Serif', serif",
+   "texto": "Inter, sans-serif",
+   "nota": "Fraunces (SIL OFL 1.1) va incluida en cine/fuentes/ y se carga localmente, sin red; Liberation Serif queda de respaldo.",
+   "display": "'Inter Display', Inter, sans-serif"
+  },
+  "roles": {
+   "fondo": "#F6EFE6",
+   "fondo2": "#FFF8EE",
+   "fondoOscuro": "#2B1A12",
+   "fondoOscuro2": "#4A2E1E",
+   "tinta": "#2B1A12",
+   "tenue": "#6B5446",
+   "acento": "#C8742B",
+   "acento2": "#E2B33C",
+   "enfasis": "#984611",
+   "superficie": "#FFFBF5",
+   "superficieFuerte": "#FFFFFF",
+   "linea": "rgba(43,26,18,.13)",
+   "sombra": "rgba(43,26,18,.16)",
+   "negativo": "#B23A2B",
+   "subFondo": "rgba(20,11,7,.86)",
+   "subTexto": "#F6EFE6",
+   "subActivo": "#F2A65A",
+   "marcaFondo": "#FFFFFF",
+   "marcaTexto": "#2B1A12",
+   "fondoProfundo": "#140B07",
+   "brillo": "rgba(242,166,90,.55)",
+   "papelSombra": "#E9DCCB",
+   "cifraA": "#984611",
+   "cifraB": "#C8742B"
+  },
+  "rolesOscuro": {
+   "fondo": "#2B1A12",
+   "tinta": "#FFF8EE",
+   "tenue": "#D9C7B6",
+   "enfasis": "#F2A65A",
+   "superficie": "rgba(255,248,238,.08)",
+   "superficieFuerte": "rgba(255,248,238,.14)",
+   "linea": "rgba(255,248,238,.2)",
+   "sombra": "rgba(0,0,0,.35)",
+   "marcaFondo": "#F6EFE6",
+   "marcaTexto": "#FFF8EE",
+   "brillo": "rgba(242,166,90,.55)",
+   "cifraA": "#FFF8EE",
+   "cifraB": "#F2A65A",
+   "subFondo": "rgba(20,11,7,.86)"
+  },
+  "preset_defecto": "economic-explainer",
+  "presets_permitidos": [
+   "economic-explainer",
+   "financial-documentary",
+   "market-analysis",
+   "breaking-news"
+  ],
+  "transiciones": [
+   "empuje",
+   "barrido",
+   "zoom",
+   "iris"
+  ],
+  "fotos": {
+   "carpeta": "site/assets/",
+   "credito": "Foto: Mixkit",
+   "apertura": "site/assets/cat-empleo-2.jpg",
+   "regla": "Solo fotos de Mixkit en site/assets sin personas identificables (regla del estudio). cat-empleo-2: manos con papeles y calculadora."
+  },
+  "voz": {
+   "descripcion": "Voz femenina es-MX (Speko)",
+   "estado": "no autorizada en Citarivo: consume créditos"
+  },
+  "reglas": [
+   "Nunca 'compra' ni 'vende'",
+   "Cada cifra con fuente o marcada como ejemplo ficticio",
+   "Cierre obligatorio en voz y pantalla",
+   "Sin logos ajenos"
+  ],
+  "zona_segura": {
+   "x0": 60,
+   "x1": 960,
+   "y0": 140,
+   "y1": 1440,
+   "nota": "Margen derecho 120 px y abajo 480 px libres para la interfaz de Instagram, TikTok y YouTube."
+  },
+  "zona_segura_v04": {
+   "x0": 96,
+   "x1": 900,
+   "y0": 180,
+   "y1": 1440,
+   "nota": "Zona conservadora de Citarivo Motion v0.4 (dirección del 7/12/2026): deja 180 px a la derecha para los botones de Instagram/TikTok/YouTube."
+  }
+ }
+}
