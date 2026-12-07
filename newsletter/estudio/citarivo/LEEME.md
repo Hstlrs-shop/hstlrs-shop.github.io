@@ -125,7 +125,20 @@ Los colores son **roles de la marca** (`tinta`, `tenue`, `acento`, `enfasis`, `c
 - `barras` `{items:[{etiqueta, valor, sufijo, decimales}], x, y, w, paso, at}`: barras planas.
 - `linea` `{serie:[...valores reales], x, y, w, h, at, dur}`: gráfica de línea. **Solo con datos reales.**
 - `iso` `{cajas:[{x, y, w, d, h, etiqueta, luz, encenderEn}], x:498, y, escala, yaw, elev, modo:"crecer", at}`: cubos isométricos.
-- `ilustracion` `{objetos:["casa","comida","foco","autobus",...], etiquetas, x, y, w, h, tam, at}`: íconos dibujados.
+- `ilustracion` `{objetos:[...], etiquetas, cols, x, y, w, h, tam, at}`: objetos dibujados.
+  Hay: `casa`, `comida`, `foco`, `autobus`, `frasco`, `auto`, `fabrica`, `barco`, `billete` y `barril`.
+  Un nombre que no existe se dibuja como `casa`: revisa la hoja de cuadros.
+  - **Regla del dueño (7/12/2026): cada video lleva al menos un dibujo de su tema**, de preferencia en la escena 1.
+  - Ejemplos:
+    - autos o armadoras: `auto`;
+    - industria o empleo en plantas: `fabrica`;
+    - exportaciones, aranceles o comercio: `barco`;
+    - dólar, peso o remesas: `billete`;
+    - petróleo, gasolina o Pemex: `barril`;
+    - vivienda: `casa`;
+    - inflación o precios de la comida: `comida`.
+  - Si el tema no tiene dibujo, usa una foto de Mixkit (componente `foto`).
+  - Si el tema se repite, agrega el dibujo nuevo a `OBJ` en `cine/motion.js`, con el mismo estilo de figuras planas y colores de rol.
 - `monedas`, `recibo`, `reticula`, `luzvol`, `plano`, `enfoque`: ambientación (ver `demos/`).
 - `nota` `{texto, x, y, size:28, at}`: una pastilla corta ("Ejemplo ficticio", "Fuente: …"). No hace saltos de línea: si el texto es largo, se sale de la pantalla y la auditoría lo marca.
 - `foto` `{src:"file://…/newsletter/site/assets/<foto>.jpg", credito:"Foto: Mixkit"}`: foto de fondo, virada a color café. Solo fotos de Mixkit de `site/assets`.
