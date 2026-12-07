@@ -11,6 +11,7 @@ import { newsPath } from "./pages";
 import { headerOk } from "./security";
 import { AYUDA_AHORRO, leerAhorro, respuestaAhorro } from "./ahorro";
 import { getRates } from "./tools";
+import { externoDeTexto, extraerUrl, leerPagina, type Externo } from "./explica";
 import { consultarAccion, cotizacion, leerSimbolo, noticiasGoogle, noticiasRelacionadas, palabrasClave, type FilaNoticia } from "./acciones";
 import { explicarMovimiento } from "./ai";
 import { askLink, esc, proChatId, tgCall } from "./telegram";
@@ -149,14 +150,14 @@ async function radarOp(env: Env, tg: number, op: string, raw: string) {
 }
 
 // ---------- IA ----------
-async function ask(env: Env, tg: number, q: string, opts: { deep?: boolean; newsId?: string } = {}) {
+async function ask(env: Env, tg: number, q: string, opts: { deep?: boolean; newsId?: string; externo?: Externo } = {}) {
   const deep = !!opts.deep;
   let question = q.trim().slice(0, 600);
   const focusRow = opts.newsId && /^[0-9a-f]{32}$/.test(opts.newsId)
     ? await env.DB.prepare("SELECT * FROM news WHERE id = ?1").bind(opts.newsId).first<any>()
     : null;
   if (opts.newsId && !focusRow) return { error: "Esa noticia ya no está disponible. Pregúntame lo que quieras sobre el mercado." };
-  if (!question && focusRow) question = "¿Qué significa esta noticia para mí y para mi dinero?";
+  if (!question && (focusRow || opts.externo)) question = "¿Qué significa esta noticia para mí y para mi dinero?";
   if (question.length < 3) return { error: deep ? "Escribe qué quieres analizar. Ej.: /analiza ¿cómo afecta la decisión de Banxico a los Cetes?" : "Escríbeme tu pregunta. Ej.: ¿por qué sube el dólar hoy?" };
 
   const { plan } = await planOf(env, tg);
@@ -188,14 +189,15 @@ async function ask(env: Env, tg: number, q: string, opts: { deep?: boolean; news
   const answer = await answerQuestion(env, {
     question, deep, history,
     news: news.map((n) => ({ title: n.headline_es ?? n.title, brief: n.brief_es, source: n.source_name })),
-    focus: focusRow ? { title: focusRow.headline_es ?? focusRow.title, brief: focusRow.brief_es ?? focusRow.summary, source: focusRow.source_name, assets: JSON.parse(focusRow.assets ?? "[]"), bias: focusRow.bias } : null,
+    focus: focusRow ? { title: focusRow.headline_es ?? focusRow.title, brief: focusRow.brief_es ?? focusRow.summary, source: focusRow.source_name, assets: JSON.parse(focusRow.assets ?? "[]"), bias: focusRow.bias }
+      : opts.externo ? { title: opts.externo.title, brief: opts.externo.brief, source: opts.externo.source, assets: [], bias: null } : null,
     radar: (radarQ.results as any[]).map((r) => r.label),
   });
   if (!answer) return { error: "No pude responder ahora. Intenta en un minuto." };
 
   await env.DB.batch([
     env.DB.prepare("INSERT INTO usage (tg, day, n) VALUES (?1, ?2, 1) ON CONFLICT(tg, day) DO UPDATE SET n = n + 1").bind(tg, dayKey),
-    env.DB.prepare("INSERT INTO convo (tg, role, text, at) VALUES (?1, 'user', ?2, ?3)").bind(tg, (focusRow ? `[Sobre: ${focusRow.headline_es ?? focusRow.title}] ` : "") + question, now),
+    env.DB.prepare("INSERT INTO convo (tg, role, text, at) VALUES (?1, 'user', ?2, ?3)").bind(tg, (focusRow ? `[Sobre: ${focusRow.headline_es ?? focusRow.title}] ` : opts.externo ? `[Sobre: ${opts.externo.title}] ` : "") + question, now),
     env.DB.prepare("INSERT INTO convo (tg, role, text, at) VALUES (?1, 'assistant', ?2, ?3)").bind(tg, answer.slice(0, 1500), now + 1),
     env.DB.prepare("DELETE FROM convo WHERE tg = ?1 AND id NOT IN (SELECT id FROM convo WHERE tg = ?1 ORDER BY id DESC LIMIT 6)").bind(tg),
   ]);
@@ -203,6 +205,7 @@ async function ask(env: Env, tg: number, q: string, opts: { deep?: boolean; news
   const cited = [...new Set([...answer.matchAll(/\[(\d{1,2})\]/g)].map((m) => Number(m[1])))].filter((i) => news[i - 1]).slice(0, 4);
   const links = [
     ...(focusRow ? [`☕ <a href="${esc(env.SITE_URL + newsPath(focusRow))}">${esc(focusRow.headline_es ?? focusRow.title)}</a>`] : []),
+    ...(opts.externo?.url ? [`📰 <a href="${esc(opts.externo.url)}">${esc(opts.externo.title)}</a> · ${esc(opts.externo.source)}`] : []),
     ...cited.map((i) => `[${i}] <a href="${esc(env.SITE_URL + newsPath(news[i - 1]))}">${esc(news[i - 1].headline_es ?? news[i - 1].title)}</a> · ${esc(news[i - 1].source_name)}`),
   ].join("\n");
   const left = limit - used - 1;
@@ -462,6 +465,19 @@ export async function handleBotApi(req: Request, env: Env, path: string): Promis
       await env.DB.prepare("INSERT INTO usage (tg, day, n) VALUES (?1, ?2, 1) ON CONFLICT(tg, day) DO UPDATE SET n = n + 1").bind(tg, today).run();
       const fuentes = rel.map((n, i) => `[${i + 1}] <a href="${n.url.replace(/"/g, "%22")}">${esc(n.title)}</a> (${esc(n.source)})`).join("\n");
       return guardar({ text: `🤖 <b>¿Por qué se movió ${esc(q.name)}?</b>\n${esc(explicacion)}\n\n<b>Noticias:</b>\n${fuentes}\n\nInformación, no asesoría financiera.` });
+    }
+    case "/bot/explica": {
+      // "¿Y eso a mí qué?": noticia reenviada o link → qué significa para tu dinero (cupo diario de preguntas)
+      if (!needTg()) break;
+      const texto = String(b.texto ?? "").slice(0, 4000);
+      const url = extraerUrl(texto);
+      const pagina = url ? await leerPagina(url) : null;
+      const comentario = (url ? texto.replace(url, " ") : "").replace(/\s+/g, " ").trim();
+      const externo = pagina ?? externoDeTexto(url ? texto.replace(url, " ") || url : texto, url ? new URL(url).hostname.replace(/^www\./, "") : String(b.origen || "un mensaje reenviado").slice(0, 60));
+      if (externo.brief.length < 20 && !pagina) return Response.json({ error: "No pude leer esa página. Cópiame aquí el texto de la noticia y te la explico ☕" });
+      // Si la persona escribió algo junto al link y parece pregunta, la respetamos
+      const pregunta = comentario.length >= 8 && /\?|qué|que |cómo|como |por qué|afecta|significa/i.test(comentario) ? comentario : "";
+      return Response.json(await ask(env, tg, pregunta, { externo }));
     }
     case "/bot/accion":
       return Response.json(await consultarAccion(env, String(b.texto ?? "")));

@@ -63,6 +63,7 @@ const AYUDA =
 <b>🤖 Pregúntale a Lana</b>
 Escríbeme cualquier duda y te respondo con las noticias de hoy (y recuerdo la charla). Ej.: <i>¿por qué sube el dólar?</i>
 /analiza · análisis profundo (Pro) · /nueva · empezar de cero
+📰 <b>¿Y eso a mí qué?</b> Reenvíame cualquier noticia o pégame su link y te explico qué significa para tu dinero
 
 <b>Noticias</b>
 /noticias · las 5 noticias que mueven el mercado
@@ -276,6 +277,14 @@ async function enviarAccion(env, chat, texto) {
 
 const SUBE_A_PRO = "\n\n⭐ Con <b>Pro</b> tienes más: /pro · o pruébalo gratis 7 días: /prueba";
 
+// v17: "¿Y eso a mí qué?": explica una noticia de fuera (link o mensaje reenviado) con el cupo de preguntas
+async function explicar(env, chat, from, texto, origen = "") {
+  await tg(env, "sendChatAction", { chat_id: chat, action: "typing" });
+  const r = await news(env, "/bot/explica", { tg: from, texto, origen });
+  if (r.text) return enviar(env, chat, r.text);
+  return enviar(env, chat, `🤖 ${esc(r.error || "No pude leer esa noticia.")}${r.upsell ? SUBE_A_PRO : ""}`);
+}
+
 async function preguntar(env, chat, from, q, extra = {}) {
   await tg(env, "sendChatAction", { chat_id: chat, action: "typing" });
   const r = await news(env, "/bot/ask", { tg: from, q, ...extra });
@@ -430,15 +439,24 @@ async function canalPro(env) {
 async function manejar(update, env) {
   const msg = update.message;
   if (!msg) return;
-  // v10: el admin reenvía un mensaje de un canal → el bot le dice su ID y lo guarda como canal Pro
+  // v10: el admin reenvía un mensaje de un canal después de /registrarcanal → se guarda como canal Pro
   const origen = msg.forward_origin && msg.forward_origin.type === "channel" ? msg.forward_origin.chat : (msg.forward_from_chat && msg.forward_from_chat.type === "channel" ? msg.forward_from_chat : null);
-  if (origen && msg.chat.type === "private") {
-    if (String(msg.from && msg.from.id) !== String(env.ADMIN_ID)) return;
+  const reenviado = !!(msg.forward_origin || msg.forward_from_chat || msg.forward_from || msg.forward_sender_name);
+  const esAdminMsg = String(msg.from && msg.from.id) === String(env.ADMIN_ID);
+  if (origen && msg.chat.type === "private" && esAdminMsg && (await env.DB.get(`esp:${msg.chat.id}`)) === "canal") {
+    await env.DB.delete(`esp:${msg.chat.id}`);
     if (env.CANAL_ID && origen.username && ("@" + origen.username).toLowerCase() === String(env.CANAL_ID).toLowerCase())
-      return enviar(env, msg.chat.id, `Ese es tu canal <b>público</b> (${esc(env.CANAL_ID)}). Reenvíame un mensaje del canal <b>Pro privado</b>.`);
+      return enviar(env, msg.chat.id, `Ese es tu canal <b>público</b> (${esc(env.CANAL_ID)}). Manda /registrarcanal otra vez y reenvíame un mensaje del canal <b>Pro privado</b>.`);
     await env.DB.put("pro_canal", String(origen.id));
     await env.DB.put("pro_canal_titulo", origen.title || "");
     return enviar(env, msg.chat.id, `✅ Canal Pro registrado: <b>${esc(origen.title || "")}</b>\nID: <code>${origen.id}</code>\n\nAhora crea la suscripción con Stars, por ejemplo:\n<code>/crearsuscripcion 500</code>\n\nY escribe /configurar para activar los avisos de altas y bajas del canal.`);
+  }
+  // v17: "¿Y eso a mí qué?": cualquier mensaje reenviado en privado (de otro canal, grupo o persona) se explica
+  if (reenviado && msg.chat.type === "private") {
+    const texto = (msg.text || msg.caption || "").trim();
+    if (texto.length < 10) return enviar(env, msg.chat.id, "📰 Reenvíame una noticia con texto (o pégame su link) y te explico qué significa para tu dinero.");
+    const titulo = origen ? origen.title : (msg.forward_origin && msg.forward_origin.sender_user_name) || msg.forward_sender_name || "";
+    return explicar(env, msg.chat.id, msg.from && msg.from.id, texto, titulo);
   }
   if (!msg.text) return;
   const chat = msg.chat.id;
@@ -625,10 +643,16 @@ async function manejar(update, env) {
       return enviar(env, chat, `<pre>${esc(JSON.stringify(await news(env, "/bot/stats"), null, 1))}</pre>`);
     }
 
+    case "/registrarcanal": {
+      if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
+      await env.DB.put(`esp:${chat}`, "canal", { expirationTtl: 600 });
+      return enviar(env, chat, "Listo. Ahora reenvíame (en los próximos 10 min) cualquier mensaje del canal <b>Pro privado</b> para guardar su ID.");
+    }
+
     case "/crearsuscripcion": {
       if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
       const pro = await canalPro(env);
-      if (!pro) return enviar(env, chat, "Primero reenvíame cualquier mensaje del canal Pro privado para registrar su ID.");
+      if (!pro) return enviar(env, chat, "Primero manda /registrarcanal y luego reenvíame cualquier mensaje del canal Pro privado.");
       const estrellas = parseInt(args[0], 10);
       if (!(estrellas >= 1 && estrellas <= 10000)) return enviar(env, chat, "Uso: /crearsuscripcion 500  (precio mensual en Stars ⭐)");
       const r = await tg(env, "createChatSubscriptionInviteLink", { chat_id: pro, name: "Lana con Café Pro", subscription_period: 2592000, subscription_price: estrellas });
@@ -872,6 +896,7 @@ async function manejar(update, env) {
         const r = await news(env, `/bot/${espera}`, { texto: msg.text });
         return enviar(env, chat, r.text || r.error || "No pude calcularlo ahora. Intenta en un minuto ☕");
       }
+      if (privado && /https?:\/\/\S+/i.test(msg.text)) return explicar(env, chat, from, msg.text);
       if (privado && msg.text.trim().length >= 3) return preguntar(env, chat, from, msg.text);
   }
 }
