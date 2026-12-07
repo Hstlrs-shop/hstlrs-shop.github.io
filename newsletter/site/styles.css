@@ -272,3 +272,10 @@ header.top nav a{white-space:nowrap}
 .photo-band { position: relative; height: clamp(150px, 24vw, 250px); border-radius: var(--radius); background: #2B1A12 center / cover no-repeat; margin: 18px 0 22px; overflow: hidden; box-shadow: var(--shadow); }
 .photo-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(28,17,11,0) 55%, rgba(28,17,11,.45) 100%); }
 .photo-band small { position: absolute; right: 10px; bottom: 6px; z-index: 1; font-size: 11px; color: rgba(255,252,247,.75); }
+
+/* Recuadro "Nuevo en el bot" (portada) */
+.bot-feats { list-style: none; margin: 8px 0 10px; padding: 0; display: grid; gap: 8px; }
+.bot-feats a { display: block; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; color: inherit; text-decoration: none; }
+.bot-feats a:hover, .bot-feats a:focus-visible { border-color: currentColor; }
+.bot-feats b { display: block; font-size: 15px; }
+.bot-feats span { display: block; font-size: 13px; opacity: .75; }

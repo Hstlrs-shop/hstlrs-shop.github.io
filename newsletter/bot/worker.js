@@ -95,7 +95,7 @@ const TECLADO = {
   resize_keyboard: true, is_persistent: true,
 };
 // Botones bajo cada publicación del canal: abren el bot con un comando (t.me/<bot>?start=<clave>)
-const START = { pro: "/pro", guia: "/guia", plan: "/plan", prueba: "/prueba", mercado: "/mercado", noticias: "/noticias", analisis: "/analisis", agenda: "/agenda", alertas: "/misalertas", ayuda: "/ayuda" };
+const START = { pro: "/pro", guia: "/guia", plan: "/plan", prueba: "/prueba", mercado: "/mercado", noticias: "/noticias", analisis: "/analisis", agenda: "/agenda", alertas: "/misalertas", ayuda: "/ayuda", ahorro: "/ahorro", accion: "/accion", radar: "/radar", misemana: "/misemana" };
 const FILAS_CANAL = [[["📊 Mercado", "mercado"], ["📰 Noticias", "noticias"]], [["🧭 Análisis BTC", "analisis"], ["📅 Agenda", "agenda"]], [["🔔 Crear alertas", "alertas"], ["☕ Abrir el bot", "ayuda"]]];
 async function usuarioBot(env) {
   let u = await env.DB.get("botuser");
@@ -560,7 +560,7 @@ async function manejar(update, env) {
       return enviar(env, chat, `🎯 <b>Tu radar</b> (${(r.terms || []).length}/${r.limit})\n${lista}\n\n` +
         (r.error ? `⚠️ ${esc(r.error)}\n\n` : "") +
         `Agregar: <code>/radar nvidia</code> · Quitar: <code>/dejar nvidia</code>\n` +
-        `Te aviso por aquí cuando salga una noticia con esas palabras${r.delay ? ` (con ${r.delay} min de retraso en el plan gratis)` : " al instante ⚡"}.` +
+        `Te aviso por aquí cuando salga una noticia con esas palabras${r.delay ? ` (con ${r.delay} min de retraso en el plan gratis)` : " al instante ⚡"}, y cada domingo a las 10:00 te mando el resumen de la semana (/misemana).` +
         (r.error && r.upsell ? SUBE_A_PRO : ""));
     }
 

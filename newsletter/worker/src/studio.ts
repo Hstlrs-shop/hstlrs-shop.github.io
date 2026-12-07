@@ -212,7 +212,7 @@ async function count(env: Env, src: string, dest: string, req?: Request) {
     .bind(cdmxDay(), src, dest).run().catch(() => {});
 }
 const SRC = new Set(["ig", "tt", "yt", "x", "igdm", "web"]);
-const DEST: Record<string, string> = { canal: CANAL, guia: `${BOT}?start=guia`, plan: `${BOT}?start=plan`, pro: `${BOT}?start=pro`, bot: `${BOT}?start=ayuda`, prueba: `${BOT}?start=prueba` };
+const DEST: Record<string, string> = { canal: CANAL, guia: `${BOT}?start=guia`, plan: `${BOT}?start=plan`, pro: `${BOT}?start=pro`, bot: `${BOT}?start=ayuda`, prueba: `${BOT}?start=prueba`, ahorro: `${BOT}?start=ahorro`, accion: `${BOT}?start=accion`, radar: `${BOT}?start=radar` };
 
 export async function go(env: Env, dest: string, src: string, ctx: ExecutionContext, req?: Request): Promise<Response> {
   const s = SRC.has(src) ? src : "web";

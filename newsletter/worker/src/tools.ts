@@ -54,6 +54,8 @@ const cta = `<div class="panel" style="margin:28px 0;padding:20px;border-radius:
 // ---------- /cetes-hoy ----------
 export async function cetesPage(env: Env, ctx: ExecutionContext): Promise<Response> {
   const r = await getRates(env, ctx), inf = inflation(env);
+  // "Compara tu ahorro": misma fórmula que el bot (/ahorro, src/ahorro.ts → calcular), a 1 año
+  const isrSig = Number.parseFloat(env.ISR_RETENCION_PCT ?? "") || 0.68, isrPer = h(env.ISR_PERIODO ?? "2027");
   const rows = ([[28, r.c28], [91, r.c91], [182, r.c182], [364, r.c364]] as [number, number][]);
   const ex = (days: number, rate: number, m = 10000) => ({ gross: (m * rate * days) / 36000, isr: (m * RET_ISR * days) / 365 });
   const e364 = ex(364, r.c364);
@@ -73,7 +75,7 @@ export async function cetesPage(env: Env, ctx: ExecutionContext): Promise<Respon
 <tr style="background:#2B1A12;color:#F6EBDD"><th style="text-align:left;padding:10px">Plazo</th><th style="text-align:right;padding:10px">Tasa anual</th><th style="text-align:right;padding:10px">Real (vs. inflación ${inf.pct}%)</th><th style="text-align:right;padding:10px">$10,000 → ganas aprox.*</th></tr>
 ${rows.map(([d, t]) => { const e = ex(d, t); return `<tr style="border-bottom:1px solid #e7dccd"><td style="padding:10px">${d} días</td><td style="text-align:right;padding:10px"><b>${mx(t)}%</b></td><td style="text-align:right;padding:10px">${mx(real(t, inf.pct))}%</td><td style="text-align:right;padding:10px">$${mx(e.gross - e.isr)}</td></tr>`; }).join("")}
 </table>
-<p style="font-size:13px;opacity:.7">* Después de la retención de ISR de 0.90% anual sobre el capital (2026), por un solo plazo. Inflación anual ${inf.pct}% (INEGI, ${h(inf.period)}). Tasa objetivo de Banxico: ${isFinite(r.target) ? r.target + "%" : "—"}.</p>
+<p style="font-size:13px;opacity:.7">* Después de la retención de ISR de 0.90% anual sobre el capital (2026; desde el 1 de enero de 2027 baja a ${isrSig}%, Ley de Ingresos ${isrPer}), por un solo plazo. Inflación anual ${inf.pct}% (INEGI, ${h(inf.period)}). Tasa objetivo de Banxico: ${isFinite(r.target) ? r.target + "%" : "—"}.</p>
 
 <h2 style="margin-top:32px">Calculadora de CETES</h2>
 <div id="calc" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:#fbf6ef;border:1px solid #e7dccd;border-radius:16px;padding:18px">
@@ -83,6 +85,16 @@ ${rows.map(([d, t]) => { const e = ex(d, t); return `<tr style="border-bottom:1p
 </div>
 <div id="out" style="margin:16px 0;font-size:18px;line-height:1.7"></div>
 <p style="font-size:13px;opacity:.7">Cálculo aproximado: interés = monto × tasa × días / 360; retención = monto × 0.90% × días / 365. Al reinvertir se supone la misma tasa todo el periodo, lo que en la realidad no pasa (cambia cada semana). El impuesto definitivo se calcula en la declaración anual sobre el interés real. No es asesoría financiera.</p>
+
+<h2 id="compara" style="margin-top:32px">Compara tu ahorro contra CETES</h2>
+<p>¿Tienes tu dinero en una cuenta o app que paga intereses? Escribe su tasa anual y mira cuánto te queda en 1 año, después de la retención de ISR y la inflación, junto a CETES a 28 días.</p>
+<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));background:#fbf6ef;border:1px solid #e7dccd;border-radius:16px;padding:18px">
+  <label>Tu dinero<br><input id="am" type="number" min="1" step="500" value="10000" inputmode="numeric" style="width:100%;padding:10px;font-size:18px;border-radius:10px;border:1px solid #d9c9b5"></label>
+  <label>Tasa anual de tu cuenta (%)<br><input id="at" type="number" min="0" max="30" step="0.01" value="8" inputmode="decimal" style="width:100%;padding:10px;font-size:18px;border-radius:10px;border:1px solid #d9c9b5"></label>
+</div>
+<div id="aout" style="margin:16px 0;font-size:18px;line-height:1.7"></div>
+<p style="font-size:13px;opacity:.7">Cálculo a 1 año con la tasa constante: intereses = dinero × tasa; retención provisional de ISR = dinero × ${isrSig}% (Ley de Ingresos ${isrPer}); rendimiento real = (1 + neto) ÷ (1 + inflación ${inf.pct}%) − 1. CETES 28 días: ${mx(r.c28)}% (Banxico, subasta del ${h(r.date)}), suponiendo que se reinvierte a la misma tasa sin capitalizar. Las tasas de las cuentas cambian y algunas solo aplican hasta cierto monto: revisa la GAT de tu institución. Información, no asesoría financiera.</p>
+<p><a class="btn" href="/go/ahorro?s=cetes">Pregúntale al bot en Telegram</a></p>
 ${cta}
 <h2>Cómo comprar CETES</h2>
 <ol style="font-size:17px;line-height:1.6"><li>Entra a <b>cetesdirecto.com</b> (programa oficial del gobierno) o a su app.</li><li>Regístrate con INE, CURP y una cuenta bancaria a tu nombre con CLABE.</li><li>Deposita por SPEI desde tu banco; el mínimo es $100.</li><li>Elige el plazo y si quieres reinversión automática.</li></ol>
@@ -99,6 +111,15 @@ var infl=m*Math.pow(1+INF/100,y);
 $("out").innerHTML="En <b>"+d+" días</b> ganas <b>$"+f(g)+"</b> antes de impuestos; se retienen <b>$"+f(isr)+"</b> de ISR y recibes <b>$"+f(m+net)+"</b>.<br>"+
 "Reinvirtiendo "+n+(n>1?" veces (":" vez (")+y+" año"+(y>1?"s":"")+"), tus $"+f(m)+" llegarían a <b>$"+f(cap)+"</b>. Para no perder poder de compra con una inflación de "+INF+"% necesitarías $"+f(infl)+": "+(cap>=infl?"<b style=color:#2e7d4f>le ganas a la inflación por $"+f(cap-infl)+"</b>.":"<b style=color:#b3402f>te quedas $"+f(infl-cap)+" abajo de la inflación</b>.");}
 ["m","d","y"].forEach(function(i){$(i).addEventListener("input",calc)});calc();})();
+(function(){var $=function(i){return document.getElementById(i)};var INF=${inf.pct},ISR=${isrSig},C28=${r.c28};
+var f=function(n){return "$"+Math.round(n).toLocaleString("es-MX")},p=function(n){return n.toLocaleString("es-MX",{minimumFractionDigits:1,maximumFractionDigits:1})+"%"};
+function uno(m,t){var fin=m+m*t/100-m*ISR/100,net=(fin-m)/m*100;return{fin:fin,real:((1+net/100)/(1+INF/100)-1)*100}}
+function calc(){var m=Math.max(0,+$("am").value||0),t=Math.min(30,Math.max(0,+$("at").value||0));if(!m){$("aout").textContent="";return}
+var a=uno(m,t),c=uno(m,C28),col=function(v){return v>=0?"#2e7d4f":"#b3402f"};
+$("aout").innerHTML="Tu cuenta al <b>"+p(t)+"</b>: en 1 año tendrías <b>"+f(a.fin)+"</b> (ya con la retención de ISR). Rendimiento real: <b style=color:"+col(a.real)+">"+(a.real>=0?"+":"")+p(a.real)+"</b>.<br>"+
+"CETES 28 días al <b>"+p(C28)+"</b>: tendrías <b>"+f(c.fin)+"</b>. Rendimiento real: <b style=color:"+col(c.real)+">"+(c.real>=0?"+":"")+p(c.real)+"</b>.<br>"+
+"Diferencia: "+(a.fin>=c.fin?"tu cuenta da <b>"+f(a.fin-c.fin)+" más</b>":"CETES da <b>"+f(c.fin-a.fin)+" más</b>")+" en un año.";}
+["am","at"].forEach(function(i){$(i).addEventListener("input",calc)});calc();})();
 </script>`;
   return new Response(layout(env, {
     title: `CETES hoy (${r.date}): tasas ${mx(r.c28)}% a 28 días y calculadora`,
