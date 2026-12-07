@@ -52,3 +52,14 @@ test("encuentra noticias de la empresa sin falsos positivos", () => {
   assert.deepEqual(noticiasRelacionadas(filas, palabrasClave("TSLA", "Tesla, Inc.")).map((x) => x.id), ["1", "4"]);
   assert.deepEqual(noticiasRelacionadas(filas, palabrasClave("AAPL", "Apple Inc")), []);
 });
+
+test("lee el RSS de Google Noticias y quita el nombre de la fuente del titular", async () => {
+  const { leerRss, nombreCorto } = await import("../src/acciones.ts");
+  const xml = `<rss><channel><item><title>Acciones de Anthropic caen 3% - Yahoo Finanzas</title><link>https://news.google.com/rss/articles/abc</link>
+    <pubDate>Mon, 07 Dec 2026 15:00:00 GMT</pubDate><source url="https://yahoo.com">Yahoo Finanzas</source></item>
+    <item><title>Sin enlace</title><link>javascript:alert(1)</link></item></channel></rss>`;
+  assert.deepEqual(leerRss(xml), [{ title: "Acciones de Anthropic caen 3%", link: "https://news.google.com/rss/articles/abc", source: "Yahoo Finanzas", date: Date.parse("2026-12-07T15:00:00Z") }]);
+  assert.equal(nombreCorto("Anthropic, PBC"), "Anthropic");
+  assert.equal(nombreCorto("Amazon.com, Inc."), "Amazon");
+  assert.equal(nombreCorto("NVIDIA Corporation"), "NVIDIA");
+});

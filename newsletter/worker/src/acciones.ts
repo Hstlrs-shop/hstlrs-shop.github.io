@@ -129,3 +129,43 @@ export function noticiasRelacionadas(filas: FilaNoticia[], claves: string[], max
     .sort((a, b) => (b.impact ?? 0) - (a.impact ?? 0) || b.detected_at - a.detected_at)
     .slice(0, max);
 }
+
+// ---------- Plan B: Google Noticias al momento (gratis) cuando nuestra base tiene pocas noticias de la empresa ----------
+export interface NotaWeb { title: string; link: string; source: string; date: number }
+
+const entidades = (s: string) => s.replace(/<!\[CDATA\[|\]\]>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+
+export function leerRss(xml: string): NotaWeb[] {
+  return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, it]) => {
+    const tag = (t: string) => entidades(it.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`))?.[1] ?? "");
+    const source = tag("source");
+    const title = tag("title").replace(new RegExp(`\\s+-\\s+${source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`), "");
+    return { title, link: tag("link"), source, date: Date.parse(tag("pubDate")) || 0 };
+  }).filter((n) => n.title && /^https:\/\//.test(n.link));
+}
+
+// Nombre corto para buscar: "Anthropic, PBC" → "Anthropic"; "Amazon.com, Inc." → "Amazon"
+export function nombreCorto(nombre: string): string {
+  return nombre.replace(/\.com\b/i, "").replace(RUIDO, " ").replace(/\b(pbc|n\.?v|s\.?a|ag|se)\b\.?/gi, " ").replace(/[,]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+export async function noticiasGoogle(nombre: string, max = 6, ahora = Date.now()): Promise<NotaWeb[]> {
+  const q = nombreCorto(nombre);
+  const urls = [
+    `https://news.google.com/rss/search?q=${encodeURIComponent(`"${q}" acciones when:2d`)}&hl=es-419&gl=MX&ceid=MX:es-419`,
+    `https://news.google.com/rss/search?q=${encodeURIComponent(`"${q}" stock when:2d`)}&hl=en-US&gl=US&ceid=US:en`,
+  ];
+  const listas = await Promise.all(urls.map(async (u) => {
+    try {
+      const r = await fetch(u, { headers: { "user-agent": "Mozilla/5.0 lanaconcafe" }, signal: AbortSignal.timeout(6000) });
+      return r.ok ? leerRss(await r.text()) : [];
+    } catch { return []; }
+  }));
+  const vistos = new Set<string>();
+  return listas.flat()
+    .filter((n) => ahora - n.date < 2.5 * 86400_000)
+    .filter((n) => new RegExp(`(^|[^a-z0-9])${quitarAcentos(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`).test(quitarAcentos(n.title))) // la empresa en el titular
+    .filter((n) => !/\b(predicci[oó]n|prediction|price target for 20\d\d)\b/i.test(n.title)) // pronósticos de precio: fuera
+    .filter((n) => { const k = quitarAcentos(n.title).slice(0, 60); if (vistos.has(k)) return false; vistos.add(k); return true; })
+    .slice(0, max);
+}

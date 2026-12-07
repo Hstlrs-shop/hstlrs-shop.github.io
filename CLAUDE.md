@@ -105,7 +105,7 @@ Todo se corre desde `newsletter/worker/`. En las sesiones en la nube de Claude, 
 ```bash
 cd newsletter/worker
 npm install                 # instalar dependencias (pide permiso antes)
-npm test                    # pruebas automáticas (38 pruebas, deben pasar todas)
+npm test                    # pruebas automáticas (39 pruebas, deben pasar todas)
 npm run typecheck           # revisa que el código no tenga errores de tipos
 npm run dev                 # correr el Worker en local (simula los horarios con --test-scheduled)
 npm run deploy              # publicar el Worker y el sitio en Cloudflare (pide permiso antes)
@@ -209,7 +209,7 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 
 - **💰 Mi ahorro** (`/ahorro Nu 8% 10000`, `worker/src/ahorro.ts`): intereses a 1 año, retención provisional de ISR (`ISR_RETENCION_PCT`, 0.68 % en 2027 por la LIF 2027) e inflación (INEGI), junto a CETES 28 días (Banxico). Sin IA. **En vivo.**
 - **📈 Acciones** (`/accion apple`, `worker/src/acciones.ts`): precio de acciones de EE.UU. con Twelve Data (plan gratis, sin Bolsa Mexicana; secreto `TWELVE_DATA_KEY`). Cada precio se guarda 5 minutos.
-- **🤖 ¿Por qué se movió?** (botón bajo cada precio): Claude Haiku explica el movimiento solo con nuestras noticias de impacto 2+ de los últimos 2 días y las cita. Usa el cupo diario de preguntas (`LIMITS.asks`), la explicación de cada empresa se guarda 15 minutos y el gasto queda en `ai_usage` como "porque". Índice `idx_news_impact_detected` (migración 010, ~400 lecturas por consulta).
+- **🤖 ¿Por qué se movió?** (botón bajo cada precio): Claude Haiku explica el movimiento con nuestras noticias de impacto 2+ de los últimos 2 días y, si hay menos de 2, con Google Noticias al momento (gratis); siempre las cita. Usa el cupo diario de preguntas (`LIMITS.asks`), la explicación de cada empresa se guarda 15 minutos y el gasto queda en `ai_usage` como "porque". Índice `idx_news_impact_detected` (migración 010, ~400 lecturas por consulta).
 
 ## Seguridad del sitio (03/12/2026)
 
