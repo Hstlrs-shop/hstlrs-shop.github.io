@@ -1,0 +1,818 @@
+{
+ "id": "LARGO-EJEMPLO",
+ "marca": "lana-con-cafe",
+ "tema": "¿Cuánto necesitas para tu fondo de emergencia?",
+ "portada": {
+  "titular": "¿Cuánto necesitas para emergencias?",
+  "etiqueta": "Fondo de emergencia"
+ },
+ "fuentes": [
+  {
+   "escena": 4,
+   "texto": "Fuente: CONDUSEF · reserva de 3 a 6 meses de gastos",
+   "nombre": "CONDUSEF, Educa tu Cartera: Eventos inesperados",
+   "url": "https://webappsos.condusef.gob.mx/EducaTuCartera/eventos_inesperados.html",
+   "cita": "la recomendación es cubrir un monto de tres a seis meses de tus gastos",
+   "apoyo": {
+    "nombre": "CONDUSEF, Revista Proteja su Dinero, '¡Que tu cartera no de el grito!' (sep. 2024)",
+    "url": "https://revista.condusef.gob.mx/ahorro-general/2024/09/fondo-de-emergencia/",
+    "cita": "se recomienda que sea equivalente a tres o seis meses de tus gastos mensuales"
+   },
+   "consultada": "2026-12-07",
+   "y": 720
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "¿Sabes cuánto dinero necesitas para sobrevivir si mañana dejas de recibir ingresos?",
+   "intencion": "pregunta_inicial",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 120,
+     "x1": 1800,
+     "at": -0.3,
+     "perspectiva": {
+      "fy": 700,
+      "piso": 1300,
+      "n": 12
+     },
+     "dur": 1.2
+    },
+    {
+     "tipo": "luzvol",
+     "x": 1353,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "texto": "Fondo de emergencia",
+     "x": 150,
+     "y": 200,
+     "at": -0.3,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "¿Cuánto necesitas si mañana dejas de recibir ingresos?",
+     "fuente": "serif",
+     "size": 81,
+     "x": 150,
+     "y": 266,
+     "w": 860,
+     "fit": 308,
+     "at": -0.25,
+     "enfasis": [
+      "ingresos"
+     ],
+     "capa": "frente"
+    },
+    {
+     "tipo": "iso",
+     "x": 1380,
+     "y": 640,
+     "escala": 65,
+     "yaw": [
+      38,
+      50
+     ],
+     "elev": [
+      30,
+      33
+     ],
+     "cajas": [
+      {
+       "x": -1.94,
+       "y": -1.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.3,
+       "apagarEn": 2.7
+      },
+      {
+       "x": -1.94,
+       "y": -0.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.335,
+       "apagarEn": 2.78
+      },
+      {
+       "x": -1.94,
+       "y": 0.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 3,
+       "luz": 0.95,
+       "encenderEn": 0.37,
+       "apagarEn": 2.86
+      },
+      {
+       "x": -1.94,
+       "y": 1.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.405,
+       "apagarEn": 2.94
+      },
+      {
+       "x": -0.94,
+       "y": -1.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.44,
+       "apagarEn": 3.02
+      },
+      {
+       "x": -0.94,
+       "y": -0.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 3,
+       "luz": 0.95,
+       "encenderEn": 0.475,
+       "apagarEn": 3.1
+      },
+      {
+       "x": -0.94,
+       "y": 0.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.51,
+       "apagarEn": 3.18
+      },
+      {
+       "x": -0.94,
+       "y": 1.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.545,
+       "apagarEn": 2.7
+      },
+      {
+       "x": 0.06,
+       "y": -1.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 3,
+       "luz": 0.95,
+       "encenderEn": 0.58,
+       "apagarEn": 2.78
+      },
+      {
+       "x": 0.06,
+       "y": -0.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.615
+      },
+      {
+       "x": 0.06,
+       "y": 0.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.65,
+       "apagarEn": 2.94
+      },
+      {
+       "x": 0.06,
+       "y": 1.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.685,
+       "apagarEn": 3.02
+      },
+      {
+       "x": 1.06,
+       "y": -1.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 1,
+       "luz": 0.95,
+       "encenderEn": 0.72,
+       "apagarEn": 3.1
+      },
+      {
+       "x": 1.06,
+       "y": -0.94,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.755,
+       "apagarEn": 3.18
+      },
+      {
+       "x": 1.06,
+       "y": 0.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 2,
+       "luz": 0.95,
+       "encenderEn": 0.79,
+       "apagarEn": 2.7
+      },
+      {
+       "x": 1.06,
+       "y": 1.06,
+       "w": 0.88,
+       "d": 0.88,
+       "h": 3,
+       "luz": 0.95,
+       "encenderEn": 0.825,
+       "apagarEn": 2.78
+      }
+     ],
+     "at": 0.0,
+     "ritmo": 0.03,
+     "caida": 3.2,
+     "capa": "medio"
+    }
+   ],
+   "capitulo": "¿Cuánto necesitas?"
+  },
+  {
+   "voz": "No hay una cifra universal: empieza calculando cuánto gastas en lo indispensable cada mes.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 120,
+     "x1": 1800,
+     "at": -0.3,
+     "horizontales": [
+      820
+     ]
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 150,
+     "y": 200,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "No hay una cifra universal",
+     "fuente": "serif",
+     "size": 109,
+     "x": 150,
+     "y": 260,
+     "w": 860,
+     "fit": 308,
+     "at": 0.05,
+     "enfasis": [
+      "universal"
+     ],
+     "capa": "frente",
+     "tracking": -5
+    },
+    {
+     "tipo": "texto",
+     "texto": "Empieza por lo indispensable: ¿cuánto gastas al mes?",
+     "fuente": "display",
+     "peso": 600,
+     "size": 36,
+     "color": "tenue",
+     "x": 150,
+     "y": 540,
+     "w": 860,
+     "fit": 84,
+     "at": 1.6,
+     "capa": "frente"
+    },
+    {
+     "tipo": "recibo",
+     "x": 1120,
+     "y": 260,
+     "w": 480,
+     "h": 290,
+     "at": 2.2,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "Imagina que una persona necesita ocho mil pesos para vivienda, comida, servicios y transporte.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 120,
+     "x1": 1800,
+     "at": -0.3
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "texto": "Ejemplo ficticio",
+     "x": 150,
+     "y": 200,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "ilustracion",
+     "objetos": [
+      "casa",
+      "comida",
+      "foco",
+      "autobus"
+     ],
+     "etiquetas": [
+      "Vivienda",
+      "Comida",
+      "Servicios",
+      "Transporte"
+     ],
+     "x": 1000,
+     "y": 170,
+     "w": 700,
+     "h": 520,
+     "tam": 190,
+     "at": 0.4,
+     "ritmo": 0.4,
+     "asimetria": 40,
+     "escalon": 34,
+     "etiquetaSize": 40,
+     "fusionar": {
+      "at": 3.0,
+      "w": 700,
+      "h": 300,
+      "mini": 0.6,
+      "etiqueta": "Gastos esenciales de 1 mes",
+      "size": 44
+     },
+     "capa": "medio"
+    },
+    {
+     "tipo": "cifra3d",
+     "valor": 8000,
+     "secuencia": [
+      {
+       "valor": 8000,
+       "at": 3.6
+      }
+     ],
+     "x": 150,
+     "y": 420,
+     "w": 820,
+     "size": 190,
+     "profundidad": 22,
+     "etiqueta": "al mes en gastos esenciales",
+     "capa": "frente"
+    }
+   ],
+   "capitulo": "Tus gastos esenciales"
+  },
+  {
+   "voz": "Tres meses de esos gastos suman veinticuatro mil pesos; seis meses suman cuarenta y ocho mil.",
+   "intencion": "visualizacion_cifras",
+   "comp": [
+    {
+     "tipo": "plano",
+     "de": "claro:acento",
+     "a": "claro:enfasis",
+     "luz": [
+      30,
+      26
+     ]
+    },
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 120,
+     "x1": 1800,
+     "at": -0.3,
+     "color": "linea"
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "texto": "Ejemplo ficticio · MXN",
+     "x": 150,
+     "y": 200,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "$8,000 al mes",
+     "fuente": "serif",
+     "size": 75,
+     "x": 150,
+     "y": 266,
+     "w": 860,
+     "at": 0.1,
+     "capa": "frente"
+    },
+    {
+     "tipo": "cifra3d",
+     "secuencia": [
+      {
+       "valor": 24000,
+       "at": 1.1
+      },
+      {
+       "valor": 48000,
+       "at": 4.300000000000001
+      }
+     ],
+     "x": 150,
+     "y": 380,
+     "w": 820,
+     "size": 230,
+     "profundidad": 26,
+     "frente": "claro:fondo2",
+     "frente2": "claro:superficieFuerte",
+     "lado": "claro:enfasis",
+     "ladoFondo": "claro:fondoProfundo",
+     "etiqueta": "Pesos mexicanos · ejemplo ficticio",
+     "etiquetaColor": "tinta",
+     "etiquetaSize": 42,
+     "capa": "frente"
+    },
+    {
+     "tipo": "iso",
+     "x": 1380,
+     "y": 640,
+     "escala": 78,
+     "yaw": [
+      -12,
+      -6
+     ],
+     "elev": [
+      22,
+      26
+     ],
+     "modo": "crecer",
+     "capa": "medio",
+     "at": 0.1,
+     "ritmo": 0.1,
+     "cajas": [
+      {
+       "x": -3.5999999999999996,
+       "y": -0.45,
+       "w": 0.9,
+       "d": 0.9,
+       "h": 0.9,
+       "luz": 0.9,
+       "encenderEn": 0.6,
+       "color": "claro:enfasis",
+       "etiqueta": "Mes 1"
+      },
+      {
+       "x": -2.3999999999999995,
+       "y": -0.45,
+       "w": 0.9,
+       "d": 0.9,
+       "h": 0.9,
+       "luz": 0.9,
+       "encenderEn": 0.75,
+       "color": "claro:enfasis",
+       "etiqueta": "Mes 2"
+      },
+      {
+       "x": -1.1999999999999997,
+       "y": -0.45,
+       "w": 0.9,
+       "d": 0.9,
+       "h": 0.9,
+       "luz": 0.9,
+       "encenderEn": 0.9,
+       "color": "claro:enfasis",
+       "etiqueta": "Mes 3"
+      },
+      {
+       "x": 0.0,
+       "y": -0.45,
+       "w": 0.9,
+       "d": 0.9,
+       "h": 0.9,
+       "luz": 0.9,
+       "encenderEn": 3.8,
+       "color": "claro:enfasis",
+       "etiqueta": "Mes 4"
+      },
+      {
+       "x": 1.2000000000000002,
+       "y": -0.45,
+       "w": 0.9,
+       "d": 0.9,
+       "h": 0.9,
+       "luz": 0.9,
+       "encenderEn": 3.95,
+       "color": "claro:enfasis",
+       "etiqueta": "Mes 5"
+      },
+      {
+       "x": 2.4000000000000004,
+       "y": -0.45,
+       "w": 0.9,
+       "d": 0.9,
+       "h": 0.9,
+       "luz": 0.9,
+       "encenderEn": 4.1,
+       "color": "claro:enfasis",
+       "etiqueta": "Mes 6"
+      }
+     ],
+     "etiquetaSize": 30
+    }
+   ]
+  },
+  {
+   "voz": "Son referencias, no una obligación. Si todavía no tienes esa cantidad, puedes empezar con una meta pequeña y construirla poco a poco.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 120,
+     "x1": 1800,
+     "at": -0.3
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 150,
+     "y": 200,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Son referencias, no una obligación",
+     "fuente": "serif",
+     "size": 97,
+     "x": 150,
+     "y": 260,
+     "w": 860,
+     "fit": 210,
+     "at": 0.05,
+     "enfasis": [
+      "referencias"
+     ],
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Empieza con una meta pequeña y constrúyela poco a poco.",
+     "fuente": "display",
+     "peso": 600,
+     "size": 37,
+     "color": "tenue",
+     "x": 150,
+     "y": 465,
+     "w": 860,
+     "fit": 91,
+     "at": 2.6,
+     "capa": "frente"
+    },
+    {
+     "tipo": "monedas",
+     "pilas": [
+      {
+       "n": 1,
+       "x": 1150,
+       "at": 0.0
+      },
+      {
+       "n": 2,
+       "x": 1300,
+       "at": 0.7
+      },
+      {
+       "n": 4,
+       "x": 1450,
+       "at": 1.4
+      },
+      {
+       "n": 6,
+       "x": 1600,
+       "at": 2.0999999999999996
+      },
+      {
+       "n": 9,
+       "x": 1750,
+       "at": 2.8
+      }
+     ],
+     "y": 640,
+     "radio": 52,
+     "grosor": 15,
+     "at": 3.4,
+     "ritmo": 0.07,
+     "capa": "medio"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Ilustrativo",
+     "x": 150,
+     "y": 600,
+     "size": 28,
+     "at": 3.2,
+     "capa": "frente"
+    }
+   ],
+   "capitulo": "Paso a paso"
+  },
+  {
+   "voz": "Lo importante es distinguir tu reserva de emergencia del dinero que inviertes o usas para vacaciones. Busca que esté disponible cuando la necesites y revisa las condiciones de retiro.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 534,
+     "y": -260,
+     "haces": 4,
+     "abanico": [
+      -6,
+      26
+     ],
+     "at": -0.3,
+     "fuerza": 0.8
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 150,
+     "y": 200,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tu reserva va aparte",
+     "fuente": "serif",
+     "size": 94,
+     "x": 150,
+     "y": 260,
+     "w": 860,
+     "fit": 105,
+     "at": 0.05,
+     "enfasis": [
+      "reserva"
+     ],
+     "capa": "frente"
+    },
+    {
+     "tipo": "iso",
+     "x": 1380,
+     "y": 560,
+     "escala": 112,
+     "yaw": [
+      -22,
+      -14
+     ],
+     "elev": [
+      26,
+      30
+     ],
+     "modo": "crecer",
+     "cajas": [
+      {
+       "x": -2.9,
+       "y": -0.8,
+       "w": 1.6,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "Emergencias",
+       "at": 0.8,
+       "luz": 0.9,
+       "encenderEn": 4.0,
+       "mover": {
+        "at": 4.0,
+        "dy": 1.3,
+        "dur": 1.0
+       }
+      },
+      {
+       "x": -0.8999999999999999,
+       "y": -0.8,
+       "w": 1.6,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "Inversión",
+       "at": 1.15,
+       "atenuarEn": 4.2
+      },
+      {
+       "x": 1.1,
+       "y": -0.8,
+       "w": 1.6,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "Vacaciones",
+       "at": 1.5,
+       "atenuarEn": 4.2
+      }
+     ],
+     "capa": "medio",
+     "etiquetaSize": 38
+    },
+    {
+     "tipo": "texto",
+     "texto": "Emergencias: disponible cuando la necesites",
+     "fuente": "display",
+     "peso": 700,
+     "size": 31,
+     "color": "enfasis",
+     "x": 150,
+     "y": 378,
+     "w": 860,
+     "at": 4.8,
+     "capa": "frente"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Revisa las condiciones de retiro",
+     "x": 150,
+     "y": 700,
+     "at": 6.0,
+     "size": 30,
+     "capa": "frente"
+    }
+   ]
+  },
+  {
+   "voz": "Tu primera meta no tiene que ser hacerte millonario: puede ser dejar de depender de la próxima quincena. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 961,
+     "y": -260,
+     "haces": 5,
+     "abanico": [
+      -14,
+      14
+     ],
+     "at": 1.0,
+     "fuerza": 0.7
+    },
+    {
+     "tipo": "kicker",
+     "num": "07",
+     "x": 150,
+     "y": 200,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tu primera meta: no depender de la próxima quincena",
+     "fuente": "serif",
+     "size": 72,
+     "x": 150,
+     "y": 240,
+     "w": 1650,
+     "fit": 110,
+     "at": 0.05,
+     "enfasis": [
+      "quincena"
+     ],
+     "capa": "frente"
+    },
+    {
+     "tipo": "firma",
+     "y": 360,
+     "at": 3.4,
+     "capa": "frente"
+    }
+   ],
+   "capitulo": "Cierre"
+  }
+ ],
+ "formato": "largo",
+ "nota": "Ejemplo de composición horizontal 1920x1080 (CIT-001 en horizontal). Un video largo real dura 8–12 min con 40–70 escenas."
+}

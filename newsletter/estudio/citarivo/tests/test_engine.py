@@ -177,3 +177,44 @@ class ReelDiario(unittest.TestCase):
         notas = [c["texto"] for c in d["escenas"][3]["comp"] if c["tipo"] == "nota"]
         self.assertTrue(any("CONDUSEF" in t for t in notas))
         self.assertIsNone(d["escenas"][0]["transicion"])
+
+
+class VideoLargo(unittest.TestCase):
+    """Formato 'largo' (domingo, 1920x1080, solo YouTube): tamaño, zona segura, subtítulos y capítulos."""
+    LARGO = json.load(open(os.path.join(engine.AQUI, "demos", "LARGO-EJEMPLO.json")))
+
+    def largo(self):
+        return copy.deepcopy(self.LARGO)
+
+    def test_ejemplo_valido_y_horizontal(self):
+        r = self.largo(); m = engine.validar_reel(r, True); d = engine.datos_reel(r, m)
+        self.assertEqual((d["w"], d["h"]), (1920, 1080))
+        self.assertEqual(d["seguro"]["x1"], 1800)
+        self.assertEqual(d["subtitulosY"], 850)
+
+    def test_vertical_sigue_igual(self):
+        r = copy.deepcopy(ReelDiario.REEL); m = engine.validar_reel(r, True); d = engine.datos_reel(r, m)
+        self.assertEqual((d["w"], d["h"]), (1080, 1920))
+        self.assertNotIn("subtitulosY", d)
+
+    def test_capitulos_obligatorios(self):
+        r = self.largo()
+        for e in r["escenas"]:
+            e.pop("capitulo", None)
+        with self.assertRaisesRegex(Bloqueo, "capítulos"):
+            engine.validar_reel(r, True)
+
+    def test_primer_capitulo_en_escena_1(self):
+        r = self.largo(); r["escenas"][0].pop("capitulo")
+        with self.assertRaisesRegex(Bloqueo, "capítulos"):
+            engine.validar_reel(r, True)
+
+    def test_formato_desconocido(self):
+        r = self.largo(); r["formato"] = "cuadrado"
+        with self.assertRaisesRegex(Bloqueo, "formato desconocido"):
+            engine.validar_reel(r, True)
+
+    def test_texto_fuera_del_ancho(self):
+        r = self.largo(); r["escenas"][1]["comp"].append({"tipo": "texto", "texto": "x", "x": 1500, "w": 500, "y": 300})
+        with self.assertRaisesRegex(Bloqueo, "fuera del ancho seguro"):
+            engine.validar_reel(r, True)

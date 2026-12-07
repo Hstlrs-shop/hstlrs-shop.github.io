@@ -422,7 +422,7 @@
     wrap.appendChild(h("div", "", `position:absolute;inset:0;background:${RO.fondoOscuro2};mix-blend-mode:color;opacity:.55`)); // viraje a café
     wrap.appendChild(h("div", "", `position:absolute;inset:0;background:${o.velo || "linear-gradient(180deg, rgba(20,11,7,.82), rgba(20,11,7,.55) 40%, rgba(20,11,7,.95))"}`));
     S.capa(o.capa || "fondo").appendChild(wrap);
-    if (o.credito) { const cr = h("div", "txt", `position:absolute;left:${SAFE.x0 + 24}px;top:${o.creditoY || 1222}px;font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:1px;color:rgba(255,248,238,.6)`, esc(o.credito)); S.capa("frente").appendChild(cr); TEXTOS.push({ el: cr, vis: () => S.vis(), menor: true }); }
+    if (o.credito) { const cr = h("div", "txt", `position:absolute;left:${SAFE.x0 + 24}px;top:${o.creditoY || SAFE.y1 - 218}px;font-family:var(--display);font-weight:600;font-size:22px;letter-spacing:1px;color:rgba(255,248,238,.6)`, esc(o.credito)); S.capa("frente").appendChild(cr); TEXTOS.push({ el: cr, vis: () => S.vis(), menor: true }); }
     const t0 = S.at(0), t1 = S.fin;
     UPD.push((t) => {
       if (!img.naturalWidth) return;
@@ -469,7 +469,7 @@
     if (sc.panel) d.appendChild(h("div", "", `position:absolute;inset:0;background:${R0[sc.panel] || sc.panel}`));
     const capas = {};
     for (const [nombre, prof] of [["fondo", 0.35], ["medio", 0.7], ["frente", 1]]) {
-      const c = h("div", "", "position:absolute;inset:0;transform-origin:540px 760px"); d.appendChild(c); capas[nombre] = { c, prof };
+      const c = h("div", "", `position:absolute;inset:0;transform-origin:${W / 2}px ${Math.round(H * 0.4)}px`); d.appendChild(c); capas[nombre] = { c, prof };
     }
     const oscuro = sc.tono === "oscuro";
     // roles por escena: solo nombres de roles de la marca ("claro:x" / "oscuro:x" eligen la variante), nunca colores sueltos
@@ -545,7 +545,8 @@
     const cnt = h("div", "txt", `position:absolute;right:${W - SAFE.x1 + 12}px;top:${SAFE.y0 + 26}px;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:3px;font-variant-numeric:tabular-nums`); ui.appendChild(cnt);
     TEXTOS.push({ el: cnt, vis: () => 1 });
     // subtítulos dinámicos: cristal oscuro con la palabra actual resaltada
-    const sub = window.__SUB = h("div", "txt", `position:absolute;left:${SAFE.x0}px;width:${SAFE.x1 - SAFE.x0}px;top:${DATA.subtitulosY || 1272}px;min-height:140px;box-sizing:border-box;padding:22px 34px;border-radius:30px;background:${R.subFondo};font-family:var(--display);font-weight:600;font-size:44px;line-height:1.22;letter-spacing:-.2px;color:${R.subTexto};text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,248,238,.1)`);
+    const SUBX = DATA.subtitulosX ?? SAFE.x0, SUBW = DATA.subtitulosW ?? SAFE.x1 - SAFE.x0;  // en horizontal: caja centrada más angosta
+    const sub = window.__SUB = h("div", "txt", `position:absolute;left:${SUBX}px;width:${SUBW}px;top:${DATA.subtitulosY || 1272}px;min-height:140px;box-sizing:border-box;padding:22px 34px;border-radius:30px;background:${R.subFondo};font-family:var(--display);font-weight:600;font-size:44px;line-height:1.22;letter-spacing:-.2px;color:${R.subTexto};text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,248,238,.1)`);
     ui.appendChild(sub);
     const tarjetas = [];
     ESC.forEach(({ S }, i) => {

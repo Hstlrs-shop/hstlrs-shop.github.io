@@ -1,7 +1,7 @@
 # Motor Citarivo (v0.4): motor oficial de los Reels de Lana con Café desde el 7/12/2026
 
 Decisión del dueño del 7/12/2026: **todos** los videos de Lana con Café (dato curioso, educativo, noticia del día,
-cierre de semana, "IA y tu dinero") se hacen con este motor. "La historia del día" (`../historia/motor.html`) y
+cierre de semana, "IA y tu dinero" y el video largo del domingo) se hacen con este motor. "La historia del día" (`../historia/motor.html`) y
 `../scripts/motor_video.py` quedan **solo de respaldo**: úsalos únicamente si este motor falla, y dilo en el resumen.
 
 Estilo: editorial premium. Papel cálido y escenas oscuras color café, titulares en **Fraunces** (incluida, licencia OFL),
@@ -58,6 +58,43 @@ La voz es **Daniela** (Speko). Va con música de Mixkit bajo la voz, con ducking
 8. **Subida, borrador de vidIQ y aprobación:** como siempre (`../MANUAL.md`, pasos 9–11). Nada sale sin el ✅ del dueño en Telegram.
    Puedes comprimir para subir: `ffmpeg -i in.mp4 -c:v libx264 -crf 26 -preset slow -c:a aac -b:a 128k -movflags +faststart out.mp4`.
 
+## Video largo del domingo: "La semana en tu bolsillo" (formato `largo`, desde el 7/12/2026)
+
+Mismo motor, mismos candados y mismo estilo, en **horizontal 1920x1080, de 8 a 12 minutos, solo para YouTube**.
+
+1. **Partir del ejemplo.** Copia `demos/LARGO-EJEMPLO.json` y pon `"formato": "largo"` e `id` `LCC-AAAA-MM-DD-1200`.
+   El ejemplo es CIT-001 acomodado en horizontal: textos en la columna izquierda y gráficos en la derecha.
+2. **Zona segura en horizontal:**
+   - x de 120 a 1800 y y de 90 a 1000;
+   - textos en `x: 150`, con `w` de 760 a 860;
+   - gráficos (`iso`, `barras3d`, `ilustracion`, `recibo`) centrados hacia x ≈ 1380;
+   - kicker en `y: 200` y títulos desde `y: 260`.
+   - **No pongas nada debajo de y ≈ 830**: ahí va el subtítulo, que en horizontal es una caja centrada de 1100 px que empieza en y = 850.
+3. **Estructura (de 40 a 70 escenas de 8 a 12 s):**
+   - intro;
+   - las 5 noticias de la semana para México, cada una con su cifra y su «¿y eso a ti qué?»;
+   - CETES y dólar con la cifra oficial y la fecha;
+   - el bloque «IA y tu dinero»;
+   - lo que viene la próxima semana, con fechas;
+   - cierre con `firma`.
+4. **Capítulos.** Pon `"capitulo": "Título"` en la primera escena de cada bloque. Se necesitan al menos 3, y el primero va en la escena 1.
+   - El motor escribe `<id>_capitulos.txt` (`00:00 Título…`): pégalo en la descripción de YouTube.
+   - Cada capítulo debe durar 10 s o más, porque así lo pide YouTube.
+5. **Voz.** Igual que en los Reels: una llamada a Speko por escena, con Daniela.
+   Diez minutos cuestan unos 0.6 USD de voz.
+6. **Render.** El comando es
+
+   ```bash
+   python3 engine.py reel <largo.json> --musica <pista> --inicio <seg>
+   ```
+
+   Tarda unas **4–5 veces la duración del video**: unos 45 minutos para 10 minutos de video.
+   Empieza a grabar a más tardar a las 9:30 para tenerlo antes de la aprobación de las 11:30.
+   La auditoría revisa cada 0.5 s. El informe bloquea el video si no dura de 8 a 12 minutos o si no mide 1920x1080.
+7. **Miniatura y subida.** Sale una miniatura de 1280x720; YouTube pide 2 MB máximo. Súbela con el borrador.
+   El destino es solo YouTube, en un borrador de vidIQ.
+   La aprobación por Telegram es igual que siempre: id `AAAA-MM-DD-1200`, kind `"educativo"`.
+
 ## Intenciones (fijan el look, la cámara, la atmósfera y la transición)
 
 | intencion | look | úsala para |
@@ -100,7 +137,7 @@ del director (solo voz y elementos simples) en un reel editable.
 ## Pruebas
 
 ```bash
-python3 -m unittest discover tests     # 69 pruebas, sin render (rápidas)
+python3 -m unittest discover tests     # 75 pruebas, sin render (rápidas)
 node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html /tmp/auditoria.json
 ```
 

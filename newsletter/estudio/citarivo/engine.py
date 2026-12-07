@@ -475,6 +475,19 @@ def producir_demo(ruta, salida=None):
 # fija look, cámara, atmósfera y transición) y su "comp" (componentes con "at" en segundos dentro de la escena).
 # La duración de cada escena sale de su voz real (voz + 0.8 s). Sin voces → borrador silencioso (no se publica).
 FUENTE_URL = __import__("re").compile(r"^https://")
+# Formatos: el Reel vertical de todos los días y el video largo horizontal del domingo ("La semana en tu bolsillo", solo YouTube).
+FORMATOS = {
+    "vertical": {"w": 1080, "h": 1920, "escenas": (4, 9), "dur": (30, 90)},
+    "largo": {"w": 1920, "h": 1080, "escenas": (6, 90), "dur": (480, 780),
+              "seguro": {"x0": 120, "x1": 1800, "y0": 90, "y1": 1000}, "subtitulosY": 850, "subtitulosX": 410, "subtitulosW": 1100},
+}
+
+
+def formato_de(reel):
+    f = reel.get("formato", "vertical")
+    if f not in FORMATOS:
+        raise Bloqueo(f"formato desconocido {f} (usa 'vertical' o 'largo')")
+    return FORMATOS[f]
 
 
 def validar_reel(reel, con_voz):
@@ -482,9 +495,14 @@ def validar_reel(reel, con_voz):
     marca = cargar_marca(reel.get("marca") or "")
     if marca.get("estado") != "activa":
         raise Bloqueo(f"marca '{marca['id']}' sin identidad completa")
-    comps = componentes_disponibles(); seg = zona_segura(marca)
-    if not 4 <= len(reel["escenas"]) <= 9:
-        raise Bloqueo("un reel lleva de 4 a 9 escenas")
+    fmt = formato_de(reel); comps = componentes_disponibles(); seg = fmt.get("seguro") or zona_segura(marca)
+    lo, hi = fmt["escenas"]
+    if not lo <= len(reel["escenas"]) <= hi:
+        raise Bloqueo(f"este formato lleva de {lo} a {hi} escenas")
+    if reel.get("formato") == "largo":
+        caps = [i for i, sc in enumerate(reel["escenas"]) if sc.get("capitulo")]
+        if len(caps) < 3 or caps[0] != 0:
+            raise Bloqueo("el video largo necesita al menos 3 capítulos ('capitulo' en la escena) y el primero en la escena 1")
     for i, sc in enumerate(reel["escenas"], 1):
         if sc.get("intencion") not in director.INTENCIONES or sc["intencion"].startswith("_"):
             raise Bloqueo(f"escena {i}: intención desconocida {sc.get('intencion')}")
@@ -517,7 +535,8 @@ def validar_reel(reel, con_voz):
 
 def datos_reel(reel, marca):
     import director
-    v = marca["v02"]; preset_id = reel.get("preset") or v["preset_defecto"]
+    v = marca["v02"]; preset_id = reel.get("preset") or v["preset_defecto"]; fmt = formato_de(reel)
+    seg = fmt.get("seguro") or zona_segura(marca)
     escenas = []
     for i, sc in enumerate(reel["escenas"]):
         ep = director.INTENCIONES[sc["intencion"]]
@@ -529,9 +548,13 @@ def datos_reel(reel, marca):
             e["roles"] = ep["roles"]
         for f in reel.get("fuentes", []):  # la fuente se ve en pantalla en la escena donde aparece la cifra
             if f.get("escena") == i + 1 and f.get("texto"):
-                e["comp"].append({"tipo": "nota", "texto": f["texto"], "x": director.X4, "y": f.get("y", 1180), "at": f.get("at", 1.2), "size": 28, "capa": "frente"})
+                e["comp"].append({"tipo": "nota", "texto": f["texto"], "x": seg["x0"] + 24, "y": f.get("y", seg["y1"] - 260), "at": f.get("at", 1.2), "size": 28, "capa": "frente"})
         escenas.append(e)
-    return {"marca": datos_marca_v2(marca), "preset": director.resolver(preset_id, v["roles"]), "seguro": zona_segura(marca), "escenas": escenas}
+    d = {"marca": datos_marca_v2(marca), "preset": director.resolver(preset_id, v["roles"]), "seguro": seg, "escenas": escenas, "w": fmt["w"], "h": fmt["h"]}
+    for k in ("subtitulosY", "subtitulosX", "subtitulosW"):
+        if fmt.get(k):
+            d[k] = fmt[k]
+    return d
 
 
 def auditar_build(trabajo):
@@ -563,7 +586,7 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     cmd = [sys.executable, os.path.join(HISTORIA, "build.py"), trabajo] + ([musica, str(musica_inicio)] if musica else [])
     subprocess.run(cmd, check=True, env=dict(os.environ, MOTOR=CINE))
     tr = round(time.time() - tr, 1)
-    final = os.path.join(salida, f"{reel['id']}_1080x1920.mp4"); shutil.move(os.path.join(trabajo, "final.mp4"), final)
+    final = os.path.join(salida, f"{reel['id']}_{formato_de(reel)['w']}x{formato_de(reel)['h']}.mp4"); shutil.move(os.path.join(trabajo, "final.mp4"), final)
     tms = tiempos(reel, trabajo)
     open(os.path.join(salida, f"{reel['id']}.srt"), "w").write(srt(reel, tms))
     port = reel.get("portada") or {}
@@ -572,13 +595,16 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     iso = next((c for e in reel["escenas"] for c in e["comp"] if c.get("tipo") == "iso"), None)
     if iso:
         pos["poster"]["iso"] = {k: iso[k] for k in ("cajas", "yaw", "elev", "modo") if k in iso}
-    pv = os.path.join(salida, f"{reel['id']}_portada_1080x1920.jpg"); mi = os.path.join(salida, f"{reel['id']}_miniatura_1280x720.jpg")
-    render_poster(pos, pv, 1080, 1920, trabajo); render_poster(pos, mi, 1280, 720, trabajo)
+    fmt = formato_de(reel); largo = reel.get("formato") == "largo"
+    mi = os.path.join(salida, f"{reel['id']}_miniatura_1280x720.jpg"); render_poster(pos, mi, 1280, 720, trabajo)
+    pv = None
+    if not largo:
+        pv = os.path.join(salida, f"{reel['id']}_portada_1080x1920.jpg"); render_poster(pos, pv, 1080, 1920, trabajo)
     audit = auditar_build(trabajo)
     hoja = os.path.join(salida, f"{reel['id']}_hoja_cuadros.jpg")  # un cuadro a la mitad de cada escena, para revisar de un vistazo
     for k, (x, y) in enumerate(tms):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{(x + y) / 2:.2f}", "-i", final, "-frames:v", "1", "-vf", "scale=360:640", os.path.join(trabajo, f"_h{k:02d}.jpg")], check=True)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(trabajo, "_h%02d.jpg"), "-vf", f"tile={min(len(tms), 5)}x{(len(tms) + 4) // 5}:padding=6", "-frames:v", "1", hoja], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{(x + y) / 2:.2f}", "-i", final, "-frames:v", "1", "-vf", "scale=384:216" if largo else "scale=360:640", os.path.join(trabajo, f"_h{k:02d}.jpg")], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", os.path.join(trabajo, "_h%02d.jpg"), "-vf", f"tile={min(len(tms), 6 if largo else 5)}x{(len(tms) + (5 if largo else 4)) // (6 if largo else 5)}:padding=6", "-frames:v", "1", hoja], check=True)
     pr = probe(final); v = next(x for x in pr["streams"] if x["codec_type"] == "video")
     a = next((x for x in pr["streams"] if x["codec_type"] == "audio"), {})
     vol = subprocess.run(["ffmpeg", "-i", final, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
@@ -589,8 +615,15 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     if audit["n_problemas"] or audit["errores_consola"] or not audit["deterministas"]: bloqueos.append("la auditoría encontró problemas (ver 'auditoria')")
     if a.get("sample_rate") != "48000": bloqueos.append(f"audio a {a.get('sample_rate')} Hz (debe ser 48000)")
     if maxv > -0.3: bloqueos.append(f"audio muy alto: max_volume {maxv} dB (debe ser ≤ −0.3)")
-    if not 30 <= dur <= 90: bloqueos.append(f"dura {dur} s (debe durar 30–90 s)")
-    inf = {"reel": reel["id"], "motor": "Citarivo Motion v0.4 (citarivo/cine/cine.html) grabado con historia/build.py",
+    lo, hi = fmt["dur"]
+    if not lo <= dur <= hi: bloqueos.append(f"dura {dur} s (este formato debe durar {lo}–{hi} s)")
+    if v["width"] != fmt["w"] or v["height"] != fmt["h"]: bloqueos.append(f"tamaño {v['width']}x{v['height']} (debe ser {fmt['w']}x{fmt['h']})")
+    capitulos = None
+    if largo:  # capítulos para la descripción de YouTube (00:00 Título)
+        mmss = lambda x: f"{int(x) // 60:02d}:{int(x) % 60:02d}"
+        capitulos = [f"{mmss(a)} {sc['capitulo']}" for sc, (a, _) in zip(reel["escenas"], tms) if sc.get("capitulo")]
+        open(os.path.join(salida, f"{reel['id']}_capitulos.txt"), "w").write("\n".join(capitulos) + "\n")
+    inf = {"reel": reel["id"], "formato": reel.get("formato", "vertical"), "capitulos": capitulos, "motor": "Citarivo Motion v0.4 (citarivo/cine/cine.html) grabado con historia/build.py",
            "video": {"archivo": os.path.basename(final), "ancho": v["width"], "alto": v["height"], "duracion_s": dur, "kb": os.path.getsize(final) // 1024,
                      "audio_hz": a.get("sample_rate"), "max_volume_db": maxv},
            "escenas": [{"n": i + 1, "intencion": sc["intencion"], "inicio": x, "fin": y} for i, (sc, (x, y)) in enumerate(zip(reel["escenas"], tms))],

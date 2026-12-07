@@ -4,7 +4,7 @@ const { chromium } = require("playwright"); const fs = require("fs"); const cryp
 (async () => {
   const [datos, motor, out] = process.argv.slice(2); const data = JSON.parse(fs.readFileSync(datos, "utf8"));
   const b = await chromium.launch();
-  const abrir = async () => { const p = await b.newPage({ viewport: { width: 1080, height: 1920 } }); await p.addInitScript((d) => { window.DATA = d; }, data);
+  const abrir = async () => { const p = await b.newPage({ viewport: { width: data.w || 1080, height: data.h || 1920 } }); await p.addInitScript((d) => { window.DATA = d; }, data);
     await p.goto("file://" + motor, { waitUntil: "networkidle" }); await p.waitForFunction("window.done", null, { timeout: 60000 }); return p; };
   const hash = async (p, t) => { await p.evaluate((x) => seek(x), t); return crypto.createHash("sha1").update(await p.screenshot({ type: "png" })).digest("hex").slice(0, 12); };
   const res = { determinismo: [], zona_segura: { revisados: 0, problemas: [] }, errores_consola: [] };
@@ -16,7 +16,8 @@ const { chromium } = require("playwright"); const fs = require("fs"); const cryp
   const h2 = []; for (const t of [...ts].reverse()) h2.unshift(await hash(p2, t));
   ts.forEach((t, i) => res.determinismo.push({ t, a: h1[i], b: h2[i], igual: h1[i] === h2[i] }));
   // 2) zona segura y textos cortados: cada 0.25 s de todo el video
-  for (let t = 0; t < data.total; t += 0.25) {
+  const paso = data.total > 120 ? 0.5 : 0.25;  // videos largos: cada 0.5 s
+  for (let t = 0; t < data.total; t += paso) {
     const malos = await p1.evaluate((x) => auditar(x), t); res.zona_segura.revisados++;
     for (const m of malos) res.zona_segura.problemas.push({ t: +t.toFixed(2), ...m });
   }

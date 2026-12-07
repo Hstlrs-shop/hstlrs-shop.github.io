@@ -67,7 +67,7 @@ Referencia: el comercial v5–v7 (comerciales de Apple, Tesla y Nvidia como **es
 
 ## ⭐⭐ Motor oficial desde el 7/12/2026: Citarivo v0.4 (decisión del dueño del 7/12/2026)
 
-**Todos los videos de Lana con Café** (dato curioso, educativo, noticia del día, cierre de semana, IA y tu dinero) se hacen con
+**Todos los videos de Lana con Café** (dato curioso, educativo, noticia del día, cierre de semana, IA y tu dinero y el video largo del domingo) se hacen con
 `citarivo/` (lee `citarivo/LEEME.md` y síguelo al pie de la letra).
 
 El estilo es editorial premium: titulares Fraunces, cifras y barras en 3D, cubos isométricos, luz y retícula, subtítulos automáticos y aviso legal al cierre.
@@ -165,4 +165,5 @@ Cada Reel diario se publica también como **YouTube Short** desde el mismo borra
 Reel de 65–75 s sobre lo que pasó en la semana (lunes a domingo) con las empresas y el dinero de la inteligencia artificial: acciones de IA y chips (Nvidia, AMD, Intel, Microsoft, Alphabet, Meta, Amazon, TSMC, Broadcom, índice SOX), resultados, inversiones en centros de datos, regulación, y **qué significa para alguien que invierte desde México** (fondos, ETFs, tipo de cambio). Gancho con el dato más sorprendente de la semana (menos de 3 s), 2–3 datos con su número y fecha, un "¿por qué?" en lenguaje simple y "lo que viene" con una fecha concreta. Tono alegre y directo. Solo cifras leídas en una fuente; nunca decir que algo va a subir ni qué comprar.
 
 ### Video largo semanal (se produce el domingo a las 06:30 y sale a las 12:00; aprobación antes de las 11:30)
+**Se hace con el motor Citarivo en formato `largo`** (1920x1080; sección "Video largo del domingo" de `citarivo/LEEME.md`; desde el 7/12/2026).
 "La semana en tu bolsillo" (8–12 min): las 5 noticias de la semana para México, qué significan para tu dinero, la tasa de CETES y el dólar, y lo que viene. Capítulos en la descripción (00:00 …), miniatura con una cifra grande. Mismo flujo de aprobación por Telegram.
