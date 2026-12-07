@@ -27,3 +27,14 @@ lanaconcafe.com en un celular dibujado, y "lanaconcafe.com" siempre abajo. Voz *
 - Nada de gráficas sin datos reales; barras proporcionales a sus valores.
 - Stickers sin datos dibujados (📅 trae "17 de julio": no usar).
 - Fotos: solo las de `site/assets` (Mixkit) o clips de Mixkit; nunca fotos de medios o de personas reales identificables.
+
+## Varias marcas (Citarivo Content Engine, 07/12/2026)
+- `motor.html` acepta en `escenas.json` dos campos **opcionales**:
+  - `"pie"`: texto de abajo; si falta, sale `lanaconcafe.com`.
+  - `"tema"`: `{"colores": {"ink", "gold", "muted", …}, "fondo": "#…", "fuente": "…"}`.
+- `scripts/carrusel.py` acepta un campo `"marca"` opcional en su JSON: `nombre`, `cta_arriba`, `cta`, `cta_abajo`, `aviso` y `mascota`.
+- **Sin esos campos, todo sale igual que antes (Lana con Café).** La tarea de videos no necesita cambios.
+- Se comprobó así:
+  - el carrusel sale idéntico byte por byte;
+  - el video tiene la misma variación que dos renders del mismo código.
+- **Revertir:** `git revert` del commit.

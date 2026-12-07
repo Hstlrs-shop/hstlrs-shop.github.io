@@ -8,7 +8,7 @@
 html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#FBF6EC}
 #stage{position:relative;width:1080px;height:1920px}
 .scene{position:absolute;inset:0;opacity:0}
-.t{position:absolute;font-family:Caveat,cursive;color:#2B1D16;font-weight:700;line-height:1.02;margin:0;white-space:pre-wrap}
+.t{position:absolute;font-family:var(--fuente,Caveat),cursive;color:#2B1D16;font-weight:700;line-height:1.02;margin:0;white-space:pre-wrap}
 .st{position:absolute;line-height:1;filter:drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.25))}
 .bub{position:absolute;background:#fff;border:5px solid #2B1D16;border-radius:46px;padding:26px 34px;font-family:Caveat,cursive;font-weight:700;font-size:60px;color:#2B1D16;line-height:1.05;box-shadow:8px 8px 0 #2B1D16;white-space:pre-wrap}
 .pol{position:absolute;background:#fff;padding:18px 18px 70px;box-shadow:0 14px 30px rgba(0,0,0,.25)}
@@ -21,7 +21,7 @@ svg.layer{position:absolute;inset:0;overflow:visible}
 </style></head><body><div id="stage"></div>
 <script>
 const W = 1080, H = 1920, NS = "http://www.w3.org/2000/svg";
-const C = { ink: "#2B1D16", gold: "#C9952A", red: "#C0392B", green: "#2E8B57", muted: "#7A6152", blue: "#3B7DD8" };
+let C = { ink: "#2B1D16", gold: "#C9952A", red: "#C0392B", green: "#2E8B57", muted: "#7A6152", blue: "#3B7DD8" };
 const col = (c) => C[c] || c || C.ink;
 const stage = document.getElementById("stage"), TW = [];
 function el(cls, html, x, y, css = "") { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; e.style.cssText = `left:${x}px;top:${y}px;${css}`; return e; }
@@ -71,6 +71,9 @@ const KIND = {
 };
 (async () => {
   const data = window.DATA || await (await fetch(new URLSearchParams(location.search).get("data") || "escenas.json")).json();
+  // Tema por marca (Citarivo Content Engine). Sin data.tema todo queda igual: paleta de Lana con Café.
+  if (data.tema) { Object.assign(C, data.tema.colores || {}); if (data.tema.fondo) document.body.style.background = data.tema.fondo;
+    if (data.tema.fuente) document.documentElement.style.setProperty("--fuente", data.tema.fuente); }
   for (const sc of data.escenas) {
     const [a, b] = sc.t;  // inicio y fin (segundos), los pone build.py
     const d = document.createElement("div"); d.className = "scene"; stage.appendChild(d);
@@ -78,7 +81,7 @@ const KIND = {
     const svg = document.createElementNS(NS, "svg"); svg.setAttribute("class", "layer"); svg.setAttribute("width", W); svg.setAttribute("height", H); d.appendChild(svg);
     const S = { d, svg, rc: rough.svg(svg), a: a + .3 };
     d.appendChild(el("t", data.marca ?? "LANA CON CAFÉ · LA HISTORIA DEL DÍA", 70, 175, `font-size:44px;color:${C.gold}`));
-    d.appendChild(el("t", "lanaconcafe.com", 70, 1690, `font-size:44px;color:${C.ink}`));
+    d.appendChild(el("t", data.pie ?? "lanaconcafe.com", 70, 1690, `font-size:44px;color:${C.ink}`));
     const k = (b - a - .8) / (sc.base ?? (b - a - .8));  // estira los tiempos si la voz dura más que lo planeado
     for (const o of sc.elementos) KIND[o.tipo](S, { ...o, at: (o.at ?? 0) * k });
   }

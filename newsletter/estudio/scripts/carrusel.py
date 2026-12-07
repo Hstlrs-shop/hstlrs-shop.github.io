@@ -38,11 +38,15 @@ def fondo():
 
 def cafecito(h):
     p = D + "/presentadora.png"
-    if not os.path.exists(p): return None
+    if not MARCA["mascota"] or not os.path.exists(p): return None
     im = Image.open(p).convert("RGBA"); return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
 
+# Identidad por marca (Citarivo Content Engine). Por defecto, Lana con Café; el JSON puede traer "marca" con estos campos.
+MARCA = {"nombre": "LANA CON CAFÉ", "cta_arriba": "Cada mañana, gratis en Telegram", "cta": "@LanaconCafe",
+         "cta_abajo": "Guarda este carrusel", "aviso": "Información, no asesoría financiera.", "mascota": True}
+
 def marca(d, n, total):
-    d.text((X, 72), "LANA CON CAFÉ", font=F(30, "Bold"), fill=CAF)
+    d.text((X, 72), MARCA["nombre"], font=F(30, "Bold"), fill=CAF)
     d.text((W - X, 72), f"{n}/{total}", font=F(30, "SemiBold"), fill=MUT, anchor="ra")
 
 def portada(s, total):
@@ -52,7 +56,7 @@ def portada(s, total):
     c = cafecito(380)
     if c: im.paste(c, (W - c.width - 40, H - c.height - 120), c)
     d.text((X, H - 150), "Desliza →", font=F(44, "Bold"), fill=CAF)
-    d.text((X, H - 84), "Cafecito: imagen hecha con IA", font=F(28, "Medium"), fill=MUT)
+    if MARCA["mascota"]: d.text((X, H - 84), "Cafecito: imagen hecha con IA", font=F(28, "Medium"), fill=MUT)
     return im
 
 def lamina(l, n, total):
@@ -71,17 +75,18 @@ def cierre(s, total):
     y = 220
     if s.get("pregunta"): y = wrap(d, (X, y), s["pregunta"], F(60, "ExtraBold"), CRE, W - 2 * X, 72, 3) + 10; d.text((X, y), "Te leo en los comentarios", font=F(38, "Medium"), fill=MUT); y += 90
     d.rounded_rectangle([X, y + 20, W - X, y + 330], 44, fill=CRE)
-    d.text((W // 2, y + 95), "Cada mañana, gratis en Telegram", font=F(40, "SemiBold"), fill=INK, anchor="mm")
-    d.text((W // 2, y + 180), "@LanaconCafe", font=F(76, "ExtraBold"), fill=INK, anchor="mm")
-    d.text((W // 2, y + 265), "Guarda este carrusel", font=F(36, "SemiBold"), fill=(150, 104, 30), anchor="mm")
+    d.text((W // 2, y + 95), MARCA["cta_arriba"], font=F(40, "SemiBold"), fill=INK, anchor="mm")
+    d.text((W // 2, y + 180), MARCA["cta"], font=F(76, "ExtraBold"), fill=INK, anchor="mm")
+    d.text((W // 2, y + 265), MARCA["cta_abajo"], font=F(36, "SemiBold"), fill=(150, 104, 30), anchor="mm")
     c = cafecito(300)
     if c: im.paste(c, (W - c.width - 50, H - c.height - 150), c)
-    d.text((X, H - 130), "Información, no asesoría financiera.", font=F(32, "SemiBold"), fill=CRE)
-    d.text((X, H - 80), "Cafecito: imagen hecha con IA", font=F(28, "Medium"), fill=MUT)
+    d.text((X, H - 130), MARCA["aviso"], font=F(32, "SemiBold"), fill=CRE)
+    if MARCA["mascota"]: d.text((X, H - 80), "Cafecito: imagen hecha con IA", font=F(28, "Medium"), fill=MUT)
     return im
 
 if __name__ == "__main__":
     out, s = sys.argv[1], json.loads(sys.argv[2])
+    MARCA.update(s.pop("marca", {}))  # Citarivo Content Engine: identidad por pieza; sin "marca" queda Lana con Café
     import re; s = json.loads(re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]", "", json.dumps(s, ensure_ascii=False)))  # quita emojis
     lam = s["laminas"][:7]; total = len(lam) + 2; os.makedirs(out, exist_ok=True)
     pages = [portada(s, total)] + [lamina(l, i + 2, total) for i, l in enumerate(lam)] + [cierre(s, total)]
