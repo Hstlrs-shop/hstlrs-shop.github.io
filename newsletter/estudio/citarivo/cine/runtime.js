@@ -306,7 +306,7 @@
       TEXTOS.push({ el: lb, vis: () => +lb.style.opacity * S.vis() }, { el: val, vis: () => +val.style.opacity * S.vis() });
       UPD.push((t) => {
         const p = E.outQuint(prog(t, t0, 1.0)); lb.style.opacity = track.style.opacity = val.style.opacity = clamp(p * 2); bar.style.transform = `scaleX(${p})`;
-        val.style.left = `${o.x + lw + ww * p + 22}px`; val.textContent = (it.prefijo || "") + fmt(Math.round(it.valor * p), it.decimales || 0) + (it.sufijo || "");
+        val.style.left = `${o.x + lw + ww * p + 22}px`; val.textContent = (it.prefijo || "") + fmt(+(it.valor * p).toFixed(it.decimales || 0), it.decimales || 0) + (it.sufijo || "");
       });
     });
   };
