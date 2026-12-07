@@ -41,3 +41,65 @@ export function sameStory(a: string, b: string, threshold = 0.34): boolean {
   for (const w of A) if (B.has(w)) common++;
   return common / Math.min(A.size, B.size) >= threshold;
 }
+
+// ---------- "Mi resumen del domingo": cada domingo, a quien tiene temas en su radar, le llegan
+// las noticias de la semana que tocaron esos temas. Sin IA: solo nuestras noticias ya clasificadas.
+
+export interface NoticiaSemana {
+  id: string;
+  title: string;
+  headline_es: string | null;
+  summary: string | null;
+  source_name: string;
+  impact: number;
+  detected_at: number;
+}
+
+export interface Tema { term: string; label: string }
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const titulo = (n: NoticiaSemana) => n.headline_es ?? n.title.replace(/\s+-\s+[^-]{2,40}$/, "");
+
+/** Noticias de la semana que mencionan cada tema (máx. `porTema` por tema, las de más impacto primero). */
+export function noticiasPorTema(noticias: NoticiaSemana[], temas: Tema[], porTema = 3): Map<string, NoticiaSemana[]> {
+  const ordenadas = [...noticias].sort((a, b) => b.impact - a.impact || b.detected_at - a.detected_at);
+  const textos = new Map(ordenadas.map((n) => [n.id, normalize(`${n.title} ${n.headline_es ?? ""} ${n.summary ?? ""}`)]));
+  const vistas = new Set<string>(); // una noticia no se repite en dos temas
+  const titulares = new Set<string>(); // ni la misma nota de dos medios
+  const out = new Map<string, NoticiaSemana[]>();
+  for (const t of temas) {
+    const lista: NoticiaSemana[] = [];
+    for (const n of ordenadas) {
+      if (lista.length >= porTema) break;
+      const clave = normalize(titulo(n)).slice(0, 60);
+      if (vistas.has(n.id) || titulares.has(clave) || !matchesTerm(textos.get(n.id)!, t.term)) continue;
+      lista.push(n); vistas.add(n.id); titulares.add(clave);
+    }
+    out.set(t.label, lista);
+  }
+  return out;
+}
+
+/** Arma el mensaje del domingo (HTML de Telegram). `url` convierte una noticia en su enlace del sitio. */
+export function armarResumen(temas: Tema[], noticias: NoticiaSemana[], url: (n: NoticiaSemana) => string, semana: string): string {
+  // Telegram corta en 4,096 caracteres: con muchos temas, menos noticias por tema y máximo 10 temas
+  const porTema = noticiasPorTema(noticias, temas, temas.length <= 3 ? 3 : temas.length <= 6 ? 2 : 1);
+  const todosConNoticias = [...porTema].filter(([, l]) => l.length);
+  const conNoticias = todosConNoticias.slice(0, 10);
+  const extra = todosConNoticias.slice(10).map(([label]) => label);
+  const sinNoticias = [...porTema].filter(([, l]) => !l.length).map(([label]) => label);
+  const top = [...noticias].sort((a, b) => b.impact - a.impact || b.detected_at - a.detected_at)
+    .filter((n, i, arr) => arr.findIndex((m) => normalize(titulo(m)).slice(0, 60) === normalize(titulo(n)).slice(0, 60)) === i)
+    .slice(0, 3);
+  const linea = (n: NoticiaSemana) => `• <a href="${esc(url(n))}">${esc(titulo(n))}</a> · ${esc(n.source_name)}`;
+  const partes = [`🗓️ <b>Tu resumen del domingo</b> · ${esc(semana)}`];
+  if (conNoticias.length) {
+    partes.push("Esto pasó esta semana con los temas que sigues:");
+    for (const [label, lista] of conNoticias) partes.push(`🎯 <b>${esc(label)}</b>\n${lista.map(linea).join("\n")}`);
+  } else partes.push("Esta semana no hubo noticias fuertes de los temas que sigues.");
+  if (extra.length) partes.push(`También hubo noticias de: ${esc(extra.join(", "))}. Pregúntame por ellas.`);
+  if (sinNoticias.length) partes.push(`Sin novedades: ${esc(sinNoticias.join(", "))}.`);
+  if (top.length) partes.push(`📰 <b>Lo más fuerte de la semana</b>\n${top.map(linea).join("\n")}`);
+  partes.push("🤖 ¿Quieres que te explique alguna? Reenvíamela o pregúntame.\n🎯 Cambia tus temas con /radar\n\n<i>Información, no asesoría financiera.</i>");
+  return partes.join("\n\n");
+}

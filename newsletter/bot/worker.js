@@ -71,6 +71,7 @@ Escríbeme cualquier duda y te respondo con las noticias de hoy (y recuerdo la c
 /ahorro · compara tu ahorro contra la inflación y CETES (ej. /ahorro Nu 8% 10000)
 /accion · precio de una acción de Wall Street (ej. /accion apple)
 /radar peso · te aviso cuando salga algo de lo que sigues
+/misemana · tu resumen de la semana con tus temas (te llega solo cada domingo a las 10:00)
 /dolar · dólar, euro y bitcoin en pesos
 /agenda · eventos importantes con recordatorio
 
@@ -641,6 +642,12 @@ async function manejar(update, env) {
     case "/prostats": {
       if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
       return enviar(env, chat, `<pre>${esc(JSON.stringify(await news(env, "/bot/stats"), null, 1))}</pre>`);
+    }
+
+    case "/misemana": case "/resumen": {
+      await tg(env, "sendChatAction", { chat_id: chat, action: "typing" });
+      const r = await news(env, "/bot/misemana", { tg: from });
+      return enviarSeguro(env, chat, r.text || r.error || "No pude armar tu resumen ahora. Intenta en un minuto ☕");
     }
 
     case "/registrarcanal": {

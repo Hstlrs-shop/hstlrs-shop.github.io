@@ -15,7 +15,7 @@ import { externoDeTexto, extraerUrl, leerPagina, type Externo } from "./explica"
 import { consultarAccion, cotizacion, leerSimbolo, noticiasGoogle, noticiasRelacionadas, palabrasClave, type FilaNoticia } from "./acciones";
 import { explicarMovimiento } from "./ai";
 import { askLink, esc, proChatId, tgCall } from "./telegram";
-import { matchesTerm, normalize, parseCdmx, validTerm } from "./textutil";
+import { armarResumen, matchesTerm, normalize, parseCdmx, validTerm, type NoticiaSemana } from "./textutil";
 
 const DAY = 86_400_000;
 const CDMX_OFFSET = 6 * 3600_000; // Centro de México: UTC−6 todo el año
@@ -369,10 +369,53 @@ async function runDrip(env: Env) {
   }
 }
 
+// ---------- Mi resumen del domingo (10:00 CDMX, sin IA) ----------
+async function noticiasDeLaSemana(env: Env, now: number): Promise<NoticiaSemana[]> {
+  // Usa el índice (impact, detected_at): ~100 noticias de impacto 2+ al día
+  const r = await env.DB.prepare(
+    "SELECT id, title, headline_es, summary, source_name, impact, detected_at FROM news WHERE impact IN (2,3,4,5) AND detected_at > ?1 ORDER BY detected_at DESC LIMIT 3000",
+  ).bind(now - 7 * DAY).all<NoticiaSemana>();
+  return r.results;
+}
+
+function etiquetaSemana(now: number): string {
+  const f = (ms: number) => new Date(ms - CDMX_OFFSET).toISOString().slice(5, 10).split("-").reverse().join("/");
+  return `semana del ${f(now - 6 * DAY)} al ${f(now)}`;
+}
+
+/** Resumen de un solo usuario (para /misemana). */
+export async function resumenDe(env: Env, tg: number): Promise<string> {
+  const now = Date.now();
+  const temas = (await env.DB.prepare("SELECT term, label FROM watch WHERE tg = ?1 ORDER BY created_at LIMIT 50").bind(tg).all<any>()).results;
+  if (!temas.length) return "🎯 Aún no tienes temas en tu radar. Agrega uno, por ejemplo: <code>/radar peso</code>, y cada domingo te mando lo que pasó con ellos.";
+  return armarResumen(temas, await noticiasDeLaSemana(env, now), (n) => env.SITE_URL + newsPath(n), etiquetaSemana(now));
+}
+
+export async function resumenDomingo(env: Env, force = false): Promise<number> {
+  const now = Date.now();
+  const local = new Date(now - CDMX_OFFSET);
+  if (!force) {
+    if (local.getUTCDay() !== 0 || local.getUTCHours() !== 10 || local.getUTCMinutes() > 5) return 0;
+    const done = await env.DB.prepare("INSERT OR IGNORE INTO flags (k, v) VALUES (?1, '1')").bind(`domingo:${cdmxDay(now)}`).run();
+    if (!done.meta.changes) return 0; // ya se envió hoy
+  }
+  const watch = (await env.DB.prepare("SELECT tg, term, label FROM watch ORDER BY tg, created_at LIMIT 20000").all<any>()).results;
+  if (!watch.length) return 0;
+  const noticias = await noticiasDeLaSemana(env, now);
+  const semana = etiquetaSemana(now);
+  const porUsuario = new Map<number, { term: string; label: string }[]>();
+  for (const w of watch) porUsuario.set(w.tg, [...(porUsuario.get(w.tg) ?? []), { term: w.term, label: w.label }]);
+  for (const [tg, temas] of porUsuario) {
+    await enqueue(env, [tg], armarResumen(temas, noticias, (n) => env.SITE_URL + newsPath(n), semana));
+  }
+  return porUsuario.size;
+}
+
 /** Tareas Pro del cron (cada minuto). */
 export async function proTick(env: Env) {
   await eventReminders(env).catch((e) => console.warn("eventos", e));
   await morningBriefing(env).catch((e) => console.warn("briefing", e));
+  await resumenDomingo(env).catch((e) => console.warn("domingo", e));
   await runDrip(env).catch((e) => console.warn("bienvenida", e));
   await contentKit(env).catch((e) => console.warn("kit", e));
   await weeklyReport(env).catch((e) => console.warn("reporte", e));
@@ -466,6 +509,11 @@ export async function handleBotApi(req: Request, env: Env, path: string): Promis
       const fuentes = rel.map((n, i) => `[${i + 1}] <a href="${n.url.replace(/"/g, "%22")}">${esc(n.title)}</a> (${esc(n.source)})`).join("\n");
       return guardar({ text: `🤖 <b>¿Por qué se movió ${esc(q.name)}?</b>\n${esc(explicacion)}\n\n<b>Noticias:</b>\n${fuentes}\n\nInformación, no asesoría financiera.` });
     }
+    case "/bot/misemana": {
+      if (!needTg()) break;
+      return Response.json({ text: await resumenDe(env, tg) });
+    }
+
     case "/bot/explica": {
       // "¿Y eso a mí qué?": noticia reenviada o link → qué significa para tu dinero (cupo diario de preguntas)
       if (!needTg()) break;
