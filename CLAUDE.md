@@ -215,6 +215,8 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 
 - **🗓️ Mi resumen del domingo** (`armarResumen` en `worker/src/textutil.ts`, `resumenDomingo` en `pro.ts`): cada domingo a las 10:00 CDMX, a quien tiene temas en su radar le llegan las noticias de la semana de esos temas (impacto 2+) y las 3 más fuertes. Sin IA; una consulta por índice (~2,000 lecturas a la semana). Cada quien lo ve cuando quiera con `/misemana`.
 
+- **Sitio (7/12):** `/cetes-hoy#compara` tiene "Compara tu ahorro contra CETES" (misma fórmula que `/ahorro`, con `ISR_RETENCION_PCT`), y la portada un recuadro "🤖 Nuevo en el bot" con enlaces `/go/ahorro`, `/go/accion`, `/go/bot` y `/go/radar` (cuentan clics por red con `?s=`).
+
 ## Seguridad del sitio (03/12/2026)
 
 - `worker/src/security.ts`: encabezados de seguridad en todas las respuestas (CSP, HSTS, nosniff, sin iframes ajenos), claves comparadas en tiempo constante, cuerpos de máximo 1–2 KB en `/api/react` y `/api/subscribe`, freno por IP (30 y 5 por minuto) y rechazo de métodos raros (405).
