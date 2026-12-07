@@ -73,7 +73,7 @@ Productos digitales en el bot, cobrados con Telegram Stars:
 |---|---|
 | `newsletter/worker/` | **El cerebro.** Worker principal en TypeScript |
 | `newsletter/worker/src/` | Código: `ingest.ts` (lee y clasifica noticias, alertas), `digest.ts` (edición diaria), `ai.ts` (llamadas a Claude y su registro de consumo), `pro.ts` (plan Pro, radar, briefing), `studio.ts` (cola de aprobación de videos, guías, enlaces), `payments.ts` (Mercado Pago), `tools.ts` (CETES e inflación), `seo.ts` (páginas Dólar/Bitcoin hoy), `scalp*.ts` (señales de Bitcoin), `youtube*.ts` (ciclo YouTube → Telegram), `index.ts` (rutas y horarios) |
-| `newsletter/worker/migrations/` | Cambios a la base de datos, numerados (001 a 009) |
+| `newsletter/worker/migrations/` | Cambios a la base de datos, numerados (001 a 010) |
 | `newsletter/worker/schema.sql` | Esquema base de la base de datos |
 | `newsletter/worker/test/` | Pruebas automáticas |
 | `newsletter/worker/scripts/` | Empaquetado del sitio y laboratorios de backtest de Bitcoin |
@@ -105,7 +105,7 @@ Todo se corre desde `newsletter/worker/`. En las sesiones en la nube de Claude, 
 ```bash
 cd newsletter/worker
 npm install                 # instalar dependencias (pide permiso antes)
-npm test                    # pruebas automáticas (36 pruebas, deben pasar todas)
+npm test                    # pruebas automáticas (38 pruebas, deben pasar todas)
 npm run typecheck           # revisa que el código no tenga errores de tipos
 npm run dev                 # correr el Worker en local (simula los horarios con --test-scheduled)
 npm run deploy              # publicar el Worker y el sitio en Cloudflare (pide permiso antes)
@@ -204,6 +204,12 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 - **Aprobar todos** los videos/carruseles pendientes con un botón, y **carrusel diario** a las 18:00 (`estudio/scripts/carrusel.py`, sección del MANUAL).
 - **Cafecito presentadora** e **intro "¡Buenos días!"** (estilo anterior; del 1/12 al 6/12 los Reels usaron "La historia del día" en `estudio/historia/`; desde el 7/12 usan el motor Citarivo en `estudio/citarivo/`).
 - **Correo** `hola@lanaconcafe.com` (Email Routing de Cloudflare, reenvía al correo personal del dueño). Páginas `nosotros.html` y `reembolsos.html` publicadas; `privacidad` espera la SAS (borrador en `newsletter/borradores/`).
+
+## Bot: novedades del 7/12/2026
+
+- **💰 Mi ahorro** (`/ahorro Nu 8% 10000`, `worker/src/ahorro.ts`): intereses a 1 año, retención provisional de ISR (`ISR_RETENCION_PCT`, 0.68 % en 2027 por la LIF 2027) e inflación (INEGI), junto a CETES 28 días (Banxico). Sin IA. **En vivo.**
+- **📈 Acciones** (`/accion apple`, `worker/src/acciones.ts`): precio de acciones de EE.UU. con Twelve Data (plan gratis, sin Bolsa Mexicana; secreto `TWELVE_DATA_KEY`). Cada precio se guarda 5 minutos.
+- **🤖 ¿Por qué se movió?** (botón bajo cada precio): Claude Haiku explica el movimiento solo con nuestras noticias de impacto 2+ de los últimos 2 días y las cita. Usa el cupo diario de preguntas (`LIMITS.asks`), la explicación de cada empresa se guarda 15 minutos y el gasto queda en `ai_usage` como "porque". Índice `idx_news_impact_detected` (migración 010, ~400 lecturas por consulta).
 
 ## Seguridad del sitio (03/12/2026)
 

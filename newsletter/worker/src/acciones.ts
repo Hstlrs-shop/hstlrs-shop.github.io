@@ -58,35 +58,74 @@ export function respuestaAccion(q: Cotizacion): string {
   return lineas.join("\n");
 }
 
-type Resultado = { text: string };
-const MEMO = new Map<string, { t: number; r: Resultado }>();
+type Resultado = { text: string; sym?: string };
+const MEMO = new Map<string, { t: number; q: Cotizacion }>();
 const TTL = 5 * 60_000;
 
-export async function consultarAccion(env: Env, texto: string): Promise<Resultado> {
-  const sym = leerSimbolo(texto);
-  if (!sym) return { text: AYUDA_ACCION };
-  if (!env.TWELVE_DATA_KEY) return { text: "📈 Las acciones se están configurando. Vuelve pronto ☕" };
+// Precio de un símbolo, guardado 5 minutos. Devuelve un texto de error si no se pudo leer.
+export async function cotizacion(env: Env, sym: string): Promise<Cotizacion | { error: string }> {
+  if (!env.TWELVE_DATA_KEY) return { error: "📈 Las acciones se están configurando. Vuelve pronto ☕" };
   const memo = MEMO.get(sym);
-  if (memo && Date.now() - memo.t < TTL) return memo.r;
+  if (memo && Date.now() - memo.t < TTL) return memo.q;
 
   const cacheKey = new Request(`https://cache.lanaconcafe.internal/quote/${encodeURIComponent(sym)}`);
   const cache = (globalThis as any).caches?.default as Cache | undefined;
   const hit = await cache?.match(cacheKey).catch(() => undefined);
-  if (hit) { const r = (await hit.json()) as Resultado; MEMO.set(sym, { t: Date.now(), r }); return r; }
+  if (hit) { const q = (await hit.json()) as Cotizacion; MEMO.set(sym, { t: Date.now(), q }); return q; }
 
   let data: any;
   try {
     const res = await fetch(`https://api.twelvedata.com/quote?symbol=${encodeURIComponent(sym)}&apikey=${env.TWELVE_DATA_KEY}`, { signal: AbortSignal.timeout(8000) });
     data = await res.json();
   } catch {
-    return { text: "No pude leer el precio en este momento. Intenta de nuevo en un minuto ☕" };
+    return { error: "No pude leer el precio en este momento. Intenta de nuevo en un minuto ☕" };
   }
-  if (data?.code === 429) return { text: "Muchas consultas en este minuto. Intenta de nuevo en un momento ☕" };
+  if (data?.code === 429) return { error: "Muchas consultas en este minuto. Intenta de nuevo en un momento ☕" };
   if (!data || data.status === "error" || !data.close) {
-    return { text: `No encontré "${esc(sym)}" en las bolsas de Estados Unidos. Revisa el símbolo o prueba con: ${POPULARES.join(", ")}` };
+    return { error: `No encontré "${esc(sym)}" en las bolsas de Estados Unidos. Revisa el símbolo o prueba con: ${POPULARES.join(", ")}` };
   }
-  const r = { text: respuestaAccion(data as Cotizacion) };
-  MEMO.set(sym, { t: Date.now(), r });
-  await cache?.put(cacheKey, new Response(JSON.stringify(r), { headers: { "cache-control": "max-age=300" } })).catch(() => undefined);
-  return r;
+  const q = data as Cotizacion;
+  MEMO.set(sym, { t: Date.now(), q });
+  await cache?.put(cacheKey, new Response(JSON.stringify(q), { headers: { "cache-control": "max-age=300" } })).catch(() => undefined);
+  return q;
+}
+
+export async function consultarAccion(env: Env, texto: string): Promise<Resultado> {
+  const sym = leerSimbolo(texto);
+  if (!sym) return { text: AYUDA_ACCION };
+  const q = await cotizacion(env, sym);
+  if ("error" in q) return { text: q.error };
+  return { text: respuestaAccion(q), sym };
+}
+
+// ---------- "¿Por qué se movió?": noticias de los últimos 2 días que mencionan a la empresa ----------
+const quitarAcentos = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const RUIDO = /\b(inc|incorporated|corp|corporation|co|company|holdings?|group|plc|ltd|class [a-z]|the|com)\b\.?/gi;
+
+// Empresas cuyo nombre también es una palabra común en español: se buscan por otras palabras.
+const CLAVES_FIJAS: Record<string, string[]> = {
+  META: ["meta platforms", "facebook", "zuckerberg"],
+  KO: ["coca-cola", "coca cola"],
+  V: ["visa inc"],
+};
+
+// Palabras con las que buscamos a la empresa en los titulares: su nombre, sus alias y su símbolo (si es de 3+ letras).
+export function palabrasClave(sym: string, nombre: string): string[] {
+  if (CLAVES_FIJAS[sym]) return CLAVES_FIJAS[sym];
+  const set = new Set<string>();
+  const base = quitarAcentos(nombre.replace(RUIDO, " ").replace(/[^\p{L}\p{N}&\- ]/gu, " ")).trim().split(/\s+/)[0];
+  if (base && base.length >= 3) set.add(base);
+  for (const [alias, s] of Object.entries(ALIAS)) if (s === sym && alias.length >= 4 && !/^(s&p|sp500|nasdaq|dow)/.test(alias)) set.add(quitarAcentos(alias));
+  if (sym.replace(".", "").length >= 3) set.add(sym.toLowerCase());
+  return [...set];
+}
+
+export interface FilaNoticia { id: string; title: string; headline_es: string | null; brief_es: string | null; source_name: string; assets: string | null; impact: number | null; detected_at: number }
+
+export function noticiasRelacionadas(filas: FilaNoticia[], claves: string[], max = 6): FilaNoticia[] {
+  const res = claves.map((k) => new RegExp(`(^|[^a-z0-9])${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`));
+  return filas
+    .filter((f) => { const t = quitarAcentos(`${f.title.replace(/\s+-\s+[^-]+$/, "")} ${f.headline_es ?? ""} ${f.brief_es ?? ""} ${f.assets ?? ""}`); return res.some((r) => r.test(t)); })
+    .sort((a, b) => (b.impact ?? 0) - (a.impact ?? 0) || b.detected_at - a.detected_at)
+    .slice(0, max);
 }

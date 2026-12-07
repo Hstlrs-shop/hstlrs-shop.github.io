@@ -11,7 +11,8 @@ import { newsPath } from "./pages";
 import { headerOk } from "./security";
 import { AYUDA_AHORRO, leerAhorro, respuestaAhorro } from "./ahorro";
 import { getRates } from "./tools";
-import { consultarAccion } from "./acciones";
+import { consultarAccion, cotizacion, leerSimbolo, noticiasRelacionadas, palabrasClave, type FilaNoticia } from "./acciones";
+import { explicarMovimiento } from "./ai";
 import { askLink, esc, proChatId, tgCall } from "./telegram";
 import { matchesTerm, normalize, parseCdmx, validTerm } from "./textutil";
 
@@ -416,6 +417,46 @@ export async function handleBotApi(req: Request, env: Env, path: string): Promis
         inflacion: num(env.INFLATION_PCT, 3.75), periodoInflacion: env.INFLATION_PERIOD ?? "octubre de 2026",
         isr: num(env.ISR_RETENCION_PCT, 0.68), periodoIsr: env.ISR_PERIODO ?? "2027",
       }) });
+    }
+    case "/bot/porque": {
+      // "🤖 ¿Por qué se movió?": comparte el cupo diario de preguntas a la IA (LIMITS.asks).
+      if (!needTg()) break;
+      const sym = leerSimbolo(String(b.texto ?? ""));
+      if (!sym) return Response.json({ error: "No reconocí esa acción. Prueba con /accion apple" });
+      const q = await cotizacion(env, sym);
+      if ("error" in q) return Response.json({ error: q.error });
+      // La misma explicación sirve 15 minutos para todos (no gasta IA ni el cupo de la persona)
+      const cacheKey = new Request(`https://cache.lanaconcafe.internal/porque/${encodeURIComponent(sym)}`);
+      const cache = (globalThis as any).caches?.default as Cache | undefined;
+      const hit = await cache?.match(cacheKey).catch(() => undefined);
+      if (hit) return Response.json(await hit.json());
+      const { plan } = await planOf(env, tg);
+      const today = cdmxDay();
+      const used = (await env.DB.prepare("SELECT n FROM usage WHERE tg = ?1 AND day = ?2").bind(tg, today).first<{ n: number }>())?.n ?? 0;
+      if (used >= LIMITS[plan].asks) return Response.json({ error: `Llegaste a tus ${LIMITS[plan].asks} preguntas a la IA de hoy (plan ${plan}). Mañana se reinicia.`, upsell: plan === "gratis" || plan === "prueba" });
+      // Noticias de impacto 2+ de los últimos 2 días, por el índice (impact, detected_at) de la migración 010 (~400 lecturas)
+      const filas = (await env.DB.prepare(
+        "SELECT id, title, headline_es, brief_es, source_name, assets, impact, detected_at FROM news WHERE impact IN (2,3,4,5) AND detected_at > ?1 ORDER BY detected_at DESC LIMIT 500",
+      ).bind(Date.now() - 48 * 3600_000).all<FilaNoticia>()).results;
+      const rel = noticiasRelacionadas(filas, palabrasClave(sym, q.name));
+      const guardar = async (body: { text: string }) => {
+        await cache?.put(cacheKey, new Response(JSON.stringify(body), { headers: { "cache-control": "max-age=900" } })).catch(() => undefined);
+        return Response.json(body);
+      };
+      if (!rel.length) {
+        return guardar({ text: `🤖 <b>¿Por qué se movió ${esc(q.name)}?</b>\nNo encontré noticias de los últimos 2 días sobre ${esc(sym)} en nuestras fuentes. A veces una acción se mueve por el ánimo general del mercado y no por una noticia propia.\n\nInformación, no asesoría financiera.` });
+      }
+      if (!env.ANTHROPIC_API_KEY) return Response.json({ error: "La IA se está configurando. Vuelve a intentarlo pronto ☕" });
+      const pct = parseFloat(q.percent_change);
+      const explicacion = await explicarMovimiento(env, {
+        empresa: q.name, simbolo: sym, precio: q.close, moneda: q.currency, abierto: !!q.is_market_open,
+        cambioPct: (pct > 0 ? "+" : "") + pct.toFixed(2),
+        noticias: rel.map((n) => ({ title: n.headline_es ?? n.title, brief: n.brief_es, source: n.source_name })),
+      });
+      if (!explicacion) return Response.json({ error: "No pude responder ahora. Intenta en un minuto." });
+      await env.DB.prepare("INSERT INTO usage (tg, day, n) VALUES (?1, ?2, 1) ON CONFLICT(tg, day) DO UPDATE SET n = n + 1").bind(tg, today).run();
+      const fuentes = rel.map((n, i) => `[${i + 1}] <a href="${env.SITE_URL}${newsPath(n)}">${esc(n.headline_es ?? n.title)}</a> (${esc(n.source_name)})`).join("\n");
+      return guardar({ text: `🤖 <b>¿Por qué se movió ${esc(q.name)}?</b>\n${esc(explicacion)}\n\n<b>Noticias:</b>\n${fuentes}\n\nInformación, no asesoría financiera.` });
     }
     case "/bot/accion":
       return Response.json(await consultarAccion(env, String(b.texto ?? "")));

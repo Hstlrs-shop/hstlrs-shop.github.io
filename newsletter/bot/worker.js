@@ -267,6 +267,13 @@ async function news(env, ruta, datos) {
 }
 const PLAN_TXT = { pro: "⭐ Pro", api: "⭐ API", prueba: "🎁 Prueba Pro", gratis: "Gratis" };
 const fechaCorta = (ms) => { const d = new Date(ms - 6 * 3600 * 1000); return `${d.getUTCDate()} ${MESES[d.getUTCMonth()]} ${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`; };
+// v16: precio de una acción con el botón "🤖 ¿Por qué se movió?" (Haiku explica con nuestras noticias)
+async function enviarAccion(env, chat, texto) {
+  const r = await news(env, "/bot/accion", { texto });
+  const extra = r.sym ? { reply_markup: { inline_keyboard: [[{ text: "🤖 ¿Por qué se movió?", callback_data: `pq:${r.sym}` }]] } } : {};
+  return enviarSeguro(env, chat, r.text || r.error || "No pude leer el precio ahora. Intenta en un minuto ☕", extra);
+}
+
 const SUBE_A_PRO = "\n\n⭐ Con <b>Pro</b> tienes más: /pro · o pruébalo gratis 7 días: /prueba";
 
 async function preguntar(env, chat, from, q, extra = {}) {
@@ -362,6 +369,13 @@ async function manejarBoton(q, env) {
       [{ text: r.status === "approved" ? "Cambiar a ❌" : "Cambiar a ✅", callback_data: `ap:${id}:${r.status === "approved" ? "no" : "ok"}` }],
     ] } });
     return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: etiqueta });
+  }
+  if (tipo === "pq" && chat && from) {
+    await tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: "Leyendo las noticias… ☕" });
+    await tg(env, "sendChatAction", { chat_id: chat, action: "typing" });
+    const r = await news(env, "/bot/porque", { tg: from, texto: valor });
+    if (r.text) return enviarSeguro(env, chat, r.text);
+    return enviar(env, chat, `🤖 ${esc(r.error || "No pude responder.")}${r.upsell ? SUBE_A_PRO : ""}`);
   }
   if (tipo === "guia" && chat) {
     await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
@@ -510,8 +524,7 @@ async function manejar(update, env) {
     // v16 (7/12/2026): acciones de Wall Street (Twelve Data, plan gratis). Sin IA.
     case "/accion": case "/acción": case "/acciones": {
       if (!args.length) await env.DB.put(`esp:${chat}`, "accion", { expirationTtl: 600 });
-      const r = await news(env, "/bot/accion", { texto: args.join(" ") });
-      return enviar(env, chat, r.text || r.error || "No pude leer el precio ahora. Intenta en un minuto ☕");
+      return enviarAccion(env, chat, args.join(" "));
     }
 
     case "/termometro": case "/termómetro": {
@@ -855,6 +868,7 @@ async function manejar(update, env) {
       const espera = privado ? await env.DB.get(`esp:${chat}`) : null;
       if (espera === "ahorro" || espera === "accion") {
         await env.DB.delete(`esp:${chat}`);
+        if (espera === "accion") return enviarAccion(env, chat, msg.text);
         const r = await news(env, `/bot/${espera}`, { texto: msg.text });
         return enviar(env, chat, r.text || r.error || "No pude calcularlo ahora. Intenta en un minuto ☕");
       }

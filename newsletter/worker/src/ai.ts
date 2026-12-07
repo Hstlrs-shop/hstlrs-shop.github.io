@@ -183,6 +183,33 @@ export async function answerQuestion(env: Env, input: AskInput): Promise<string 
   return content.map((b) => (b.type === "text" ? b.text ?? "" : "")).join("").trim() || null;
 }
 
+// ---------- "¿Por qué se movió?" (bot /accion): explica el movimiento de una acción con nuestras noticias ----------
+const SYSTEM_PORQUE = `Eres "Lana", de Lana con Café. Explicas en español de México, claro y cercano, por qué pudo moverse hoy una acción de Wall Street.
+Reglas:
+- Texto plano (sin Markdown ni HTML), máximo 600 caracteres, 1 emoji como mucho.
+- Usa SOLO las noticias numeradas que te paso y cítalas así: [2]. No inventes cifras, fechas ni hechos que no estén ahí.
+- Habla en condicional ("podría deberse a", "coincide con"): una noticia no prueba la causa de un precio.
+- Si las noticias no explican el movimiento, dilo con honestidad y menciona que también influye el ánimo general del mercado.
+- Nunca digas "compra", "vende" ni si conviene invertir; no predigas el precio.`;
+
+export async function explicarMovimiento(env: Env, input: {
+  empresa: string; simbolo: string; precio: string; moneda: string; cambioPct: string; abierto: boolean;
+  noticias: { title: string; brief: string | null; source: string }[];
+}): Promise<string | null> {
+  if (!env.ANTHROPIC_API_KEY) return null;
+  const lista = input.noticias.map((n, i) => `[${i + 1}] ${n.title}${n.brief ? ` — ${n.brief}` : ""} (${n.source})`).join("\n");
+  const t0 = Date.now();
+  const r = await client(env).messages.create({
+    model: env.CLAUDE_FAST_MODEL || "claude-haiku-5-5", max_tokens: 1500,
+    output_config: { effort: "low" }, system: SYSTEM_PORQUE,
+    messages: [{ role: "user", content:
+      `${input.empresa} (${input.simbolo}) ${input.abierto ? "hoy va" : "cerró la última sesión"} ${input.cambioPct}% en ${input.precio} ${input.moneda}.\n\nNoticias de los últimos 2 días que la mencionan:\n${lista}\n\n¿Por qué pudo moverse?` }],
+  });
+  await track(env, "porque", t0, r as any);
+  if (r.stop_reason === "refusal") return null;
+  return (r.content as any[]).map((b) => (b.type === "text" ? b.text ?? "" : "")).join("").trim() || null;
+}
+
 // ---------- Kit de contenido diario para redes (TikTok/Reels/Shorts y WhatsApp) ----------
 export interface ContentKit {
   hook: string;          // primera frase del video (0-3 s)

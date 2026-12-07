@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { consultarAccion, leerSimbolo, respuestaAccion } from "../src/acciones.ts";
+import { consultarAccion, leerSimbolo, noticiasRelacionadas, palabrasClave, respuestaAccion } from "../src/acciones.ts";
 
 test("entiende nombres comunes y símbolos", () => {
   assert.equal(leerSimbolo("Apple"), "AAPL");
@@ -30,4 +30,25 @@ test("formatea la cotización con fuente y aviso", () => {
 test("sin llave o sin símbolo responde con ayuda, sin llamar a la API", async () => {
   assert.match((await consultarAccion({} as any, "")).text, /Acciones de Wall Street/);
   assert.match((await consultarAccion({} as any, "apple")).text, /configurando/);
+});
+
+test("palabras clave por empresa (nombre, alias y símbolo largo)", () => {
+  assert.deepEqual(palabrasClave("AAPL", "Apple Inc"), ["apple", "aapl"]);
+  assert.ok(palabrasClave("GOOGL", "Alphabet Inc. Class A").includes("google"));
+  assert.deepEqual(palabrasClave("V", "Visa Inc."), ["visa inc"]); // "visa" sola se confunde con la visa de viaje
+  assert.ok(!palabrasClave("META", "Meta Platforms, Inc.").includes("meta")); // "meta" = objetivo
+});
+
+test("encuentra noticias de la empresa sin falsos positivos", () => {
+  const f = (id: string, title: string, impact = 3, extra: Partial<any> = {}) =>
+    ({ id, title, headline_es: null, brief_es: null, source_name: "X", assets: null, impact, detected_at: 1, ...extra });
+  const filas = [
+    f("1", "Tesla cae 12% tras resultados", 4),
+    f("2", "Pineapple prices rise in Asia", 5),          // "apple" dentro de otra palabra: no cuenta
+    f("3", "Banxico mantiene la tasa", 5),
+    f("4", "Acciones de autos eléctricos", 2, { assets: '["TSLA"]' }),
+    f("5", "Inflación en RD vuelve al rango meta - Tesla Noticias", 3), // nombre de la fuente al final: no cuenta
+  ];
+  assert.deepEqual(noticiasRelacionadas(filas, palabrasClave("TSLA", "Tesla, Inc.")).map((x) => x.id), ["1", "4"]);
+  assert.deepEqual(noticiasRelacionadas(filas, palabrasClave("AAPL", "Apple Inc")), []);
 });
