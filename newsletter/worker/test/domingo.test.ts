@@ -42,3 +42,15 @@ test("con 25 temas el mensaje cabe en Telegram", () => {
   assert.ok(visible.length < 4000, `largo ${visible.length}`);
   assert.match(visible, /También hubo noticias de: Tema 10/);
 });
+
+import { ritmoCanal } from "../src/textutil.ts";
+const base = { maxDia: 12, esperaMin: 40, inicio: 390, fin: 1320 };
+test("canal gratis: de noche solo urgentes y de día reparte el cupo", () => {
+  assert.deepEqual(ritmoCanal({ ...base, minutoDia: 120, enviadasHoy: 0, desdeUltima: 999 }), { soloUrgentes: true, puedeNormal: false });
+  // 6:30 con 12 por delante: espera ~77 min entre publicaciones
+  assert.equal(ritmoCanal({ ...base, minutoDia: 390, enviadasHoy: 0, desdeUltima: 60 }).puedeNormal, false);
+  assert.equal(ritmoCanal({ ...base, minutoDia: 390, enviadasHoy: 0, desdeUltima: 80 }).puedeNormal, true);
+  // en la tarde con cupo de sobra basta la espera mínima
+  assert.equal(ritmoCanal({ ...base, minutoDia: 1200, enviadasHoy: 6, desdeUltima: 41 }).puedeNormal, true);
+  assert.deepEqual(ritmoCanal({ ...base, minutoDia: 800, enviadasHoy: 12, desdeUltima: 999 }), { soloUrgentes: false, puedeNormal: false });
+});

@@ -14,7 +14,9 @@ export interface Env {
   PRO_MIN_IMPACT: string;      // impacto mínimo para alerta instantánea al canal Pro
   FREE_MIN_IMPACT: string;     // impacto mínimo para el canal gratuito
   FREE_DELAY_MIN: string;      // minutos de retraso para gratis (web, RSS y canal)
-  FREE_DAILY_MAX?: string;     // máx. alertas al día en el canal gratis (8)
+  FREE_DAILY_MAX?: string;     // máx. alertas al día en el canal gratis (12)
+  FREE_START_MIN?: string;
+  FREE_END_MIN?: string;
   FREE_GAP_MIN?: string;       // minutos mínimos entre alertas del canal gratis (40)
   TELEGRAM_FREE_CHAT: string;  // @canal_publico o -100...
   TELEGRAM_PRO_CHAT: string;   // -100... (canal privado de pago)

@@ -27,7 +27,7 @@ Noticias de economía y mercados explicadas en 1 minuto, para ahorradores e inve
 |---|---|---|
 | **Sitio web** [lanaconcafe.com](https://lanaconcafe.com) | Noticias con resumen propio, "Dólar hoy", "Bitcoin hoy", "CETES hoy", calculadora de inflación, guía gratis | En vivo |
 | **Newsletter diario matutino** | La edición del día, lunes a viernes a las 5:17 a.m. (hora de México), en el sitio (`/edicion.html`) y en Telegram | En vivo; **sin envío por correo todavía** |
-| **Alertas en Telegram** | Canal gratis `@LanaconCafe` (noticias fuertes con 15 min de retraso, máx. 8 al día) y bot `@LanaconcafeBot` (guías, preguntas a la IA, cobros) | En vivo |
+| **Alertas en Telegram** | Canal gratis `@LanaconCafe` (noticias fuertes con 15 min de retraso, máx. 12 al día, de 6:30 a 22:00) y bot `@LanaconcafeBot` (guías, preguntas a la IA, cobros) | En vivo |
 | **YouTube, Instagram y TikTok** | 3 videos diarios (Reels y Shorts), con aprobación del dueño | En vivo |
 | **Plan Pro** | Alertas al instante, radar personal, IA que responde dudas y briefing a las 7:00 | Precio $99 MXN/mes (fundadores, los primeros 100), luego $149. **El cobro con Mercado Pago aún no está configurado** |
 
@@ -90,7 +90,7 @@ Productos digitales en el bot, cobrados con Telegram Stars:
 |---|---|---|
 | **Leer y clasificar noticias** | Cada minuto | Automático (Worker + Claude Haiku) |
 | **Alertas Pro** | Al instante (impacto 3+) | Automático, pero **el canal Pro todavía no existe** (`TELEGRAM_PRO_CHAT` pendiente) |
-| **Alertas del canal gratis** | 15 min después, máx. 8 al día, una cada 40 min | Automático |
+| **Alertas del canal gratis** | 15 min después, máx. 12 al día, solo de 6:30 a 22:00 (de noche solo impacto 5) y repartidas en el día (`ritmoCanal` en `textutil.ts`). Antes del 8/12 el cupo de 8 se gastaba de madrugada y de día no salía nada | Automático |
 | **Newsletter (edición diaria)** | Lunes a viernes 5:17 a.m. | Automático: Claude Opus la redacta, se guarda en el sitio y se avisa en Telegram. **Por correo no sale** hasta configurar `DIGEST_WEBHOOK_URL` (Beehiiv, Buttondown o Make) |
 | **Kit de contenido** (guion y captions) | 6:30 a.m., solo al dueño | Automático |
 | **Videos en redes** | Producción a las 6:30, 11:30 y viernes 16:30; revisión a las 8:30, 12:30 y 19:30 (horario del dueño desde el 28/11; el ✅ del video de las 8:30 vale hasta las 8:30) | Semiautomático: la tarea produce el video y lo manda a Telegram; **el dueño aprueba con ✅** y solo entonces se publica |
@@ -105,7 +105,7 @@ Todo se corre desde `newsletter/worker/`. En las sesiones en la nube de Claude, 
 ```bash
 cd newsletter/worker
 npm install                 # instalar dependencias (pide permiso antes)
-npm test                    # pruebas automáticas (48 pruebas, deben pasar todas)
+npm test                    # pruebas automáticas (49 pruebas, deben pasar todas)
 npm run typecheck           # revisa que el código no tenga errores de tipos
 npm run dev                 # correr el Worker en local (simula los horarios con --test-scheduled)
 npm run deploy              # publicar el Worker y el sitio en Cloudflare (pide permiso antes)

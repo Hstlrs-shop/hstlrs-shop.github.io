@@ -121,3 +121,19 @@ export function revisarGuion(txt: string): string | null {
   if (!/no asesor[ií]a financiera/i.test(limpio)) return null;
   return limpio;
 }
+
+// ---------- Ritmo del canal gratis ----------
+/**
+ * Decide si el canal gratis puede publicar ahora. De noche (fuera de inicio–fin, en minutos del día CDMX)
+ * solo pasa lo de impacto 5. De día reparte lo que queda del cupo en el tiempo que queda,
+ * para que no se gaste todo en la mañana: espera = máx(espera mínima, minutos restantes ÷ publicaciones restantes).
+ */
+export function ritmoCanal(o: { minutoDia: number; enviadasHoy: number; maxDia: number; esperaMin: number; inicio: number; fin: number; desdeUltima: number }):
+  { soloUrgentes: boolean; puedeNormal: boolean } {
+  const quedan = o.maxDia - o.enviadasHoy;
+  if (quedan <= 0) return { soloUrgentes: false, puedeNormal: false };
+  const deDia = o.minutoDia >= o.inicio && o.minutoDia < o.fin;
+  if (!deDia) return { soloUrgentes: true, puedeNormal: false };
+  const espera = Math.max(o.esperaMin, Math.floor((o.fin - o.minutoDia) / quedan));
+  return { soloUrgentes: false, puedeNormal: o.desdeUltima >= espera };
+}

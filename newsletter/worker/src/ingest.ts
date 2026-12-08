@@ -7,7 +7,7 @@ import { fingerprint, scoreItem } from "./scoring";
 import { sourcesFor, type Source } from "./sources";
 import { queueRadar } from "./pro";
 import { newsPath } from "./pages";
-import { sameStory } from "./textutil";
+import { ritmoCanal, sameStory } from "./textutil";
 import { esc, proChatId, sendAlert } from "./telegram";
 
 const UA = "Mozilla/5.0 (compatible; LanaConCafeBot/1.0)";
@@ -178,15 +178,22 @@ async function recentHeadlines(env: Env, col: "alerted_free" | "alerted_pro", no
 export async function flushFreeQueue(env: Env): Promise<number> {
   const now = Date.now();
   const delay = num(env.FREE_DELAY_MIN, 15) * 60_000;
-  // Ritmo del canal gratis: máx. FREE_DAILY_MAX al día y una cada FREE_GAP_MIN (impacto 5 no espera)
+  // Ritmo del canal gratis (8/12/2026): máx. FREE_DAILY_MAX al día, solo de FREE_START_MIN a FREE_END_MIN (6:30–22:00 CDMX)
+  // y repartidas en el día; impacto 5 no espera (ni de noche). Antes el cupo se gastaba de madrugada.
   const day = new Date(now - 6 * 3600_000).toISOString().slice(0, 10);
   const [cnt, last] = await env.DB.batch([
     env.DB.prepare("SELECT v FROM flags WHERE k = ?1").bind(`free:${day}`),
     env.DB.prepare("SELECT v FROM flags WHERE k = 'free:last'"),
   ]);
   const sentToday = Number((cnt.results[0] as any)?.v ?? 0);
-  if (sentToday >= num(env.FREE_DAILY_MAX, 8)) return 0;
-  const gapOk = now - Number((last.results[0] as any)?.v ?? 0) >= num(env.FREE_GAP_MIN, 40) * 60_000;
+  const local = new Date(now - 6 * 3600_000);
+  const ritmo = ritmoCanal({
+    minutoDia: local.getUTCHours() * 60 + local.getUTCMinutes(), enviadasHoy: sentToday, maxDia: num(env.FREE_DAILY_MAX, 12),
+    esperaMin: num(env.FREE_GAP_MIN, 40), inicio: num(env.FREE_START_MIN, 390), fin: num(env.FREE_END_MIN, 1320),
+    desdeUltima: (now - Number((last.results[0] as any)?.v ?? 0)) / 60_000,
+  });
+  if (sentToday >= num(env.FREE_DAILY_MAX, 12)) return 0;
+  const gapOk = ritmo.puedeNormal; // de noche o sin esperar lo suficiente: solo impacto 5
   const q = await env.DB.prepare(
     // INDEXED BY: sin él, D1 elegía idx_news_free_queue y recorría todo el historial cada minuto (migración 009)
     `SELECT * FROM news INDEXED BY idx_news_free_recent WHERE alerted_free = 0 AND impact >= ?1 AND detected_at <= ?2 AND detected_at > ?3
