@@ -419,7 +419,8 @@ export async function proTick(env: Env) {
   await resumenDomingo(env).catch((e) => console.warn("domingo", e));
   await audioDiario(env).then((r) => r.error && console.warn("audio", r.error)).catch((e) => console.warn("audio", e));
   await runDrip(env).catch((e) => console.warn("bienvenida", e));
-  await contentKit(env).catch((e) => console.warn("kit", e));
+  // Desde el 8/12/2026 el kit ya no se manda al dueño: lo usa el estudio para hacer el Reel de noticias (/api/kit).
+  await contentKit(env, false, true).catch((e) => console.warn("kit", e));
   await weeklyReport(env).catch((e) => console.warn("reporte", e));
   await flushAdminMsg(env).catch((e) => console.warn("mensaje admin", e));
   await sendApprovals(env).catch((e) => console.warn("aprobaciones", e));

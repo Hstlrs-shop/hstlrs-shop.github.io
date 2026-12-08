@@ -92,7 +92,7 @@ Productos digitales en el bot, cobrados con Telegram Stars:
 | **Alertas Pro** | Al instante (impacto 3+) | Automático, pero **el canal Pro todavía no existe** (`TELEGRAM_PRO_CHAT` pendiente) |
 | **Alertas del canal gratis** | 15 min después, máx. 12 al día, solo de 6:30 a 22:00 (de noche solo impacto 5) y repartidas en el día (`ritmoCanal` en `textutil.ts`). Antes del 8/12 el cupo de 8 se gastaba de madrugada y de día no salía nada | Automático |
 | **Newsletter (edición diaria)** | Lunes a viernes 5:17 a.m. | Automático: Claude Opus la redacta, se guarda en el sitio y se avisa en Telegram. **Por correo no sale** hasta configurar `DIGEST_WEBHOOK_URL` (Beehiiv, Buttondown o Make) |
-| **Kit de contenido** (guion y captions) | 6:30 a.m., solo al dueño | Automático |
+| **Kit de contenido** (guion y captions) | 6:30 a.m. | Automático e interno: desde el 8/12 ya no se manda al dueño; el estudio lo convierte en el Reel de noticias de la 1:30 p.m. (`/api/kit`). Con `/kit` en el bot se puede pedir a mano |
 | **Videos en redes** | Producción a las 6:30, 11:30 y viernes 16:30; revisión a las 8:30, 12:30 y 19:30 (horario del dueño desde el 28/11; el ✅ del video de las 8:30 vale hasta las 8:30) | Semiautomático: la tarea produce el video y lo manda a Telegram; **el dueño aprueba con ✅** y solo entonces se publica |
 | **YouTube → Telegram** | Cada 15 min | Automático: anuncia los videos nuevos del canal |
 | **Inflación** | Cada mes (~día 9) | **Manual**: cambiar `INFLATION_PCT` y `INFLATION_PERIOD` y desplegar |

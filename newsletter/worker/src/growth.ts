@@ -1,4 +1,4 @@
-// Crecimiento: kit de contenido diario para redes (6:30 CDMX, solo al admin) y
+// Crecimiento: kit de contenido diario (6:30 CDMX; desde el 8/12/2026 es interno, alimenta el Reel de noticias) y
 // sistema de afiliados para creadores de finanzas (enlace /r/<código>).
 
 import { writeContentKit } from "./ai";
