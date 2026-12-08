@@ -1,0 +1,492 @@
+{
+ "id": "LCC-2026-12-08-2000",
+ "marca": "lana-con-cafe",
+ "tema": "Wall Street ya abre casi 24 horas: qué cambia para ti en México",
+ "portada": {
+  "titular": "Wall Street ya abre casi 24 horas",
+  "etiqueta": "Bolsa 23/5"
+ },
+ "fuentes": [
+  {
+   "escena": 2,
+   "texto": "Fuente: Nasdaq · horario 23/5",
+   "nombre": "Nasdaq, 'Nasdaq Explains: What is 23/5 Trading?'",
+   "url": "https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading",
+   "cita": "The Nasdaq Stock Market operates 23 hours a day, 5 days a week, from Sunday evening, 9:00 p.m. ET, through Friday evening, 8:00 p.m. ET, with a 1-hour maintenance pause from 8:00 p.m. to 9:00 p.m. ET.",
+   "consultada": "2026-12-08",
+   "y": 1180
+  },
+  {
+   "escena": 4,
+   "texto": "Fuente: Nasdaq · convertido a hora CDMX",
+   "nombre": "Nasdaq, 'Nasdaq Explains: What is 23/5 Trading?' (hora ET convertida a hora del centro de México, una hora menos en diciembre)",
+   "url": "https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading",
+   "cita": "from Sunday evening, 9:00 p.m. ET, through Friday evening, 8:00 p.m. ET, with a 1-hour maintenance pause from 8:00 p.m. to 9:00 p.m. ET",
+   "consultada": "2026-12-08",
+   "y": 1180
+  },
+  {
+   "escena": 5,
+   "texto": "Fuente: Nasdaq",
+   "nombre": "Nasdaq, 'Nasdaq Explains: What is 23/5 Trading?'",
+   "url": "https://www.nasdaq.com/newsroom/nasdaq-explains-what-is-23-5-trading",
+   "cita": "Most liquidity is still expected to remain concentrated during U.S. trading hours.",
+   "consultada": "2026-12-08",
+   "y": 1180
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "Oye, ¿sabías que desde este domingo la bolsa de Estados Unidos ya casi no cierra? Así como lo oyes… bueno, casi.",
+   "intencion": "pregunta_inicial",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "texto": "Wall Street",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "¿La bolsa de EE.UU. ya casi no cierra?",
+     "fuente": "serif",
+     "size": 108,
+     "x": 120,
+     "y": 360,
+     "w": 756,
+     "at": -0.25,
+     "capa": "frente",
+     "fit": 440,
+     "enfasis": [
+      "casi"
+     ]
+    },
+    {
+     "tipo": "ilustracion",
+     "objetos": [
+      "billete",
+      "fabrica"
+     ],
+     "etiquetas": [
+      "Dólares",
+      "Empresas de EE.UU."
+     ],
+     "x": 120,
+     "y": 860,
+     "w": 756,
+     "h": 480,
+     "tam": 230,
+     "at": 0.4,
+     "ritmo": 0.4,
+     "etiquetaSize": 40,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "Nasdaq ya opera veintitrés horas al día, cinco días a la semana. Arrancó el domingo seis de diciembre en la noche.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3,
+     "horizontales": [
+      820
+     ]
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Nasdaq ya opera 23 horas al día",
+     "fuente": "serif",
+     "size": 132,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "tracking": -5,
+     "fit": 440,
+     "enfasis": [
+      "23 horas"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Cinco días a la semana, desde el domingo 6 de diciembre.",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 820,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 600,
+     "color": "tenue",
+     "fit": 120
+    }
+   ]
+  },
+  {
+   "voz": "Veintitrés horas. Es decir, solo hay una hora al día en la que no se puede operar.",
+   "intencion": "visualizacion_cifras",
+   "comp": [
+    {
+     "tipo": "plano",
+     "de": "claro:acento",
+     "a": "claro:enfasis",
+     "luz": [
+      30,
+      26
+     ]
+    },
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3,
+     "color": "linea"
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "texto": "Horas de operación",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "cifra3d",
+     "valor": 23,
+     "secuencia": [
+      {
+       "valor": 23,
+       "at": 0.6
+      }
+     ],
+     "prefijo": "",
+     "sufijo": " h",
+     "x": 120,
+     "y": 420,
+     "w": 756,
+     "size": 300,
+     "profundidad": 26,
+     "frente": "claro:fondo2",
+     "frente2": "claro:superficieFuerte",
+     "lado": "claro:enfasis",
+     "ladoFondo": "claro:fondoProfundo",
+     "etiqueta": "al día, de domingo en la noche a viernes",
+     "etiquetaColor": "tinta",
+     "etiquetaSize": 42,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Solo 1 hora de pausa al día",
+     "fuente": "display",
+     "size": 56,
+     "x": 120,
+     "y": 880,
+     "w": 756,
+     "at": 2.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tinta"
+    }
+   ]
+  },
+  {
+   "voz": "En hora del centro de México: abre el domingo a las ocho de la noche y cierra el viernes a las siete de la noche. La pausa diaria es de siete a ocho de la noche.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "texto": "Hora del centro de México",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Domingo 8:00 p.m. → viernes 7:00 p.m.",
+     "fuente": "serif",
+     "size": 96,
+     "x": 120,
+     "y": 360,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "8:00 p.m.",
+      "7:00 p.m."
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Pausa diaria: de 7:00 a 8:00 p.m.",
+     "fuente": "display",
+     "size": 60,
+     "x": 120,
+     "y": 740,
+     "w": 756,
+     "at": 4.2,
+     "capa": "frente",
+     "peso": 700,
+     "color": "enfasis"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Horario de Nasdaq en hora CDMX",
+     "x": 120,
+     "y": 900,
+     "size": 30,
+     "at": 5.0,
+     "capa": "frente"
+    }
+   ]
+  },
+  {
+   "voz": "¿Y eso a ti qué? Si sale una noticia de noche, ya no tienes que esperar a la mañana para ver cómo reacciona el mercado. Pero ojo: Nasdaq espera que la mayoría de las operaciones siga en el horario normal. De noche hay menos gente operando.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "texto": "¿Y eso a ti qué?",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "La noticia sale de noche y el mercado reacciona ya",
+     "fuente": "serif",
+     "size": 104,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 330,
+     "enfasis": [
+      "de noche"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Ojo: de noche hay menos gente operando.",
+     "fuente": "display",
+     "size": 50,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 6.0,
+     "capa": "frente",
+     "peso": 600,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Antes de operar de noche, pregúntale a tu casa de bolsa si te da ese horario, qué tipo de órdenes acepta y cuánto te cobra. No todas lo ofrecen.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 300,
+     "y": -260,
+     "haces": 4,
+     "abanico": [
+      -6,
+      26
+     ],
+     "at": -0.3,
+     "fuerza": 0.8
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Pregunta a tu casa de bolsa",
+     "fuente": "serif",
+     "size": 116,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "casa de bolsa"
+     ]
+    },
+    {
+     "tipo": "iso",
+     "x": 498,
+     "y": 1000,
+     "escala": 124,
+     "yaw": [
+      -22,
+      -14
+     ],
+     "elev": [
+      26,
+      30
+     ],
+     "modo": "crecer",
+     "capa": "medio",
+     "etiquetaSize": 34,
+     "cajas": [
+      {
+       "x": -2.9,
+       "y": -0.8,
+       "w": 1.6,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "¿Horario?",
+       "at": 0.8,
+       "luz": 0.9,
+       "encenderEn": 1.0
+      },
+      {
+       "x": -0.9,
+       "y": -0.8,
+       "w": 1.6,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "¿Órdenes?",
+       "at": 1.6,
+       "luz": 0.9,
+       "encenderEn": 2.4
+      },
+      {
+       "x": 1.1,
+       "y": -0.8,
+       "w": 1.6,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "¿Comisión?",
+       "at": 2.4,
+       "luz": 0.9,
+       "encenderEn": 4.2
+      }
+     ]
+    },
+    {
+     "tipo": "nota",
+     "texto": "No todas lo ofrecen",
+     "x": 120,
+     "y": 640,
+     "size": 30,
+     "at": 5.6,
+     "capa": "frente"
+    }
+   ]
+  },
+  {
+   "voz": "Más horas no significa que tengas que estar pegado a la pantalla. Tu plan manda, no el reloj. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 540,
+     "y": -260,
+     "haces": 5,
+     "abanico": [
+      -14,
+      14
+     ],
+     "at": 1.0,
+     "fuerza": 0.7
+    },
+    {
+     "tipo": "kicker",
+     "num": "07",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tu plan manda, no el reloj",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 340,
+     "enfasis": [
+      "plan"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 740,
+     "at": 3.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}
