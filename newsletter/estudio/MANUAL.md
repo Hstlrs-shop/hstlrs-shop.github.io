@@ -8,12 +8,20 @@ Manual que siguen las tareas programadas de producción. Los IDs de cuentas y la
 | Hora | Pieza | Se produce en |
 |---|---|---|
 | 08:30 | **Dato curioso o educativo** (evergreen) | corrida de las 06:30 |
-| 13:30 | **Noticia del día** (lunes a viernes) · educativo en fin de semana | corrida de las 11:30 |
+| 13:30 | **Las 5 noticias del día** (lunes a viernes): un solo video con las 5 · educativo en fin de semana | corrida de las 11:30 |
 | 18:00 | **Carrusel** del educativo o dato curioso del día (Instagram y TikTok fotos) | corrida de las 06:30 |
 | 20:00 | **Educativo** (lunes a jueves y fin de semana) · **Cierre de semana** los viernes | 06:30 · viernes 16:30 |
 
 Una sola tarea programada corre a las 06:30, 08:30, 11:30, 12:30, 16:30 y 19:30 (horario del dueño desde el 28/11/2026) y hace lo que toque a esa hora.
 El bot pide el ✅ antes de la última revisión a la hora del video o antes: 08:30 (para 08:30; sale ~08:40), 12:30 (para 13:30), 16:30 (para el carrusel de las 18:00) y 19:30 (para 20:00). El cálculo está en `newsletter/worker/src/schedule.ts`.
+
+### Las 5 noticias del día (13:30, lunes a viernes)
+
+Decisión del dueño (9/12/2026): las noticias van en **un solo video con las 5 noticias** que más mueven el dinero en México ese día. Nunca un video por noticia ni más de un video de noticias al día.
+
+- Parte del kit (`/api/kit`) y de las noticias de impacto 3+ de las últimas 24 h (`/api/news?limit=40&min_impact=3`). Elige 5 de temas distintos.
+- 7 escenas: gancho, una escena por noticia (qué pasó, su cifra con la fuente en pantalla y "¿y eso a ti qué?") y cierre. Dura de 60 a 75 s.
+- Cada cifra se verifica en su fuente original; las cifras del día llevan su hora.
 
 Cada video sale en **Instagram y TikTok** a la misma hora, desde un solo borrador de vidIQ con dos destinos.
 
