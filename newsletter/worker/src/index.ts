@@ -1,3 +1,4 @@
+import { limpiarDecisiones, fechaCdmx, tecladoTriada, resumenRespuestas, triadaTick, type Triada } from "./triada";
 import { buildDigest } from "./digest";
 import { num, type Env } from "./env";
 import { backfillImages, enrichRecent, flushFreeQueue, ingest, syncBotNoticias } from "./ingest";
@@ -15,7 +16,6 @@ import { latestVideos, syncYouTube } from "./youtube";
 import { bioPage, download, freeChapter, go, guidePage, studioApi } from "./studio";
 import { bearerOk, rateLimited, readSmallJson, withSecurityHeaders } from "./security";
 import { tgCall } from "./telegram";
-import { triadaTick } from "./triada";
 
 const DIGEST_CRON = "17 11 * * 1-5"; // debe coincidir con wrangler.toml
 const SCALP_CRON = "* 12-23 * * 1-5";
@@ -256,15 +256,38 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (p === "/mente/msg" && req.method === "POST") {
       if (!bearerOk(req, env.MENTE_TOKEN)) return json({ error: "no autorizado" }, 401);
       if (!env.ADMIN_CHAT_ID) return json({ error: "falta ADMIN_CHAT_ID" }, 503);
-      const b = (await readSmallJson<{ text?: string }>(req, 16384)) ?? {};
+      const b = (await readSmallJson<{ text?: string; decisiones?: unknown }>(req, 16384)) ?? {};
       const text = String(b.text ?? "").trim();
       if (!text) return json({ error: "falta text" }, 400);
+      // Tríada: si vienen decisiones, se guardan y el mensaje lleva botones Sí / No / Cambiar por cada una
+      const decisiones = limpiarDecisiones(b.decisiones);
+      const fecha = fechaCdmx();
+      let reply_markup: ReturnType<typeof tecladoTriada> | undefined;
+      if (decisiones.length && env.BOT_KV) {
+        const prev = await env.BOT_KV.get<Triada>(`triada:${fecha}`, "json");
+        const t: Triada = { fecha, decisiones, respuestas: prev && JSON.stringify(prev.decisiones) === JSON.stringify(decisiones) ? prev.respuestas : {} };
+        await env.BOT_KV.put(`triada:${fecha}`, JSON.stringify(t), { expirationTtl: 30 * 86400 });
+        reply_markup = tecladoTriada(fecha, decisiones.length);
+      }
       try {
-        await tgCall(env, "sendMessage", { chat_id: env.ADMIN_CHAT_ID, text: text.slice(0, 4000), link_preview_options: { is_disabled: true } });
-        return json({ ok: true });
+        await tgCall(env, "sendMessage", { chat_id: env.ADMIN_CHAT_ID, text: text.slice(0, 4000), link_preview_options: { is_disabled: true }, ...(reply_markup ? { reply_markup } : {}) });
+        return json({ ok: true, decisiones: reply_markup ? decisiones.length : 0 });
       } catch (e) {
         return json({ ok: false, error: (e as Error).message.slice(0, 200) }, 502);
       }
+    }
+
+    // Tríada: respuestas del dueño de los últimos 7 días (las guarda el bot al tocar los botones)
+    if (p === "/mente/respuestas" && req.method === "GET") {
+      if (!bearerOk(req, env.MENTE_TOKEN)) return json({ error: "no autorizado" }, 401);
+      if (!env.BOT_KV) return json({ error: "falta BOT_KV" }, 503);
+      const dias = Array.from({ length: 7 }, (_, i) => fechaCdmx(Date.now() - i * 86400_000));
+      const out = [];
+      for (const d of dias) {
+        const t = await env.BOT_KV.get<Triada>(`triada:${d}`, "json");
+        if (t) out.push({ ...t, resumen: resumenRespuestas(t) });
+      }
+      return json(out);
     }
 
     if (p === "/admin/run" && req.method === "POST") {

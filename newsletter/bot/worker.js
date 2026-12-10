@@ -387,6 +387,15 @@ Te aviso de las noticias que mueven tu dinero y te las explico en español claro
 <i>“¿Me conviene ahorrar en dólares?”</i> · <i>“¿Qué pasa si Banxico baja la tasa?”</i>`;
 const tecladoTemas = () => ({ inline_keyboard: [0, 2, 4].map((i) => TEMAS_INICIO.slice(i, i + 2).map(([t, k]) => ({ text: t, callback_data: `radar:${k}` }))) });
 
+// Cambia la fila de botones de una decisión por su respuesta (las demás filas se quedan)
+async function marcarFilaTriada(env, chat, message, fecha, n, etq) {
+  const filas = message && message.reply_markup && message.reply_markup.inline_keyboard;
+  if (!chat || !message || !filas) return;
+  const pref = `td:${fecha}:${n}:`;
+  const nuevas = filas.map((f) => (f.some((b) => String(b.callback_data || "").startsWith(pref)) ? [{ text: etq, callback_data: "noop" }] : f));
+  try { await tg(env, "editMessageReplyMarkup", { chat_id: chat, message_id: message.message_id, reply_markup: { inline_keyboard: nuevas } }); } catch (e) { console.log("tríada:", String(e)); }
+}
+
 async function manejarBoton(q, env) {
   const from = q.from && q.from.id, chat = q.message && q.message.chat && q.message.chat.id;
   const [tipo, valor] = String(q.data || "").split(":");
@@ -399,6 +408,25 @@ async function manejarBoton(q, env) {
       return enviar(env, chat, `🎯 ${esc(r.error)}\nTu radar: ${esc((r.terms || []).join(", "))}${SUBE_A_PRO}`);
     }
     return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: `✅ ${etiqueta} agregado a tu radar (${(r.terms || []).length}/${r.limit})` });
+  }
+  // v19: Tríada · el dueño responde las decisiones del briefing (Sí / No / Cambiar). Se guarda en `triada:<fecha>`.
+  if (tipo === "td" && from && chat) {
+    if (String(from) !== String(env.ADMIN_ID)) return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: "Solo el dueño puede responder." });
+    const [, fecha, n, voto] = String(q.data).split(":");
+    const k = `triada:${fecha}`;
+    const t = await env.DB.get(k, "json");
+    if (!t || !t.decisiones || !t.decisiones[Number(n) - 1]) return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: "Esa decisión ya no está guardada.", show_alert: true });
+    if (voto === "cx") {
+      await env.DB.put(`esp:${chat}`, `td:${fecha}:${n}`, { expirationTtl: 3600 });
+      await tg(env, "answerCallbackQuery", { callback_query_id: q.id });
+      return enviar(env, chat, `✏️ <b>Decisión ${esc(n)}</b>: ${esc(t.decisiones[Number(n) - 1])}\n\nEscríbeme qué cambiarías (en un solo mensaje).`);
+    }
+    t.respuestas = t.respuestas || {};
+    t.respuestas[n] = { r: voto === "si" ? "si" : "no", ts: Date.now() };
+    await env.DB.put(k, JSON.stringify(t), { expirationTtl: 30 * 86400 });
+    const etq = `${n} → ${voto === "si" ? "✅ Sí" : "❌ No"}`;
+    await marcarFilaTriada(env, chat, q.message, fecha, n, etq);
+    return tg(env, "answerCallbackQuery", { callback_query_id: q.id, text: `Guardado: decisión ${etq}` });
   }
   // v18: aprobar / descartar el audio del día (solo admin)
   if (tipo === "au" && from) {
@@ -507,6 +535,20 @@ async function manejar(update, env) {
   }
   if (!msg.text) return;
   const chat = msg.chat.id;
+  // v19: Tríada · texto de «Cambiar» que el dueño escribe después de tocar ✏️
+  if (esAdminMsg && msg.chat.type === "private" && !msg.text.startsWith("/")) {
+    const esp = await env.DB.get(`esp:${chat}`);
+    if (esp && esp.startsWith("td:")) {
+      const [, fecha, n] = esp.split(":");
+      await env.DB.delete(`esp:${chat}`);
+      const t = await env.DB.get(`triada:${fecha}`, "json");
+      if (!t) return enviar(env, chat, "Esa decisión ya no está guardada.");
+      t.respuestas = t.respuestas || {};
+      t.respuestas[n] = { r: "cambiar", texto: msg.text.trim().slice(0, 500), ts: Date.now() };
+      await env.DB.put(`triada:${fecha}`, JSON.stringify(t), { expirationTtl: 30 * 86400 });
+      return enviar(env, chat, `✅ Guardado. <b>Decisión ${esc(n)}</b> → Cambiar: ${esc(t.respuestas[n].texto)}\n\nMañana el briefing lo pasa al tablero de relevos.`);
+    }
+  }
   const boton = BOTONES[msg.text.trim()];
   // Tríada: si el admin responde (en privado) a un aviso "🔺 Tríada", su respuesta se anota como /t
   const respuestaTriada = esAdminMsg && msg.chat.type === "private" ? textoTriada(msg) : null;
