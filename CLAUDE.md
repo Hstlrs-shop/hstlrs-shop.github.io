@@ -48,7 +48,8 @@ Productos digitales en el bot, cobrados con Telegram Stars:
   - Cloudflare **D1** (SQL): noticias, ediciones, miembros, compras, aprobaciones y consumo de IA (`ai_usage`).
   - **KV** (almacén rápido): archivos de las guías, videos de vista previa y estado del bot.
 - **IA:** API de Claude.
-  - **Haiku 5.5:** clasifica cada noticia (impacto 1–5, activos, titular y resumen en español) y responde rápido en el bot.
+  - **Haiku 5.5:** clasifica cada noticia (impacto 1–5, activos, titular y resumen en español).
+  - **Sonnet 5.5** (desde el 10/12/2026, `CLAUDE_FAST_MODEL`; antes Haiku): responde en el bot, Cafecito, «¿Por qué se movió?», «¿Y eso a mí qué?» y escribe el guion del audio. Recibe la tasa de CETES (Banxico) y la inflación (INEGI) del día. Ganó 4 de 5 preguntas en la prueba contra Haiku; cuesta 20 veces más por token.
   - **Opus 5.5:** redacta la edición diaria y los análisis profundos.
 - **Producción de video:** una tarea programada de Claude Code (modelo Sonnet 5.5) corre 6 veces al día. Usa:
   - Speko: voz es-MX "Valeria".

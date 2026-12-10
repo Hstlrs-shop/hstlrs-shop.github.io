@@ -140,10 +140,11 @@ export interface AskInput {
   radar: string[];
   history: { role: "user" | "assistant"; text: string }[];
   deep: boolean;
+  datos?: string;   // cifras oficiales del día (CETES de Banxico, inflación del INEGI) para no depender de las noticias
 }
 
 /**
- * Respuesta de Lana. Rápida (CLAUDE_FAST_MODEL, por defecto Haiku 5.5): barata, para el día a día.
+ * Respuesta de Lana. Rápida (CLAUDE_FAST_MODEL; en wrangler.toml es Sonnet 5.5 desde el 10/12/2026): barata, para el día a día.
  * Profunda (/analiza, CLAUDE_MODEL = Opus 5.5): más contexto y más razonamiento.
  */
 export async function answerQuestion(env: Env, input: AskInput): Promise<string | null> {
@@ -154,10 +155,10 @@ export async function answerQuestion(env: Env, input: AskInput): Promise<string 
       (input.focus.assets.length ? `\nActivos expuestos: ${input.focus.assets.join(", ")}${input.focus.bias ? ` (sesgo ${input.focus.bias})` : ""}` : "") + "\n\n"
     : "";
   const radar = input.radar.length ? `Temas que sigue el usuario (su radar): ${input.radar.join(", ")}\n\n` : "";
-  const length = input.deep ? "Responde en máximo 1800 caracteres, con estructura: qué pasó, por qué importa, escenarios y qué vigilar." : "Responde en máximo 800 caracteres.";
+  const length = input.deep ? "Responde en máximo 1800 caracteres, con estructura: qué pasó, por qué importa, escenarios y qué vigilar." : "Responde en máximo 800 caracteres (límite estricto: si te pasas, se corta).";
   const messages = [
     ...input.history.map((h) => ({ role: h.role, content: h.text })),
-    { role: "user" as const, content: `${focus}Noticias recientes:\n${context}\n\n${radar}${length}\n\nPregunta: ${input.question}` },
+    { role: "user" as const, content: `${input.datos ? `DATOS OFICIALES DE HOY (úsalos y cita la fuente):\n${input.datos}\n\n` : ""}${focus}Noticias recientes:\n${context}\n\n${radar}${length}\n\nPregunta: ${input.question}` },
   ];
   const system = SYSTEM_ASK;
 
