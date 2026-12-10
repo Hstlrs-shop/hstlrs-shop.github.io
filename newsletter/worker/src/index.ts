@@ -15,6 +15,7 @@ import { latestVideos, syncYouTube } from "./youtube";
 import { bioPage, download, freeChapter, go, guidePage, studioApi } from "./studio";
 import { bearerOk, rateLimited, readSmallJson, withSecurityHeaders } from "./security";
 import { tgCall } from "./telegram";
+import { triadaTick } from "./triada";
 
 const DIGEST_CRON = "17 11 * * 1-5"; // debe coincidir con wrangler.toml
 const SCALP_CRON = "* 12-23 * * 1-5";
@@ -316,5 +317,7 @@ export default {
     await proTick(env);
     if (new Date(event.scheduledTime).getUTCMinutes() === 0) await syncBotNoticias(env).catch((e) => console.warn("bot noticias", e));
     if (new Date(event.scheduledTime).getUTCMinutes() % 15 === 7) await syncYouTube(env).catch((e) => console.warn("youtube", e));
+    await triadaTick(env, (text) => tgCall(env, "sendMessage", { chat_id: env.ADMIN_CHAT_ID, text, link_preview_options: { is_disabled: true } }), event.scheduledTime)
+      .catch((e) => console.warn("triada", e));
   },
 } satisfies ExportedHandler<Env>;
