@@ -188,8 +188,9 @@ async function ask(env: Env, tg: number, q: string, opts: { deep?: boolean; news
   // La conversación debe empezar con el usuario y alternar turnos
   while (history.length && history[0].role !== "user") history.shift();
 
+  const datos = await datosOficiales(env);
   const answer = await answerQuestion(env, {
-    question, deep, history,
+    question, deep, history, datos,
     news: news.map((n) => ({ title: n.headline_es ?? n.title, brief: n.brief_es, source: n.source_name })),
     focus: focusRow ? { title: focusRow.headline_es ?? focusRow.title, brief: focusRow.brief_es ?? focusRow.summary, source: focusRow.source_name, assets: JSON.parse(focusRow.assets ?? "[]"), bias: focusRow.bias }
       : opts.externo ? { title: opts.externo.title, brief: opts.externo.brief, source: opts.externo.source, assets: [], bias: null } : null,
@@ -613,4 +614,13 @@ export async function handleBotApi(req: Request, env: Env, path: string): Promis
   const growth = await handleAffiliateApi(env, path, b);
   if (growth) return growth;
   return Response.json({ error: "petición inválida" }, { status: 400 });
+}
+
+/** CETES (Banxico) e inflación (INEGI) en texto, para que Lana responda con el dato oficial y no solo con noticias. */
+async function datosOficiales(env: Env): Promise<string> {
+  const rates = await getRates(env).catch(() => null);
+  return [
+    rates ? `CETES (Banxico, subasta del ${rates.date}): 28 días ${rates.c28}%, 91 días ${rates.c91}%, 182 días ${rates.c182}%, 364 días ${rates.c364}% anual antes de impuestos. Tasa objetivo de Banxico: ${rates.target}%.` : "",
+    `Inflación anual en México (INEGI, ${env.INFLATION_PERIOD ?? ""}): ${num(env.INFLATION_PCT, 3.75)}%.`,
+  ].filter(Boolean).join("\n");
 }
