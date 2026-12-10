@@ -9,6 +9,7 @@ Manual que siguen las tareas programadas de producción. Los IDs de cuentas y la
 |---|---|---|
 | 08:30 | **Dato curioso o educativo** (evergreen) | corrida de las 06:30 |
 | 13:30 | **Las 5 noticias del día** (lunes a viernes): un solo video con las 5 · educativo en fin de semana | corrida de las 11:30 |
+| 16:30 | **Tendencia** (todos los días): un tema que la gente está buscando hoy, explicado desde el dinero. Solo Instagram y TikTok | corrida de las 11:30 |
 | 18:00 | **Carrusel** del educativo o dato curioso del día (Instagram y TikTok fotos) | corrida de las 06:30 |
 | 20:00 | **Educativo** (lunes a jueves y fin de semana) · **Cierre de semana** los viernes | 06:30 · viernes 16:30 |
 
@@ -22,6 +23,17 @@ Decisión del dueño (9/12/2026): las noticias van en **un solo video con las 5 
 - Parte del kit (`/api/kit`) y de las noticias de impacto 3+ de las últimas 24 h (`/api/news?limit=40&min_impact=3`). Elige 5 de temas distintos.
 - 7 escenas: gancho, una escena por noticia (qué pasó, su cifra con la fuente en pantalla y "¿y eso a ti qué?") y cierre. Dura de 60 a 75 s.
 - Cada cifra se verifica en su fuente original; las cifras del día llevan su hora.
+
+### Tendencia (16:30, todos los días)
+
+Decisión del dueño (9/12/2026): además de las noticias, un Reel diario con un tema que **está en tendencia** en México, contado desde el dinero.
+
+- **Cómo se elige:** revisa las búsquedas del día en Google Trends México (`https://trends.google.com/trending/rss?geo=MX`, gratis) y las noticias más leídas del sitio. Elige el tema con un ángulo real de dinero: un precio, un cobro, una tasa, un gasto de temporada o una compra de moda. Si ninguno lo tiene, usa un tema de temporada que la gente esté buscando (aguinaldo, ofertas, cuesta de enero).
+- **Qué no:** tragedias, muertes, chismes de famosos ni política de partidos. Sin imágenes de figuras públicas ni marcas. No repite el tema de las 5 noticias del día.
+- **Formato:** 30 a 45 s, 5 escenas, gancho en los primeros 2 segundos con la palabra que la gente busca. Cifras con su fuente en pantalla, como siempre.
+- **Destinos:** solo **Instagram y TikTok** (el plan gratis de vidIQ ya usa sus 3 subidas diarias a YouTube). Id `AAAA-MM-DD-1630`, kind `tendencia`.
+- **Aprobación:** la hora límite es la corrida de las 16:30. Como el video ya llegó a su hora, se publica a los ~10 minutos del ✅, igual que el de las 08:30.
+- No uses herramientas de vidIQ que gasten créditos para buscar tendencias.
 
 Cada video sale en **Instagram y TikTok** a la misma hora, desde un solo borrador de vidIQ con dos destinos.
 
