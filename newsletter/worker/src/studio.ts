@@ -45,7 +45,8 @@ export const guideStars = (env: Env) => num(env.PLAN_STARS, 875);   // precio de
 export const guideMxn = (env: Env) => num(env.PLAN_MXN, 349);
 
 // ---------- Aprobaciones ----------
-const KIND: Record<string, string> = { carrusel: "🖼️ Carrusel", educativo: "📚 Educativo", curioso: "🤓 Dato curioso", noticia: "📰 Noticia", cierre: "📉 Cierre de semana" };
+const KIND: Record<string, string> = { carrusel: "🖼️ Carrusel", educativo: "📚 Educativo", curioso: "🤓 Dato curioso", noticia: "📰 Noticia", cierre: "📉 Cierre de semana", tendencia: "🔥 Tendencia" };
+const SOLO_IG_TT = new Set(["carrusel", "tendencia"]);  // sin YouTube (límite de 3 subidas diarias)
 
 export async function sendApprovals(env: Env) {
   const admin = env.ADMIN_CHAT_ID;
@@ -60,7 +61,7 @@ export async function sendApprovals(env: Env) {
   const q = await env.DB.prepare("SELECT * FROM approvals WHERE status = 'new' ORDER BY publish_at LIMIT 3").all<any>();
   for (const a of q.results) {
     const deadline = hhmm(approvalDeadline(Number(a.publish_at)));
-    const caption = `${KIND[a.kind] ?? "🎬"} · <b>${a.slot} h</b> (${a.kind === "carrusel" ? "Instagram y TikTok" : "Instagram, TikTok y YouTube"})\n<b>${esc(a.title)}</b>\n\n` +
+    const caption = `${KIND[a.kind] ?? "🎬"} · <b>${a.slot} h</b> (${SOLO_IG_TT.has(a.kind) ? "Instagram y TikTok" : "Instagram, TikTok y YouTube"})\n<b>${esc(a.title)}</b>\n\n` +
       `${esc(String(a.caption).slice(0, 600))}${String(a.caption).length > 600 ? "…" : ""}\n\n` +
       `Toca ✅ antes de las <b>${deadline}</b> para que salga a su hora. Si no respondes, no se publica.` +
       (a.drive_url ? `\n<a href="${h(a.drive_url)}">Ver en Drive</a>` : "");

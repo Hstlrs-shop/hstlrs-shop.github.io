@@ -12,7 +12,7 @@ nunca en el repositorio). Habla con https://lanaconcafe.com/studio/approvals,
 así que no necesita credenciales de Cloudflare.
 
 JSON de `add`: {"id": "2026-11-21-0830", "slot": "08:30", "publish_at": "2026-11-21T08:30:00-06:00",
-  "kind": "curioso|educativo|noticia|cierre", "title": "...", "caption": "...",
+  "kind": "curioso|educativo|noticia|cierre|tendencia", "title": "...", "caption": "...",
   "video_url": "https://... (URL directa .mp4 para la vista previa)", "drive_url": "...",
   "post_id": "<postId de vidIQ>", "revision": "<revision de vidIQ>"}
 """
