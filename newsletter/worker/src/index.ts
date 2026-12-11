@@ -14,6 +14,7 @@ import { scalpTick, trendTick } from "./scalp";
 import { cetesPage, inflationPage } from "./tools";
 import { latestVideos, syncYouTube } from "./youtube";
 import { bioPage, download, freeChapter, go, guidePage, studioApi } from "./studio";
+import { handlePanel } from "./panel";
 import { bearerOk, rateLimited, readSmallJson, withSecurityHeaders } from "./security";
 import { tgCall } from "./telegram";
 
@@ -288,6 +289,12 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
         if (t) out.push({ ...t, resumen: resumenRespuestas(t) });
       }
       return json(out);
+    }
+
+    // Panel privado de números (solo lectura, llave PANEL_TOKEN, sin caché del navegador)
+    if (p === "/api/panel" && req.method === "GET") {
+      if (!bearerOk(req, env.PANEL_TOKEN)) return json({ error: "no autorizado" }, 401, { "cache-control": "no-store" });
+      return handlePanel(env, ctx);
     }
 
     if (p === "/admin/run" && req.method === "POST") {
