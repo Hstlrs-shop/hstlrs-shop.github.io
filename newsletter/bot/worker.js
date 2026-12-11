@@ -346,6 +346,27 @@ const fmt = (n) => n >= 1 ? n.toLocaleString("en-US", { maximumFractionDigits: 2
 const cambio = (c) => c == null ? "" : ` (${c >= 0 ? "▲ +" : "▼ "}${c.toFixed(2)}% 24h)`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// ---------- Tríada ----------
+/** Texto de la respuesta del admin a un aviso "🔺 Tríada" (sin comandos), o null si no lo es. */
+export function textoTriada(msg) {
+  const original = (msg && msg.reply_to_message && (msg.reply_to_message.text || "")) || "";
+  const texto = ((msg && msg.text) || "").trim();
+  if (!original.startsWith("🔺 Tríada") || !texto || texto.startsWith("/")) return null;
+  return texto;
+}
+
+/** Respuesta del bot a /t (HTML seguro). */
+export function mensajeTriada(r) {
+  if (!r || r.error) return `⚠️ ${esc((r && r.error) || "No pude conectar con la tríada.")}`;
+  if (r.linea) return `✅ Anotado en el tablero de la tríada:\n<i>${esc(r.linea)}</i>\n\nChatGPT y Claude lo leen en su siguiente turno.`;
+  const b = r.bandeja || [], u = r.ultimos || [];
+  const l = ["🔺 <b>Tríada · decide hoy</b>"];
+  l.push(b.length ? b.map((x, i) => `${i + 1}. ${esc(x)}`).join("\n") : "Sin decisiones pendientes ✅");
+  if (u.length) l.push("", "<b>Últimos relevos</b>", ...u.map((x) => `• ${esc(x)}`));
+  l.push("", "Contesta con <code>/t 1 sí</code>, <code>/t 2 cambiar …</code> o cualquier mensaje después de /t.");
+  return l.join("\n");
+}
+
 // ---------- Comandos ----------
 export function parsear(texto) {
   const partes = texto.trim().split(/\s+/);
@@ -529,7 +550,9 @@ async function manejar(update, env) {
     }
   }
   const boton = BOTONES[msg.text.trim()];
-  let { cmd, args } = parsear(boton || msg.text);
+  // Tríada: si el admin responde (en privado) a un aviso "🔺 Tríada", su respuesta se anota como /t
+  const respuestaTriada = esAdminMsg && msg.chat.type === "private" ? textoTriada(msg) : null;
+  let { cmd, args } = parsear(respuestaTriada !== null ? `/t ${respuestaTriada}` : (boton || msg.text));
   // Llegó desde un botón del canal (/start mercado): muestra el teclado y responde ese comando
   if (cmd === "/start" && args[0] && START[args[0].toLowerCase()]) {
     cmd = START[args[0].toLowerCase()]; args = [];
@@ -705,6 +728,13 @@ async function manejar(update, env) {
       if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
       const r = await news(env, "/bot/gift", { tg: Number(args[0]), days: Number(args[1] || 7) });
       return enviar(env, chat, r.ok ? `🎁 Pro regalado hasta ${fechaCorta(r.until)}.` : "Uso: /regalar ID_DE_TELEGRAM DIAS");
+    }
+    // Tríada (dueño + ChatGPT + Claude en el tablero de Notion): /t = decisiones pendientes; /t <texto> = anotar respuesta
+    case "/t": case "/triada": {
+      if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
+      const texto = args.join(" ").trim();
+      const r = await news(env, "/bot/triada", texto ? { tg: from, op: "nota", texto } : { tg: from, op: "ver" });
+      return enviar(env, chat, mensajeTriada(r));
     }
     case "/prostats": {
       if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");

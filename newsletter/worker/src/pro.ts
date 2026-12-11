@@ -10,6 +10,7 @@ import { num, type Env } from "./env";
 import { newsPath } from "./pages";
 import { audioBot, audioDiario } from "./audio";
 import { headerOk } from "./security";
+import { triadaBot } from "./triada";
 import { AYUDA_AHORRO, leerAhorro, respuestaAhorro } from "./ahorro";
 import { getRates } from "./tools";
 import { externoDeTexto, extraerUrl, leerPagina, type Externo } from "./explica";
@@ -588,6 +589,9 @@ export async function handleBotApi(req: Request, env: Env, path: string): Promis
     case "/bot/event-del":
       await env.DB.prepare("DELETE FROM events WHERE id = ?1").bind(Number(b.id)).run();
       return Response.json({ ok: true });
+    case "/bot/triada":
+      // Tríada (dueño + ChatGPT + Claude): ver decisiones pendientes o anotar la respuesta del dueño en Notion.
+      return Response.json(await triadaBot(env, b));
     case "/bot/gift": {
       if (!needTg()) break;
       const until = await extendTrial(env, tg, Math.max(1, Math.min(365, num(b.days, 7))) * DAY);

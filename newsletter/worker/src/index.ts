@@ -1,4 +1,4 @@
-import { limpiarDecisiones, fechaCdmx, tecladoTriada, resumenRespuestas, type Triada } from "./triada";
+import { limpiarDecisiones, fechaCdmx, tecladoTriada, resumenRespuestas, triadaTick, type Triada } from "./triada";
 import { buildDigest } from "./digest";
 import { num, type Env } from "./env";
 import { backfillImages, enrichRecent, flushFreeQueue, ingest, syncBotNoticias } from "./ingest";
@@ -347,5 +347,7 @@ export default {
     await proTick(env);
     if (new Date(event.scheduledTime).getUTCMinutes() === 0) await syncBotNoticias(env).catch((e) => console.warn("bot noticias", e));
     if (new Date(event.scheduledTime).getUTCMinutes() % 15 === 7) await syncYouTube(env).catch((e) => console.warn("youtube", e));
+    await triadaTick(env, (text) => tgCall(env, "sendMessage", { chat_id: env.ADMIN_CHAT_ID, text, link_preview_options: { is_disabled: true } }), event.scheduledTime)
+      .catch((e) => console.warn("triada", e));
   },
 } satisfies ExportedHandler<Env>;
