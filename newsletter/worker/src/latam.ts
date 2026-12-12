@@ -178,6 +178,13 @@ export async function vistaPortada(env: Env, real = false): Promise<Response> {
   const extra: Record<string, string> = { BZ: "Belice", CU: "Cuba", HT: "Haití", JM: "Jamaica", PR: "Puerto Rico", GY: "Guyana", SR: "Surinam" };
   const paths = Object.entries(MAPA_PATHS).map(([id, d]) =>
     `<path id="p-${id}" data-id="${id}" d="${d}" tabindex="0" role="button" aria-label="${nombres[id] ?? extra[id] ?? id}"/>`).join("");
+  // Mapa v2 (12/12/2026): retícula de latitud/longitud, capitales y arcos animados. Misma proyección Mercator que latam-map.ts.
+  const K = MAPA_W / 85, merc = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180 / Math.PI, Y0 = merc(33.5);
+  const P = (lon: number, lat: number) => [Math.round((lon + 118.5) * K * 10) / 10, Math.round((Y0 - merc(lat)) * K * 10) / 10];
+  let grat = "";
+  for (let lon = -110; lon <= -40; lon += 10) { const x = P(lon, 0)[0]; grat += `M${x} 0V${MAPA_H}`; }
+  for (let lat = 30; lat >= -50; lat -= 10) { const y = P(0, lat)[1]; grat += `M0 ${y}H${MAPA_W}`; }
+  const CAP: Record<string, number[]> = { MX: P(-99.13, 19.43), CO: P(-74.07, 4.71), AR: P(-58.38, -34.6), PE: P(-77.04, -12.05), CL: P(-70.67, -33.45) };
   const tv = JSON.stringify({ symbols: INDICES, showSymbolLogo: false, isTransparent: true, displayMode: "regular", colorTheme: "dark", locale: "es" });
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${real ? `<title>Lana con Café · El pulso del dinero en Latinoamérica</title>
@@ -236,13 +243,25 @@ h1 span{background:linear-gradient(95deg,#f3cf6a,var(--gd) 45%,var(--cn));-webki
 .mapbox:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49%,rgba(226,179,60,.05) 50%,transparent 51%) 0 0/100% 7px;pointer-events:none;opacity:.6}
 .mapbox h3,.news h3{margin:2px 6px 6px;font:700 18px var(--serif);display:flex;align-items:center;gap:10px}
 svg.map{display:block;width:100%;height:auto;max-height:78vh}
-svg.map path{fill:rgba(226,179,60,.05);stroke:rgba(226,179,60,.24);stroke-width:.8;transition:fill .3s,stroke .3s;cursor:pointer;outline:none}
-svg.map path:hover,svg.map path:focus-visible{fill:rgba(226,179,60,.16);stroke:var(--gd)}
-svg.map path.live{stroke:var(--gd);stroke-width:1.2;filter:drop-shadow(0 0 4px rgba(226,179,60,.6))}
-svg.map path.live.up{fill:rgba(90,215,140,.17)}svg.map path.live.dn{fill:rgba(255,122,107,.17)}
-svg.map path.sel{fill:rgba(226,179,60,.34)!important;stroke:var(--tx);stroke-width:1.6;filter:drop-shadow(0 0 10px rgba(226,179,60,.85))}
+svg.map #paises path{vector-effect:non-scaling-stroke;fill:rgba(226,179,60,.05);stroke:rgba(226,179,60,.24);stroke-width:.8;transition:fill .3s,stroke .3s;cursor:pointer;outline:none}
+svg.map #paises path:hover,svg.map #paises path:focus-visible{fill:rgba(226,179,60,.16);stroke:var(--gd)}
+svg.map #paises path.live{stroke:var(--gd);stroke-width:1.2;filter:drop-shadow(0 0 4px rgba(226,179,60,.6))}
+svg.map #paises path.sel{fill:rgba(226,179,60,.34)!important;stroke:var(--tx);stroke-width:1.6;filter:drop-shadow(0 0 10px rgba(226,179,60,.85))}
 .ping{fill:var(--gd);pointer-events:none}.ring{fill:none;stroke:var(--gd);stroke-width:1.5;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 4px 8px}.mh h3{margin:2px}
+.tabs{display:flex;gap:4px;padding:3px;border-radius:99px;border:1px solid var(--bd);background:rgba(20,12,8,.5)}
+.tabs button{border:0;background:none;color:var(--mu);font:600 12px var(--sans);padding:6px 12px;border-radius:99px;cursor:pointer}.tabs button.on{background:var(--gd);color:var(--ink)}
+[hidden]{display:none!important}.mapwrap{position:relative;overflow:hidden;border-radius:14px}
+.grat{vector-effect:non-scaling-stroke;fill:none;stroke:rgba(226,179,60,.09);stroke-width:.6;stroke-dasharray:2 4;pointer-events:none}
+.arc{vector-effect:non-scaling-stroke;fill:none;stroke:url(#arcg);stroke-width:1.3;stroke-dasharray:3 5;animation:flow 1.4s linear infinite;pointer-events:none}@keyframes flow{to{stroke-dashoffset:-16}}
+.pkt{fill:#f6d77a;pointer-events:none;filter:drop-shadow(0 0 3px #E2B33C)}
+.chip{position:absolute;transform:translateY(-50%);padding:3px 8px;border-radius:8px;background:rgba(20,12,8,.86);border:1px solid var(--bd2);font:600 11px var(--mono);white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);transition:opacity .3s}
+.chip b{color:var(--gd);margin-right:5px}.chip:hover{border-color:var(--gd)}
+.tip{position:absolute;z-index:3;pointer-events:none;min-width:170px;max-width:240px;padding:10px 12px;border-radius:12px;background:rgba(31,20,14,.96);border:1px solid var(--bd2);box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:13px}
+.tip b{font:700 15px var(--serif)}.tip .tv{font:700 18px var(--mono);margin:2px 0}.tip small{display:block;color:var(--mu2);font-size:11px}
+.reset{position:absolute;top:8px;left:8px;z-index:2;border:1px solid var(--bd2);background:rgba(20,12,8,.85);color:var(--tx);font:600 12px var(--sans);padding:6px 10px;border-radius:99px;cursor:pointer}
+.legend i.lgbar{display:inline-block;width:90px;height:8px;border-radius:4px;vertical-align:0;margin:0 6px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:12px;padding:6px 6px 2px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .card{padding:22px;scroll-margin-top:90px}.card .flag{font-size:30px}.card h2{font:800 32px var(--serif);margin:4px 0 2px;letter-spacing:-.02em}.card .sub{color:var(--mu);font-size:13px;margin-bottom:10px}
 .row{padding:14px 0;border-top:1px solid var(--bd)}.row .k{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--mu);font-size:13px}
@@ -278,8 +297,10 @@ footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);fon
 <div id="rows"><p class="soon">Cargando datos oficiales…</p></div>
 <p class="note">Cambio contra el día hábil anterior, con el dato oficial de cada banco central. La cinta de arriba mide el mercado durante el día, por eso a veces va en otra dirección.</p></div></section>
 <section class="grid">
-<div class="glass mapbox in d2"><h3>Toca un país</h3><svg class="map" id="map" viewBox="0 0 ${MAPA_W} ${MAPA_H}" aria-label="Mapa de Latinoamérica">${paths}<g id="pings"></g></svg>
-<div class="legend"><span><i style="background:rgba(90,215,140,.55)"></i>Dólar sube</span><span><i style="background:rgba(255,122,107,.55)"></i>Dólar baja</span><span><i style="background:rgba(226,179,60,.18)"></i>Pronto</span></div></div>
+<div class="glass mapbox in d2"><div class="mh"><h3><span class="dot"></span>${real ? "Toca un país" : "Mapa en vivo"}</h3><div ${real ? "hidden " : ""}class="tabs" role="tablist" aria-label="Qué dato ver en el mapa"><button role="tab" data-m="dolar" class="on" aria-selected="true">Dólar</button><button role="tab" data-m="tasa" aria-selected="false">Tasa</button><button role="tab" data-m="inflacion" aria-selected="false">Inflación</button></div></div>
+<div class="mapwrap" id="mapwrap"><svg class="map" id="map" viewBox="0 0 ${MAPA_W} ${MAPA_H}" aria-label="Mapa de Latinoamérica"><defs><linearGradient id="arcg" x1="0" x2="1"><stop offset="0" stop-color="#E2B33C" stop-opacity=".9"/><stop offset="1" stop-color="#E39A55" stop-opacity=".35"/></linearGradient></defs>${real ? "" : `<path class="grat" d="${grat}"/>`}<g id="paises">${paths}</g><g id="arcs"></g><g id="pings"></g></svg>
+<div id="chips"></div><div id="tip" class="tip" hidden></div><button id="reset" class="reset" hidden>← Toda la región</button></div>
+<div class="legend" id="legend"></div></div>
 <div class="glass card in d3" id="det" aria-live="polite"><p class="soon">Cargando datos oficiales…</p></div>
 <aside class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
 </section></main>
@@ -288,7 +309,7 @@ footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);fon
 <p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p></footer>${real ? `<script src="/cafecito.js" defer></script>` : ""}
 <script>
 (function(){
-var D={},sel="MX",BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nombres, ...extra })};
+var D={},sel="MX",CAP=${JSON.stringify(CAP)},VB0=[0,0,${MAPA_W},${MAPA_H}],vb=VB0.slice(),metric="dolar",M2=${!real},BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nombres, ...extra })};
 var fmt=function(v,d){return v.toLocaleString("es-MX",{minimumFractionDigits:d,maximumFractionDigits:d})};
 var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 function fe(f){var b=String(f).split("/");if(b.length===3&&!isNaN(+b[1]))return (+b[0])+" "+MES[+b[1]-1]+" "+b[2];var p=String(f).split("-");if(p.length<2||isNaN(+p[1]))return f;return p.length>2?(+p[2])+" "+MES[+p[1]-1]+" "+p[0]:MES[+p[1]-1]+" "+p[0]}
@@ -303,7 +324,7 @@ function cuenta(el){var fin=+el.dataset.v,dec=+el.dataset.d,suf=el.dataset.s||""
 function fila(lbl,x,dec,suf,pts,vs){if(!x)return'<div class="row"><div class="k"><span>'+lbl+'</span></div><div class="soon">Pronto</div></div>';
  var c=chg(x,pts);return'<div class="row"><div class="k"><span>'+lbl+'</span>'+(c?'<span class="c">'+c+'<small>'+vs+'</small></span>':'')+'</div><div class="v" data-v="'+x.valor+'" data-d="'+dec+'" data-s="'+suf+'">'+fmt(x.valor,dec)+suf+'</div><div class="s"><a href="'+x.url+'" rel="noopener">'+x.fuente+'</a> · '+fe(x.fecha)+'</div></div>'}
 function pinta(){var p=D[sel],det=document.getElementById("det");
- document.querySelectorAll("#map path").forEach(function(e){e.classList.toggle("sel",e.dataset.id===sel)});
+ document.querySelectorAll("#paises path").forEach(function(e){e.classList.toggle("sel",e.dataset.id===sel)});
  document.querySelectorAll(".br").forEach(function(e){e.classList.toggle("sel",e.dataset.id===sel)});
  if(!p){det.innerHTML='<div class="flag">🌎</div><h2>'+(NOM[sel]||sel)+'</h2><div class="sub">Llega pronto</div><p class="soon">Estamos conectando su banco central como fuente oficial.</p>';return}
  var dol=p.dolar?dd(p.dolar.valor):2;
@@ -311,22 +332,61 @@ function pinta(){var p=D[sel],det=document.getElementById("det");
   +fila(p.id==="AR"?"Dólar oficial":"Dólar",p.dolar,dol,"",false,"vs. día hábil anterior")+(p.id==="AR"?fila("Dólar blue",p.blue,2,"",false,"vs. día anterior"):"")
   +fila("Tasa del banco central",p.tasa,2," %",true,"vs. dato anterior")+fila("Inflación anual",p.inflacion,2," %",true,"vs. mes anterior");
  det.querySelectorAll(".v[data-v]").forEach(cuenta)}
-function elegir(id,ir){sel=id;pinta();if(ir||innerWidth<760)document.getElementById("det").scrollIntoView({behavior:"smooth",block:"start"})}
+function elegir(id,ir){sel=id;pinta();if(M2)zoom(id);if(ir||innerWidth<760)document.getElementById("det").scrollIntoView({behavior:"smooth",block:"start"})}
 var map=document.getElementById("map");
-map.addEventListener("click",function(e){var t=e.target.closest("path");if(t)elegir(t.dataset.id)});
+map.addEventListener("click",function(e){var t=e.target.closest("#paises path");if(t)elegir(t.dataset.id)});
+/* ---- Mapa en vivo: capas (dólar, tasa, inflación), etiquetas, arcos, ficha al pasar el ratón y acercamiento ---- */
+var wrap=document.getElementById("mapwrap"),chips=document.getElementById("chips"),tip=document.getElementById("tip"),reset=document.getElementById("reset"),NS="http://www.w3.org/2000/svg";
+var MET={dolar:{t:"Dólar",vs:"vs. día hábil anterior"},tasa:{t:"Tasa del banco central",vs:"vs. dato anterior"},inflacion:{t:"Inflación anual",vs:"vs. mes anterior"}};
+function dato(p,m){return p?p[m]:null}
+function vtxt(m,x){return m==="dolar"?fmt(x.valor,dd(x.valor)):fmt(x.valor,2)+" %"}
+function ctxt(m,x){var c=chg(x,m!=="dolar");return c}
+function colorea(){var ids=Object.keys(D),max=0.01,lo=1e9,hi=-1e9;
+ ids.forEach(function(id){var x=dato(D[id],metric);if(!x)return;if(metric==="dolar"){var q=pct(x);if(q!==null)max=Math.max(max,Math.abs(q))}else{lo=Math.min(lo,x.valor);hi=Math.max(hi,x.valor)}});
+ var base=metric==="tasa"?"226,179,60":"227,154,85";
+ document.querySelectorAll("#paises path").forEach(function(e){var x=dato(D[e.dataset.id],metric);e.classList.toggle("live",!!x);e.style.fill="";if(!x)return;
+  if(metric==="dolar"){var q=pct(x);if(q===null){e.style.fill="rgba(226,179,60,.16)";return}var a=M2?.16+.46*Math.min(1,Math.abs(q)/max):.17;e.style.fill=(q>=0?"rgba(90,215,140,":"rgba(255,122,107,")+a.toFixed(2)+")"}
+  else{var t=hi>lo?(x.valor-lo)/(hi-lo):1;e.style.fill="rgba("+base+","+(.16+.5*t).toFixed(2)+")"}});
+ var lg=document.getElementById("legend");
+ if(metric==="dolar")lg.innerHTML='<span><i style="background:rgba(90,215,140,.6)"></i>▲ Dólar sube</span><span><i style="background:rgba(255,122,107,.6)"></i>▼ Dólar baja</span><span><i style="background:rgba(226,179,60,.12)"></i>Pronto</span>'+(M2?'<span>Más intenso = movimiento más grande</span>':'');
+ else lg.innerHTML='<span>'+(hi>=lo?fmt(lo,2)+' %<i class="lgbar" style="background:linear-gradient(90deg,rgba('+base+',.16),rgba('+base+',.66))"></i>'+fmt(hi,2)+' %':'')+'</span><span><i style="background:rgba(226,179,60,.12)"></i>Sin dato oficial aún</span>';
+ if(M2)etiquetas()}
+function etiquetas(){chips.innerHTML="";Object.keys(CAP).forEach(function(id){var x=dato(D[id],metric);if(!x)return;var c=document.createElement("div");c.className="chip"+(id==="PE"||id==="CL"?" l":"");c.dataset.id=id;
+  var cc=ctxt(metric,x).replace("= sin cambio","=").split(" %").join("%").split(" pts").join("pts").split("▲ +").join("▲").split("▼ −").join("▼");c.innerHTML="<b>"+id+"</b>"+vtxt(metric,x)+(cc?" "+cc:"");c.addEventListener("click",function(){elegir(id)});chips.appendChild(c)});ubica()}
+function ubica(){var m=map.getScreenCTM(),w=wrap.getBoundingClientRect();if(!m)return;chips.querySelectorAll(".chip").forEach(function(c){var pt=map.createSVGPoint();pt.x=CAP[c.dataset.id][0];pt.y=CAP[c.dataset.id][1];var s=pt.matrixTransform(m),x=s.x-w.left,y=s.y-w.top,cw=c.offsetWidth+12,izq=c.dataset.id==="PE"||c.dataset.id==="CL";
+  var L=izq?x-cw:x+10,L2=Math.min(Math.max(L,4),w.width-cw+8);if(L2!==L)y+=18;c.style.left=L2+"px";c.style.top=y+"px";c.style.opacity=(y<0||y>w.height||x<0||x>w.width)?"0":"1"});
+ var f=vb[2]/VB0[2];document.querySelectorAll("#pings circle,#arcs circle").forEach(function(k){if(!k.dataset.r)k.dataset.r=k.getAttribute("r");k.setAttribute("r",(+k.dataset.r*Math.max(f,.45)).toFixed(2))})}
+function red(){var g=document.getElementById("arcs"),pg=document.getElementById("pings"),o=CAP.MX;
+ Object.keys(CAP).forEach(function(id,i){if(!D[id])return;var q=CAP[id];
+  var r=document.createElementNS(NS,"circle");r.setAttribute("class","ring");r.setAttribute("cx",q[0]);r.setAttribute("cy",q[1]);r.setAttribute("r",5);r.style.animationDelay=(i*.4)+"s";pg.appendChild(r);
+  var d=document.createElementNS(NS,"circle");d.setAttribute("class","ping");d.setAttribute("cx",q[0]);d.setAttribute("cy",q[1]);d.setAttribute("r",2.8);pg.appendChild(d);
+  if(id==="MX"||!M2)return;var mx=(o[0]+q[0])/2,my=(o[1]+q[1])/2,dx=q[0]-o[0],dy=q[1]-o[1],L=Math.sqrt(dx*dx+dy*dy),cx=mx+dy*.22,cy=my-dx*.22;
+  var a=document.createElementNS(NS,"path");a.setAttribute("class","arc");a.setAttribute("id","arc-"+id);a.setAttribute("d","M"+o[0]+" "+o[1]+"Q"+cx.toFixed(1)+" "+cy.toFixed(1)+" "+q[0]+" "+q[1]);g.appendChild(a);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var k=document.createElementNS(NS,"circle");k.setAttribute("class","pkt");k.setAttribute("r",2.2);var am=document.createElementNS(NS,"animateMotion");am.setAttribute("dur",(2.4+L/200).toFixed(1)+"s");am.setAttribute("repeatCount","indefinite");am.setAttribute("begin",(i*.5)+"s");
+  var mp=document.createElementNS(NS,"mpath");mp.setAttribute("href","#arc-"+id);am.appendChild(mp);k.appendChild(am);g.appendChild(k)})}
+function verVB(b){vb=b;map.setAttribute("viewBox",b.map(function(v){return v.toFixed(1)}).join(" "));ubica()}
+function animaVB(to){var from=vb.slice(),t0=null;if(matchMedia("(prefers-reduced-motion:reduce)").matches)return verVB(to);
+ requestAnimationFrame(function f(t){if(t0===null)t0=t;var k=Math.max(0,Math.min(1,(t-t0)/650)),e=1-Math.pow(1-k,3);verVB(from.map(function(v,i){return v+(to[i]-v)*e}));if(k<1)requestAnimationFrame(f)})}
+function zoom(id){var el=document.getElementById("p-"+id);if(!el)return;var b=el.getBBox(),R=VB0[2]/VB0[3],w=Math.max(b.width*1.5,170),h=Math.max(b.height*1.3,170/R);
+ if(w/h>R)h=w/R;else w=h*R;if(w>=VB0[2]*.9){animaVB(VB0);reset.hidden=true;return}
+ var x=Math.min(Math.max(b.x+b.width/2-w/2,0),VB0[2]-w),y=Math.min(Math.max(b.y+b.height/2-h/2,0),VB0[3]-h);animaVB([x,y,w,h]);reset.hidden=false}
+reset.addEventListener("click",function(){animaVB(VB0);reset.hidden=true});
+document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){metric=b.dataset.m;document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});colorea()})});
+map.addEventListener("pointermove",function(e){if(!M2||e.pointerType!=="mouse")return;var t=e.target.closest("#paises path");if(!t){tip.hidden=true;return}var id=t.dataset.id,p=D[id],x=dato(p,metric),w=wrap.getBoundingClientRect();
+ tip.innerHTML="<b>"+(BAND[id]||"🌎")+" "+(NOM[id]||id)+"</b>"+(x?'<small>'+MET[metric].t+'</small><div class="tv">'+vtxt(metric,x)+'</div>'+(ctxt(metric,x)?ctxt(metric,x)+' <small style="display:inline">'+MET[metric].vs+'</small>':'')+'<small>'+x.fuente+' · '+fe(x.fecha)+'</small>':'<small>'+(p?"Sin este dato oficial aún":"Llega pronto")+'</small>');
+ tip.hidden=false;var tx=e.clientX-w.left+14,ty=e.clientY-w.top+14;if(tx+tip.offsetWidth>w.width)tx=e.clientX-w.left-tip.offsetWidth-14;if(ty+tip.offsetHeight>w.height)ty=e.clientY-w.top-tip.offsetHeight-14;tip.style.left=tx+"px";tip.style.top=ty+"px"});
+map.addEventListener("pointerleave",function(){tip.hidden=true});
+addEventListener("resize",ubica);
 map.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.dataset.id){e.preventDefault();elegir(e.target.dataset.id)}});
 fetch("/api/latam").then(function(r){return r.json()}).then(function(j){var rows=document.getElementById("rows"),g=document.getElementById("pings"),ns="http://www.w3.org/2000/svg",max=0.01,bars=[];
  rows.innerHTML="";document.getElementById("act").textContent="Revisado "+new Date(j.actualizado).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
  j.paises.forEach(function(p){if(!p.dolar&&!p.tasa)return;D[p.id]=p;var q=pct(p.dolar);if(q!==null)max=Math.max(max,Math.abs(q));
-  var e=document.getElementById("p-"+p.id);if(e){e.classList.add("live");if(q!==null)e.classList.add(q>=0?"up":"dn");
-   var b=e.getBBox(),cx=b.x+b.width/2,cy=b.y+b.height/2;if(p.id==="CL")cx=b.x+b.width*.35;if(p.id==="MX"){cx=b.x+b.width*.45;cy=b.y+b.height*.55}
-   var c=document.createElementNS(ns,"circle");c.setAttribute("class","ring");c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",5);g.appendChild(c);
-   var d=document.createElementNS(ns,"circle");d.setAttribute("class","ping");d.setAttribute("cx",cx);d.setAttribute("cy",cy);d.setAttribute("r",2.6);g.appendChild(d)}
   if(p.dolar){var a=document.createElement("div");a.className="br";a.tabIndex=0;a.setAttribute("role","button");a.dataset.id=p.id;
    a.innerHTML='<span class="f">'+(BAND[p.id]||"")+'</span><span class="n">'+p.nombre+(p.id==="AR"?" (oficial)":"")+'<small>'+p.moneda+'<span class="src"> · '+p.dolar.fuente.split(" (")[0]+'</span> · '+fe(p.dolar.fecha)+'</small></span><span><span class="v" data-v="'+p.dolar.valor+'" data-d="'+dd(p.dolar.valor)+'">'+fmt(p.dolar.valor,dd(p.dolar.valor))+'</span><span class="c">'+(chg(p.dolar,false)||"&nbsp;")+'</span></span><span class="bar"><i></i></span>';
    a.addEventListener("click",function(){elegir(p.id,true)});a.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();elegir(p.id,true)}});
    rows.appendChild(a);cuenta(a.querySelector(".v"));bars.push([a.querySelector(".bar i"),q])}});
- setTimeout(function(){bars.forEach(function(x){if(x[1]===null)return;x[0].style.width=Math.max(4,Math.abs(x[1])/max*100)+"%";x[0].style.background=x[1]>=0?"var(--up)":"var(--dn)"})},150);pinta()})
+ setTimeout(function(){bars.forEach(function(x){if(x[1]===null)return;x[0].style.width=Math.max(4,Math.abs(x[1])/max*100)+"%";x[0].style.background=x[1]>=0?"var(--up)":"var(--dn)"})},150);red();colorea();pinta()})
  .catch(function(){document.getElementById("det").innerHTML='<p class="soon">No se pudieron cargar los datos. Intenta en un momento.</p>';document.getElementById("rows").innerHTML='<p class="soon">No se pudieron cargar los datos.</p>'});
 var vistos={};function noticias(){fetch("/api/news?limit=12&min_impact=3").then(function(r){return r.json()}).then(function(j){var ul=document.getElementById("news");
  j.items.slice().reverse().forEach(function(n){if(vistos[n.id])return;vistos[n.id]=1;var li=document.createElement("li");var dt=new Date(n.detected_at),hoy=new Date(),ay=new Date(hoy-864e5),h=dt.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});if(dt.toDateString()===ay.toDateString())h="Ayer "+h;else if(dt.toDateString()!==hoy.toDateString())h=dt.getDate()+" "+MES[dt.getMonth()]+" "+h;
