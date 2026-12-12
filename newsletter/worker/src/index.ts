@@ -16,6 +16,7 @@ import { herramientaDePath } from "./herramientas";
 import { latestVideos, syncYouTube } from "./youtube";
 import { bioPage, contarVista, download, freeChapter, go, guidePage, studioApi } from "./studio";
 import { handlePanel } from "./panel";
+import { latamApi, vistaPortada } from "./latam";
 import { bearerOk, rateLimited, readSmallJson, withSecurityHeaders } from "./security";
 import { tgCall } from "./telegram";
 
@@ -146,6 +147,8 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
       return new Response(req.method === "HEAD" ? null : buf, { headers: { ...base, "content-length": String(size) } });
     }
     if (p === "/herramientas") return herramientasPage(env);
+    if (p === "/vista-portada") return vistaPortada(env);
+    if (p === "/api/latam" && req.method === "GET") return latamApi(req, env, ctx);
     if (p === "/guia") return guidePage(env);
     if (p === "/cetes-hoy" || p === "/calculadora-cetes") return cetesPage(env, ctx);
     if (p === "/calculadora-inflacion") return inflationPage(env, ctx);
