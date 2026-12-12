@@ -201,7 +201,7 @@ header{position:sticky;top:0;z-index:10;padding:10px 16px}
 .pill{font:700 10px var(--mono);letter-spacing:.14em;padding:5px 9px;border-radius:99px;color:var(--gd);border:1px solid var(--bd2);background:rgba(226,179,60,.08);white-space:nowrap}
 @media(max-width:760px){.nav nav{display:none}.pill{margin-left:auto}}
 .tape{color-scheme:normal;position:relative;max-width:1288px;margin:0 16px;margin-inline:max(16px,calc((100% - 1288px)/2));padding:4px 8px 6px;border-radius:14px;background:var(--bg2)}
-.tape .fade{position:absolute;top:4px;right:43px;width:96px;height:46px;background:linear-gradient(90deg,rgba(31,20,14,0),var(--bg2) 70%);pointer-events:none}.tape .fade2{position:absolute;top:4px;right:8px;width:7px;height:46px;background:var(--bg2);pointer-events:none}
+.tape .fade{position:absolute;top:4px;right:43px;width:96px;height:58px;background:linear-gradient(90deg,rgba(31,20,14,0),var(--bg2) 70%);pointer-events:none}.tape .fade2{position:absolute;top:4px;right:5px;width:12px;height:58px;background:var(--bg2);pointer-events:none}
 .tape small{display:block;padding:0 10px;color:var(--mu2);font-size:11px}
 .wrap{max-width:1320px;margin:0 auto;padding:8px 16px 40px}
 .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:28px;align-items:center;padding:34px 4px 26px}
@@ -222,7 +222,7 @@ h1 span{background:linear-gradient(95deg,#f3cf6a,var(--gd) 45%,var(--cn));-webki
 .br .f{font-size:24px;line-height:1}.br .n{font-weight:600}.br .n small{display:block;color:var(--mu2);font:500 11px var(--mono)}
 .br .v{text-align:right;font:700 clamp(17px,2vw,22px) var(--mono);font-variant-numeric:tabular-nums}.br .c{display:block;text-align:right;font:600 12px var(--mono)}
 .br .bar{grid-column:2/-1;height:3px;border-radius:3px;background:rgba(226,179,60,.08);overflow:hidden}.br .bar i{display:block;height:100%;border-radius:3px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.board .note{margin:8px 4px 2px}
+.board .note{margin:8px 4px 2px}@media(max-width:560px){.br .src{display:none}aside.news ul{max-height:none;overflow:visible}aside.news li:nth-child(n+9){display:none}.kick{font-size:11px;letter-spacing:.12em}.kick:before{width:14px}}
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 330px;gap:16px;align-items:start}
 @media(max-width:1180px){.grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.news{grid-column:1/-1}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
@@ -282,7 +282,7 @@ footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);fon
 var D={},sel="MX",BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nombres, ...extra })};
 var fmt=function(v,d){return v.toLocaleString("es-MX",{minimumFractionDigits:d,maximumFractionDigits:d})};
 var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-function fe(f){var p=String(f).split("-");if(p.length<2||isNaN(+p[1]))return f;return p.length>2?(+p[2])+" "+MES[+p[1]-1]+" "+p[0]:MES[+p[1]-1]+" "+p[0]}
+function fe(f){var b=String(f).split("/");if(b.length===3&&!isNaN(+b[1]))return (+b[0])+" "+MES[+b[1]-1]+" "+b[2];var p=String(f).split("-");if(p.length<2||isNaN(+p[1]))return f;return p.length>2?(+p[2])+" "+MES[+p[1]-1]+" "+p[0]:MES[+p[1]-1]+" "+p[0]}
 function dd(v){return v<100?4:2}
 function pct(x){if(!x||x.previo==null||!x.previo)return null;return (x.valor-x.previo)/x.previo*100}
 /* Dólar: cambio en %. Tasas e inflación: cambio en puntos (de 5.25 % a 6.27 % son +1.02 puntos, no +19 %). */
@@ -314,13 +314,13 @@ fetch("/api/latam").then(function(r){return r.json()}).then(function(j){var rows
    var c=document.createElementNS(ns,"circle");c.setAttribute("class","ring");c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",5);g.appendChild(c);
    var d=document.createElementNS(ns,"circle");d.setAttribute("class","ping");d.setAttribute("cx",cx);d.setAttribute("cy",cy);d.setAttribute("r",2.6);g.appendChild(d)}
   if(p.dolar){var a=document.createElement("div");a.className="br";a.tabIndex=0;a.setAttribute("role","button");a.dataset.id=p.id;
-   a.innerHTML='<span class="f">'+(BAND[p.id]||"")+'</span><span class="n">'+p.nombre+(p.id==="AR"?" (oficial)":"")+'<small>'+p.moneda+' · '+p.dolar.fuente.split(" (")[0]+' · '+fe(p.dolar.fecha)+'</small></span><span><span class="v" data-v="'+p.dolar.valor+'" data-d="'+dd(p.dolar.valor)+'">'+fmt(p.dolar.valor,dd(p.dolar.valor))+'</span><span class="c">'+(chg(p.dolar,false)||"&nbsp;")+'</span></span><span class="bar"><i></i></span>';
+   a.innerHTML='<span class="f">'+(BAND[p.id]||"")+'</span><span class="n">'+p.nombre+(p.id==="AR"?" (oficial)":"")+'<small>'+p.moneda+'<span class="src"> · '+p.dolar.fuente.split(" (")[0]+'</span> · '+fe(p.dolar.fecha)+'</small></span><span><span class="v" data-v="'+p.dolar.valor+'" data-d="'+dd(p.dolar.valor)+'">'+fmt(p.dolar.valor,dd(p.dolar.valor))+'</span><span class="c">'+(chg(p.dolar,false)||"&nbsp;")+'</span></span><span class="bar"><i></i></span>';
    a.addEventListener("click",function(){elegir(p.id,true)});a.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();elegir(p.id,true)}});
    rows.appendChild(a);cuenta(a.querySelector(".v"));bars.push([a.querySelector(".bar i"),q])}});
  setTimeout(function(){bars.forEach(function(x){if(x[1]===null)return;x[0].style.width=Math.max(4,Math.abs(x[1])/max*100)+"%";x[0].style.background=x[1]>=0?"var(--up)":"var(--dn)"})},150);pinta()})
  .catch(function(){document.getElementById("det").innerHTML='<p class="soon">No se pudieron cargar los datos. Intenta en un momento.</p>';document.getElementById("rows").innerHTML='<p class="soon">No se pudieron cargar los datos.</p>'});
 var vistos={};function noticias(){fetch("/api/news?limit=12&min_impact=3").then(function(r){return r.json()}).then(function(j){var ul=document.getElementById("news");
- j.items.slice().reverse().forEach(function(n){if(vistos[n.id])return;vistos[n.id]=1;var li=document.createElement("li");var h=new Date(n.detected_at).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+ j.items.slice().reverse().forEach(function(n){if(vistos[n.id])return;vistos[n.id]=1;var li=document.createElement("li");var dt=new Date(n.detected_at),hoy=new Date(),ay=new Date(hoy-864e5),h=dt.toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});if(dt.toDateString()===ay.toDateString())h="Ayer "+h;else if(dt.toDateString()!==hoy.toDateString())h=dt.getDate()+" "+MES[dt.getMonth()]+" "+h;
  var lv=document.createElement("span");lv.className="lv";lv.textContent="IMPACTO "+n.impact;var a=document.createElement("a");a.href=n.url;a.textContent=n.title;var m=document.createElement("div");m.className="m";m.textContent=h+" · "+(n.source||"");
  li.appendChild(lv);li.appendChild(a);li.appendChild(m);ul.insertBefore(li,ul.firstChild)});while(ul.children.length>15)ul.removeChild(ul.lastChild)}).catch(function(){})}
 noticias();setInterval(noticias,60000);
