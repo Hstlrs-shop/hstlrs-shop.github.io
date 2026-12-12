@@ -127,21 +127,30 @@ async function chile(): Promise<Pais> {
   return p;
 }
 
-/** /api/latam: los 5 primeros países del orden aprobado. Un país que falla sale sin datos, no rompe a los demás. */
-export async function latamApi(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
-  const cache = caches.default;
-  const key = new Request("https://lanaconcafe.com/__cache/latam-v1");
-  const hit = await cache.match(key);
-  if (hit) return hit;
+const CACHE_LATAM = "https://lanaconcafe.com/__cache/latam-v1";
+
+async function calcularLatam(env: Env, ctx: ExecutionContext): Promise<{ actualizado: number; paises: Pais[] }> {
   const vacio = (id: string, nombre: string, moneda: string): Pais => ({ id, nombre, moneda });
   const r = await Promise.allSettled([mexico(env, ctx), colombia(), argentina(), peru(), chile()]);
   const base = [vacio("MX", "México", "MXN"), vacio("CO", "Colombia", "COP"), vacio("AR", "Argentina", "ARS"), vacio("PE", "Perú", "PEN"), vacio("CL", "Chile", "CLP")];
-  const paises = r.map((x, i) => (x.status === "fulfilled" ? x.value : base[i]));
-  const res = new Response(JSON.stringify({ actualizado: Date.now(), paises }), {
+  return { actualizado: Date.now(), paises: r.map((x, i) => (x.status === "fulfilled" ? x.value : base[i])) };
+}
+
+/** Los mismos datos de /api/latam, para otras páginas (dólar por país). Usa la misma caché de 30 min. */
+export async function datosLatam(env: Env, ctx: ExecutionContext): Promise<{ actualizado: number; paises: Pais[] }> {
+  const hit = await caches.default.match(new Request(CACHE_LATAM));
+  if (hit) return hit.json();
+  const d = await calcularLatam(env, ctx);
+  ctx.waitUntil(caches.default.put(new Request(CACHE_LATAM), new Response(JSON.stringify(d), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=1800" } })));
+  return d;
+}
+
+/** /api/latam: los 5 primeros países del orden aprobado. Un país que falla sale sin datos, no rompe a los demás. */
+export async function latamApi(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const d = await datosLatam(env, ctx);
+  return new Response(JSON.stringify(d), {
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=900" },
   });
-  ctx.waitUntil(cache.put(key, new Response(res.clone().body, { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=1800" } })));
-  return res;
 }
 
 // ---------- /vista-portada: vista previa de la portada futurista (no se indexa) ----------

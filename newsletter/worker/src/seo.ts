@@ -104,6 +104,7 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin"): Promise<Re
       <p class="note">Convertidor con el precio de referencia.</p>
     </div>
   </section>
+  ${key === "dolar" ? `<p class="note" style="margin-top:14px">El dólar en otros países: <a href="/dolar-hoy-colombia">Colombia</a> · <a href="/dolar-hoy-argentina">Argentina</a> · <a href="/dolar-hoy-peru">Perú</a> · <a href="/dolar-hoy-chile">Chile</a></p>` : ""}
   <div class="panel tv-box" style="height:380px;margin-top:20px" data-tv-mini="${k.symbol}"></div>
 
   <div class="seo-grid">

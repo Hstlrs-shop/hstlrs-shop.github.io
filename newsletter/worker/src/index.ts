@@ -17,6 +17,7 @@ import { latestVideos, syncYouTube } from "./youtube";
 import { bioPage, contarVista, download, freeChapter, go, guidePage, studioApi } from "./studio";
 import { handlePanel } from "./panel";
 import { latamApi, vistaPortada } from "./latam";
+import { dolarPaisPage, paisDolarDePath } from "./dolarpais";
 import { bearerOk, rateLimited, readSmallJson, withSecurityHeaders } from "./security";
 import { tgCall } from "./telegram";
 
@@ -127,6 +128,8 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (tool) ctx.waitUntil(contarVista(env, tool.slug, req));
     if (p === "/dolar-hoy" || p === "/precio-dolar-hoy") return marketPage(env, "dolar");
     if (p === "/bitcoin-hoy" || p === "/precio-bitcoin-hoy") return marketPage(env, "bitcoin");
+    const dpais = req.method === "GET" || req.method === "HEAD" ? paisDolarDePath(p) : undefined;
+    if (dpais) return dolarPaisPage(env, ctx, dpais);
     if (p === "/robots.txt") return robots(env);
     // Bio de redes (/ig, /tt, /yt), clics por red y guía
     const bio = p.match(/^\/(ig|tt|yt|x|links)$/);

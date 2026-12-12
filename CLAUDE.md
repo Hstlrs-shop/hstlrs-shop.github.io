@@ -106,7 +106,7 @@ Todo se corre desde `newsletter/worker/`. En las sesiones en la nube de Claude, 
 ```bash
 cd newsletter/worker
 npm install                 # instalar dependencias (pide permiso antes)
-npm test                    # pruebas automáticas (49 pruebas, deben pasar todas)
+npm test                    # pruebas automáticas (88 pruebas, deben pasar todas)
 npm run typecheck           # revisa que el código no tenga errores de tipos
 npm run dev                 # correr el Worker en local (simula los horarios con --test-scheduled)
 npm run deploy              # publicar el Worker y el sitio en Cloudflare (pide permiso antes)
@@ -224,6 +224,11 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 
 - `/` la arma `vistaPortada(env, true)` en `worker/src/latam.ts`: colores de la marca, tablero del dólar de 5 países (México, Colombia, Argentina, Perú, Chile) con fuente oficial, mapa de Latinoamérica, cinta de índices de TradingView y noticias. Los datos salen de `/api/latam` (caché 30 min). `/vista-portada` es la misma página sin indexar, para probar cambios. Desde el 12/12 (aprobado por Fraga) el mapa es "Mapa en vivo": pestañas Dólar/Tasa/Inflación, etiquetas por capital, ficha al pasar el ratón, arcos animados y acercamiento al país (variable `M2` en el script de la página).
 - La portada anterior sigue en `site/index.html`. Para volver a ella: quitar la línea `if (p === "/" ...)` en `worker/src/index.ts` y desplegar, o regresar a la versión anterior del Worker con `npx wrangler rollback`.
+
+## Calculadoras de Latinoamérica (desde el 12/12/2026)
+
+- Lista y orden en `worker/src/herramientas.ts` (`HERRAMIENTAS`): cada una aparece sola en `/herramientas` y el panel cuenta sus vistas.
+- **#2 Dólar hoy por país** (`worker/src/dolarpais.ts`): `/dolar-hoy-colombia`, `/dolar-hoy-argentina` (oficial BCRA + blue marcado "no oficial"), `/dolar-hoy-peru`, `/dolar-hoy-chile`. Usa los mismos datos de `/api/latam` (`datosLatam` en `latam.ts`, caché 30 min). México sigue en `/dolar-hoy`. Pruebas: `test/dolarpais.test.ts`.
 
 ## Seguridad del sitio (03/12/2026)
 
