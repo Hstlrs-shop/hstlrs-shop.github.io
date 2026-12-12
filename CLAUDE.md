@@ -222,7 +222,7 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 
 ## Portada nueva (12/12/2026, aprobada por Fraga)
 
-- `/` la arma `vistaPortada(env, true)` en `worker/src/latam.ts`: colores de la marca, tablero del dólar de 5 países (México, Colombia, Argentina, Perú, Chile) con fuente oficial, mapa de Latinoamérica, cinta de índices de TradingView y noticias. Los datos salen de `/api/latam` (caché 30 min). `/vista-portada` es la misma página sin indexar, para probar cambios.
+- `/` la arma `vistaPortada(env, true)` en `worker/src/latam.ts`: colores de la marca, tablero del dólar de 5 países (México, Colombia, Argentina, Perú, Chile) con fuente oficial, mapa de Latinoamérica, cinta de índices de TradingView y noticias. Los datos salen de `/api/latam` (caché 30 min). `/vista-portada` es la misma página sin indexar, para probar cambios. Desde el 12/12 (aprobado por Fraga) el mapa es "Mapa en vivo": pestañas Dólar/Tasa/Inflación, etiquetas por capital, ficha al pasar el ratón, arcos animados y acercamiento al país (variable `M2` en el script de la página).
 - La portada anterior sigue en `site/index.html`. Para volver a ella: quitar la línea `if (p === "/" ...)` en `worker/src/index.ts` y desplegar, o regresar a la versión anterior del Worker con `npx wrangler rollback`.
 
 ## Seguridad del sitio (03/12/2026)
