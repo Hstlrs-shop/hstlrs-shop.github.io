@@ -170,7 +170,8 @@ const BANDERA: Record<string, string> = { MX: "🇲🇽", CO: "🇨🇴", AR: "�
 // Diseño v3 (12/12/2026, segundo comentario de Fraga): colores de la marca (café oscuro, dorado, crema),
 // tablero del dólar a la derecha del título, cifras que cuentan desde 0 (nunca negativas),
 // tasas e inflación con cambio en puntos (no en %), y cada cambio dice contra qué periodo se compara.
-export async function vistaPortada(env: Env): Promise<Response> {
+// Desde el 12/12/2026 (aprobado por Fraga) es la portada real en "/". Con real=false sirve la vista previa sin indexar.
+export async function vistaPortada(env: Env, real = false): Promise<Response> {
   // Import dinámico: las pruebas leen este archivo sin cargar el mapa (70 KB)
   const { MAPA_H, MAPA_PATHS, MAPA_W } = await import("./latam-map");
   const nombres: Record<string, string> = Object.fromEntries(MAPA.map((t) => [t.id, t.n]));
@@ -179,7 +180,12 @@ export async function vistaPortada(env: Env): Promise<Response> {
     `<path id="p-${id}" data-id="${id}" d="${d}" tabindex="0" role="button" aria-label="${nombres[id] ?? extra[id] ?? id}"/>`).join("");
   const tv = JSON.stringify({ symbols: INDICES, showSymbolLogo: false, isTransparent: true, displayMode: "regular", colorTheme: "dark", locale: "es" });
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vista previa · Portada · ${env.BRAND}</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#140c08">
+${real ? `<title>Lana con Café · El pulso del dinero en Latinoamérica</title>
+<meta name="description" content="Dólar, tasas de los bancos centrales e inflación de México y Latinoamérica con fuente oficial, bolsas de la región y las noticias que mueven tu dinero, explicadas en 1 minuto.">
+<link rel="canonical" href="https://lanaconcafe.com/"><meta property="og:site_name" content="Lana con Café"><meta property="og:type" content="website">
+<meta property="og:title" content="Lana con Café · El pulso del dinero en Latinoamérica"><meta property="og:description" content="Dólar, tasas e inflación de Latinoamérica con fuente oficial y las noticias que mueven tu dinero.">
+<meta property="og:image" content="https://lanaconcafe.com/assets/og-home.jpg"><meta property="og:url" content="https://lanaconcafe.com/"><meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="application/rss+xml" title="Lana con Café" href="/rss.xml">` : `<title>Vista previa · Portada · ${env.BRAND}</title><meta name="robots" content="noindex,nofollow">`}<meta name="theme-color" content="#140c08">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -198,7 +204,7 @@ header{position:sticky;top:0;z-index:10;padding:10px 16px}
 .nav{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:9px 14px;border-radius:16px}
 .logo{display:flex;align-items:center;gap:10px;font:700 19px var(--serif);text-decoration:none;letter-spacing:-.01em}.logo em{color:var(--gd);font-style:italic}
 .nav nav{display:flex;gap:4px;margin-left:auto}.nav nav a{padding:7px 10px;border-radius:10px;text-decoration:none;color:var(--mu);font-weight:500;font-size:14px}.nav nav a:hover{color:var(--tx);background:rgba(226,179,60,.08)}
-.pill{font:700 10px var(--mono);letter-spacing:.14em;padding:5px 9px;border-radius:99px;color:var(--gd);border:1px solid var(--bd2);background:rgba(226,179,60,.08);white-space:nowrap}
+.pill{text-decoration:none;font:700 10px var(--mono);letter-spacing:.14em;padding:5px 9px;border-radius:99px;color:var(--gd);border:1px solid var(--bd2);background:rgba(226,179,60,.08);white-space:nowrap}
 @media(max-width:760px){.nav nav{display:none}.pill{margin-left:auto}}
 .tape{color-scheme:normal;position:relative;max-width:1288px;margin:0 16px;margin-inline:max(16px,calc((100% - 1288px)/2));padding:4px 8px 6px;border-radius:14px;background:var(--bg2)}
 .tape .fade{position:absolute;top:4px;right:43px;width:96px;height:58px;background:linear-gradient(90deg,rgba(31,20,14,0),var(--bg2) 70%);pointer-events:none}.tape .fade2{position:absolute;top:4px;right:5px;width:12px;height:58px;background:var(--bg2);pointer-events:none}
@@ -251,13 +257,14 @@ svg.map path.sel{fill:rgba(226,179,60,.34)!important;stroke:var(--tx);stroke-wid
 .news a{text-decoration:none;font-weight:500}.news a:hover{color:var(--gd)}.news .m{color:var(--mu2);font:500 11px var(--mono);margin-top:4px}
 .lv{font:700 10px var(--mono);padding:2px 6px;border-radius:6px;margin-right:6px;color:var(--gd);border:1px solid var(--bd2)}
 .note{color:var(--mu2);font-size:12px;margin:8px 0 0}
-footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);font-size:13px}
+footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);font-size:13px}.fl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 10px}.fl a{color:var(--mu);text-decoration:none}.fl a:hover{color:var(--gd)}
+.mas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding-top:0}.mas a{padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:4px;transition:transform .2s,border-color .2s}.mas a:hover{transform:translateY(-2px);border-color:var(--bd2)}.mas b{font:700 16px var(--serif)}.mas span{color:var(--mu2);font-size:13px}@media(max-width:900px){.mas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.mas{grid-template-columns:1fr}}
 .in{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes slide{from{opacity:0;transform:translateX(14px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="nav glass"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
-<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><span class="pill">VISTA PREVIA</span></div></header>
+<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav>${real ? `<a class="pill" href="https://t.me/LanaconCafe" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}</div></header>
 <div class="tape glass"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div><div class="fade"></div><div class="fade2"></div>
 <small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real).</small></div>
@@ -276,7 +283,9 @@ footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);fon
 <div class="glass card in d3" id="det" aria-live="polite"><p class="soon">Cargando datos oficiales…</p></div>
 <aside class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
 </section></main>
-<footer>Información con fines educativos. No es asesoría financiera ni fiscal. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto, en el orden aprobado.</footer>
+<section class="wrap mas"><a class="glass" href="/edicion.html"><b>📰 Newsletter del día</b><span>La edición de hoy, lunes a viernes a las 5:17 a.m.</span></a><a class="glass" href="/guia"><b>📘 Guía gratis</b><span>Tu primera inversión en México.</span></a><a class="glass" href="/precios.html"><b>⚡ Plan Pro</b><span>Alertas al instante y radar personal.</span></a><a class="glass" href="/herramientas"><b>🧮 Calculadoras</b><span>CETES, inflación y más.</span></a></section>
+<footer><nav class="fl"><a href="https://t.me/LanaconCafe" rel="noopener">Telegram</a><a href="/precios.html">Pro</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
+<p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p></footer>${real ? `<script src="/cafecito.js" defer></script>` : ""}
 <script>
 (function(){
 var D={},sel="MX",BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nombres, ...extra })};
@@ -326,5 +335,5 @@ var vistos={};function noticias(){fetch("/api/news?limit=12&min_impact=3").then(
 noticias();setInterval(noticias,60000);
 })();
 </script></body></html>`;
-  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", "x-robots-tag": "noindex" } });
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", ...(real ? {} : { "x-robots-tag": "noindex" }) } });
 }

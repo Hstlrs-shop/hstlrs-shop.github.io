@@ -108,6 +108,8 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
       }
     }
 
+    // Portada nueva (aprobada por Fraga el 12/12/2026). La anterior sigue en site/index.html por si hay que volver.
+    if (p === "/" && (req.method === "GET" || req.method === "HEAD")) return vistaPortada(env, true);
     const page = req.method === "GET" || req.method === "HEAD" ? SITE[p] : undefined;
     if (page) {
       const body = page.b64 ? Uint8Array.from(atob(page.b64), (c) => c.charCodeAt(0)) : page.body;

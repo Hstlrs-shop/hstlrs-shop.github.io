@@ -220,6 +220,11 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 
 - **Sitio (7/12):** `/cetes-hoy#compara` tiene "Compara tu ahorro contra CETES" (misma fórmula que `/ahorro`, con `ISR_RETENCION_PCT`), y la portada un recuadro "🤖 Nuevo en el bot" con enlaces `/go/ahorro`, `/go/accion`, `/go/bot` y `/go/radar` (cuentan clics por red con `?s=`).
 
+## Portada nueva (12/12/2026, aprobada por Fraga)
+
+- `/` la arma `vistaPortada(env, true)` en `worker/src/latam.ts`: colores de la marca, tablero del dólar de 5 países (México, Colombia, Argentina, Perú, Chile) con fuente oficial, mapa de Latinoamérica, cinta de índices de TradingView y noticias. Los datos salen de `/api/latam` (caché 30 min). `/vista-portada` es la misma página sin indexar, para probar cambios.
+- La portada anterior sigue en `site/index.html`. Para volver a ella: quitar la línea `if (p === "/" ...)` en `worker/src/index.ts` y desplegar, o regresar a la versión anterior del Worker con `npx wrangler rollback`.
+
 ## Seguridad del sitio (03/12/2026)
 
 - `worker/src/security.ts`: encabezados de seguridad en todas las respuestas (CSP, HSTS, nosniff, sin iframes ajenos), claves comparadas en tiempo constante, cuerpos de máximo 1–2 KB en `/api/react` y `/api/subscribe`, freno por IP (30 y 5 por minuto) y rechazo de métodos raros (405).
