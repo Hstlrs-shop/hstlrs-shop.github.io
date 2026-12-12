@@ -1,7 +1,7 @@
 # Genera las páginas estáticas de site/ con la cabecera y el pie de la marca.
 # Uso: python3 worker/scripts/build-pages.py
 import os
-SITE="https://lanaconcafe-news.gt2hf24n6t.workers.dev"
+SITE="https://lanaconcafe.com"
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "site")  # newsletter/site
 def page(fname, title, desc, body, path=""):
     html=f'''<!doctype html>

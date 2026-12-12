@@ -82,6 +82,14 @@ function rss(env: Env, items: ReturnType<typeof mapNews>[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(env.BRAND)}</title><link>${esc(env.SITE_URL)}</link><description>Noticias que mueven los mercados (con ${num(env.FREE_DELAY_MIN, 15)} min de retraso)</description>${it}</channel></rss>`;
 }
 
+// Direcciones viejas o repetidas → la única que va en el sitemap
+const ALIAS: Record<string, string> = {
+  "/index.html": "/",
+  "/calculadora-cetes": "/cetes-hoy",
+  "/precio-dolar-hoy": "/dolar-hoy",
+  "/precio-bitcoin-hoy": "/bitcoin-hoy",
+};
+
 async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
     const p = url.pathname;
@@ -90,6 +98,13 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (req.method === "GET" && url.hostname !== canon && (url.hostname.endsWith("workers.dev") || url.hostname === `www.${canon}`) &&
         !/^\/(api|bot|studio|telegram|mp|admin|dl|internal|mente)\b/.test(p)) {
       return Response.redirect(`https://${canon}${p}${url.search}`, 301);
+    }
+    // Search Console (12/12/2026): una sola dirección por página. http → https, alias y barra final → la dirección final.
+    if (req.method === "GET" || req.method === "HEAD") {
+      const destino = ALIAS[p] ?? (p.length > 1 && p.endsWith("/") && !p.startsWith("/api/") ? p.replace(/\/+$/, "") : undefined);
+      if (url.hostname === canon && (destino || url.protocol === "http:")) {
+        return Response.redirect(`https://${canon}${destino ?? p}${url.search}`, 301);
+      }
     }
 
     const page = req.method === "GET" || req.method === "HEAD" ? SITE[p] : undefined;
