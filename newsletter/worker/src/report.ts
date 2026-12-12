@@ -53,7 +53,7 @@ export async function consultasSemana(env: Env, now = Date.now(), maxClics = 6) 
     env.DB.prepare("SELECT COUNT(*) AS n FROM purchases WHERE refunded = 1 AND created_at > ?1").bind(wk).first<any>(),
     env.DB.prepare("SELECT status, COUNT(*) AS n FROM members GROUP BY status").all<any>(),
     env.DB.prepare("SELECT COUNT(*) AS n FROM trials WHERE until > ?1").bind(now).first<any>(),
-    env.DB.prepare("SELECT src, dest, SUM(n) AS n FROM clicks WHERE day >= date('now','-7 days') GROUP BY src, dest ORDER BY n DESC LIMIT ?1").bind(maxClics).all<any>(),
+    env.DB.prepare("SELECT src, dest, SUM(n) AS n FROM clicks WHERE day >= date('now','-7 days') AND src != 'vista' GROUP BY src, dest ORDER BY n DESC LIMIT ?1").bind(maxClics).all<any>(),
     env.DB.prepare("SELECT COALESCE(SUM(views),0) AS v, COUNT(*) AS n FROM news WHERE detected_at > ?1").bind(wk).first<any>(),
     env.DB.prepare("SELECT model, SUM(input_tokens + cache_write * 1.25 + cache_read * 0.1) AS i, SUM(output_tokens) AS o FROM ai_usage WHERE ts > ?1 GROUP BY model").bind(wk).all<any>(),
   ]);

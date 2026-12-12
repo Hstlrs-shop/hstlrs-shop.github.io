@@ -10,19 +10,20 @@ import { armarPanel, type Panel } from "./numeros";
 export const PANEL_TTL_S = 600;
 
 export async function numerosPanel(env: Env, ahora = Date.now()): Promise<Panel> {
-  const [sem, correos, noticias24, top, canal, bot] = await Promise.all([
+  const [sem, correos, noticias24, top, vistasTools, canal, bot] = await Promise.all([
     consultasSemana(env, ahora, 50),
     env.DB.prepare("SELECT COUNT(*) AS n FROM leads").first<any>(),
     env.DB.prepare("SELECT COUNT(*) AS n FROM news WHERE detected_at > ?1").bind(ahora - 86400_000).first<any>(),
     // Índice por fecha (idx_news_detected) + LIMIT: solo lee las noticias de 3 días
     env.DB.prepare("SELECT COALESCE(headline_es, title) AS titulo, views AS vistas FROM news WHERE detected_at > ?1 ORDER BY views DESC LIMIT 5").bind(ahora - 3 * 86400_000).all<any>(),
+    env.DB.prepare("SELECT dest, SUM(n) AS n FROM clicks WHERE src = 'vista' AND day >= date('now','-7 days') GROUP BY dest ORDER BY n DESC").all<any>(),
     miembrosCanal(env),
     usuariosBot(env),
   ]);
   return armarPanel({
     ahora, canal, bot,
     compras: sem.compras.results, miembros: sem.miembros.results, pruebas: sem.pruebas,
-    correos, vistas: sem.vistas, noticias24, ia: sem.ia.results, clics: sem.clics.results, top: top.results,
+    correos, vistas: sem.vistas, noticias24, ia: sem.ia.results, clics: sem.clics.results, top: top.results, herramientas: vistasTools.results,
   });
 }
 

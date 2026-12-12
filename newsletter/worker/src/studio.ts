@@ -212,6 +212,8 @@ async function count(env: Env, src: string, dest: string, req?: Request) {
   await env.DB.prepare("INSERT INTO clicks (day, src, dest, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, src, dest) DO UPDATE SET n = n + 1")
     .bind(cdmxDay(), src, dest).run().catch(() => {});
 }
+// Visitas a las herramientas (sin robots): misma tabla de clics, con src = "vista" y dest = slug de la herramienta
+export const contarVista = (env: Env, slug: string, req?: Request) => count(env, "vista", slug, req);
 const SRC = new Set(["ig", "tt", "yt", "x", "igdm", "web"]);
 const DEST: Record<string, string> = { canal: CANAL, guia: `${BOT}?start=guia`, plan: `${BOT}?start=plan`, pro: `${BOT}?start=pro`, bot: `${BOT}?start=ayuda`, prueba: `${BOT}?start=prueba`, ahorro: `${BOT}?start=ahorro`, accion: `${BOT}?start=accion`, radar: `${BOT}?start=radar` };
 

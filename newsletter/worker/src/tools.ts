@@ -5,6 +5,7 @@
 
 import { num, type Env } from "./env";
 import { layout } from "./pages";
+import { htmlHerramientas } from "./herramientas";
 
 const h = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const mx = (n: number, d = 2) => n.toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -166,5 +167,14 @@ $("out").innerHTML="Guardados sin rendimiento, tus $"+f(m)+" en "+y+" año"+(y>1
     title: `Calculadora de inflación México ${inf.period.split(" ").pop()}: ¿cuánto pierde tu dinero?`,
     description: `Inflación anual ${inf.pct}% (INEGI, ${inf.period}). Calcula cuánto poder de compra pierde tu dinero y el rendimiento real de tus inversiones.`,
     image: `${env.SITE_URL}/assets/og.jpg`, url: `${env.SITE_URL}/calculadora-inflacion`, body, extraHead: faqLd(faq),
+  }), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=900" } });
+}
+
+// ---------- /herramientas ----------
+export function herramientasPage(env: Env): Response {
+  return new Response(layout(env, {
+    title: `Calculadoras financieras para México · ${env.BRAND}`,
+    description: "Calculadoras gratis con datos oficiales: CETES, inflación y rendimiento real, dólar y bitcoin hoy.",
+    image: `${env.SITE_URL}/assets/og.jpg`, url: `${env.SITE_URL}/herramientas`, body: htmlHerramientas(),
   }), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=900" } });
 }

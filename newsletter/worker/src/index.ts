@@ -11,9 +11,10 @@ import { marketPage } from "./seo";
 import { SITE } from "./site-files";
 import { esc } from "./telegram";
 import { scalpTick, trendTick } from "./scalp";
-import { cetesPage, inflationPage } from "./tools";
+import { cetesPage, herramientasPage, inflationPage } from "./tools";
+import { herramientaDePath } from "./herramientas";
 import { latestVideos, syncYouTube } from "./youtube";
-import { bioPage, download, freeChapter, go, guidePage, studioApi } from "./studio";
+import { bioPage, contarVista, download, freeChapter, go, guidePage, studioApi } from "./studio";
 import { handlePanel } from "./panel";
 import { bearerOk, rateLimited, readSmallJson, withSecurityHeaders } from "./security";
 import { tgCall } from "./telegram";
@@ -103,6 +104,9 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (p === "/sitemap.xml") return sitemap(env);
     const aff = p.match(/^\/r\/([a-z0-9_]{3,20})$/);
     if (aff) return affiliateRedirect(env, aff[1]);
+    // Visitas por herramienta (solo personas, en segundo plano) para el panel
+    const tool = req.method === "GET" ? herramientaDePath(p) : undefined;
+    if (tool) ctx.waitUntil(contarVista(env, tool.slug, req));
     if (p === "/dolar-hoy" || p === "/precio-dolar-hoy") return marketPage(env, "dolar");
     if (p === "/bitcoin-hoy" || p === "/precio-bitcoin-hoy") return marketPage(env, "bitcoin");
     if (p === "/robots.txt") return robots(env);
@@ -126,6 +130,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
       }
       return new Response(req.method === "HEAD" ? null : buf, { headers: { ...base, "content-length": String(size) } });
     }
+    if (p === "/herramientas") return herramientasPage(env);
     if (p === "/guia") return guidePage(env);
     if (p === "/cetes-hoy" || p === "/calculadora-cetes") return cetesPage(env, ctx);
     if (p === "/calculadora-inflacion") return inflationPage(env, ctx);

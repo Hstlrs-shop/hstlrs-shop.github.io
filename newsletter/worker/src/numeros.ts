@@ -23,12 +23,13 @@ export type Panel = {
   ia_usd_7d: number;
   clics: { src: string; dest: string; n: number }[];
   top: { titulo: string; vistas: number }[];
+  herramientas: { slug: string; vistas_7d: number }[];
 };
 
 // Arma el JSON de /api/panel a partir de las filas crudas
 export function armarPanel(x: {
   ahora: number; canal: number | null; bot: number;
-  compras: any[]; miembros: any[]; pruebas: any; correos: any; vistas: any; noticias24: any; ia: any[]; clics: any[]; top: any[];
+  compras: any[]; miembros: any[]; herramientas?: any[]; pruebas: any; correos: any; vistas: any; noticias24: any; ia: any[]; clics: any[]; top: any[];
 }): Panel {
   return {
     actualizado: x.ahora,
@@ -41,7 +42,8 @@ export function armarPanel(x: {
     vistas_7d: Number(x.vistas?.v ?? 0),
     noticias_24h: Number(x.noticias24?.n ?? 0),
     ia_usd_7d: Math.round(gastoIA(x.ia) * 100) / 100,
-    clics: x.clics.map((c: any) => ({ src: String(c.src), dest: String(c.dest), n: Number(c.n) })),
+    clics: x.clics.filter((c: any) => c.src !== "vista").map((c: any) => ({ src: String(c.src), dest: String(c.dest), n: Number(c.n) })),
     top: x.top.map((t: any) => ({ titulo: String(t.titulo ?? "").slice(0, 200), vistas: Number(t.vistas) })),
+    herramientas: (x.herramientas ?? []).map((t: any) => ({ slug: String(t.dest), vistas_7d: Number(t.n) })),
   };
 }
