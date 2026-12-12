@@ -166,7 +166,10 @@ export const INDICES = [
 
 const BANDERA: Record<string, string> = { MX: "🇲🇽", CO: "🇨🇴", AR: "🇦🇷", PE: "🇵🇪", CL: "🇨🇱" };
 
-// Diseño v2 (12/12/2026, tras el comentario de Fraga): mapa real como protagonista, paneles de vidrio, acentos neón.
+
+// Diseño v3 (12/12/2026, segundo comentario de Fraga): colores de la marca (café oscuro, dorado, crema),
+// tablero del dólar a la derecha del título, cifras que cuentan desde 0 (nunca negativas),
+// tasas e inflación con cambio en puntos (no en %), y cada cambio dice contra qué periodo se compara.
 export async function vistaPortada(env: Env): Promise<Response> {
   // Import dinámico: las pruebas leen este archivo sin cargar el mapa (70 KB)
   const { MAPA_H, MAPA_PATHS, MAPA_W } = await import("./latam-map");
@@ -174,75 +177,102 @@ export async function vistaPortada(env: Env): Promise<Response> {
   const extra: Record<string, string> = { BZ: "Belice", CU: "Cuba", HT: "Haití", JM: "Jamaica", PR: "Puerto Rico", GY: "Guyana", SR: "Surinam" };
   const paths = Object.entries(MAPA_PATHS).map(([id, d]) =>
     `<path id="p-${id}" data-id="${id}" d="${d}" tabindex="0" role="button" aria-label="${nombres[id] ?? extra[id] ?? id}"/>`).join("");
-  const tv = JSON.stringify({ symbols: INDICES, showSymbolLogo: false, isTransparent: true, displayMode: "adaptive", colorTheme: "dark", locale: "es" });
+  const tv = JSON.stringify({ symbols: INDICES, showSymbolLogo: false, isTransparent: true, displayMode: "regular", colorTheme: "dark", locale: "es" });
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vista previa · Portada · ${env.BRAND}</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#04050a">
+<title>Vista previa · Portada · ${env.BRAND}</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#140c08">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#04050a;--gl:rgba(18,22,38,.55);--bd:rgba(140,160,255,.14);--tx:#eef2ff;--mu:#8b93b0;--cy:#22d3ee;--vi:#a78bfa;--up:#34d399;--dn:#fb7185;--mono:"JetBrains Mono",ui-monospace,monospace}
-*{box-sizing:border-box}html{background:var(--bg)}
-body{margin:0;color:var(--tx);font:15px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden;min-height:100vh;
-background:radial-gradient(900px 500px at 15% -10%,rgba(34,211,238,.13),transparent 60%),radial-gradient(800px 600px at 110% 20%,rgba(167,139,250,.14),transparent 60%),radial-gradient(rgba(150,170,255,.10) 1px,transparent 1.2px) 0 0/22px 22px,var(--bg)}
+:root{color-scheme:dark;--bg:#140c08;--bg2:#1f140e;--gl:rgba(43,26,18,.62);--bd:rgba(226,179,60,.16);--bd2:rgba(226,179,60,.38);
+--tx:#F5F1EA;--mu:#CFC6BA;--mu2:#a8998a;--gd:#E2B33C;--cn:#E39A55;--up:#5AD78C;--dn:#FF7A6B;--ink:#2B1D16;
+--serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{background:var(--bg);scrollbar-color:#5b412c var(--bg)}
+body{margin:0;color:var(--tx);font:15px/1.55 var(--sans);overflow-x:hidden;min-height:100vh;-webkit-font-smoothing:antialiased;
+background:radial-gradient(900px 520px at 8% -8%,rgba(226,179,60,.16),transparent 62%),radial-gradient(760px 560px at 105% 12%,rgba(227,154,85,.13),transparent 60%),
+radial-gradient(rgba(226,179,60,.09) 1px,transparent 1.2px) 0 0/24px 24px,var(--bg)}
 a{color:inherit}
-.glass{background:var(--gl);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04)}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(226,179,60,.32);border-radius:8px}::-webkit-scrollbar-thumb:hover{background:rgba(226,179,60,.55)}
+.glass{background:var(--gl);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);box-shadow:0 12px 40px rgba(0,0,0,.38),inset 0 1px 0 rgba(245,241,234,.05)}
 header{position:sticky;top:0;z-index:10;padding:10px 16px}
-.nav{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-radius:16px}
-.logo{font-weight:700;text-decoration:none;letter-spacing:-.01em}.logo b{color:var(--cy)}
-.pill{font:700 11px var(--mono);letter-spacing:.12em;padding:5px 10px;border-radius:99px;color:var(--vi);border:1px solid rgba(167,139,250,.45);background:rgba(167,139,250,.08)}
-.tape{max-width:1288px;margin:0 16px;margin-inline:max(16px,calc((100% - 1288px)/2));padding:4px 8px 6px;border-radius:14px}.tape small{display:block;padding:0 10px;color:var(--mu);font-size:11px}
+.nav{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:9px 14px;border-radius:16px}
+.logo{display:flex;align-items:center;gap:10px;font:700 19px var(--serif);text-decoration:none;letter-spacing:-.01em}.logo em{color:var(--gd);font-style:italic}
+.nav nav{display:flex;gap:4px;margin-left:auto}.nav nav a{padding:7px 10px;border-radius:10px;text-decoration:none;color:var(--mu);font-weight:500;font-size:14px}.nav nav a:hover{color:var(--tx);background:rgba(226,179,60,.08)}
+.pill{font:700 10px var(--mono);letter-spacing:.14em;padding:5px 9px;border-radius:99px;color:var(--gd);border:1px solid var(--bd2);background:rgba(226,179,60,.08);white-space:nowrap}
+@media(max-width:760px){.nav nav{display:none}.pill{margin-left:auto}}
+.tape{color-scheme:normal;position:relative;max-width:1288px;margin:0 16px;margin-inline:max(16px,calc((100% - 1288px)/2));padding:4px 8px 6px;border-radius:14px;background:var(--bg2)}
+.tape .fade{position:absolute;top:4px;right:43px;width:96px;height:46px;background:linear-gradient(90deg,rgba(31,20,14,0),var(--bg2) 70%);pointer-events:none}.tape .fade2{position:absolute;top:4px;right:8px;width:7px;height:46px;background:var(--bg2);pointer-events:none}
+.tape small{display:block;padding:0 10px;color:var(--mu2);font-size:11px}
 .wrap{max-width:1320px;margin:0 auto;padding:8px 16px 40px}
-.hero{padding:28px 4px 18px}.kick{font:700 12px var(--mono);letter-spacing:.18em;color:var(--cy)}
-h1{font-size:clamp(32px,6vw,68px);line-height:1.02;margin:10px 0 12px;letter-spacing:-.035em}
-h1 span{background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(34,211,238,.35))}
-.lead{color:var(--mu);max-width:640px;margin:0;font-size:17px}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 18px}
-@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.kpi{padding:14px 16px;border-radius:16px;cursor:pointer;transition:transform .25s,border-color .25s}.kpi:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.4)}
-.kpi .l{font-size:12px;color:var(--mu)}.kpi .v{font:700 clamp(18px,2.4vw,26px) var(--mono);font-variant-numeric:tabular-nums;margin:2px 0}.kpi .c{font:500 12px var(--mono)}
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:28px;align-items:center;padding:34px 4px 26px}
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:20px;padding-top:26px}}
+.kick{font:700 12px var(--mono);letter-spacing:.18em;color:var(--gd);display:flex;align-items:center;gap:8px}
+.kick:before{content:"";width:22px;height:1px;background:var(--gd)}
+h1{font:800 clamp(36px,5.6vw,72px)/1.02 var(--serif);margin:12px 0 14px;letter-spacing:-.03em}
+h1 span{background:linear-gradient(95deg,#f3cf6a,var(--gd) 45%,var(--cn));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(226,179,60,.28))}
+.lead{color:var(--mu);max-width:560px;margin:0;font-size:17px}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;font:600 15px var(--sans);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn.p{background:var(--gd);color:var(--ink);box-shadow:0 8px 28px rgba(226,179,60,.28)}.btn.s{border:1px solid var(--bd2);color:var(--tx);background:rgba(226,179,60,.06)}
+.trust{display:flex;gap:16px;flex-wrap:wrap;color:var(--mu2);font:500 12px var(--mono)}.trust b{color:var(--tx);font-weight:700}
+.board{padding:18px 18px 12px}.board h2{font:700 20px var(--serif);margin:0;display:flex;align-items:center;gap:10px}
+.board .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}.board .bh small{color:var(--mu2);font:500 11px var(--mono)}
+.br{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:11px 8px;border-top:1px solid var(--bd);cursor:pointer;border-radius:12px;transition:background .2s}
+.br:hover,.br:focus-visible{background:rgba(226,179,60,.07);outline:none}.br.sel{background:rgba(226,179,60,.11)}
+.br .f{font-size:24px;line-height:1}.br .n{font-weight:600}.br .n small{display:block;color:var(--mu2);font:500 11px var(--mono)}
+.br .v{text-align:right;font:700 clamp(17px,2vw,22px) var(--mono);font-variant-numeric:tabular-nums}.br .c{display:block;text-align:right;font:600 12px var(--mono)}
+.br .bar{grid-column:2/-1;height:3px;border-radius:3px;background:rgba(226,179,60,.08);overflow:hidden}.br .bar i{display:block;height:100%;border-radius:3px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.board .note{margin:8px 4px 2px}
 .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 330px;gap:16px;align-items:start}
 @media(max-width:1180px){.grid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.news{grid-column:1/-1}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}}
 .mapbox{padding:12px;position:relative;overflow:hidden}
-.mapbox:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49%,rgba(34,211,238,.06) 50%,transparent 51%) 0 0/100% 7px;pointer-events:none;opacity:.5}
+.mapbox:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49%,rgba(226,179,60,.05) 50%,transparent 51%) 0 0/100% 7px;pointer-events:none;opacity:.6}
+.mapbox h3,.news h3{margin:2px 6px 6px;font:700 18px var(--serif);display:flex;align-items:center;gap:10px}
 svg.map{display:block;width:100%;height:auto;max-height:78vh}
-svg.map path{fill:rgba(120,140,220,.06);stroke:rgba(150,170,255,.28);stroke-width:.8;transition:fill .3s,stroke .3s;cursor:pointer;outline:none}
-svg.map path:hover,svg.map path:focus-visible{fill:rgba(167,139,250,.18);stroke:var(--vi)}
-svg.map path.live{stroke:var(--cy);stroke-width:1.2;filter:drop-shadow(0 0 4px rgba(34,211,238,.7))}
-svg.map path.live.up{fill:rgba(52,211,153,.16)}svg.map path.live.dn{fill:rgba(251,113,133,.16)}
-svg.map path.sel{fill:rgba(167,139,250,.32)!important;stroke:#fff;stroke-width:1.6;filter:drop-shadow(0 0 10px rgba(167,139,250,.9))}
-.ping{fill:var(--cy);pointer-events:none}.ring{fill:none;stroke:var(--cy);stroke-width:1.5;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
+svg.map path{fill:rgba(226,179,60,.05);stroke:rgba(226,179,60,.24);stroke-width:.8;transition:fill .3s,stroke .3s;cursor:pointer;outline:none}
+svg.map path:hover,svg.map path:focus-visible{fill:rgba(226,179,60,.16);stroke:var(--gd)}
+svg.map path.live{stroke:var(--gd);stroke-width:1.2;filter:drop-shadow(0 0 4px rgba(226,179,60,.6))}
+svg.map path.live.up{fill:rgba(90,215,140,.17)}svg.map path.live.dn{fill:rgba(255,122,107,.17)}
+svg.map path.sel{fill:rgba(226,179,60,.34)!important;stroke:var(--tx);stroke-width:1.6;filter:drop-shadow(0 0 10px rgba(226,179,60,.85))}
+.ping{fill:var(--gd);pointer-events:none}.ring{fill:none;stroke:var(--gd);stroke-width:1.5;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(3.2);opacity:0}}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:12px;padding:6px 6px 2px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.card{padding:22px;scroll-margin-top:90px}.card .flag{font-size:30px}.card h2{font-size:30px;margin:4px 0 2px;letter-spacing:-.02em}.card .sub{color:var(--mu);font-size:13px;margin-bottom:10px}
+.card{padding:22px;scroll-margin-top:90px}.card .flag{font-size:30px}.card h2{font:800 32px var(--serif);margin:4px 0 2px;letter-spacing:-.02em}.card .sub{color:var(--mu);font-size:13px;margin-bottom:10px}
 .row{padding:14px 0;border-top:1px solid var(--bd)}.row .k{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--mu);font-size:13px}
-.row .v{font:700 clamp(26px,3.4vw,38px) var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:2px 0}
-.row .s{font-size:12px;color:var(--mu)}.row .s a{text-decoration:underline dotted;text-underline-offset:3px}
-.u{color:var(--up)}.d{color:var(--dn)}.soon{color:var(--mu);font:500 14px var(--mono)}
-.news{padding:18px}.news h3{margin:0 0 6px;display:flex;align-items:center;gap:10px;font-size:18px}
+.row .k .c{font:600 12px var(--mono);text-align:right}.row .k .c small{display:block;color:var(--mu2);font:500 10px var(--mono)}
+.row .v{font:700 clamp(26px,3.4vw,38px) var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:2px 0;color:var(--tx)}
+.row .s{font-size:12px;color:var(--mu2)}.row .s a{color:var(--mu);text-decoration:underline dotted;text-underline-offset:3px}
+.u{color:var(--up)}.d{color:var(--dn)}.eq{color:var(--mu)}.soon{color:var(--mu);font:500 14px var(--mono)}
+.news{padding:18px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 12px var(--up);animation:blink 1.8s infinite}@keyframes blink{50%{opacity:.25}}
-.news ul{list-style:none;margin:0;padding:0;max-height:72vh;overflow:auto;scrollbar-width:thin}
+.news ul{list-style:none;margin:0;padding:0 6px 0 0;max-height:72vh;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(226,179,60,.4) transparent}
 .news li{padding:12px 0;border-top:1px solid var(--bd);animation:slide .6s cubic-bezier(.2,.8,.2,1) both}
-.news a{text-decoration:none;font-weight:500}.news a:hover{color:var(--cy)}.news .m{color:var(--mu);font:500 11px var(--mono);margin-top:4px}
-.lv{font:700 10px var(--mono);padding:2px 6px;border-radius:6px;margin-right:6px;color:var(--vi);border:1px solid rgba(167,139,250,.4)}
-.note{color:var(--mu);font-size:12px;margin:8px 0 0}
-footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu);font-size:13px}
+.news a{text-decoration:none;font-weight:500}.news a:hover{color:var(--gd)}.news .m{color:var(--mu2);font:500 11px var(--mono);margin-top:4px}
+.lv{font:700 10px var(--mono);padding:2px 6px;border-radius:6px;margin-right:6px;color:var(--gd);border:1px solid var(--bd2)}
+.note{color:var(--mu2);font-size:12px;margin:8px 0 0}
+footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);font-size:13px}
 .in{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes slide{from{opacity:0;transform:translateX(14px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header><div class="nav glass"><a class="logo" href="/">☕ Lana <b>con</b> Café</a><span class="pill">VISTA PREVIA</span></div></header>
+<header><div class="nav glass"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
+<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><span class="pill">VISTA PREVIA</span></div></header>
 <div class="tape glass"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div>
-<small>Índices de TradingView con el retraso de cada bolsa: no es tiempo real.</small></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div><div class="fade"></div><div class="fade2"></div>
+<small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real).</small></div>
 <main class="wrap">
-<section class="hero"><div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
-<h1 class="in d1">El pulso del <span>dinero</span><br>en Latinoamérica</h1>
-<p class="lead in d2">Dólar, tasas de los bancos centrales e inflación de la región en un solo lugar, cada dato con su fuente oficial y su fecha.</p>
-<div class="kpis in d3" id="kpis"></div></section>
+<section class="hero"><div><div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
+<h1 class="in d1">El pulso del <span>dinero</span> en Latinoamérica</h1>
+<p class="lead in d2">Dólar, tasas de los bancos centrales e inflación de la región en un solo lugar, cada dato con su fuente oficial y su fecha. Explicado con el primer café.</p>
+<div class="ctas in d3"><a class="btn p" href="https://t.me/LanaconCafe" rel="noopener">☕ Únete gratis en Telegram</a><a class="btn s" href="/herramientas">Calculadoras →</a></div>
+<div class="trust in d4"><span><b>5</b> países con datos</span><span><b>100 %</b> fuentes oficiales</span><span>Se revisa cada <b>30 min</b></span></div></div>
+<div class="glass board in d2" id="board"><div class="bh"><h2><span class="dot"></span>Dólar hoy en la región</h2><small id="act">Cargando…</small></div>
+<div id="rows"><p class="soon">Cargando datos oficiales…</p></div>
+<p class="note">Cambio contra el día hábil anterior, con el dato oficial de cada banco central. La cinta de arriba mide el mercado durante el día, por eso a veces va en otra dirección.</p></div></section>
 <section class="grid">
-<div class="glass mapbox in d2"><svg class="map" id="map" viewBox="0 0 ${MAPA_W} ${MAPA_H}" aria-label="Mapa de Latinoamérica">${paths}<g id="pings"></g></svg>
-<div class="legend"><span><i style="background:rgba(52,211,153,.5)"></i>Dólar sube</span><span><i style="background:rgba(251,113,133,.5)"></i>Dólar baja</span><span><i style="background:rgba(120,140,220,.25)"></i>Pronto</span></div></div>
+<div class="glass mapbox in d2"><h3>Toca un país</h3><svg class="map" id="map" viewBox="0 0 ${MAPA_W} ${MAPA_H}" aria-label="Mapa de Latinoamérica">${paths}<g id="pings"></g></svg>
+<div class="legend"><span><i style="background:rgba(90,215,140,.55)"></i>Dólar sube</span><span><i style="background:rgba(255,122,107,.55)"></i>Dólar baja</span><span><i style="background:rgba(226,179,60,.18)"></i>Pronto</span></div></div>
 <div class="glass card in d3" id="det" aria-live="polite"><p class="soon">Cargando datos oficiales…</p></div>
 <aside class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
 </section></main>
@@ -253,29 +283,42 @@ var D={},sel="MX",BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nomb
 var fmt=function(v,d){return v.toLocaleString("es-MX",{minimumFractionDigits:d,maximumFractionDigits:d})};
 var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 function fe(f){var p=String(f).split("-");if(p.length<2||isNaN(+p[1]))return f;return p.length>2?(+p[2])+" "+MES[+p[1]-1]+" "+p[0]:MES[+p[1]-1]+" "+p[0]}
+function dd(v){return v<100?4:2}
 function pct(x){if(!x||x.previo==null||!x.previo)return null;return (x.valor-x.previo)/x.previo*100}
-function chg(x){var p=pct(x);if(p===null)return"";if(Math.abs(p)<0.005)return'<span>= 0.00 %</span>';return p>0?'<span class="u">▲ +'+fmt(p,2)+' %</span>':'<span class="d">▼ −'+fmt(-p,2)+' %</span>'}
-function cuenta(el){var fin=+el.dataset.v,dec=+el.dataset.d,suf=el.dataset.s||"",t0=performance.now();if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=fmt(fin,dec)+suf;return}
- (function f(t){var k=Math.min(1,(t-t0)/900);el.textContent=fmt(fin*(1-Math.pow(1-k,4)),dec)+suf;if(k<1)requestAnimationFrame(f)})(t0)}
-function fila(lbl,x,dec,suf){if(!x)return'<div class="row"><div class="k"><span>'+lbl+'</span></div><div class="soon">Pronto</div></div>';
- return'<div class="row"><div class="k"><span>'+lbl+'</span>'+chg(x)+'</div><div class="v" data-v="'+x.valor+'" data-d="'+dec+'" data-s="'+suf+'">'+fmt(x.valor,dec)+suf+'</div><div class="s"><a href="'+x.url+'" rel="noopener">'+x.fuente+'</a> · '+fe(x.fecha)+'</div></div>'}
+/* Dólar: cambio en %. Tasas e inflación: cambio en puntos (de 5.25 % a 6.27 % son +1.02 puntos, no +19 %). */
+function chg(x,pts){if(!x||x.previo==null)return"";var q=pts?x.valor-x.previo:pct(x);if(q===null)return"";var u=pts?" pts":" %";
+ if(Math.abs(q)<0.005)return'<span class="eq">= sin cambio</span>';return q>0?'<span class="u">▲ +'+fmt(q,2)+u+'</span>':'<span class="d">▼ −'+fmt(-q,2)+u+'</span>'}
+/* Cuenta de 0 al valor. El reloj de la animación puede marcar un poco antes del arranque: se limita a 0..1 para no pasar por negativos. */
+function cuenta(el){var fin=+el.dataset.v,dec=+el.dataset.d,suf=el.dataset.s||"",t0=null;if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=fmt(fin,dec)+suf;return}
+ requestAnimationFrame(function f(t){if(t0===null)t0=t;var k=Math.max(0,Math.min(1,(t-t0)/900));el.textContent=fmt(fin*(1-Math.pow(1-k,4)),dec)+suf;if(k<1)requestAnimationFrame(f)})}
+function fila(lbl,x,dec,suf,pts,vs){if(!x)return'<div class="row"><div class="k"><span>'+lbl+'</span></div><div class="soon">Pronto</div></div>';
+ var c=chg(x,pts);return'<div class="row"><div class="k"><span>'+lbl+'</span>'+(c?'<span class="c">'+c+'<small>'+vs+'</small></span>':'')+'</div><div class="v" data-v="'+x.valor+'" data-d="'+dec+'" data-s="'+suf+'">'+fmt(x.valor,dec)+suf+'</div><div class="s"><a href="'+x.url+'" rel="noopener">'+x.fuente+'</a> · '+fe(x.fecha)+'</div></div>'}
 function pinta(){var p=D[sel],det=document.getElementById("det");
  document.querySelectorAll("#map path").forEach(function(e){e.classList.toggle("sel",e.dataset.id===sel)});
+ document.querySelectorAll(".br").forEach(function(e){e.classList.toggle("sel",e.dataset.id===sel)});
  if(!p){det.innerHTML='<div class="flag">🌎</div><h2>'+(NOM[sel]||sel)+'</h2><div class="sub">Llega pronto</div><p class="soon">Estamos conectando su banco central como fuente oficial.</p>';return}
- det.innerHTML='<div class="flag">'+(BAND[p.id]||"")+'</div><h2>'+p.nombre+'</h2><div class="sub">'+(p.id==="PE"?"Soles":"Pesos")+' por dólar · '+p.moneda+'</div>'+fila(p.id==="AR"?"Dólar oficial":"Dólar",p.dolar,2,"")+(p.id==="AR"?fila("Dólar blue",p.blue,2,""):"")+fila("Tasa del banco central",p.tasa,2," %")+fila("Inflación anual",p.inflacion,2," %");
+ var dol=p.dolar?dd(p.dolar.valor):2;
+ det.innerHTML='<div class="flag">'+(BAND[p.id]||"")+'</div><h2>'+p.nombre+'</h2><div class="sub">'+(p.id==="PE"?"Soles":"Pesos")+' por dólar · '+p.moneda+'</div>'
+  +fila(p.id==="AR"?"Dólar oficial":"Dólar",p.dolar,dol,"",false,"vs. día hábil anterior")+(p.id==="AR"?fila("Dólar blue",p.blue,2,"",false,"vs. día anterior"):"")
+  +fila("Tasa del banco central",p.tasa,2," %",true,"vs. dato anterior")+fila("Inflación anual",p.inflacion,2," %",true,"vs. mes anterior");
  det.querySelectorAll(".v[data-v]").forEach(cuenta)}
-function elegir(id){sel=id;pinta();if(innerWidth<760)document.getElementById("det").scrollIntoView({behavior:"smooth",block:"start"})}
+function elegir(id,ir){sel=id;pinta();if(ir||innerWidth<760)document.getElementById("det").scrollIntoView({behavior:"smooth",block:"start"})}
 var map=document.getElementById("map");
 map.addEventListener("click",function(e){var t=e.target.closest("path");if(t)elegir(t.dataset.id)});
 map.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.dataset.id){e.preventDefault();elegir(e.target.dataset.id)}});
-fetch("/api/latam").then(function(r){return r.json()}).then(function(j){var k=document.getElementById("kpis"),g=document.getElementById("pings"),ns="http://www.w3.org/2000/svg";
- j.paises.forEach(function(p){if(!p.dolar&&!p.tasa)return;D[p.id]=p;var e=document.getElementById("p-"+p.id);if(!e)return;var q=pct(p.dolar);e.classList.add("live");if(q!==null)e.classList.add(q>=0?"up":"dn");
-  var b=e.getBBox(),cx=b.x+b.width/2,cy=b.y+b.height/2;if(p.id==="CL")cx=b.x+b.width*.35;if(p.id==="MX"){cx=b.x+b.width*.45;cy=b.y+b.height*.55}
-  var c=document.createElementNS(ns,"circle");c.setAttribute("class","ring");c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",5);g.appendChild(c);
-  var d=document.createElementNS(ns,"circle");d.setAttribute("class","ping");d.setAttribute("cx",cx);d.setAttribute("cy",cy);d.setAttribute("r",2.6);g.appendChild(d);
-  if(p.dolar){var a=document.createElement("div");a.className="glass kpi";a.innerHTML='<div class="l">'+(BAND[p.id]||"")+' Dólar · '+p.nombre+'</div><div class="v" data-v="'+p.dolar.valor+'" data-d="2">'+fmt(p.dolar.valor,2)+'</div><div class="c">'+(chg(p.dolar)||"&nbsp;")+'</div>';
-   a.addEventListener("click",function(){elegir(p.id)});if(k.children.length<4){k.appendChild(a);cuenta(a.querySelector(".v"))}}});pinta()})
- .catch(function(){document.getElementById("det").innerHTML='<p class="soon">No se pudieron cargar los datos. Intenta en un momento.</p>'});
+fetch("/api/latam").then(function(r){return r.json()}).then(function(j){var rows=document.getElementById("rows"),g=document.getElementById("pings"),ns="http://www.w3.org/2000/svg",max=0.01,bars=[];
+ rows.innerHTML="";document.getElementById("act").textContent="Revisado "+new Date(j.actualizado).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+ j.paises.forEach(function(p){if(!p.dolar&&!p.tasa)return;D[p.id]=p;var q=pct(p.dolar);if(q!==null)max=Math.max(max,Math.abs(q));
+  var e=document.getElementById("p-"+p.id);if(e){e.classList.add("live");if(q!==null)e.classList.add(q>=0?"up":"dn");
+   var b=e.getBBox(),cx=b.x+b.width/2,cy=b.y+b.height/2;if(p.id==="CL")cx=b.x+b.width*.35;if(p.id==="MX"){cx=b.x+b.width*.45;cy=b.y+b.height*.55}
+   var c=document.createElementNS(ns,"circle");c.setAttribute("class","ring");c.setAttribute("cx",cx);c.setAttribute("cy",cy);c.setAttribute("r",5);g.appendChild(c);
+   var d=document.createElementNS(ns,"circle");d.setAttribute("class","ping");d.setAttribute("cx",cx);d.setAttribute("cy",cy);d.setAttribute("r",2.6);g.appendChild(d)}
+  if(p.dolar){var a=document.createElement("div");a.className="br";a.tabIndex=0;a.setAttribute("role","button");a.dataset.id=p.id;
+   a.innerHTML='<span class="f">'+(BAND[p.id]||"")+'</span><span class="n">'+p.nombre+(p.id==="AR"?" (oficial)":"")+'<small>'+p.moneda+' · '+p.dolar.fuente.split(" (")[0]+' · '+fe(p.dolar.fecha)+'</small></span><span><span class="v" data-v="'+p.dolar.valor+'" data-d="'+dd(p.dolar.valor)+'">'+fmt(p.dolar.valor,dd(p.dolar.valor))+'</span><span class="c">'+(chg(p.dolar,false)||"&nbsp;")+'</span></span><span class="bar"><i></i></span>';
+   a.addEventListener("click",function(){elegir(p.id,true)});a.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();elegir(p.id,true)}});
+   rows.appendChild(a);cuenta(a.querySelector(".v"));bars.push([a.querySelector(".bar i"),q])}});
+ setTimeout(function(){bars.forEach(function(x){if(x[1]===null)return;x[0].style.width=Math.max(4,Math.abs(x[1])/max*100)+"%";x[0].style.background=x[1]>=0?"var(--up)":"var(--dn)"})},150);pinta()})
+ .catch(function(){document.getElementById("det").innerHTML='<p class="soon">No se pudieron cargar los datos. Intenta en un momento.</p>';document.getElementById("rows").innerHTML='<p class="soon">No se pudieron cargar los datos.</p>'});
 var vistos={};function noticias(){fetch("/api/news?limit=12&min_impact=3").then(function(r){return r.json()}).then(function(j){var ul=document.getElementById("news");
  j.items.slice().reverse().forEach(function(n){if(vistos[n.id])return;vistos[n.id]=1;var li=document.createElement("li");var h=new Date(n.detected_at).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
  var lv=document.createElement("span");lv.className="lv";lv.textContent="IMPACTO "+n.impact;var a=document.createElement("a");a.href=n.url;a.textContent=n.title;var m=document.createElement("div");m.className="m";m.textContent=h+" · "+(n.source||"");
