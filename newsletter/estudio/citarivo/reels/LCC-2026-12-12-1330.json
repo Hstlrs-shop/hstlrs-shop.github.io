@@ -1,0 +1,508 @@
+{
+ "id": "LCC-2026-12-12-1330",
+ "marca": "lana-con-cafe",
+ "tema": "Regalos sin endeudarte: presupuesto ÷ personas",
+ "portada": {
+  "titular": "¿Cuánto gastar en cada regalo?",
+  "etiqueta": "Regalos sin deudas"
+ },
+ "fuentes": [
+  {
+   "escena": 2,
+   "texto": "Fuente: CONDUSEF · dic. 2025",
+   "nombre": "CONDUSEF, Revista Proteja su Dinero, '¡Alto! Esta vez no lo quemes' (diciembre 2025)",
+   "url": "https://revista.condusef.gob.mx/presupuesto/2025/12/alto-esta-vez-no-lo-quemes/",
+   "cita": "Define un presupuesto y respétalo. Acuerda un límite de gasto para los intercambios o regalos.",
+   "consultada": "2026-12-12",
+   "y": 1180
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: CONDUSEF · dic. 2025",
+   "nombre": "CONDUSEF, Revista Proteja su Dinero, '¡Alto! Esta vez no lo quemes' (diciembre 2025)",
+   "url": "https://revista.condusef.gob.mx/presupuesto/2025/12/alto-esta-vez-no-lo-quemes/",
+   "cita": "CONDUTIP: divide tu bono en partes 50% para metas financieras, 30% para gastos navideños y 20% para gustos personales.",
+   "consultada": "2026-12-12",
+   "y": 630
+  },
+  {
+   "nombre": "Ejemplo ilustrativo de Lana con Café (cálculo propio con la regla 50/30/20 de CONDUSEF)",
+   "url": "https://revista.condusef.gob.mx/presupuesto/2025/12/alto-esta-vez-no-lo-quemes/",
+   "cita": "$10,000 × 30% = $3,000; $2,400 para regalos ÷ 8 personas = $300",
+   "consultada": "2026-12-12"
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "¿Cuánto puedes gastar en cada regalo sin endeudarte? Con diez mil pesos de aguinaldo, la respuesta es trescientos pesos. Te enseño la cuenta.",
+   "intencion": "pregunta_inicial",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "polvo",
+     "n": 18
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "$",
+     "x": 380,
+     "y": 520,
+     "size": 900,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Regalos sin deudas"
+    },
+    {
+     "tipo": "texto",
+     "texto": "¿Cuánto gastar en cada regalo?",
+     "fuente": "serif",
+     "size": 112,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": -0.25,
+     "capa": "frente",
+     "fit": 420,
+     "enfasis": [
+      "cada regalo"
+     ]
+    },
+    {
+     "tipo": "ilustracion",
+     "objetos": [
+      "regalo",
+      "tarjeta"
+     ],
+     "etiquetas": [
+      "Regalos",
+      "Tarjeta"
+     ],
+     "x": 120,
+     "y": 860,
+     "w": 756,
+     "h": 480,
+     "tam": 230,
+     "at": 0.4,
+     "ritmo": 0.4,
+     "etiquetaSize": 40,
+     "cols": 2,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "La CONDUSEF lo dice claro: define un presupuesto y respétalo. Acuerda un límite de gasto para los intercambios o regalos.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3,
+     "horizontales": [
+      820
+     ]
+    },
+    {
+     "tipo": "marco",
+     "at": 0.2
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "CONDUSEF"
+    },
+    {
+     "tipo": "texto",
+     "texto": "«Define un presupuesto y respétalo»",
+     "fuente": "serif",
+     "size": 116,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 420,
+     "enfasis": [
+      "respétalo"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Un límite para intercambios y regalos.",
+     "fuente": "display",
+     "size": 50,
+     "x": 120,
+     "y": 820,
+     "w": 756,
+     "at": 3.2,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    },
+    {
+     "tipo": "icono",
+     "icono": "recibo",
+     "x": 560,
+     "y": 930,
+     "size": 240,
+     "at": 1.2,
+     "color": "acento",
+     "capa": "medio",
+     "balanceo": 3
+    }
+   ]
+  },
+  {
+   "voz": "Su consejo para el aguinaldo: cincuenta por ciento para metas financieras, treinta para gastos navideños y veinte para gustos personales.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "luzvol",
+     "x": 300,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      -6,
+      26
+     ],
+     "at": -0.2,
+     "fuerza": 0.8
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Tu aguinaldo en 3 partes"
+    },
+    {
+     "tipo": "texto",
+     "texto": "50 · 30 · 20",
+     "fuente": "serif",
+     "size": 150,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 220,
+     "enfasis": [
+      "30"
+     ]
+    },
+    {
+     "tipo": "barras",
+     "items": [
+      {
+       "etiqueta": "Metas",
+       "valor": 50,
+       "sufijo": "%"
+      },
+      {
+       "etiqueta": "Navidad",
+       "valor": 30,
+       "sufijo": "%"
+      },
+      {
+       "etiqueta": "Gustos",
+       "valor": 20,
+       "sufijo": "%"
+      }
+     ],
+     "x": 120,
+     "y": 730,
+     "w": 756,
+     "paso": 140,
+     "at": 0.8,
+     "capa": "frente"
+    }
+   ]
+  },
+  {
+   "voz": "Ejemplo: si te llegan diez mil pesos, el treinta por ciento son tres mil para las fiestas. De ahí, apartas dos mil cuatrocientos para regalos.",
+   "intencion": "visualizacion_cifras",
+   "comp": [
+    {
+     "tipo": "plano",
+     "de": "claro:acento",
+     "a": "claro:enfasis",
+     "luz": [
+      30,
+      26
+     ]
+    },
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3,
+     "color": "linea"
+    },
+    {
+     "tipo": "polvo",
+     "n": 12
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Ejemplo ilustrativo"
+    },
+    {
+     "tipo": "cifra3d",
+     "valor": 2400,
+     "secuencia": [
+      {
+       "valor": 10000,
+       "at": 0.3
+      },
+      {
+       "valor": 3000,
+       "at": 3.2
+      },
+      {
+       "valor": 2400,
+       "at": 5.6
+      }
+     ],
+     "prefijo": "$",
+     "sufijo": "",
+     "x": 120,
+     "y": 440,
+     "w": 756,
+     "size": 260,
+     "profundidad": 26,
+     "frente": "claro:fondo2",
+     "frente2": "claro:superficieFuerte",
+     "lado": "claro:enfasis",
+     "ladoFondo": "claro:fondoProfundo",
+     "etiqueta": "aguinaldo → fiestas (30%) → regalos",
+     "etiquetaColor": "tinta",
+     "etiquetaSize": 42,
+     "capa": "frente"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Ejemplo ilustrativo",
+     "x": 120,
+     "y": 900,
+     "size": 30,
+     "at": 1.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "monedas",
+     "pilas": [
+      {
+       "n": 8,
+       "x": 300
+      },
+      {
+       "n": 5,
+       "x": 500
+      },
+      {
+       "n": 4,
+       "x": 700
+      }
+     ],
+     "y": 1150,
+     "radio": 46,
+     "at": 1.6,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "Dos mil cuatrocientos entre ocho personas: trescientos pesos por regalo. Ese es tu tope. Y si algo cuesta más, una comida juntos o un paseo también son buen regalo.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "marco",
+     "at": 0.2
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Tu tope por persona"
+    },
+    {
+     "tipo": "titular",
+     "lineas": [
+      "$2,400 ÷ 8",
+      "= $300"
+     ],
+     "size": [
+      120,
+      120
+     ],
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "enfasis": [
+      "$300"
+     ],
+     "at": 0.05,
+     "ritmo": 0.5,
+     "capa": "frente"
+    },
+    {
+     "tipo": "ilustracion",
+     "objetos": [
+      "regalo",
+      "regalo",
+      "regalo",
+      "regalo"
+     ],
+     "etiquetas": [
+      "$300",
+      "$300",
+      "$300",
+      "$300"
+     ],
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "h": 260,
+     "tam": 150,
+     "at": 0.4,
+     "ritmo": 0.4,
+     "etiquetaSize": 40,
+     "cols": 4,
+     "capa": "medio"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Ejemplo ilustrativo",
+     "x": 120,
+     "y": 1120,
+     "size": 30,
+     "at": 1.4,
+     "capa": "frente"
+    }
+   ]
+  },
+  {
+   "voz": "Regalar con intención vale más que regalar caro. Y en enero, tu tarjeta te lo va a agradecer. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 540,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      -14,
+      14
+     ],
+     "at": -0.2,
+     "fuerza": 0.7
+    },
+    {
+     "tipo": "polvo",
+     "n": 16
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Con intención, no con deuda",
+     "fuente": "serif",
+     "size": 116,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 340,
+     "enfasis": [
+      "intención"
+     ]
+    },
+    {
+     "tipo": "icono",
+     "icono": "regalo",
+     "x": 700,
+     "y": 560,
+     "size": 150,
+     "at": 1.0,
+     "color": "enfasis",
+     "capa": "medio",
+     "balanceo": 3
+    },
+    {
+     "tipo": "firma",
+     "y": 740,
+     "at": 3.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}

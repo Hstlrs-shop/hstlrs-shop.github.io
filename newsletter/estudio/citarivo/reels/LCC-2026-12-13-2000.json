@@ -1,0 +1,502 @@
+{
+ "id": "LCC-2026-12-13-2000",
+ "marca": "lana-con-cafe",
+ "tema": "Ahorro voluntario para el retiro: cuánto puedes deducir (SAT)",
+ "portada": {
+  "titular": "Tu ahorro para el retiro baja tus impuestos",
+  "etiqueta": "Deducciones"
+ },
+ "fuentes": [
+  {
+   "escena": 2,
+   "texto": "Fuente: SAT · Deducciones personales",
+   "nombre": "SAT, minisitio Deducciones personales: aportaciones complementarias de retiro",
+   "url": "https://sat.gob.mx/minisitio/DeduccionesPersonales/aportaciones_complementarias.html",
+   "cita": "Son deducibles las aportaciones destinadas a utilizarse cuando el titular llegue a la edad de 65 años o en los casos de invalidez o incapacidad para realizar un trabajo personal remunerado",
+   "consultada": "2026-12-12",
+   "y": 1180
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: SAT · Deducciones personales",
+   "nombre": "SAT, minisitio Deducciones personales: aportaciones complementarias de retiro",
+   "url": "https://sat.gob.mx/minisitio/DeduccionesPersonales/aportaciones_complementarias.html",
+   "cita": "es el que resulte menor entre el 10 % de tu ingreso anual acumulable del ejercicio o cinco Unidades de Medida y Actualización (UMA) anuales.",
+   "consultada": "2026-12-12",
+   "y": 1180
+  },
+  {
+   "escena": 5,
+   "texto": "Fuente: SAT · Deducciones personales",
+   "nombre": "SAT, minisitio Deducciones personales: aportaciones complementarias de retiro",
+   "url": "https://sat.gob.mx/minisitio/DeduccionesPersonales/aportaciones_complementarias.html",
+   "cita": "el pago tiene que ser realizado desde una cuenta a tu nombre. (...) Tu RFC esté correctamente escrito. El comprobante fiscal indique la forma de pago utilizada. (...) si cumplen con los requisitos de permanencia.",
+   "consultada": "2026-12-12",
+   "y": 1180
+  },
+  {
+   "nombre": "Ejemplo ilustrativo de Lana con Café (cálculo propio: 10% de $300,000)",
+   "url": "https://sat.gob.mx/minisitio/DeduccionesPersonales/aportaciones_complementarias.html",
+   "cita": "$300,000 × 10% = $30,000",
+   "consultada": "2026-12-12"
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "¿Sabías que lo que ahorras para tu retiro puede bajar tus impuestos? Se llama deducción personal, y te explico cómo funciona.",
+   "intencion": "pregunta_inicial",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "polvo",
+     "n": 18
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "%",
+     "x": 380,
+     "y": 520,
+     "size": 860,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Deducciones"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tu ahorro para el retiro baja tus impuestos",
+     "fuente": "serif",
+     "size": 100,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": -0.25,
+     "capa": "frente",
+     "fit": 440,
+     "enfasis": [
+      "baja"
+     ]
+    },
+    {
+     "tipo": "ilustracion",
+     "objetos": [
+      "frasco",
+      "tarjeta"
+     ],
+     "etiquetas": [
+      "Tu ahorro",
+      "Tu declaración"
+     ],
+     "x": 120,
+     "y": 860,
+     "w": 756,
+     "h": 480,
+     "tam": 230,
+     "at": 0.4,
+     "ritmo": 0.4,
+     "etiquetaSize": 40,
+     "cols": 2,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "Según el SAT, son deducibles las aportaciones voluntarias que vas a usar cuando llegues a los sesenta y cinco años, o en casos de invalidez o incapacidad para trabajar.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "marco",
+     "at": 0.2
+    },
+    {
+     "tipo": "polvo",
+     "n": 12
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Qué cuenta"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Ahorro para usar a los 65",
+     "fuente": "serif",
+     "size": 116,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "65"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "o por invalidez o incapacidad para trabajar",
+     "fuente": "display",
+     "size": 44,
+     "x": 120,
+     "y": 720,
+     "w": 756,
+     "at": 4.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    },
+    {
+     "tipo": "icono",
+     "icono": "calendario",
+     "x": 360,
+     "y": 820,
+     "size": 280,
+     "at": 1.0,
+     "color": "acento",
+     "capa": "medio",
+     "balanceo": 3
+    }
+   ]
+  },
+  {
+   "voz": "¿Cuánto puedes deducir? Lo que resulte menor entre dos cosas: el diez por ciento de tu ingreso anual acumulable, o cinco UMA anuales.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 300,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      -6,
+      26
+     ],
+     "at": -0.2,
+     "fuerza": 0.8
+    },
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "El tope"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Cuenta el menor de los dos",
+     "fuente": "serif",
+     "size": 112,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "menor"
+     ]
+    },
+    {
+     "tipo": "iso",
+     "x": 498,
+     "y": 1010,
+     "escala": 124,
+     "yaw": [
+      -22,
+      -14
+     ],
+     "elev": [
+      26,
+      30
+     ],
+     "modo": "crecer",
+     "capa": "medio",
+     "etiquetaSize": 34,
+     "cajas": [
+      {
+       "x": -2.3,
+       "y": -0.8,
+       "w": 1.9,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "10% de tu ingreso anual",
+       "at": 1.0,
+       "luz": 0.9,
+       "encenderEn": 4.4
+      },
+      {
+       "x": 0.4,
+       "y": -0.8,
+       "w": 1.9,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "5 UMA anuales",
+       "at": 1.8,
+       "luz": 0.9,
+       "encenderEn": 6.4
+      }
+     ]
+    },
+    {
+     "tipo": "polvo",
+     "n": 10
+    }
+   ]
+  },
+  {
+   "voz": "Ejemplo: si ganas trescientos mil pesos al año, el diez por ciento son treinta mil. Si esa cifra es menor que cinco UMA anuales, ese es tu tope.",
+   "intencion": "visualizacion_cifras",
+   "comp": [
+    {
+     "tipo": "plano",
+     "de": "claro:acento",
+     "a": "claro:enfasis",
+     "luz": [
+      30,
+      26
+     ]
+    },
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3,
+     "color": "linea"
+    },
+    {
+     "tipo": "polvo",
+     "n": 12
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Ejemplo ilustrativo"
+    },
+    {
+     "tipo": "cifra3d",
+     "valor": 30000,
+     "secuencia": [
+      {
+       "valor": 300000,
+       "at": 0.3
+      },
+      {
+       "valor": 30000,
+       "at": 3.4
+      }
+     ],
+     "prefijo": "$",
+     "sufijo": "",
+     "x": 120,
+     "y": 440,
+     "w": 756,
+     "size": 260,
+     "profundidad": 26,
+     "frente": "claro:fondo2",
+     "frente2": "claro:superficieFuerte",
+     "lado": "claro:enfasis",
+     "ladoFondo": "claro:fondoProfundo",
+     "etiqueta": "ingreso anual → 10%",
+     "etiquetaColor": "tinta",
+     "etiquetaSize": 42,
+     "capa": "frente"
+    },
+    {
+     "tipo": "nota",
+     "texto": "Ejemplo ilustrativo",
+     "x": 120,
+     "y": 900,
+     "size": 30,
+     "at": 1.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "monedas",
+     "pilas": [
+      {
+       "n": 10,
+       "x": 360
+      },
+      {
+       "n": 3,
+       "x": 640
+      }
+     ],
+     "y": 1150,
+     "radio": 46,
+     "at": 1.4,
+     "ritmoPila": 0.4,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "Para que cuente: paga desde una cuenta a tu nombre, revisa que tu comprobante traiga tu RFC bien escrito y la forma de pago, y cumple los requisitos de permanencia.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "marco",
+     "at": 0.2
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Para que cuente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Cuenta a tu nombre y RFC bien escrito",
+     "fuente": "serif",
+     "size": 104,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 330,
+     "enfasis": [
+      "RFC"
+     ]
+    },
+    {
+     "tipo": "escalera",
+     "pasos": 3,
+     "x": 200,
+     "y": 800,
+     "w": 600,
+     "h": 300,
+     "at": 1.0,
+     "ritmo": 1.4,
+     "capa": "medio"
+    },
+    {
+     "tipo": "polvo",
+     "n": 10
+    }
+   ]
+  },
+  {
+   "voz": "Ahorras para tu futuro y, si cumples los requisitos, lo puedes deducir en tu declaración anual. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 540,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      -14,
+      14
+     ],
+     "at": -0.2,
+     "fuerza": 0.7
+    },
+    {
+     "tipo": "polvo",
+     "n": 16
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tu futuro también deduce",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "deduce"
+     ]
+    },
+    {
+     "tipo": "icono",
+     "icono": "alcancia",
+     "x": 690,
+     "y": 560,
+     "size": 150,
+     "at": 0.8,
+     "color": "enfasis",
+     "capa": "medio",
+     "balanceo": 3
+    },
+    {
+     "tipo": "firma",
+     "y": 740,
+     "at": 3.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}

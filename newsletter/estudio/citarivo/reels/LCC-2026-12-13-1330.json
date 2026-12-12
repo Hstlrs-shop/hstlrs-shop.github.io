@@ -1,0 +1,511 @@
+{
+ "id": "LCC-2026-12-13-1330",
+ "marca": "lana-con-cafe",
+ "tema": "Billete falso: toca, mira y gira (Banxico)",
+ "portada": {
+  "titular": "¿Billete falso? Toca, mira y gira",
+  "etiqueta": "Billetes"
+ },
+ "fuentes": [
+  {
+   "escena": 2,
+   "texto": "Fuente: Banxico · oct. 2025",
+   "nombre": "Banco de México, 'Resumen de elementos de seguridad en billetes de las familias F, F1 y G' (octubre 2025)",
+   "url": "https://www.banxico.org.mx/billetes-y-monedas/d/%7B505B0D16-E50C-080F-AB75-FFB5A7B975FF%7D.pdf",
+   "cita": "TOCA: Relieves sensibles al tacto (todos los billetes de la familia G); papel de algodón: 200, 500 y 1000 pesos",
+   "consultada": "2026-12-12",
+   "y": 1080
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: Banxico · oct. 2025",
+   "nombre": "Banco de México, 'Resumen de elementos de seguridad en billetes de las familias F, F1 y G' (octubre 2025)",
+   "url": "https://www.banxico.org.mx/billetes-y-monedas/d/%7B505B0D16-E50C-080F-AB75-FFB5A7B975FF%7D.pdf",
+   "cita": "MIRA: Marca de agua (200, 500 y 1000 pesos, familia G); Ventana transparente (20, 50 y 100 pesos, familia G)",
+   "consultada": "2026-12-12",
+   "y": 1180
+  },
+  {
+   "escena": 4,
+   "texto": "Fuente: Banxico · oct. 2025",
+   "nombre": "Banco de México, 'Resumen de elementos de seguridad en billetes de las familias F, F1 y G' (octubre 2025)",
+   "url": "https://www.banxico.org.mx/billetes-y-monedas/d/%7B505B0D16-E50C-080F-AB75-FFB5A7B975FF%7D.pdf",
+   "cita": "GIRA: Hilo dinámico (200, 500 y 1000); Elemento que cambia de color (20, 50 y 100); Denominación multicolor (todos)",
+   "consultada": "2026-12-12",
+   "y": 1180
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "¿Te pasaron un billete falso? Banxico tiene tres verbos para que no te vuelva a pasar: toca, mira y gira.",
+   "intencion": "pregunta_inicial",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "polvo",
+     "n": 18
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "?",
+     "x": 420,
+     "y": 520,
+     "size": 900,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Billetes"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Toca, mira y gira",
+     "fuente": "serif",
+     "size": 132,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": -0.25,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "mira"
+     ]
+    },
+    {
+     "tipo": "ilustracion",
+     "objetos": [
+      "billete",
+      "billete"
+     ],
+     "etiquetas": [
+      "¿Original?",
+      "¿Falso?"
+     ],
+     "x": 120,
+     "y": 860,
+     "w": 756,
+     "h": 480,
+     "tam": 230,
+     "at": 0.4,
+     "ritmo": 0.4,
+     "etiquetaSize": 40,
+     "cols": 2,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "Uno: toca. Los billetes de la familia G tienen relieves que sientes con los dedos. Los de doscientos, quinientos y mil son de papel de algodón.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "marco",
+     "at": 0.2
+    },
+    {
+     "tipo": "polvo",
+     "n": 12
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Toca"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Relieves que se sienten",
+     "fuente": "serif",
+     "size": 116,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "se sienten"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "$200, $500 y $1,000: papel de algodón",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 720,
+     "w": 756,
+     "at": 3.4,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    },
+    {
+     "tipo": "icono",
+     "icono": "billete",
+     "x": 330,
+     "y": 820,
+     "size": 320,
+     "at": 0.8,
+     "color": "acento",
+     "capa": "medio",
+     "balanceo": 3
+    }
+   ]
+  },
+  {
+   "voz": "Dos: mira a contraluz. En los de doscientos, quinientos y mil aparece la marca de agua. Los de veinte, cincuenta y cien son de polímero y tienen una ventana transparente.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "MIRA",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Mira"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Mira a contraluz",
+     "fuente": "serif",
+     "size": 124,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 280,
+     "enfasis": [
+      "contraluz"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Marca de agua: $200, $500 y $1,000. Ventana: $20, $50 y $100.",
+     "fuente": "display",
+     "size": 40,
+     "x": 120,
+     "y": 620,
+     "w": 756,
+     "at": 2.4,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 110
+    },
+    {
+     "tipo": "ilustracion",
+     "objetos": [
+      "billete",
+      "billete"
+     ],
+     "etiquetas": [
+      "Marca de agua",
+      "Ventana"
+     ],
+     "x": 120,
+     "y": 780,
+     "w": 756,
+     "h": 360,
+     "tam": 210,
+     "at": 0.4,
+     "ritmo": 0.4,
+     "etiquetaSize": 40,
+     "cols": 2,
+     "capa": "medio"
+    },
+    {
+     "tipo": "luz",
+     "at": 2.0,
+     "fuerza": 0.18
+    }
+   ]
+  },
+  {
+   "voz": "Tres: gira el billete. En los de doscientos a mil, el hilo dinámico se mueve. En los de veinte a cien, hay un elemento que cambia de color. Y en todos, la denominación es multicolor.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 300,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      -6,
+      26
+     ],
+     "at": -0.2,
+     "fuerza": 0.8
+    },
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Gira"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Gira y verás que cambia",
+     "fuente": "serif",
+     "size": 110,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "cambia"
+     ]
+    },
+    {
+     "tipo": "iso",
+     "x": 498,
+     "y": 1010,
+     "escala": 118,
+     "yaw": [
+      -22,
+      -14
+     ],
+     "elev": [
+      26,
+      30
+     ],
+     "modo": "crecer",
+     "capa": "medio",
+     "etiquetaSize": 32,
+     "cajas": [
+      {
+       "x": -2.9,
+       "y": -0.8,
+       "w": 1.6,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "Hilo dinámico",
+       "at": 0.9,
+       "luz": 0.9,
+       "encenderEn": 1.4
+      },
+      {
+       "x": -0.9,
+       "y": -0.8,
+       "w": 1.6,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "Cambia de color",
+       "at": 1.8,
+       "luz": 0.9,
+       "encenderEn": 4.0
+      },
+      {
+       "x": 1.1,
+       "y": -0.8,
+       "w": 1.6,
+       "d": 1.6,
+       "h": 1.25,
+       "etiqueta": "Multicolor",
+       "at": 2.6,
+       "luz": 0.9,
+       "encenderEn": 6.6
+      }
+     ]
+    },
+    {
+     "tipo": "polvo",
+     "n": 10
+    }
+   ]
+  },
+  {
+   "voz": "¿Y si aún tienes dudas? Compáralo con otro billete del mismo valor. Toca, mira y gira: tres segundos que cuidan tu dinero.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "marco",
+     "at": 0.2
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Tres segundos"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Compáralo con otro igual",
+     "fuente": "serif",
+     "size": 112,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "otro igual"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Toca · Mira · Gira",
+     "fuente": "display",
+     "size": 72,
+     "x": 120,
+     "y": 720,
+     "w": 756,
+     "at": 3.0,
+     "capa": "frente",
+     "peso": 700,
+     "color": "enfasis",
+     "fit": 120
+    },
+    {
+     "tipo": "icono",
+     "icono": "billete",
+     "x": 280,
+     "y": 880,
+     "size": 420,
+     "at": 1.0,
+     "color": "acento",
+     "capa": "medio",
+     "balanceo": 3
+    }
+   ]
+  },
+  {
+   "voz": "Compártelo con quien cobra en efectivo. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 540,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      -14,
+      14
+     ],
+     "at": -0.2,
+     "fuerza": 0.7
+    },
+    {
+     "tipo": "polvo",
+     "n": 16
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Que no te la hagan",
+     "fuente": "serif",
+     "size": 124,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "no"
+     ]
+    },
+    {
+     "tipo": "icono",
+     "icono": "billete",
+     "x": 660,
+     "y": 560,
+     "size": 180,
+     "at": 0.8,
+     "color": "enfasis",
+     "capa": "medio",
+     "balanceo": 3
+    },
+    {
+     "tipo": "firma",
+     "y": 740,
+     "at": 3.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}

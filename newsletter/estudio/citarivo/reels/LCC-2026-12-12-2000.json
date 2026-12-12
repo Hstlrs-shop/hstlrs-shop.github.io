@@ -1,0 +1,487 @@
+{
+ "id": "LCC-2026-12-12-2000",
+ "marca": "lana-con-cafe",
+ "tema": "Reto de las 52 semanas: $10 que se vuelven $13,780",
+ "portada": {
+  "titular": "De $10 a $13,780 en 52 semanas",
+  "etiqueta": "Reto de ahorro"
+ },
+ "fuentes": [
+  {
+   "escena": 2,
+   "texto": "Fuente: CONDUSEF · Proteja su Dinero",
+   "nombre": "CONDUSEF, Revista Proteja su Dinero, 'Conoce los retos más populares de ahorro'",
+   "url": "https://revista.condusef.gob.mx/wp-content/uploads/2019/09/PDF-s_235_ahorro.pdf",
+   "cita": "empieza ahorrando $10 la primera semana, a la siguiente $20, a la tercera 30 y así consecutivamente, dentro de las 52 semanas",
+   "consultada": "2026-12-12",
+   "y": 1180
+  },
+  {
+   "escena": 4,
+   "texto": "Fuente: CONDUSEF · Proteja su Dinero",
+   "nombre": "CONDUSEF, Revista Proteja su Dinero, 'Conoce los retos más populares de ahorro'",
+   "url": "https://revista.condusef.gob.mx/wp-content/uploads/2019/09/PDF-s_235_ahorro.pdf",
+   "cita": "Al final del año tendrás un ahorro de $13 mil 780 pesos.",
+   "consultada": "2026-12-12",
+   "y": 1180
+  },
+  {
+   "escena": 5,
+   "texto": "Fuente: CONDUSEF · Proteja su Dinero",
+   "nombre": "CONDUSEF, Revista Proteja su Dinero, 'Conoce los retos más populares de ahorro'",
+   "url": "https://revista.condusef.gob.mx/wp-content/uploads/2019/09/PDF-s_235_ahorro.pdf",
+   "cita": "te recomendamos guardarlo en una institución financiera autorizada. (...) La posibilidad de generar intereses.",
+   "consultada": "2026-12-12",
+   "y": 1180
+  },
+  {
+   "nombre": "Cálculo propio: semana 52 = 52 × $10 = $520; semana 26 = $260",
+   "url": "https://revista.condusef.gob.mx/wp-content/uploads/2019/09/PDF-s_235_ahorro.pdf",
+   "cita": "$10 más cada semana",
+   "consultada": "2026-12-12"
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "Con diez pesos esta semana puedes juntar trece mil setecientos ochenta pesos en un año. Se llama el reto de las cincuenta y dos semanas.",
+   "intencion": "pregunta_inicial",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "polvo",
+     "n": 18
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "52",
+     "x": 300,
+     "y": 520,
+     "size": 760,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Reto de ahorro"
+    },
+    {
+     "tipo": "texto",
+     "texto": "De $10 a $13,780",
+     "fuente": "serif",
+     "size": 128,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": -0.25,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$13,780"
+     ]
+    },
+    {
+     "tipo": "ilustracion",
+     "objetos": [
+      "frasco",
+      "billete"
+     ],
+     "etiquetas": [
+      "Tu frasco",
+      "$10 a la semana"
+     ],
+     "x": 120,
+     "y": 860,
+     "w": 756,
+     "h": 480,
+     "tam": 230,
+     "at": 0.4,
+     "ritmo": 0.4,
+     "etiquetaSize": 40,
+     "cols": 2,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "Lo explica la CONDUSEF: la primera semana ahorras diez pesos, la segunda veinte, la tercera treinta, y así: cada semana, diez pesos más.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "marco",
+     "at": 0.2
+    },
+    {
+     "tipo": "polvo",
+     "n": 12
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Cómo funciona"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Cada semana, $10 más",
+     "fuente": "serif",
+     "size": 116,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "$10 más"
+     ]
+    },
+    {
+     "tipo": "escalera",
+     "pasos": 5,
+     "x": 150,
+     "y": 780,
+     "w": 700,
+     "h": 320,
+     "at": 0.8,
+     "ritmo": 0.45,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "Semana uno, diez pesos. Semana veintiséis, doscientos sesenta. Y en la semana cincuenta y dos, quinientos veinte.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "luzvol",
+     "x": 300,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      -6,
+      26
+     ],
+     "at": -0.2,
+     "fuerza": 0.8
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Lo que guardas cada semana"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Semana 52: $520",
+     "fuente": "serif",
+     "size": 116,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 260,
+     "enfasis": [
+      "$520"
+     ]
+    },
+    {
+     "tipo": "barras3d",
+     "x": 498,
+     "y": 1080,
+     "escala": 72,
+     "yaw": [
+      -30,
+      -22
+     ],
+     "elev": [
+      24,
+      29
+     ],
+     "alto": 5.2,
+     "ancho": 1.5,
+     "sep": 1.5,
+     "at": 0.3,
+     "piso": 4,
+     "capa": "medio",
+     "items": [
+      {
+       "etiqueta": "Semana 1",
+       "valor": 10,
+       "at": 0.3
+      },
+      {
+       "etiqueta": "Semana 26",
+       "valor": 260,
+       "at": 1.6
+      },
+      {
+       "etiqueta": "Semana 52",
+       "valor": 520,
+       "at": 3.0,
+       "destacado": true
+      }
+     ]
+    },
+    {
+     "tipo": "polvo",
+     "n": 10
+    }
+   ]
+  },
+  {
+   "voz": "Sumadas todas las semanas: trece mil setecientos ochenta pesos. Sin intereses, solo constancia.",
+   "intencion": "visualizacion_cifras",
+   "comp": [
+    {
+     "tipo": "plano",
+     "de": "claro:acento",
+     "a": "claro:enfasis",
+     "luz": [
+      30,
+      26
+     ]
+    },
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3,
+     "color": "linea"
+    },
+    {
+     "tipo": "polvo",
+     "n": 12
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Al final del año"
+    },
+    {
+     "tipo": "cifra3d",
+     "valor": 13780,
+     "secuencia": [
+      {
+       "valor": 10,
+       "at": 0.2
+      },
+      {
+       "valor": 13780,
+       "at": 1.4
+      }
+     ],
+     "prefijo": "$",
+     "sufijo": "",
+     "x": 120,
+     "y": 440,
+     "w": 756,
+     "size": 260,
+     "profundidad": 26,
+     "frente": "claro:fondo2",
+     "frente2": "claro:superficieFuerte",
+     "lado": "claro:enfasis",
+     "ladoFondo": "claro:fondoProfundo",
+     "etiqueta": "en 52 semanas, sin intereses",
+     "etiquetaColor": "tinta",
+     "etiquetaSize": 42,
+     "capa": "frente"
+    },
+    {
+     "tipo": "monedas",
+     "pilas": [
+      {
+       "n": 4,
+       "x": 260
+      },
+      {
+       "n": 7,
+       "x": 500
+      },
+      {
+       "n": 10,
+       "x": 740
+      }
+     ],
+     "y": 1110,
+     "radio": 46,
+     "at": 1.2,
+     "ritmoPila": 0.3,
+     "capa": "medio"
+    }
+   ]
+  },
+  {
+   "voz": "Tip de la CONDUSEF: guárdalo en una institución financiera autorizada. Ahí tu dinero está protegido y puede generar intereses. Y si una semana se complica, no lo sueltes: retómalo.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "marco",
+     "at": 0.2
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dónde guardarlo"
+    },
+    {
+     "tipo": "texto",
+     "texto": "En una institución autorizada",
+     "fuente": "serif",
+     "size": 108,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 330,
+     "enfasis": [
+      "autorizada"
+     ]
+    },
+    {
+     "tipo": "icono",
+     "icono": "banco",
+     "x": 170,
+     "y": 820,
+     "size": 230,
+     "at": 1.0,
+     "color": "acento",
+     "capa": "medio",
+     "balanceo": 3
+    },
+    {
+     "tipo": "icono",
+     "icono": "alcancia",
+     "x": 560,
+     "y": 820,
+     "size": 230,
+     "at": 2.2,
+     "color": "enfasis",
+     "capa": "medio",
+     "balanceo": 3
+    }
+   ]
+  },
+  {
+   "voz": "Diez pesos hoy. Eso es todo lo que necesitas para empezar. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "luzvol",
+     "x": 540,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      -14,
+      14
+     ],
+     "at": -0.2,
+     "fuerza": 0.7
+    },
+    {
+     "tipo": "polvo",
+     "n": 16
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Empieza con $10",
+     "fuente": "serif",
+     "size": 128,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 300,
+     "enfasis": [
+      "$10"
+     ]
+    },
+    {
+     "tipo": "icono",
+     "icono": "alcancia",
+     "x": 690,
+     "y": 540,
+     "size": 150,
+     "at": 0.8,
+     "color": "enfasis",
+     "capa": "medio",
+     "balanceo": 3
+    },
+    {
+     "tipo": "firma",
+     "y": 740,
+     "at": 3.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}
