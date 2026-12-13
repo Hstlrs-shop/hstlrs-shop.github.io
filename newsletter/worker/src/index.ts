@@ -153,6 +153,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     }
     if (p === "/herramientas") return herramientasPage(env);
     if (p === "/vista-portada") return vistaPortada(env);
+    if (p === "/vista-yo65") return (await import("./yo65")).yo65Page(env, ctx);
     if (p === "/api/latam" && req.method === "GET") return latamApi(req, env, ctx);
     if (p === "/guia") return guidePage(env);
     if (p === "/cetes-hoy" || p === "/calculadora-cetes") return cetesPage(env, ctx);
