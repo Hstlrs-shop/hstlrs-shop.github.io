@@ -20,15 +20,15 @@ SHOTS = [
 EXTRA = [
     ("c2-9", "escalera-espalda.png", (150, 150, 315, 305), (232, 238, 125), False, "modelo-escalera"),
     ("c2-7-sin-logo", "real-calavera.png", (176, 136, 302, 318), (240, 236, 118), True, "modelo-calavera"),
-    ("c3-4", "topografia-espalda.png", (18, 212, 228, 388), (118, 302, 128), False, "modelo-topografia"),
+    ("c3-4", "topografia-espalda.png", (18, 212, 228, 388), (118, 300, 150), False, "modelo-topografia"),
 ]
 
 
 def composite(scene, art, box, place, light, name):
+    """Se trabaja a la resolución original de la foto para que el diseño tenga la misma nitidez,
+    se deforma con las arrugas de la tela, toma su luz y su textura, y al final se amplía todo junto."""
     im = cv2.imread(ESC + scene + ".jpg")
-    im = cv2.resize(im, None, fx=UP, fy=UP, interpolation=cv2.INTER_LANCZOS4)
-    x0, y0, x1, y1 = [v * UP for v in box]
-    # máscara del estampado viejo: píxeles que contrastan con la tela dentro de la caja
+    x0, y0, x1, y1 = box
     g = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.int16)
     region = g[y0:y1, x0:x1]
     base = np.median(region)
@@ -36,40 +36,56 @@ def composite(scene, art, box, place, light, name):
     m[y0:y1, x0:x1] = (np.abs(region - base) > (12 if light else 22)).astype(np.uint8) * 255
     if light:  # en tela clara se rellena toda la caja desde la tela de alrededor
         m[y0:y1, x0:x1] = 255
-    m = cv2.dilate(m, np.ones((9, 9), np.uint8), iterations=2)
-    clean = cv2.inpaint(im, m, 9, cv2.INPAINT_TELEA)
-    clean = cv2.GaussianBlur(clean, (0, 0), 0.6) * (m[..., None] > 0) + clean * (m[..., None] == 0)
-    clean = clean.astype(np.uint8)
-    # sombreado de la tela (arrugas y luz) para que el diseño se vea impreso, no pegado
-    lum = cv2.GaussianBlur(cv2.cvtColor(clean, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 3 * UP)
-    ref = np.median(lum[y0:y1, x0:x1])
-    shade = np.clip(lum / max(ref, 1), 0.55, 1.35)[..., None]
-    a = Image.open(ART + art).convert("RGBA")
-    a = a.crop(a.getbbox())
-    cx, cy, w = [v * UP for v in place]
+    m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=2)
+    clean = cv2.inpaint(im, m, 5, cv2.INPAINT_TELEA)
+    # luz y arrugas de la tela
+    lum = cv2.cvtColor(clean, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    soft = cv2.GaussianBlur(lum, (0, 0), 1.2)
+    ref = np.median(soft[y0:y1, x0:x1])
+    shade = np.clip(soft / max(ref, 1), 0.45, 1.4)
+    # diseño a la escala de la foto (un poco suave, como impreso en algodón)
+    a = Image.open(ART + art).convert("RGBA"); a = a.crop(a.getbbox())
+    cx, cy, w = place
     h = int(a.height * w / a.width)
-    a = a.resize((w, h), Image.LANCZOS)
-    arr = np.asarray(a).astype(np.float32) / 255
-    rgb, al = arr[..., :3][..., ::-1], arr[..., 3:] * 0.94
+    arr = cv2.resize(np.asarray(a), (w, h), interpolation=cv2.INTER_AREA).astype(np.float32) / 255
+    arr = cv2.GaussianBlur(arr, (0, 0), 0.45)
     px, py = int(cx - w / 2), int(cy - h / 2)
-    out = clean.astype(np.float32) / 255
+    # deformación con las arrugas: el diseño se mueve con los pliegues de la tela
+    hp = soft - cv2.GaussianBlur(lum, (0, 0), 7)
+    gy, gx = np.gradient(cv2.GaussianBlur(hp, (0, 0), 2))
+    gx, gy = gx[py:py + h, px:px + w], gy[py:py + h, px:px + w]
+    mx, my = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    arr = cv2.remap(arr, (mx + 0.9 * gx).astype(np.float32), (my + 0.9 * gy).astype(np.float32),
+                    cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    rgb, al = arr[..., :3][..., ::-1], arr[..., 3:] * 0.9
+    if art.startswith(("topografia", "escalera")):  # líneas finas: se pierden al reducir, se refuerzan
+        al = np.clip(al * 1.8, 0, 0.92)
     # solo se imprime sobre la tela: el cabello, los brazos y el fondo quedan encima
-    gl = cv2.cvtColor(clean, cv2.COLOR_BGR2GRAY)[py:py + h, px:px + w].astype(np.float32)
+    gl = lum[py:py + h, px:px + w]
     cloth = (gl > base * 0.7) if light else (gl < max(base * 1.8, 45))
-    cloth = cv2.GaussianBlur(cv2.erode(cloth.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.5)
+    cloth = cv2.GaussianBlur(cloth.astype(np.float32), (0, 0), 0.8)
     al = al * cloth[..., None]
+    out = clean.astype(np.float32) / 255
     tile = out[py:py + h, px:px + w]
-    ink = rgb * shade[py:py + h, px:px + w] * (0.93 if not light else 0.97)
-    if light:  # tinta sobre tela clara: se mezcla multiplicando
-        ink = tile * (1 - al) + (tile * rgb) * al
-        out[py:py + h, px:px + w] = ink
-    else:
-        out[py:py + h, px:px + w] = tile * (1 - al) + ink * al
+    sh = shade[py:py + h, px:px + w][..., None]
+    # textura del algodón y color de la luz del lugar
+    rng = np.random.default_rng(7)
+    weave = 1 - 0.10 * cv2.GaussianBlur(rng.random((h, w)).astype(np.float32), (0, 0), 0.6)[..., None]
+    tint = np.array(cv2.mean(clean[max(0, py - 40):py + h + 40, max(0, px - 40):px + w + 40])[:3], np.float32) / 255
+    gray = rgb.mean(axis=2, keepdims=True)
+    rgb = gray + (rgb - gray) * 0.88          # la tinta se ve menos saturada que en pantalla
+    rgb = rgb * 0.9 + tint * 0.1
+    if light:  # tinta sobre tela clara: se multiplica con la tela
+        ink = tile * rgb * weave
+    else:      # tinta sobre tela oscura: recibe la luz y las sombras de la tela
+        ink = rgb * sh * 0.86 * weave
+    out[py:py + h, px:px + w] = tile * (1 - al) + ink * al
     out = (np.clip(out, 0, 1) * 255).astype(np.uint8)
-    # grano leve para igualar la foto
-    noise = np.random.default_rng(1).normal(0, 2.2, out.shape)
-    out = np.clip(out + noise, 0, 255).astype(np.uint8)
-    pil = Image.fromarray(out[..., ::-1]).filter(ImageFilter.UnsharpMask(2, 60, 2))
+    # se amplía la foto completa de una sola vez y se le pone grano parejo
+    big = cv2.resize(out, None, fx=UP, fy=UP, interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
+    big += np.random.default_rng(1).normal(0, 3.0, big.shape[:2])[..., None]
+    big = np.clip(big, 0, 255).astype(np.uint8)
+    pil = Image.fromarray(big[..., ::-1]).filter(ImageFilter.UnsharpMask(1.5, 40, 2))
     pil.save(OUT + name + ".jpg", quality=94)
     print("ok", name, pil.size)
 
@@ -77,7 +93,6 @@ def composite(scene, art, box, place, light, name):
 if __name__ == "__main__":
     for s in SHOTS + EXTRA:
         composite(*s)
-
 
 # --- formato vertical, cierre y maqueta de 8 s ---------------------------------
 import subprocess, shutil, sys

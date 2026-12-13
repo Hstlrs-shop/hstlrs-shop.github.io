@@ -152,13 +152,13 @@ if __name__ == "__main__" and (len(sys.argv) < 3):
 
 # ---------- Publicaciones con modelos (fotos de docs/comercial con los diseños de la tienda) ----------
 C = os.path.join(ROOT, "docs/comercial/")
-MODELOS = [  # foto, titular (2 líneas), prenda y precio, archivo
-    ("cuadro-1-ajolote", ("LEJOS DE", "XOCHIMILCO."), "Playera Ajolote astronauta · $849", "07-lookbook-1-ajolote"),
-    ("cuadro-2-jaguar", ("EL JAGUAR", "VA CONTIGO."), "Playera Jaguar · $849", "07-lookbook-2-jaguar"),
-    ("cuadro-3-ola", ("LA OLA,", "CON SOL ROJO."), "Playera La ola · $849", "07-lookbook-3-ola"),
-    ("modelo-escalera", ("SUBE", "A PULSO."), "Playera Escalera al sol · $849", "07-lookbook-4-escalera"),
-    ("modelo-calavera", ("TODOS SOMOS", "CALAVERAS."), "Playera Calavera · $849", "07-lookbook-5-calavera"),
-    ("modelo-topografia", ("TU RUTA,", "TU MAPA."), "Playera Topografía · $849", "07-lookbook-6-topografia"),
+MODELOS = [  # foto, frase, prenda, archivo
+    ("cuadro-1-ajolote", "Lo que se rompe, vuelve a crecer.", "STUDIO 07 — Ajolote astronauta", "07-lookbook-1-ajolote"),
+    ("cuadro-2-jaguar", "El silencio también es fuerza.", "STUDIO 08 — Jaguar", "07-lookbook-2-jaguar"),
+    ("cuadro-3-ola", "Todo vuelve.", "STUDIO 10 — La ola", "07-lookbook-3-ola"),
+    ("modelo-escalera", "Un paso. Luego otro.", "STUDIO 05 — Escalera al sol", "07-lookbook-4-escalera"),
+    ("modelo-calavera", "Al final, todos iguales.", "STUDIO 11 — Calavera", "07-lookbook-5-calavera"),
+    ("modelo-topografia", "Ningún mapa trae tu camino.", "STUDIO 04 — Topografía", "07-lookbook-6-topografia"),
 ]
 
 
@@ -170,32 +170,39 @@ def crop45(im):
     nh = int(w / 0.8); return im.crop((0, 0, w, nh))
 
 
-def modelo_post(src, lines, label, name):
-    im = crop45(Image.open(C + src + ".jpg").convert("RGB")).resize((W, H), Image.LANCZOS).convert("RGBA")
+def fade_bottom(im, start=0.66, strength=215):
     grad = Image.new("L", (1, H))
-    for y in range(H): grad.putpixel((0, y), int(max(0, (y - H * 0.66) / (H * 0.34)) * 230))
-    shade = Image.new("RGBA", (W, H), (12, 10, 9, 255)); shade.putalpha(grad.resize((W, H)))
+    for y in range(H):
+        grad.putpixel((0, y), int(max(0.0, (y - H * start) / (H * (1 - start))) ** 1.4 * strength))
+    shade = Image.new("RGBA", (W, H), (10, 9, 8, 255)); shade.putalpha(grad.resize((W, H)))
     im.alpha_composite(shade)
+
+
+def modelo_post(src, frase, prenda, name):
+    """Estética de la página: foto protagonista, texto pequeño, sin precios ni mayúsculas gritadas."""
+    im = crop45(Image.open(C + src + ".jpg").convert("RGB")).resize((W, H), Image.LANCZOS).convert("RGBA")
+    fade_bottom(im)
     d = ImageDraw.Draw(im)
-    d.text((64, 1160), lines[0], font=A.anton(96), fill=CREAM, anchor="ls")
-    d.text((64, 1262), lines[1], font=A.anton(96), fill=CREAM, anchor="ls")
-    A.spaced(d, (W - 230, 1170), "HSTLRS", A.mont(600, 24), CREAM, 11, anchor="left")
-    d.text((W - 64, 1262), label.split(" · ")[1], font=A.mont(700, 34), fill=CREAM, anchor="rs")
+    A.spaced(d, (64, 92), "HSTLRS", A.mont(600, 22), CREAM, 10, anchor="left")
+    d.text((64, 1214), frase, font=A.mont(500, 40), fill=CREAM, anchor="ls")
+    d.line((64, 1244, 104, 1244), fill=RED, width=3)
+    A.spaced(d, (64, 1284), prenda.upper(), A.mont(500, 18), (205, 196, 182), 4, anchor="left")
     save(im, name)
 
 
 def portada_lookbook():
-    """Portada del carrusel con 4 fotos de modelos."""
-    c = base(); d = ImageDraw.Draw(c); header(d, CREAM)
-    d.text((W / 2, 230), "LOOKBOOK DROP 01", font=A.anton(100), fill=CREAM, anchor="ms")
+    c = base(); d = ImageDraw.Draw(c)
+    A.spaced(d, (64, 92), "HSTLRS", A.mont(600, 22), CREAM, 10, anchor="left")
     srcs = ["cuadro-1-ajolote", "cuadro-2-jaguar", "cuadro-3-ola", "modelo-calavera"]
-    cw, ch = 470, 470
-    for i, s in enumerate(srcs):
-        im = Image.open(C + s + ".jpg").convert("RGB")
-        w, h = im.size; side = min(w, h); im = im.crop(((w - side) // 2, 0, (w + side) // 2, side)).resize((cw, ch), Image.LANCZOS)
-        c.paste(im, (int(W / 2 - cw - 8 + (i % 2) * (cw + 16)), 290 + (i // 2) * (ch + 16)))
+    cw = 470
+    for i, s2 in enumerate(srcs):
+        im = Image.open(C + s2 + ".jpg").convert("RGB")
+        w, h = im.size; side = min(w, h); im = im.crop(((w - side) // 2, 0, (w + side) // 2, side)).resize((cw, cw), Image.LANCZOS)
+        c.paste(im, (int(W / 2 - cw - 8 + (i % 2) * (cw + 16)), 150 + (i // 2) * (cw + 16)))
     d = ImageDraw.Draw(c)
-    d.text((W / 2, 1300), "Arte que se usa · desliza", font=A.mont(600, 34), fill=CREAM, anchor="ms")
+    d.text((64, 1214), "Drop 01", font=A.mont(500, 40), fill=CREAM, anchor="ls")
+    d.line((64, 1244, 104, 1244), fill=RED, width=3)
+    A.spaced(d, (64, 1284), "ARTE QUE SE USA", A.mont(500, 18), (205, 196, 182), 4, anchor="left")
     save(c, "07-lookbook-0-portada")
 
 

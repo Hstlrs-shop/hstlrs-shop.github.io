@@ -25,19 +25,20 @@ Fotos de tus modelos con los diseños originales de la tienda en la espalda. Arc
 | 8 en adelante | Una foto suelta por día | `07-lookbook-1-ajolote` … `07-lookbook-6-topografia` |
 
 **Carrusel Lookbook Drop 01**
-> Lookbook Drop 01. 🖤🔴
-> Ajolote, Jaguar, La ola, Escalera, Calavera y Topografía: arte de gran formato en la espalda, en playeras pesadas hechas bajo pedido.
-> Desde $849 · 10% en tu primera compra con HSTLR10
-> 🛒 Enlace en la bio
-> #lookbook #streetwearmexico #ootd #ropamexicana #playerasoversize #hechoenmexico
+> Drop 01.
+> Seis piezas, seis ideas. Arte de gran formato en la espalda, en algodón pesado, hecho bajo pedido en México.
+> Enlace en la bio.
+> #hstlrs #streetwearmexico #arteenropa #hechoenmexico
 
-**Textos cortos para las fotos sueltas**
-- Ajolote: "Lejos de Xochimilco. 🚀🌼 Playera Ajolote astronauta · $849 · Enlace en la bio #ajolote #streetwear"
-- Jaguar: "El jaguar va contigo. 🐆🔴 Playera Jaguar · $849 · Enlace en la bio #jaguar #ootd"
-- La ola: "La ola, con sol rojo. 🌊 Playera La ola · $849 · Enlace en la bio #hokusai #arteenropa"
-- Escalera: "Sube a pulso. Playera Escalera al sol · $849 · Enlace en la bio #minimalismo #streetwearmx"
-- Calavera: "Todos somos calaveras. 💀 Playera Calavera · $849 · Enlace en la bio #posada #calavera"
-- Topografía: "Tu ruta, tu mapa. 🗺️ Playera Topografía · $849 · Enlace en la bio #roadtrip #streetwear"
+**Textos para las fotos sueltas** (la frase de la imagen, y una línea que la explica)
+- Ajolote — *Lo que se rompe, vuelve a crecer.* El ajolote regenera lo que pierde. STUDIO 07.
+- Jaguar — *El silencio también es fuerza.* El que no hace ruido, igual llega. STUDIO 08.
+- La ola — *Todo vuelve.* Lo que mandas al mundo regresa. STUDIO 10.
+- Escalera — *Un paso. Luego otro.* No hay atajos al sol. STUDIO 05.
+- Calavera — *Al final, todos iguales.* Posada lo dibujó hace un siglo. STUDIO 11.
+- Topografía — *Ningún mapa trae tu camino.* Ese lo trazas tú. STUDIO 04.
+
+Cierra cada texto con "Enlace en la bio." y 3 o 4 hashtags como máximo: menos texto se ve más cuidado.
 
 Etiqueta el producto con Instagram Shopping cuando conectes Shopify con Instagram (ver `docs/anuncios/README.md`).
 
