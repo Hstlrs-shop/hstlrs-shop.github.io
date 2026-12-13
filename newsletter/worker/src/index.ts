@@ -13,6 +13,7 @@ import { esc } from "./telegram";
 import { scalpTick, trendTick } from "./scalp";
 import { cetesPage, herramientasPage, inflationPage } from "./tools";
 import { herramientaDePath } from "./herramientas";
+import { convertirIndex, convertirParPage, parDePath } from "./convertir";
 import { latestVideos, syncYouTube } from "./youtube";
 import { bioPage, contarVista, download, freeChapter, go, guidePage, studioApi } from "./studio";
 import { handlePanel } from "./panel";
@@ -130,6 +131,9 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (p === "/bitcoin-hoy" || p === "/precio-bitcoin-hoy") return marketPage(env, "bitcoin");
     const dpais = req.method === "GET" || req.method === "HEAD" ? paisDolarDePath(p) : undefined;
     if (dpais) return dolarPaisPage(env, ctx, dpais);
+    if (p === "/convertir" && (req.method === "GET" || req.method === "HEAD")) return convertirIndex(env, ctx);
+    const cpar = req.method === "GET" || req.method === "HEAD" ? parDePath(p) : undefined;
+    if (cpar) return convertirParPage(env, ctx, cpar);
     if (p === "/robots.txt") return robots(env);
     // Bio de redes (/ig, /tt, /yt), clics por red y guía
     const bio = p.match(/^\/(ig|tt|yt|x|links)$/);
