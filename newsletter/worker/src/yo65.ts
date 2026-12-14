@@ -1,7 +1,7 @@
-// "Tu yo de 65 años" (pedido de Fraga, 13/12/2026): vista previa en /vista-yo65 (no se indexa ni se enlaza).
+// "Tu yo de 65 años" (pedido de Fraga, 13/12/2026): en línea en /yo-a-los-65 desde el 14/12/2026 (aprobado por Fraga). /vista-yo65 redirige aquí.
 // El visitante sube su foto y sus ahorros; la página le muestra un filtro de "envejecido" y el dinero que tendría a los 65.
 // Privacidad: la foto NUNCA sale del navegador. Se procesa con <canvas> en el teléfono de la persona y no se sube al servidor.
-// El filtro de vista previa NO es IA: envejecer la cara con IA cuesta dinero por foto y Fraga decide el proveedor.
+// El filtro NO es IA: envejecer la cara con IA cuesta dinero por foto y Fraga decide el proveedor.
 // Las cuentas son en "pesos de hoy" (rendimiento real = descontada la inflación) y se repiten en el navegador (MATH_JS).
 // Este archivo no tiene imports al inicio para poder probar las cuentas con node (test/yo65.test.ts).
 
@@ -66,7 +66,7 @@ export async function yo65Page(env: Env, ctx: ExecutionContext): Promise<Respons
   const c28 = rates?.c28 ?? NaN;
   const real = infOk && isFinite(c28) ? tasaReal(c28, inf) : 0;
   const ini = calcYo65(30, 20000, 1000, real);
-  const url = `${env.SITE_URL}/vista-yo65`;
+  const url = `${env.SITE_URL}/yo-a-los-65`;
   const fuente = infOk && isFinite(c28)
     ? `CETES 28 días ${mx(c28, 2)}% (Banxico, subasta del ${h(rates!.date)}) menos inflación ${mx(inf, 2)}% (INEGI, ${h(env.INFLATION_PERIOD ?? "")}) = ${mx(real, 2)}% real al año`
     : "No pudimos leer la tasa de hoy; usamos 0% real (tu dinero solo empata a la inflación)";
@@ -105,7 +105,7 @@ export async function yo65Page(env: Env, ctx: ExecutionContext): Promise<Respons
 .y6 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 <div class="in">
-<span class="tag">Vista previa · no publicada</span>
+<span class="tag">Calculadora de retiro</span>
 <h1>Tu yo de <em>65 años</em></h1>
 <p class="lead">Sube tu foto y tus ahorros: te mostramos cómo te verías al retirarte y cuánto dinero tendrías, en pesos de hoy.</p>
 
@@ -118,7 +118,7 @@ export async function yo65Page(env: Env, ctx: ExecutionContext): Promise<Respons
     </label>
     <input class="sr" id="archivo" type="file" accept="image/*">
     <p class="priv">🔒 <b>Tu foto no sale de tu teléfono.</b> La procesamos aquí mismo, en tu navegador: no la subimos, no la guardamos y no la vemos. Al cerrar la página, desaparece.</p>
-    <p class="src">Vista previa: el envejecimiento es un filtro de imagen sencillo, no inteligencia artificial.</p>
+    <p class="src">El envejecimiento es un filtro de imagen sencillo, no inteligencia artificial.</p>
   </div>
 
   <div class="card">
@@ -204,10 +204,9 @@ $("tarjeta").addEventListener("click",function(){var c=tarjeta();c.toBlob(functi
 })();</script>`;
 
   const html = layout(env, {
-    title: `Vista previa · Tu yo de 65 años · ${env.BRAND}`,
+    title: `Tu yo de 65 años: cómo te verías y cuánto tendrías al retirarte · ${env.BRAND}`,
     description: "Sube tu foto y tus ahorros y descubre cómo te verías a los 65 y cuánto dinero tendrías al retirarte, en pesos de hoy.",
     image: `${env.SITE_URL}/assets/cat-general.jpg`, url, body,
-    extraHead: `<meta name="robots" content="noindex,nofollow">`,
   });
-  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+  return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=900" } });
 }

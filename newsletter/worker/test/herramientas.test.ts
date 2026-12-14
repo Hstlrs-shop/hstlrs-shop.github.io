@@ -25,3 +25,8 @@ test("herramientas: la página enlaza todas, con fuente y leyenda de no asesorí
   assert.ok(html.includes("Información, no asesoría financiera"));
   assert.ok(!htmlHerramientas([{ slug: "x", path: "/x", titulo: "<b>", desc: "a", fuente: "b" }]).includes("<b>"), "escapa el texto");
 });
+
+test("herramientas: Tu yo de 65 años está publicada en /yo-a-los-65", () => {
+  assert.equal(herramientaDePath("/yo-a-los-65")?.slug, "yo65");
+  assert.ok(htmlHerramientas().includes('href="/yo-a-los-65"'));
+});

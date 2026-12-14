@@ -24,6 +24,7 @@ export const HERRAMIENTAS: Herramienta[] = [
   { slug: "dolar-pe", path: "/dolar-hoy-peru", titulo: "Dólar hoy en Perú", desc: "Tipo de cambio interbancario de venta, convertidor de dólares a soles y tabla.", fuente: "Banco Central de Reserva del Perú" },
   { slug: "dolar-cl", path: "/dolar-hoy-chile", titulo: "Dólar hoy en Chile", desc: "Dólar observado del día, convertidor de dólares a pesos chilenos y tabla.", fuente: "Banco Central de Chile" },
   { slug: "convertir", path: "/convertir", alias: CONVERTIR_PARES, titulo: "Convertidor de monedas de Latinoamérica", desc: "Dólar, peso mexicano, colombiano, argentino, chileno y sol: convierte entre cualquiera con datos oficiales.", fuente: "Banxico, Superfinanciera, BCRA, BCRP y Banco Central de Chile" },
+  { slug: "yo65", path: "/yo-a-los-65", titulo: "Tu yo de 65 años", desc: "Sube tu foto y tus ahorros: mira cómo te verías al retirarte y cuánto dinero tendrías, en pesos de hoy. Tu foto no sale de tu teléfono.", fuente: "Banco de México (CETES) e INEGI (inflación)" },
   { slug: "bitcoin", path: "/bitcoin-hoy", alias: ["/precio-bitcoin-hoy"], titulo: "Bitcoin hoy", desc: "Precio de bitcoin en dólares y pesos, con su gráfica.", fuente: "Coinbase y Bitstamp" },
 ];
 
