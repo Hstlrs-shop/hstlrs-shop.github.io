@@ -151,9 +151,9 @@ export async function yo65Page(env: Env, ctx: ExecutionContext): Promise<Respons
 </div>
 
 <div class="card" style="margin-top:18px">
-  <p class="k">Newsletter gratis</p>
-  <p style="margin:6px 0 0">Cada mañana, en 1 minuto, las noticias que mueven tu dinero. Para que tu yo de 65 te lo agradezca.</p>
-  <a class="btn" href="/#ediciones">Leer el newsletter</a><a class="btn ghost" data-link="TELEGRAM_FREE">Canal de Telegram</a>
+  <p class="k">📲 Empieza hoy, gratis en Telegram</p>
+  <p style="margin:6px 0 0">Cada mañana, en 1 minuto, las noticias que mueven tu dinero, más el dólar y CETES del día. Para que tu yo de 65 te lo agradezca.</p>
+  <a class="btn" data-link="TELEGRAM_FREE" data-s="yo65" href="/go/canal?s=yo65">Unirme gratis al canal de Telegram</a><a class="btn ghost" href="/#ediciones">Leer el newsletter</a>
 </div>
 
 <h2>Cómo lo calculamos</h2>

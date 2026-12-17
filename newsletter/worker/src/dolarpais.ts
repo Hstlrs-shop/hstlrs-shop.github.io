@@ -135,7 +135,7 @@ ${filas ? `<h2>Tabla de conversión</h2><div class="card"><table><tbody>${filas}
 <div class="card" style="margin-top:20px">
   <p class="k">Telegram gratis</p>
   <p style="margin:6px 0 0;color:var(--tx)">Recibe en Telegram, explicadas en 1 minuto, las noticias que mueven el dólar en Latinoamérica.</p>
-  <a class="btn" data-link="TELEGRAM_FREE">Unirme al canal de Telegram</a>
+  <a class="btn" data-link="TELEGRAM_FREE" data-s="dolarpais" href="/go/canal?s=dolarpais">Unirme al canal de Telegram</a>
 </div>
 
 ${faq.length ? `<h2>Preguntas frecuentes</h2>${faq.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}` : ""}

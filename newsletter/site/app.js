@@ -10,7 +10,8 @@ const dark = matchMedia("(prefers-color-scheme: dark)").matches;
 const getJSON = (path) => fetch(`${C.API}${path}`).then((r) => r.json());
 
 // Enlaces configurables (Telegram, Mercado Pago)
-$$("[data-link]").forEach((a) => C[a.dataset.link] && (a.href = C[a.dataset.link]));
+// El canal gratis pasa por /go/canal para contar el clic (con su origen en data-s)
+$$("[data-link]").forEach((a) => C[a.dataset.link] && (a.href = a.dataset.link === "TELEGRAM_FREE" ? `/go/canal?s=${a.dataset.s || "web"}` : C[a.dataset.link]));
 
 // ---------- Precio de Pro (fundadores) ----------
 if ($("[data-pro-price]") || $("[data-link='PRO_LINK']")) {

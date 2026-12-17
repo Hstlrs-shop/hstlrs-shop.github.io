@@ -292,7 +292,7 @@ footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);fon
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header><div class="nav glass"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
-<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav>${real ? `<a class="pill" href="https://t.me/LanaconCafe" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}</div></header>
+<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav>${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}</div></header>
 <div class="tape glass"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div><div class="fade"></div><div class="fade2"></div>
 <small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real).</small></div>
@@ -300,7 +300,7 @@ footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);fon
 <section class="hero"><div><div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
 <h1 class="in d1">El pulso del <span>dinero</span> en Latinoamérica</h1>
 <p class="lead in d2">Dólar, tasas de los bancos centrales e inflación de la región en un solo lugar, cada dato con su fuente oficial y su fecha. Explicado con el primer café.</p>
-<div class="ctas in d3"><a class="btn p" href="https://t.me/LanaconCafe" rel="noopener">☕ Únete gratis en Telegram</a><a class="btn s" href="/herramientas">Calculadoras →</a></div>
+<div class="ctas in d3"><a class="btn p" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a><a class="btn s" href="/herramientas">Calculadoras →</a></div>
 <div class="trust in d4"><span><b>5</b> países con datos</span><span><b>100 %</b> fuentes oficiales</span><span>Se revisa cada <b>30 min</b></span></div></div>
 <div class="glass board in d2" id="board"><div class="bh"><h2><span class="dot"></span>Dólar hoy en la región</h2><small id="act">Cargando…</small></div>
 <div id="rows"><p class="soon">Cargando datos oficiales…</p></div>
@@ -314,7 +314,7 @@ footer{max-width:1320px;margin:0 auto;padding:6px 20px 40px;color:var(--mu2);fon
 <aside class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
 </section></main>
 <section class="wrap mas"><a class="glass" href="/edicion.html"><b>📰 Newsletter del día</b><span>La edición de hoy, lunes a viernes a las 5:17 a.m.</span></a><a class="glass" href="/guia"><b>📘 Guía gratis</b><span>Tu primera inversión en México.</span></a><a class="glass" href="/precios.html"><b>⚡ Plan Pro</b><span>Alertas al instante y radar personal.</span></a><a class="glass" href="/herramientas"><b>🧮 Calculadoras</b><span>CETES, inflación y más.</span></a></section>
-<footer><nav class="fl"><a href="https://t.me/LanaconCafe" rel="noopener">Telegram</a><a href="/precios.html">Pro</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
+<footer><nav class="fl"><a href="/go/canal?s=portada" rel="noopener">Telegram</a><a href="/precios.html">Pro</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
 <p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p></footer>${real ? `<script src="/cafecito.js" defer></script>` : ""}
 <script>
 (function(){

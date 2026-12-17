@@ -82,7 +82,6 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin"): Promise<Re
   const news = await env.DB.prepare(
     `SELECT * FROM news WHERE detected_at > ?1 AND impact >= 2 AND ${k.newsSql} ORDER BY impact DESC, detected_at DESC LIMIT 6`,
   ).bind(Date.now() - 4 * 86400_000).all<any>();
-  const bot = await env.BOT_KV?.get("botuser");
   const url = `${env.SITE_URL}/${k.slug}`;
   const title = k.title(p, fecha);
   const description = `${k.h1}: $${p} pesos al ${fecha}, ${hora} h. Convertidor, gráfica en vivo y las noticias que lo están moviendo.`;
@@ -123,7 +122,7 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin"): Promise<Re
         <img src="/assets/logo-mark-light.svg" alt="" width="44" height="44">
         <h3>Te avisamos cuando se mueva</h3>
         <p>Agrega “${key === "dolar" ? "peso" : "bitcoin"}” a tu radar en Telegram y recibe la noticia en cuanto sale, explicada en 1 minuto.</p>
-        ${bot ? `<a class="btn" href="https://t.me/${h(bot)}">Abrir el bot gratis</a>` : `<a class="btn" data-link="TELEGRAM_FREE">Unirme en Telegram</a>`}
+        <a class="btn" href="/go/bot?s=dolar">Abrir el bot gratis</a>
       </div>
     </aside>
   </div>

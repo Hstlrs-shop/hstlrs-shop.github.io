@@ -15,7 +15,7 @@ import { cetesPage, herramientasPage, inflationPage } from "./tools";
 import { herramientaDePath } from "./herramientas";
 import { convertirIndex, convertirParPage, parDePath } from "./convertir";
 import { latestVideos, syncYouTube } from "./youtube";
-import { bioPage, contarVista, download, freeChapter, go, guidePage, studioApi } from "./studio";
+import { bioPage, contarVista, download, freeChapter, go, guidePage, studioApi, yoPage } from "./studio";
 import { handlePanel } from "./panel";
 import { latamApi, vistaPortada } from "./latam";
 import { dolarPaisPage, paisDolarDePath } from "./dolarpais";
@@ -139,7 +139,8 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     const bio = p.match(/^\/(ig|tt|yt|x|links)$/);
     if (bio && req.method === "GET") return bioPage(env, bio[1] === "links" ? "web" : bio[1], ctx, req);
     const goTo = p.match(/^\/go\/([a-z]+)$/);
-    if (goTo) return go(env, goTo[1], url.searchParams.get("s") ?? "web", ctx, req);
+    if (goTo) return go(env, goTo[1], url.searchParams.get("s") ?? "web", ctx, req, url.searchParams.get("id"));
+    if (p === "/yo" && req.method === "GET") return yoPage();
     // Videos propios (comerciales) guardados en KV, con soporte de Range para reproducir en iPhone/Safari y Telegram
     const media = p.match(/^\/media\/([a-z0-9_-]{6,80})\.mp4$/);
     if (media && (req.method === "GET" || req.method === "HEAD")) {

@@ -84,9 +84,9 @@ const CSS = `<style>
 </style>`;
 
 const PIE = `<p class="pie">Información con fines educativos. No es asesoría financiera ni fiscal. Cada tipo de cambio muestra su fuente oficial y su fecha; se actualiza cada 30 minutos. Entre dos monedas que no son el dólar, el tipo de cambio se calcula con el valor oficial de cada una frente al dólar.</p>`;
-const TELEGRAM = `<div class="card" style="margin-top:20px"><p class="k">Telegram gratis</p>
-<p style="margin:6px 0 0;color:var(--tx)">Recibe en Telegram, explicadas en 1 minuto, las noticias que mueven el dólar y las monedas de Latinoamérica.</p>
-<a class="btn" data-link="TELEGRAM_FREE">Unirme al canal de Telegram</a></div>`;
+const TELEGRAM = `<div class="card" style="margin-top:20px"><p class="k">📲 El dólar del día en tu Telegram</p>
+<p style="margin:6px 0 0;color:var(--tx)">Gratis: el tipo de cambio y las noticias que lo mueven, explicadas en 1 minuto, cada mañana en el canal de Lana con Café.</p>
+<a class="btn" data-link="TELEGRAM_FREE" data-s="convertir" href="/go/canal?s=convertir">Recibir el dólar del día en Telegram</a></div>`;
 
 function fuentesHtml(of: Record<string, Oficial>, codes: string[]): string {
   return codes.filter((c) => c !== "USD" && of[c]).map((c) => {
@@ -138,9 +138,9 @@ export async function convertirIndex(env: Env, ctx: ExecutionContext): Promise<R
 <h1>Convertidor de monedas de Latinoamérica</h1>
 <p class="lead">Convierte entre dólares, pesos mexicanos, pesos colombianos, pesos argentinos, soles y pesos chilenos con el tipo de cambio oficial de cada banco central.</p>
 <div class="grid">${selector(of, "USD", "MXN", 100)}<div class="card"><p class="k">Fuentes oficiales (moneda por 1 dólar)</p>${fuentesHtml(of, MONEDAS.map((m) => m.code))}</div></div>
+${TELEGRAM}
 <div class="ad" id="ad-convertir" aria-label="Publicidad">Publicidad</div>
 ${lista}
-${TELEGRAM}
 ${PIE}
 </div></main>${SCRIPT}`;
   return respuesta(layout(env, {
@@ -179,9 +179,9 @@ export async function convertirParPage(env: Env, ctx: ExecutionContext, par: Par
 <h1>Convertir ${h(de.plural)} a ${h(a.plural)} (${de.code} a ${a.code})</h1>
 ${ok ? `<p class="lead">Hoy, <b style="color:var(--gd)">${precio}</b>.${cruz ? ` Se calcula con el dólar oficial de ${h(de.pais)} y de ${h(a.pais)}.` : ""}</p>` : `<div class="card"><p>No pudimos leer el dato oficial en este momento. Vuelve a intentarlo en unos minutos.</p></div>`}
 <div class="grid">${selector(of, de.code, a.code, de.code === "USD" ? 100 : montosTabla(of[de.code]?.valor ?? 1)[5])}<div class="card"><p class="k">Fuentes oficiales (moneda por 1 dólar)</p>${fuentesHtml(of, [de.code, a.code])}<p class="src"><a href="${inversa.path}">Convertir ${a.code} a ${de.code}</a></p></div></div>
+${TELEGRAM}
 <div class="ad" id="ad-convertir-${de.code.toLowerCase()}-${a.code.toLowerCase()}" aria-label="Publicidad">Publicidad</div>
 ${filas ? `<h2>Tabla de ${h(de.plural)} a ${h(a.plural)}</h2><div class="card"><table><tbody>${filas}</tbody></table><p class="src">En ventanilla o en apps el precio puede ser distinto.</p></div>` : ""}
-${TELEGRAM}
 ${faq.length ? `<h2>Preguntas frecuentes</h2>${faq.map(([q, r]) => `<details><summary>${h(q)}</summary><p>${h(r)}</p></details>`).join("")}` : ""}
 <h2>Otras conversiones</h2>
 <div class="otros">${otros}<a href="/convertir">Todas las monedas</a><a href="/herramientas">Todas las calculadoras</a></div>

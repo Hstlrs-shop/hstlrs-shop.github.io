@@ -75,7 +75,7 @@ ${o.body}
 <footer><div class="wrap foot">
   <div><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
   <p>Las noticias que mueven tu dinero, con el primer café.</p></div>
-  <div class="links"><a data-link="TELEGRAM_FREE">Telegram</a><a href="/precios.html">Pro</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/dolar-hoy-colombia">Dólar Colombia</a><a href="/dolar-hoy-argentina">Dólar Argentina</a><a href="/dolar-hoy-peru">Dólar Perú</a><a href="/dolar-hoy-chile">Dólar Chile</a><a href="/convertir">Convertir monedas</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/yo-a-los-65">Tu yo de 65 años</a><a href="/herramientas">Calculadoras</a><a href="/guia">Guía</a><a href="/marca.html">Marca</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></div>
+  <div class="links"><a data-link="TELEGRAM_FREE" data-s="footer" href="/go/canal?s=footer">Telegram</a><a href="/precios.html">Pro</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/dolar-hoy-colombia">Dólar Colombia</a><a href="/dolar-hoy-argentina">Dólar Argentina</a><a href="/dolar-hoy-peru">Dólar Perú</a><a href="/dolar-hoy-chile">Dólar Chile</a><a href="/convertir">Convertir monedas</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/yo-a-los-65">Tu yo de 65 años</a><a href="/herramientas">Calculadoras</a><a href="/guia">Guía</a><a href="/marca.html">Marca</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></div>
   <p class="legal">Información, no asesoría de inversión. Titulares y fotos enlazan a sus fuentes originales; resúmenes de redacción propia. Datos de mercado: TradingView.</p>
 </div></footer>
 <script src="/app.js?v=${ASSET_V}"></script>
@@ -113,6 +113,7 @@ export async function articlePage(env: Env, id: string, req: Request, ctx: Execu
   // Vistas (no cuenta bots ni las vistas previas de redes sociales)
   if (!/bot|crawl|spider|preview|facebookexternalhit|whatsapp|telegram|slack|discord/i.test(req.headers.get("user-agent") ?? "")) {
     ctx.waitUntil(env.DB.prepare("UPDATE news SET views = views + 1 WHERE id = ?1").bind(id).run());
+    ctx.waitUntil(import("./studio").then((m) => m.contarVista(env, "noticias", req)));
   }
 
   const title = n.headline_es ?? n.title;
@@ -135,7 +136,7 @@ export async function articlePage(env: Env, id: string, req: Request, ctx: Execu
     ${assets.length ? `<section class="assets"><h2>Qué puede moverse</h2><div>${assets.map((a) => `<span class="asset ${h(n.bias ?? "")}">${h(a)} <b>${h(BIAS[n.bias] ?? "")}</b></span>`).join("")}</div><p class="note">Sesgo probable según el análisis de la noticia. No es una recomendación.</p></section>` : ""}
     ${n.title !== title ? `<p class="orig">Titular original: <i>${h(n.title)}</i></p>` : ""}
     <p><a class="btn" href="${h(n.link)}" target="_blank" rel="noopener">Leer la nota completa en ${h(n.source_name)} ↗</a></p>
-    ${ask ? `<a class="ask-lana" href="${h(ask)}"><img src="/assets/logo-mark-light.svg" alt="" width="36" height="36"><span><b>🤖 ¿Qué significa para mí?</b><small>Pregúntale a Lana en Telegram: te lo explica en 30 segundos, con tu radar.</small></span></a>` : ""}
+    ${ask ? `<a class="ask-lana" href="/go/q?s=noticia&amp;id=${h(n.id)}"><img src="/assets/logo-mark-light.svg" alt="" width="36" height="36"><span><b>🤖 ¿Qué significa para mí?</b><small>Pregúntale a Lana en Telegram: te lo explica en 30 segundos, con tu radar.</small></span></a>` : ""}
     <section class="react" data-id="${h(n.id)}"><span>¿Te sirvió?</span><button data-v="1">👍 <b>${n.likes}</b></button><button data-v="-1">👎 <b>${n.dislikes}</b></button></section>
     <section class="share"><span>Compártela</span>
       <a href="https://wa.me/?text=${share}%20${shareUrl}" target="_blank" rel="noopener">WhatsApp</a>
@@ -149,7 +150,7 @@ export async function articlePage(env: Env, id: string, req: Request, ctx: Execu
     <img src="/assets/logo-mark.svg" alt="" width="48" height="48">
     <h3>Recibe esto antes que nadie</h3>
     <p>Alertas en Telegram en cuanto sale la noticia y un resumen diario con el primer café.</p>
-    <a class="btn" data-link="TELEGRAM_FREE">Unirme gratis en Telegram</a>
+    <a class="btn" data-link="TELEGRAM_FREE" data-s="noticia" href="/go/canal?s=noticia">Unirme gratis en Telegram</a>
     <form class="sub"><input type="email" required placeholder="tu@email.com" aria-label="Email"><button class="btn ghost">Newsletter</button></form>
   </aside>
   ${related.results.length ? `<section class="related"><h2>Más noticias</h2><div class="cards">${related.results.map((r) => `

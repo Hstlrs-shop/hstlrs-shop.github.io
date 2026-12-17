@@ -48,6 +48,7 @@ export function htmlHerramientas(lista: Herramienta[] = HERRAMIENTAS): string {
 <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:20px">
 ${tarjetas}
 </div>
+<div class="card" style="margin-top:22px;padding:18px;border-radius:14px;background:rgba(226,179,60,.12)"><p style="margin:0 0 6px;font-weight:700">📲 El dólar, CETES y las noticias del día en tu Telegram</p><p style="margin:0 0 12px;opacity:.85">Gratis, cada mañana, explicados en 1 minuto.</p><a class="btn" data-link="TELEGRAM_FREE" data-s="herramientas" href="/go/canal?s=herramientas">Unirme gratis al canal de Telegram</a></div>
 <p style="font-size:13px;opacity:.7;margin-top:24px">Información, no asesoría financiera. Los resultados son estimaciones; revisa siempre las condiciones de tu banco o institución.</p>
 </main>`;
 }

@@ -8,7 +8,7 @@
 
 import { num, type Env } from "./env";
 import { approvalDeadline } from "./schedule";
-import { isRobot } from "./robots";
+import { esPropio, isRobot, yaContado } from "./robots";
 import { layout } from "./pages";
 import { bearerOk } from "./security";
 import { esc, tgCall } from "./telegram";
@@ -208,22 +208,43 @@ export async function freeChapter(env: Env): Promise<Response> {
 
 // ---------- Enlaces de la bio ----------
 async function count(env: Env, src: string, dest: string, req?: Request) {
-  if (isRobot(req)) return;
+  if (isRobot(req) || esPropio(req)) return;
   await env.DB.prepare("INSERT INTO clicks (day, src, dest, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, src, dest) DO UPDATE SET n = n + 1")
     .bind(cdmxDay(), src, dest).run().catch(() => {});
 }
 // Visitas a las herramientas (sin robots): misma tabla de clics, con src = "vista" y dest = slug de la herramienta
 export const contarVista = (env: Env, slug: string, req?: Request) => count(env, "vista", slug, req);
-const SRC = new Set(["ig", "tt", "yt", "x", "igdm", "web"]);
+const SRC = new Set(["ig", "tt", "yt", "x", "igdm", "web", "portada", "noticia", "dolar", "dolarpais", "convertir", "yo65", "herramientas", "footer", "cetes"]);
 const DEST: Record<string, string> = { canal: CANAL, guia: `${BOT}?start=guia`, plan: `${BOT}?start=plan`, pro: `${BOT}?start=pro`, bot: `${BOT}?start=ayuda`, prueba: `${BOT}?start=prueba`, ahorro: `${BOT}?start=ahorro`, accion: `${BOT}?start=accion`, radar: `${BOT}?start=radar` };
 
-export async function go(env: Env, dest: string, src: string, ctx: ExecutionContext, req?: Request): Promise<Response> {
+export async function go(env: Env, dest: string, src: string, ctx: ExecutionContext, req?: Request, id?: string | null): Promise<Response> {
   const s = SRC.has(src) ? src : "web";
+  // "q": pregunta a Lana por una noticia (conserva el start=q_<id> del bot)
+  if (dest === "q") {
+    if (!id || !/^[a-f0-9]{8,64}$/.test(id)) return new Response("No encontrado", { status: 404 });
+    return redirigir(env, req, ctx, s, "q", `${BOT}?start=q_${id}`);
+  }
   // "pdf": el capítulo 1 se abre directo en el sitio, sin pasar por Telegram (mejora 3 del embudo, 29/11/2026)
   const to = dest === "pdf" ? `${env.SITE_URL}/guia/guia-basica.pdf` : DEST[dest];
   if (!to) return new Response("No encontrado", { status: 404 });
-  ctx.waitUntil(count(env, s, dest, req));
-  return Response.redirect(to, 302);
+  return redirigir(env, req, ctx, s, dest, to);
+}
+
+function redirigir(env: Env, req: Request | undefined, ctx: ExecutionContext, src: string, dest: string, to: string): Response {
+  const day = cdmxDay();
+  const h = new Headers({ location: to, "cache-control": "no-store" });
+  if (!yaContado(req, dest, day)) {
+    ctx.waitUntil(count(env, src, dest, req));
+    h.append("set-cookie", `lcc_c_${dest}=${day}; Path=/go; Max-Age=86400; Secure; HttpOnly; SameSite=Lax`);
+  }
+  return new Response(null, { status: 302, headers: h });
+}
+
+/** /yo: marca este navegador como del dueño para que no cuente en clics ni vistas. */
+export function yoPage(): Response {
+  return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Listo</title><body style="font:18px system-ui;padding:24px;background:#2B1A12;color:#F6EBDD"><p>Listo: las visitas y clics de este navegador ya no cuentan en las estadísticas de Lana con Café.</p><p><a style="color:#E2B33C" href="/">Volver al sitio</a></p>`, {
+    headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "set-cookie": "lcc_yo=1; Path=/; Max-Age=31536000; Secure; SameSite=Lax" },
+  });
 }
 
 export async function bioPage(env: Env, src: string, ctx: ExecutionContext, req?: Request): Promise<Response> {
