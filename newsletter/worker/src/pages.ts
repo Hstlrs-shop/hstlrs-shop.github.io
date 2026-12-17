@@ -56,7 +56,7 @@ ${o.robots ? `<meta name="robots" content="${h(o.robots)}">\n` : ""}<link rel="c
 <meta property="og:image" content="${h(o.image)}">
 <meta property="og:url" content="${h(o.url)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2B1A12">
+<meta name="theme-color" content="#05070f">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${h(env.BRAND)}" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,7 +67,7 @@ ${o.extraHead ?? ""}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="/"><img src="/assets/logo-mark.svg" alt="" width="34" height="34"><span>Lana <em>con</em> Café</span></a>
+  <a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="34" height="34"><span>Lana <em>con</em> Café</span></a>
   <nav><a href="/#noticias" class="hide-sm">Noticias</a><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES</a><a href="/mercados.html" class="hide-sm">Mercados</a><a href="/#ediciones" class="hide-sm">Newsletter</a><a class="btn sm" href="/precios.html">Pro</a></nav>
 </div></header>
 <div class="ticker" id="ticker"></div>
@@ -147,7 +147,7 @@ export async function articlePage(env: Env, id: string, req: Request, ctx: Execu
     </section>
   </article>
   <aside class="cta-box">
-    <img src="/assets/logo-mark.svg" alt="" width="48" height="48">
+    <img src="/assets/logo-mark-light.svg" alt="" width="48" height="48">
     <h3>Recibe esto antes que nadie</h3>
     <p>Alertas en Telegram en cuanto sale la noticia y un resumen diario con el primer café.</p>
     <a class="btn" data-link="TELEGRAM_FREE" data-s="noticia" href="/go/canal?s=noticia">Unirme gratis en Telegram</a>

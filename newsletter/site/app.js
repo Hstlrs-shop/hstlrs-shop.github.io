@@ -6,7 +6,6 @@ const ago = (ms) => {
   const m = Math.round((Date.now() - ms) / 60000);
   return m < 1 ? "ahora" : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : new Date(ms).toLocaleDateString("es-MX", { day: "numeric", month: "short" });
 };
-const dark = matchMedia("(prefers-color-scheme: dark)").matches;
 const getJSON = (path) => fetch(`${C.API}${path}`).then((r) => r.json());
 
 // Enlaces configurables (Telegram, Mercado Pago)
@@ -34,7 +33,7 @@ function tv(el, name, config) {
   const s = document.createElement("script");
   s.src = `https://s3.tradingview.com/external-embedding/embed-widget-${name}.js`;
   s.async = true;
-  s.textContent = JSON.stringify({ colorTheme: dark ? "dark" : "light", isTransparent: true, locale: "es", ...config });
+  s.textContent = JSON.stringify({ colorTheme: "dark", isTransparent: true, locale: "es", ...config });
   el.firstChild.appendChild(s);
 }
 const SYM = {
@@ -61,7 +60,7 @@ const OVERVIEW_TABS = [
 tv($("#tv-overview"), "market-overview", { dateRange: "1D", showChart: true, width: "100%", height: "100%", showSymbolLogo: true, showFloatingTooltip: true, tabs: OVERVIEW_TABS });
 
 function advancedChart(el, symbol) {
-  tv(el, "advanced-chart", { autosize: true, symbol, interval: "60", timezone: "America/Mexico_City", theme: dark ? "dark" : "light", style: "1", allow_symbol_change: true, withdateranges: true, hide_side_toolbar: false, support_host: "https://www.tradingview.com" });
+  tv(el, "advanced-chart", { autosize: true, symbol, interval: "60", timezone: "America/Mexico_City", theme: "dark", style: "1", allow_symbol_change: true, withdateranges: true, hide_side_toolbar: false, support_host: "https://www.tradingview.com" });
 }
 const chartEl = $("#tv-chart");
 if (chartEl) {
@@ -71,7 +70,7 @@ if (chartEl) {
     advancedChart(chartEl, b.dataset.chart);
   }));
 }
-$$("[data-tv-mini]").forEach((el) => tv(el, "mini-symbol-overview", { symbol: el.dataset.tvMini, width: "100%", height: "100%", dateRange: "1M", trendLineColor: "#C8742B", underLineColor: "rgba(200,116,43,.15)", underLineBottomColor: "rgba(200,116,43,0)" }));
+$$("[data-tv-mini]").forEach((el) => tv(el, "mini-symbol-overview", { symbol: el.dataset.tvMini, width: "100%", height: "100%", dateRange: "1M", trendLineColor: "#58edff", underLineColor: "rgba(88,237,255,.15)", underLineBottomColor: "rgba(88,237,255,0)" }));
 tv($("#tv-heatmap"), "stock-heatmap", { exchanges: [], dataSource: "SPX500", grouping: "sector", blockSize: "market_cap_basic", blockColor: "change", hasTopBar: false, isDataSetEnabled: false, isZoomEnabled: true, hasSymbolTooltip: true, width: "100%", height: "100%" });
 tv($("#tv-calendar"), "events", { width: "100%", height: "100%", importanceFilter: "0,1", countryFilter: "mx,us" });
 
@@ -224,4 +223,20 @@ if (acc) {
       <p class="note">Uso: <code>GET ${esc(C.API)}/api/news</code> con cabecera <code>Authorization: Bearer TU_KEY</code></p>` : ""}`;
   };
   id ? poll() : (acc.innerHTML = "<p>Falta el identificador de la suscripción.</p>");
+}
+
+// Resaltar el resultado ya calculado. El importe visible y el anunciado se mantienen intactos.
+if (Element.prototype.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  $$("[data-visual-value], #res, #capital, #out, #aout, .plan .price").forEach((node) => {
+    let motion;
+    const reveal = () => {
+      motion?.cancel();
+      motion = node.animate(
+        [{ opacity: .65, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }],
+        { duration: 260, easing: "ease-out" }
+      );
+    };
+    reveal();
+    new MutationObserver(reveal).observe(node, { childList: true, characterData: true, subtree: true });
+  });
 }
