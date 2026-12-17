@@ -188,5 +188,5 @@ ${faq.length ? `<h2>Preguntas frecuentes</h2>${faq.map(([q, r]) => `<details><su
 ${PIE}
 </div></main>${SCRIPT}
 ${faq.length ? `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, r]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: r } })) }).replace(/</g, "\\u003c")}</script>` : ""}`;
-  return respuesta(layout(env, { title, description, image: `${env.SITE_URL}/assets/cat-divisas.jpg`, url, body }));
+  return respuesta(layout(env, { title, description, image: `${env.SITE_URL}/assets/cat-divisas.jpg`, url, body, robots: (await import("./indexable")).conversorIndexable(par.path) ? undefined : "noindex, follow" }));
 }

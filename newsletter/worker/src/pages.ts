@@ -6,6 +6,7 @@ import type { Env } from "./env";
 import { ASSET_V } from "./site-files";
 import { askLink } from "./telegram";
 import { CONVERTIR_CODES } from "./herramientas";
+import { conversorIndexable, notaIndexable } from "./indexable";
 
 const CAT_SLUG: [RegExp, string][] = [
   [/banco|central|monetari/i, "bancos-centrales"],
@@ -39,7 +40,7 @@ function fecha(ms: number): string {
 }
 
 /** Cabecera y pie comunes (mismos que las páginas estáticas de site/). */
-export function layout(env: Env, o: { title: string; description: string; image: string; url: string; body: string; type?: string; extraHead?: string }): string {
+export function layout(env: Env, o: { title: string; description: string; image: string; url: string; body: string; type?: string; extraHead?: string; robots?: string }): string {
   return `<!doctype html>
 <html lang="es">
 <head>
@@ -47,7 +48,7 @@ export function layout(env: Env, o: { title: string; description: string; image:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${h(o.title)}</title>
 <meta name="description" content="${h(o.description)}">
-<link rel="canonical" href="${h(o.url)}">
+${o.robots ? `<meta name="robots" content="${h(o.robots)}">\n` : ""}<link rel="canonical" href="${h(o.url)}">
 <meta property="og:site_name" content="${h(env.BRAND)}">
 <meta property="og:type" content="${o.type ?? "website"}">
 <meta property="og:title" content="${h(o.title)}">
@@ -160,14 +161,14 @@ export async function articlePage(env: Env, id: string, req: Request, ctx: Execu
     publisher: { "@type": "Organization", name: env.BRAND, logo: { "@type": "ImageObject", url: `${env.SITE_URL}/assets/og-home.jpg` } },
   }).replace(/</g, "\\u003c")}</script>`;
 
-  return new Response(layout(env, { title: `${title} · ${env.BRAND}`, description: brief.slice(0, 200), image: img, url, body, type: "article" }), {
+  return new Response(layout(env, { title: `${title} · ${env.BRAND}`, description: brief.slice(0, 200), image: img, url, body, type: "article", robots: notaIndexable(n) ? undefined : "noindex, follow" }), {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=120" },
   });
 }
 
 export async function sitemap(env: Env): Promise<Response> {
   const q = await env.DB.prepare(
-    "SELECT id, title, headline_es, detected_at FROM news WHERE impact >= 3 AND detected_at > ?1 ORDER BY detected_at DESC LIMIT 1000",
+    "SELECT id, title, headline_es, brief_es, summary, detected_at FROM news WHERE impact >= 3 AND detected_at > ?1 ORDER BY detected_at DESC LIMIT 1000",
   ).bind(Date.now() - 30 * 86400_000).all<any>();
   const urls = [
     `<url><loc>${env.SITE_URL}/</loc><changefreq>always</changefreq></url>`,
@@ -177,13 +178,13 @@ export async function sitemap(env: Env): Promise<Response> {
     `<url><loc>${env.SITE_URL}/calculadora-inflacion</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     ...["colombia", "argentina", "peru", "chile"].map((c) => `<url><loc>${env.SITE_URL}/dolar-hoy-${c}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`),
     `<url><loc>${env.SITE_URL}/convertir</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,
-    ...CONVERTIR_CODES.flatMap((d) => CONVERTIR_CODES.filter((x) => x !== d).map((x) => `<url><loc>${env.SITE_URL}/convertir-${d}-a-${x}</loc><changefreq>daily</changefreq><priority>0.6</priority></url>`)),
+    ...CONVERTIR_CODES.flatMap((d) => CONVERTIR_CODES.filter((x) => x !== d && conversorIndexable(`/convertir-${d}-a-${x}`)).map((x) => `<url><loc>${env.SITE_URL}/convertir-${d}-a-${x}</loc><changefreq>daily</changefreq><priority>0.6</priority></url>`)),
     `<url><loc>${env.SITE_URL}/herramientas</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${env.SITE_URL}/yo-a-los-65</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${env.SITE_URL}/guia</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`,
     `<url><loc>${env.SITE_URL}/mercados.html</loc></url>`,
     `<url><loc>${env.SITE_URL}/precios.html</loc></url>`,
-    ...q.results.map((n) => `<url><loc>${env.SITE_URL}${newsPath(n)}</loc><lastmod>${new Date(n.detected_at).toISOString()}</lastmod></url>`),
+    ...q.results.filter(notaIndexable).map((n) => `<url><loc>${env.SITE_URL}${newsPath(n)}</loc><lastmod>${new Date(n.detected_at).toISOString()}</lastmod></url>`),
   ];
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>`, {
     headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=600" },
