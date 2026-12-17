@@ -56,7 +56,7 @@ ${o.robots ? `<meta name="robots" content="${h(o.robots)}">\n` : ""}<link rel="c
 <meta property="og:image" content="${h(o.image)}">
 <meta property="og:url" content="${h(o.url)}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#05070f">
+<meta name="theme-color" content="#040506">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${h(env.BRAND)}" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

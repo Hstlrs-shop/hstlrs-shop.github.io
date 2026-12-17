@@ -84,32 +84,32 @@ export async function yo65Page(env: Env, ctx: ExecutionContext): Promise<Respons
 .y6 .card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--radius);padding:clamp(18px,2.4vw,28px);min-width:0}
 .y6 .card p{display:block;-webkit-line-clamp:unset;overflow:visible}
 .y6 label{display:block;font-size:14px;color:var(--mu);margin-top:10px}
-.y6 input[type=number]{width:100%;box-sizing:border-box;margin-top:4px;padding:12px 14px;font:600 20px var(--mono);background:#060b19;color:var(--tx);border:1px solid #778bc251;border-radius:12px}
+.y6 input[type=number]{width:100%;box-sizing:border-box;margin-top:4px;padding:12px 14px;font:600 20px var(--mono);background:#080a0c;color:var(--tx);border:1px solid #d4e6ff36;border-radius:8px}
 .y6 input:focus{outline:2px solid var(--gd);outline-offset:1px}
-.y6 .foto{position:relative;aspect-ratio:1/1;max-width:340px;margin:0 auto;border-radius:16px;overflow:hidden;background:#060b19;border:1px dashed var(--bd);display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.y6 .foto{position:relative;aspect-ratio:1/1;max-width:340px;margin:0 auto;border-radius:10px;overflow:hidden;background:#080a0c;border:1px dashed var(--bd);display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer}
 .y6 .foto canvas{width:100%;height:100%;display:block}
 .y6 .foto .ph{color:var(--mu);font-size:15px;padding:20px} .y6 .foto .ph b{display:block;color:var(--tx);font-size:18px;margin-bottom:6px}
-.y6 .badge{position:absolute;left:10px;bottom:10px;background:#090d1dd9;color:var(--gd);font:800 14px Inter,sans-serif;padding:5px 10px;border-radius:999px}
+.y6 .badge{position:absolute;left:10px;bottom:10px;background:#0f1012ed;color:var(--gd);font:800 14px Inter,sans-serif;padding:5px 10px;border-radius:8px}
 .y6 .priv{font-size:13px;color:var(--mu);margin:10px 0 0;line-height:1.45}
 .y6 .priv b{color:var(--up)}
-.y6 .big{margin:4px 0;font:700 clamp(32px,6vw,52px)/1.12 var(--sans);color:var(--gd);overflow-wrap:anywhere}
+.y6 .big{margin:4px 0;font:500 clamp(32px,6vw,52px)/1.12 var(--sans);color:var(--gd);overflow-wrap:anywhere}
 .y6 .k{margin:0;color:var(--mu);font-size:14px}
 .y6 .card .fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:baseline;gap:10px;border-bottom:1px solid var(--bd);padding:8px 0;font-size:15px} .y6 .fila b{font-family:var(--mono);white-space:nowrap}
 .y6 .src{font-size:13px;color:var(--mu);margin:8px 0 0}
-.y6 .btn{display:inline-block;background:var(--gd);color:var(--accent-ink);font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;margin:10px 8px 0 0;cursor:pointer;border:0;font-size:15px}
+.y6 .btn{display:inline-block;background:var(--gd);color:var(--accent-ink);font-weight:700;padding:12px 18px;border-radius:8px;text-decoration:none;margin:10px 8px 0 0;cursor:pointer;border:0;font-size:15px}
 .y6 .btn.ghost{background:transparent;color:var(--gd);border:1px solid var(--gd)}
 .y6 .btn[disabled]{opacity:.5;cursor:not-allowed}
-.y6 details{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0} .y6 summary{cursor:pointer;font-weight:600}
+.y6 details{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin:8px 0} .y6 summary{cursor:pointer;font-weight:600}
 .y6 .pie{font-size:13px;color:var(--mu);margin-top:28px;border-top:1px solid var(--bd);padding-top:14px}
 .y6 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.y6 .foto{border:1px dashed #ae90fd94;background:radial-gradient(ellipse,#34266b7a,transparent 72%),#080e1f}
+.y6 .foto{border:1px dashed #ae90fd94;background:radial-gradient(ellipse,#483c7763,transparent 72%),#0b0b11}
 .y6 .foto:has(canvas:not([hidden])){border-style:solid}
 .y6 .card:has(#archivo:focus-visible) .foto{outline:2px solid var(--gd);outline-offset:4px}
 .y6 .ph b{letter-spacing:-.025em}
 .y6 .card:has(#edad) label:first-child{margin-top:0}
 .y6 .card:has(#edad) label{margin-bottom:16px}
-.y6 .card[aria-live]{background:radial-gradient(ellipse at 5% 10%,#164b6266,transparent 65%),var(--glass);border-color:#58edff57}
+.y6 .card[aria-live]{background:radial-gradient(ellipse at 5% 10%,#17576040,transparent 65%),var(--glass);border-color:#58edff57}
 .y6 .big{letter-spacing:-.04em}
 .y6 .fila b{font-size:14px;text-align:right}
 .y6 .src,.y6 .priv{line-height:1.6}

@@ -201,67 +201,72 @@ ${real ? `<title>Lana con Café · El pulso del dinero en Latinoamérica</title>
 <link rel="canonical" href="https://lanaconcafe.com/"><meta property="og:site_name" content="Lana con Café"><meta property="og:type" content="website">
 <meta property="og:title" content="Lana con Café · El pulso del dinero en Latinoamérica"><meta property="og:description" content="Dólar, tasas e inflación de Latinoamérica con fuente oficial y las noticias que mueven tu dinero.">
 <meta property="og:image" content="https://lanaconcafe.com/assets/og-home.jpg"><meta property="og:url" content="https://lanaconcafe.com/"><meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Lana con Café" href="/rss.xml">` : `<title>Vista previa · Portada · ${env.BRAND}</title><meta name="robots" content="noindex,nofollow">`}<meta name="theme-color" content="#05070f">
+<link rel="alternate" type="application/rss+xml" title="Lana con Café" href="/rss.xml">` : `<title>Vista previa · Portada · ${env.BRAND}</title><meta name="robots" content="noindex,nofollow">`}<meta name="theme-color" content="#040506">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme:dark;
-  --bg:#05070f; --bg2:#0b101f; --gl:linear-gradient(125deg,rgba(23,31,56,.82),rgba(10,14,29,.88));
-  --bd:#a8bcff26; --bd2:#65eaff63; --tx:#f4f7ff; --mu:#c0cce2; --mu2:#97a7c5;
-  --gd:#58edff; --cn:#af91ff; --ink:#00161d; --up:#67e6a5; --dn:#ff948e;
+  --bg:#040506; --bg2:#0d1012; --gl:linear-gradient(145deg,#14181be6,#090b0de6);
+  --bd:#e1f4ff22; --bd2:#8eeaf75e; --tx:#f4f8fa; --mu:#c1c9cf; --mu2:#99a6af;
+  --gd:#8cf6ff; --cn:#b9a6ff; --ink:#051416; --up:#78eabd; --dn:#ff988e;
   --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-html{background:var(--bg);scrollbar-color:#374663 var(--bg)}
-body {
-  margin:0;color:var(--tx);font:16px/1.55 var(--sans);min-height:100vh;-webkit-font-smoothing:antialiased;
-  background:radial-gradient(800px 620px at 5% 120px,#16345b40,transparent 76%),
-    radial-gradient(740px 620px at 91% 490px,#5c33d428,transparent 80%),var(--bg);
-}
+html{background:var(--bg);scrollbar-color:#30373b var(--bg)}
+body{margin:0;color:var(--tx);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--gd);outline-offset:3px}
-.glass{background:var(--gl);border:1px solid var(--bd);border-radius:20px;box-shadow:0 12px 36px #0003,inset 0 1px #fbfaff0a}
-header{position:sticky;top:0;z-index:10;background:#060913ec;border-bottom:1px solid var(--bd)}
-@media(min-width:900px){header{backdrop-filter:blur(14px);background:#060913ce}}
-.nav,.wrap,footer{max-width:1380px;padding-inline:clamp(16px,4.2vw,60px);margin:auto}
-.nav,.logo,.nav nav,.pill,.kick,.ctas,.trust,.btn,.mh,.tabs,.bh,.board h2,.news h3,.mapbox h3{display:flex;align-items:center}
-.nav{min-height:74px;gap:24px;justify-content:space-between}
-.logo{gap:10px;font:800 23px var(--serif);text-decoration:none;letter-spacing:-.03em;white-space:nowrap}
-.logo img{width:38px;height:38px;filter:drop-shadow(0 0 10px #70e6ff29)}
+a,button,.chip,.br{touch-action:manipulation;-webkit-tap-highlight-color:#92f8ff30}
+.glass{background:var(--gl);border:1px solid var(--bd);border-radius:12px;box-shadow:inset 0 1px #fbfaff08}
+header{position:sticky;top:0;z-index:10;background:#040506f5;border-bottom:1px solid var(--bd)}
+@media(min-width:900px){header{backdrop-filter:blur(12px);background:#040506d9}}
+.nav,.wrap,footer{max-width:1440px;padding-inline:clamp(20px,5.5vw,80px);margin:auto}
+.nav,.logo,.nav nav,.actions,.pill,.pro,.kick,.ctas,.trust,.btn,.mh,.tabs,.bh,.board h2,.news h3,.mapbox h3{display:flex;align-items:center}
+.nav{min-height:72px;gap:24px;justify-content:space-between}
+.logo{gap:9px;font:800 22px var(--serif);text-decoration:none;letter-spacing:-.03em;white-space:nowrap}
+.logo img{width:36px;height:36px}
 .logo em{color:var(--gd)}
 .nav nav{gap:clamp(16px,3vw,44px)}
-.nav nav a{text-decoration:none;color:var(--mu);font-weight:500;font-size:15px;padding-block:10px}
-.nav nav a:hover{color:var(--gd)}
-.pill{gap:8px;text-decoration:none;font:700 12px var(--mono);letter-spacing:.09em;padding:9px 16px;border-radius:99px;color:var(--gd);border:1px solid var(--bd2);background:#40dbf80c}
-a.pill:before{content:"";width:15px;height:14px;background:currentColor;clip-path:polygon(0 44%,100% 0,81% 100%,49% 75%,31% 89%,31% 65%,79% 22%,22% 55%)}
-.pill:hover{background:#40dbf822}
-.tape{color-scheme:normal;position:relative;max-width:1380px;margin:auto;padding:2px clamp(12px,3.6vw,52px) 8px;border-bottom:1px solid #9faff21c}
-.tape small{display:block;padding-inline:10px;color:var(--mu2);font-size:12px}
-.wrap{padding-bottom:26px}
-.hero{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;gap:28px;padding:28px 0}
-.intro{padding:22px 0;position:relative;z-index:1}
-.kick{font:600 12px var(--mono);letter-spacing:.16em;color:var(--gd);gap:12px}
-.kick:before{content:"";width:36px;height:2px;background:linear-gradient(90deg,var(--cn),var(--gd));box-shadow:0 0 14px #55ecff66}
-h1{font:700 clamp(2.8rem,5.05vw,4.5rem)/1.06 var(--sans);margin:20px 0;letter-spacing:-.06em}
-h1 span{display:block;width:fit-content;padding-right:.055em;padding-bottom:.05em;background:linear-gradient(100deg,#54efff 3%,#81c5ff 40%,#a58aff 74%,#c397ff);background-clip:text;color:transparent}
-.lead{color:var(--mu);max-width:50ch;margin:0;font-size:clamp(16px,1.34vw,18px);line-height:1.65}
-.ctas{gap:14px;flex-wrap:wrap;margin:28px 0 22px}
-.btn{justify-content:center;gap:8px;padding:15px 22px;border-radius:99px;font:600 15px var(--sans);text-decoration:none;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.p{background:linear-gradient(110deg,#73f4ff,#38dffa);color:var(--ink);box-shadow:0 4px 26px #1edffa26,inset 0 1px #e4ffffbd}
-.btn.s{border:1px solid #b49dff63;background:#9e76ff10}
-.btn.s:hover{box-shadow:0 0 25px #a687ff25}
-.trust{gap:10px 18px;flex-wrap:wrap;color:var(--mu2);font:500 13px var(--sans)}
+.nav nav a{text-decoration:none;color:var(--mu);font-weight:500;font-size:14px;padding-block:10px;transition:color .2s}
+.nav nav a:hover,.pill:hover{color:var(--gd)}
+.actions{gap:22px}
+.pill,.pro{gap:8px;min-height:40px;text-decoration:none}
+.pill{font:500 12px var(--mono);letter-spacing:.08em;color:var(--mu)}
+a.pill:before{content:"";width:14px;height:13px;background:currentColor;clip-path:polygon(0 44%,100% 0,81% 100%,49% 75%,31% 89%,31% 65%,79% 22%,22% 55%)}
+.pro{padding:0 16px;background:#b7a4ff12;border:1px solid #c4b6ff57;border-radius:7px;font:600 14px var(--sans);transition:background .2s,border-color .2s}
+.pro:before{content:"";width:15px;height:15px;background:var(--cn);clip-path:polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%)}
+.pro:hover{background:#c1adff25;border-color:var(--cn)}
+.tape{color-scheme:normal;position:relative;border-block:1px solid var(--bd);margin-bottom:32px;padding:2px 0 10px}
+.tape .tradingview-widget-container{min-height:46px}
+.tape small{display:block;color:var(--mu2);font-size:12px}
+.wrap{padding-bottom:32px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:32px;padding:34px 0 30px}
+.intro{position:relative;z-index:1;padding:12px 0}
+.kick{font:500 12px var(--mono);letter-spacing:.16em;color:var(--gd);gap:12px}
+.kick:before{content:"";width:30px;height:12px;background:var(--gd);clip-path:polygon(0 45%,27% 45%,42% 0,55% 80%,65% 30%,76% 45%,100% 45%,100% 55%,74% 55%,67% 46%,54% 100%,41% 22%,29% 55%,0 55%)}
+h1{font:500 clamp(2.8rem,5vw,4.52rem)/1.07 var(--sans);margin:26px 0 22px;letter-spacing:-.055em}
+h1 span{display:block;width:fit-content;padding-right:.06em;padding-bottom:.055em;background:linear-gradient(102deg,#f5fbff,#a0f5ff 55%,#bdb8ff);background-clip:text;color:transparent}
+.lead{color:var(--mu);max-width:46ch;margin:0;font-size:clamp(16px,1.31vw,18px);line-height:1.7;letter-spacing:-.012em}
+.ctas{gap:12px;flex-wrap:wrap;margin:32px 0 28px}
+.btn{min-height:50px;justify-content:center;gap:8px;padding:14px 22px;border-radius:8px;font:600 15px var(--sans);text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:active,.pro:active,.mas a:active{transform:scale(.98)}
+.btn.s{background:var(--gd);color:var(--ink);box-shadow:inset 0 1px #e4ffffbd}
+.btn.s:hover,.btn.s:focus-visible{background:#c9fcff;box-shadow:0 0 30px #62f7ff29}
+.btn.p{border:1px solid #e2f4ff3d;background:#e2f4ff06;font-weight:500}
+.btn.p:hover{background:#e2f4ff16}
+.trust{gap:8px 16px;flex-wrap:wrap;color:var(--mu2);font:400 12px/1.6 var(--sans)}
 .trust span{white-space:nowrap}
-.trust b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+.trust span+span{border-left:1px solid var(--bd);padding-left:16px}
+.trust b{color:var(--tx);font-weight:500;font-variant-numeric:tabular-nums}
+
 .grid{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(0,.93fr) minmax(0,1fr);gap:20px;align-items:start}
 .board,.card,.news{padding:22px}
 .board h2,.news h3,.mapbox h3{gap:10px;font:600 19px/1.3 var(--sans);letter-spacing:-.03em;margin:0}
 .bh{justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin-bottom:15px}
 .bh small{color:var(--mu2);font:500 11px var(--mono)}
-.br{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:13px 10px;border-top:1px solid var(--bd);cursor:pointer;border-radius:12px;transition:background .2s}
+.br{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:13px 10px;border-top:1px solid var(--bd);cursor:pointer;border-radius:5px;transition:background .2s}
 .br:hover,.br:focus-visible{background:#59f0ff0d}
 .br.sel{background:linear-gradient(90deg,#1bd6fa25,#50d9ff08);border-color:transparent;box-shadow:inset 2px 0 var(--gd)}
 .br .f{font-size:23px;line-height:1}.br .n{font-weight:600;font-size:15px}
@@ -271,40 +276,37 @@ h1 span{display:block;width:fit-content;padding-right:.055em;padding-bottom:.05e
 .br .bar{grid-column:2/-1;height:2px;border-radius:3px;background:#94a9ff16;overflow:hidden}
 .br .bar i{display:block;height:100%;border-radius:3px;width:0;transition:width .75s cubic-bezier(.2,.8,.2,1)}
 .board .note{margin:12px 4px 0}
+/* La esfera es decorativa. La proyección y los controles siguen en el mapa original. */
 .mapbox{position:relative;isolation:isolate;min-width:0}
-.mapbox:before,.mapbox:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
-.mapbox:before{
-  background:radial-gradient(ellipse 50% 49% at 41% 37%,#00dfff21,transparent),radial-gradient(ellipse 46% 50% at 59% 60%,#8046ff45,transparent);
-  mask-image:radial-gradient(ellipse,#000 30%,transparent 72%);
-}
-.mapbox:after{
-  background:repeating-radial-gradient(ellipse 46% 50% at 50% 51%,transparent 0 24%,#96c8ff26 24.25%,transparent 24.6% 31%),
-    radial-gradient(#a5bff969 1px,transparent 1.2px) 50% 50%/22px 22px;
-  mask-image:radial-gradient(ellipse,#000,transparent 73%);transform:skewY(-8deg)
-}
-.mh{justify-content:space-between;gap:10px;flex-wrap:wrap}
-.mapbox h3{font-size:15px;color:var(--tx)}
-.tabs{gap:2px;padding:4px;border-radius:99px;border:1px solid #b0c2ff38;background:#080d1ed9}
-.tabs button{border:0;background:none;color:var(--mu);font:600 13px var(--sans);padding:9px 16px;border-radius:99px;cursor:pointer}
-.tabs button.on{background:var(--gd);color:var(--ink);box-shadow:0 0 15px #45dffb30}
-.tabs button:not(.on):hover{color:var(--gd)}
-[hidden]{display:none!important}.mapwrap{position:relative;overflow:hidden;border-radius:14px}
-svg.map{display:block;width:100%;height:clamp(420px,35.5vw,515px)}
-svg.map #paises path{vector-effect:non-scaling-stroke;fill:url(#land);stroke:#9287fa;stroke-width:1;transition:fill .25s,stroke .25s;cursor:pointer}
-svg.map #paises path.live{stroke:#66edff;stroke-width:1.5}
-svg.map #paises path.sel{stroke:#a2faff;stroke-width:2;filter:drop-shadow(0 0 6px #27dcffb3)}
-svg.map #paises path:is(:hover,:focus-visible){fill:#7850d8a3!important;stroke:white;stroke-width:2}
-.grat{vector-effect:non-scaling-stroke;fill:none;stroke:#8ebdff30;stroke-width:.6;stroke-dasharray:2 4;pointer-events:none}
-.arc{vector-effect:non-scaling-stroke;fill:none;stroke:url(#arcg);stroke-width:1.5;stroke-dasharray:4 5;animation:flow 2.2s linear infinite;pointer-events:none}
-@keyframes flow{to{stroke-dashoffset:-18}}
+.mapbox:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;mask-image:radial-gradient(ellipse,#000 42%,transparent 72%);background:radial-gradient(ellipse at 40% 40%,#18445366,transparent 63%),radial-gradient(ellipse at 58% 62%,#5945af40,transparent 57%)}
+.mh{justify-content:space-between;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.mapbox h3{font:500 12px var(--mono);letter-spacing:.04em;color:var(--mu);gap:9px}
+.tabs{gap:4px}
+.tabs button{position:relative;cursor:pointer;color:var(--mu2);background:transparent;font:500 14px var(--sans);border:0;padding:12px 16px;min-height:44px;transition:color .2s}
+.tabs button.on,.tabs button:hover{color:var(--gd)}
+.tabs button:after{content:"";position:absolute;inset:auto 20% 3px;height:2px;transform:scaleX(0);background:var(--gd);box-shadow:0 0 12px #61eaff9c;transition:transform .26s}
+.tabs button.on:after{transform:scaleX(1)}
+[hidden]{display:none!important}
+.mapwrap{position:relative;overflow:hidden;aspect-ratio:1;max-height:596px;isolation:isolate}
+.orb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100%;height:100%;pointer-events:none;z-index:-1;transition:opacity .45s}
+.mapwrap:has(.reset:not([hidden])) .orb{opacity:.22}
+svg.map{display:block;position:absolute;width:100%;height:77%;top:13.5%;left:6.6%;overflow:hidden}
+svg.map #paises path{vector-effect:non-scaling-stroke;fill:url(#land);stroke:#9eaaf7;stroke-width:.9;transition:fill .2s,stroke .2s;cursor:pointer}
+svg.map #paises path.live{stroke:#84efff;stroke-width:1.35}
+svg.map #paises path.sel{stroke:#bdfcff;stroke-width:2;filter:drop-shadow(0 0 5px #40ddfcaa)}
+svg.map #paises path:is(:hover,:focus-visible){fill:#6abfd899!important;stroke:white;stroke-width:2}
+.grat{vector-effect:non-scaling-stroke;fill:none;stroke:#9aefff2b;stroke-width:.65;stroke-dasharray:2 5;pointer-events:none;opacity:0;transition:opacity .3s}
+.mapwrap:has(.reset:not([hidden])) .grat{opacity:1}
+.arc{vector-effect:non-scaling-stroke;fill:none;stroke:url(#arcg);stroke-width:1.15;stroke-dasharray:4 5;pointer-events:none;opacity:.85}
+
 .ping,.pkt{fill:#f6ffff;pointer-events:none;filter:drop-shadow(0 0 4px #12edff)}
 .ring{fill:none;stroke:var(--gd);stroke-width:1.6;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:ping 2.8s ease-out infinite}
 @keyframes ping{0%{transform:scale(.55);opacity:1}100%{transform:scale(3.2);opacity:0}}
-.chip{position:absolute;transform:translateY(-50%);padding:5px 9px;border-radius:8px;background:#070c1bef;border:1px solid #6cdfff73;font:600 12px var(--mono);white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px #0006;transition:opacity .3s}
-.chip b{color:var(--gd);margin-right:6px}.chip:hover{border-color:var(--gd)}
-.tip{position:absolute;z-index:3;pointer-events:none;min-width:170px;max-width:min(240px,100%);padding:10px 12px;border-radius:12px;background:#0d1428f5;border:1px solid var(--bd2);box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:13px}
+.chip{position:absolute;transform:translateY(-50%);padding:5px 9px;border-radius:5px;background:#080c0ff7;border:1px solid #abd5ef59;font:500 12px var(--mono);white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px #0006;transition:opacity .3s}
+.chip b{color:var(--gd);margin-right:6px}.chip:hover{border-color:var(--gd);background:#112328}.chip:active{scale:.98}
+.tip{position:absolute;z-index:3;pointer-events:none;min-width:170px;max-width:min(240px,100%);padding:10px 12px;border-radius:12px;background:#0b1013fa;border:1px solid var(--bd2);box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:13px}
 .tip b{font:700 15px var(--sans)}.tip .tv{font:700 18px var(--mono);margin:2px 0}.tip small{display:block;color:var(--mu2);font-size:11px}
-.reset{position:absolute;top:8px;left:8px;z-index:2;border:1px solid var(--bd2);background:#0b0f22ee;color:var(--tx);font:600 12px var(--sans);padding:6px 10px;border-radius:99px;cursor:pointer}
+.reset{position:absolute;top:8px;left:8px;z-index:2;border:1px solid var(--bd2);background:#0b1013fa;color:var(--tx);font:600 12px var(--sans);padding:6px 10px;border-radius:7px;cursor:pointer}
 .legend i.lgbar{display:inline-block;width:90px;height:8px;border-radius:4px;vertical-align:0;margin:0 6px}
 .legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mu);font-size:12px;padding:6px 6px 2px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .card{scroll-margin-top:90px}.card .flag{float:left;margin-right:14px;font-size:30px}.card h2{font:700 26px/1.2 var(--sans);margin:0;letter-spacing:-.04em}.card .sub{color:var(--mu);font-size:13px;margin-bottom:16px}
@@ -313,7 +315,7 @@ svg.map #paises path:is(:hover,:focus-visible){fill:#7850d8a3!important;stroke:w
 .row .v{font:700 clamp(26px,2.4vw,34px) var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:2px 0;color:var(--gd)}
 .row .s{font-size:12px;color:var(--mu2)}.row .s a{color:var(--mu);text-decoration:underline dotted;text-underline-offset:3px}
 .u{color:var(--up)}.d{color:var(--dn)}.eq{color:var(--mu)}.soon{color:var(--mu);font:500 14px var(--mono)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--gd);box-shadow:0 0 12px #56f0ff99;animation:blink 1.8s infinite}@keyframes blink{50%{opacity:.25}}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gd);box-shadow:0 0 12px #56f0ff99;animation:blink 3s infinite}@keyframes blink{50%{opacity:.25}}
 .news ul{list-style:none;margin:0;padding:0 6px 0 0;max-height:416px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(85,220,255,.4) transparent}
 .news li{padding:14px 0;border-top:1px solid var(--bd);animation:slide .6s cubic-bezier(.2,.8,.2,1) both}
 .news a{text-decoration:none;font-weight:500}.news a:hover{color:var(--gd)}.news .m{color:var(--mu2);font:500 11px var(--mono);margin-top:4px}
@@ -329,56 +331,84 @@ footer{color:var(--mu2);font-size:13px}.fl{display:flex;flex-wrap:wrap;gap:6px 1
 .mapbox:has(.on[data-m="inflacion"]) :is(.lgbar,#paises path.live){filter:hue-rotate(235deg)}
 .mapbox:has(.on:not([data-m="dolar"])) #paises path.live{stroke:#e4eaff}
 @media(hover:hover){body #cf-btn:not(:hover,:focus-visible) span{opacity:0;pointer-events:none}}
-.card{border-color:#a085ff52;background:radial-gradient(ellipse at 5% -8%,#8653ee30,transparent 67%),var(--gl)}
+.card{border-color:#8efaff3b;background:linear-gradient(145deg,#0e1c20,#090b0d 58%)}
+.card .v{font-weight:500}
 .news h3{margin-bottom:15px}
+.mas a[href="/precios.html"]{border-color:#beaaff5e;background:linear-gradient(115deg,#241e34,#100f18)}
+.mas a[href="/precios.html"]:hover{border-color:var(--cn)}
+.mas a[href="/precios.html"] b{color:#ded1ff}
+.chip:before{content:"";position:absolute;right:100%;width:10px;top:50%;height:1px;background:var(--gd)}
+.chip.l:before{right:0;background:none;box-shadow:10px 0 var(--gd)}
+.chip,.card .row{animation:signal .26s ease-out}
+.mapwrap:has(#p-MX:is(:hover,:focus-visible)) .chip[data-id=MX],
+.mapwrap:has(#p-PE:is(:hover,:focus-visible)) .chip[data-id=PE],
+.mapwrap:has(#p-AR:is(:hover,:focus-visible)) .chip[data-id=AR],
+.mapwrap:has(#p-CO:is(:hover,:focus-visible)) .chip[data-id=CO],
+.mapwrap:has(#p-CL:is(:hover,:focus-visible)) .chip[data-id=CL]{
+ border-color:var(--gd);background:#10272a;box-shadow:0 0 18px #59e5ff44
+}
+@keyframes signal{from{translate:0 3px;filter:brightness(1.6)}}
 .news .dot{background:var(--cn);box-shadow:0 0 12px #ac8cff99}
 .lv{color:#d2c0ff;border-color:#9d86f75c;background:#9967ff1a;white-space:nowrap}
-.mas a:hover{background:#18233a}
+.mas a:hover{background:#141b20}
 footer{padding-block:10px 45px}
-body #cf-btn,body #cf-head{background:#101932;color:var(--tx)}
-body #cf-btn{border:1px solid #a088ff70;box-shadow:0 6px 28px #50258752}
-body #cf-btn span{background:#161c35;color:var(--gd);border:1px solid var(--bd2)}
-body #cf-box,body #cf-form{background:#0c1225;color:var(--tx);border-color:var(--bd)}
-body #cf-box :is(.cf-a,#cf-form input,#cf-chips button){background:#17223a;color:var(--tx);border-color:var(--bd)}
+body #cf-btn,body #cf-head{background:#101316;color:var(--tx)}
+body #cf-btn{border:1px solid #8af5ff50;box-shadow:0 6px 28px #05080e61}
+body #cf-btn span{background:#16181d;color:var(--gd);border:1px solid var(--bd2)}
+body #cf-box,body #cf-form{background:#0c1014;color:var(--tx);border-color:var(--bd)}
+body #cf-box :is(.cf-a,#cf-form input,#cf-chips button){background:#171b1f;color:var(--tx);border-color:var(--bd)}
 body #cf-box :is(.cf-u,#cf-form button){background:var(--gd);color:var(--ink)}
 body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
 @media(max-width:1160px){
  .grid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.news{grid-column:1/-1}
  .nav,.wrap,footer{padding-inline:24px}.hero{gap:16px}
- .ctas .btn{padding:14px 17px;font-size:14px}.chip{font-size:11px;padding:4px 6px}
+ .ctas .btn{padding:13px 15px;font-size:14px}.trust{gap:6px 10px}.trust span+span{padding-left:10px}.chip{font-size:11px;padding:4px 6px}
 }
 @media(max-width:900px){
- .hero{grid-template-columns:minmax(0,1fr);gap:28px}
- .intro{padding:8px 0;text-align:center}
+ .hero{grid-template-columns:minmax(0,1fr);gap:18px}
+ .intro{display:contents}.intro .trust{order:1}
+ .intro .lead,.intro h1,.intro .ctas{margin-block:0}
+ .mapwrap{max-height:540px}
+ .intro{text-align:center}
  h1{font-size:clamp(2.7rem,8.6vw,4rem);line-height:1.08}
  h1 span,.lead,.mapbox{margin-inline:auto}.kick,.ctas,.trust{justify-content:center}
  .mapbox{width:100%;max-width:640px}.nav nav{display:none}
  .board,.news,.card{padding:18px}.br .src{display:none}
  .nav{min-height:64px}.nav,.wrap,footer{padding-inline:16px}
  .logo{font-size:20px;gap:6px}.logo img{width:33px;height:33px}
- .pill{font-size:11px;gap:6px;padding:8px 11px}.nav{gap:6px}
+ .pill{font-size:11px;gap:6px}.actions{gap:16px}.pro{padding:0 12px}.nav{gap:6px}
 }
 @media(max-width:740px){
  .grid{grid-template-columns:minmax(0,1fr);gap:16px}
  .mapbox .mh{justify-content:space-between}
  aside.news ul{max-height:none;overflow:visible}aside.news li:nth-child(n+9){display:none}
  .intro{text-align:left;padding:0}.kick,.ctas,.trust{justify-content:flex-start}
- .kick{font-size:11px;gap:8px;letter-spacing:.1em}.kick:before{width:18px}
+ .kick{font-size:11px;gap:8px;letter-spacing:.1em}.kick:before{width:24px}
  h1{font-size:clamp(2rem,9.65vw,3.6rem);margin:14px 0}h1 span,.lead{margin-inline:0}
- .lead{line-height:1.55}.ctas{margin:20px 0 16px;gap:8px}
- .ctas .btn{padding:13px 12px;font-size:13px;min-height:44px}
- .trust{gap:5px 12px;font-size:12px}
- .tabs button{font-size:12px;padding:10px 12px}.mapbox h3{font-size:14px}
+ .lead{line-height:1.56;font-size:15px}.ctas{margin:20px 0 16px;gap:8px}
+ .ctas .btn{padding:13px 10px;font-size:13px;min-height:46px}.ctas .btn.p{flex:1}.ctas .btn.s{flex:0 1 39%}
+ .trust{gap:4px 10px;font-size:12px;justify-content:center}.trust span{white-space:normal}.trust span+span{padding:0;border:0}
+ .tabs button{font-size:13px;padding:10px}.mapbox h3{font-size:12px}.tabs{gap:0}
  .chip{font-size:10px;padding:4px 5px}.tape small{font-size:11px;padding-inline:4px}
- svg.map{height:clamp(355px,110vw,520px)}
- .hero{gap:24px;padding:22px 0}.legend{gap:5px 10px}
+ .mapbox{margin-top:6px}
+ .hero{gap:16px;padding:28px 0}.legend{gap:5px 10px}
  .legend span:nth-child(4){width:100%;text-align:center}
  .card .v{font-size:30px}
 }
+@media(max-width:640px){
+ body #cf-btn{width:46px;height:46px;right:8px;bottom:12px;padding:4px}
+}
+@media(max-width:500px){
+ .actions{gap:12px}.pill{font-size:10px;letter-spacing:.05em}
+ .pro{padding:0 10px;min-height:36px;font-size:13px;gap:6px}
+ .ctas .btn{padding-inline:8px}.trust{font-size:11px}
+}
 @media(max-width:379px){
- .pill:before{display:none}.logo{font-size:18px}
- .ctas .btn{flex:1 1 100%}.mh{gap:4px}.mapbox h3{font-size:13px;gap:6px}
- .tabs button{padding:10px 8px}.br .n{font-size:14px}
+ .actions{gap:8px}.pill:before{display:none}.logo{font-size:17px;gap:4px}.logo img{width:27px;height:27px}
+ .ctas .btn{font-size:12px;padding-inline:5px}
+ .ctas .btn.s{flex:0 1 38%}.mh{gap:4px}.mapbox h3{font-size:11px;gap:5px}
+ .tabs button{font-size:12px;padding:10px 7px}.br .n{font-size:14px}
+ h1{font-size:9.7vw}
 }
 @media(prefers-reduced-motion:reduce){
  *{animation:none!important;transition:none!important}
@@ -387,24 +417,48 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
 @media(forced-colors:active){h1 span{color:CanvasText}}
 </style></head><body>
 <header><div class="nav"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
-<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav>${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}</div></header>
-<div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
-<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div>
-<small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real).</small></div>
+<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><div class="actions">${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}<a class="pro" href="/precios.html">Pro</a></div></div></header>
 <main class="wrap">
 <section class="hero"><div class="intro"><div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
 <h1 class="in d1">El pulso del dinero <span>en Latinoamérica</span></h1>
 <p class="lead in d2">Dólar, tasas de los bancos centrales e inflación de la región en un solo lugar, cada dato con su fuente oficial y su fecha. Explicado con el primer café.</p>
-<div class="ctas in d3"><a class="btn p" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a><a class="btn s" href="/herramientas">Calculadoras →</a></div>
+<div class="ctas in d3"><a class="btn s" href="/herramientas">Calculadoras →</a><a class="btn p" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a></div>
 <div class="trust in d4"><span><b>5</b> países con datos</span><span><b>100 %</b> fuentes oficiales</span><span>Se revisa cada <b>30 min</b></span></div></div>
 <div class="mapbox in d2"><div class="mh"><h3><span class="dot"></span>Mapa en vivo</h3><div class="tabs" role="tablist" aria-label="Qué dato ver en el mapa"><button role="tab" data-m="dolar" class="on" aria-selected="true">Dólar</button><button role="tab" data-m="tasa" aria-selected="false">Tasa</button><button role="tab" data-m="inflacion" aria-selected="false">Inflación</button></div></div>
-<div class="mapwrap" id="mapwrap"><svg class="map" id="map" viewBox="0 0 ${MAPA_W} ${MAPA_H}" aria-label="Mapa de Latinoamérica"><defs><linearGradient id="arcg" x1="0" x2="1"><stop offset="0" stop-color="#70ffff" stop-opacity=".9"/><stop offset="1" stop-color="#ba8aff" stop-opacity=".95"/></linearGradient>
+<div class="mapwrap" id="mapwrap"><svg class="orb" viewBox="0 0 600 600" aria-hidden="true" focusable="false" fill="none">
+ <defs>
+  <radialGradient id="night" cx=".57" cy=".57" r=".58">
+   <stop stop-color="#030408"/><stop offset=".59" stop-color="#090d16"/>
+   <stop offset=".86" stop-color="#0d1a28"/><stop offset=".972" stop-color="#1b4351"/><stop offset="1" stop-color="#76dce7"/>
+  </radialGradient>
+  <linearGradient id="rim" x2=".82" y2="1">
+   <stop stop-color="#efffff"/><stop offset=".24" stop-color="#70f3ff"/>
+   <stop offset=".53" stop-color="#5478a9" stop-opacity=".27"/><stop offset="1" stop-color="#b595ff" stop-opacity=".86"/>
+  </linearGradient>
+  <pattern id="matrix" patternUnits="userSpaceOnUse" width="7" height="7"><circle cx="3" cy="3" r=".85" fill="#a2d8ff" opacity=".3"/></pattern>
+ </defs>
+ <circle cx="300" cy="300" r="265" fill="url(#night)"/>
+ <circle cx="300" cy="300" r="265" fill="url(#matrix)" stroke="url(#rim)" stroke-width="1.8"/>
+ <g stroke="#97d6fa" stroke-opacity=".19" stroke-width=".85" transform="rotate(-20 300 300)">
+  <ellipse cx="300" cy="300" rx="68" ry="265"/><ellipse cx="300" cy="300" rx="133" ry="265"/>
+  <ellipse cx="300" cy="300" rx="190" ry="265"/><ellipse cx="300" cy="300" rx="233" ry="265"/>
+  <ellipse cx="300" cy="300" rx="257" ry="265"/>
+  <path d="M35 300H565M43 235Q300 263 557 235M43 365Q300 393 557 365M68 172Q300 215 532 172M68 428Q300 471 532 428M111 115Q300 167 489 115M111 485Q300 537 489 485M168 71Q300 116 432 71M168 529Q300 574 432 529"/>
+ </g>
+ <circle cx="300" cy="300" r="275" stroke="url(#rim)" opacity=".7" stroke-dasharray="1 7" stroke-width="5"/>
+ <circle cx="300" cy="300" r="283" stroke="url(#rim)" opacity=".38" stroke-dasharray="268 150 410 50"/>
+ <g stroke="#9cf8ff" opacity=".75"><path d="M5 300H26M574 300H595M300 5V26M300 574V595"/></g>
+</svg>
+<svg class="map" id="map" viewBox="0 0 ${MAPA_W} ${MAPA_H}" aria-label="Mapa de Latinoamérica"><defs><linearGradient id="arcg" x1="0" x2="1"><stop offset="0" stop-color="#70ffff" stop-opacity=".9"/><stop offset="1" stop-color="#ba8aff" stop-opacity=".95"/></linearGradient>
 <pattern id="land" width="6" height="6" patternUnits="userSpaceOnUse">
-  <rect width="6" height="6" fill="#31296c" fill-opacity=".82"/><circle cx="3" cy="3" r="1.15" fill="#a69bff" fill-opacity=".72"/>
+  <rect width="6" height="6" fill="#26254c" fill-opacity=".82"/><circle cx="3" cy="3" r="1.15" fill="#b0aeff" fill-opacity=".72"/>
 </pattern></defs><path class="grat" d="${grat}"/><g id="paises">${paths}</g><g id="arcs"></g><g id="pings"></g></svg>
 <div id="chips"></div><div id="tip" class="tip" hidden></div><button id="reset" class="reset" hidden>← Toda la región</button></div>
 <div class="legend" id="legend"></div></div>
 </section>
+<div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+<script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div>
+<small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real).</small></div>
 <section class="grid">
 <div class="glass board in d2" id="board"><div class="bh"><h2><span class="dot"></span>Dólar hoy en la región</h2><small id="act">Cargando…</small></div>
 <div id="rows"><p class="soon">Cargando datos oficiales…</p></div>
@@ -413,7 +467,7 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
 <aside class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
 </section></main>
 <section class="wrap mas"><a class="glass" href="/edicion.html"><b>📰 Newsletter del día</b><span>La edición de hoy, lunes a viernes a las 5:17 a.m.</span></a><a class="glass" href="/guia"><b>📘 Guía gratis</b><span>Tu primera inversión en México.</span></a><a class="glass" href="/precios.html"><b>⚡ Plan Pro</b><span>Alertas al instante y radar personal.</span></a><a class="glass" href="/herramientas"><b>🧮 Calculadoras</b><span>CETES, inflación y más.</span></a></section>
-<footer><nav class="fl"><a href="/go/canal?s=portada" rel="noopener">Telegram</a><a href="/precios.html">Pro</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
+<footer><nav class="fl"><a href="/go/canal?s=portada" rel="noopener">Telegram</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
 <p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p></footer>${real ? `<script src="/cafecito.js" defer></script>` : ""}
 <script>
 (function(){
