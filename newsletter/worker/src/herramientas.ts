@@ -38,18 +38,27 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 /** Cuerpo HTML de /herramientas (tarjetas con enlace, descripción y fuente). */
 export function htmlHerramientas(lista: Herramienta[] = HERRAMIENTAS): string {
-  const tarjetas = lista.map((t) => `<a href="${esc(t.path)}" style="display:block;text-decoration:none;color:inherit;background:#fbf6ef;border:1px solid #e7dccd;border-radius:16px;padding:18px">
-  <b style="font-size:19px;font-family:Fraunces,serif">${esc(t.titulo)}</b>
-  <p style="margin:6px 0 8px">${esc(t.desc)}</p>
-  <small style="opacity:.7">Fuente: ${esc(t.fuente)}</small></a>`).join("\n");
-  return `<main class="wrap" style="max-width:960px;padding:32px 16px 60px">
+  const tarjetas = lista.map((t) => `<a class="tool" href="${esc(t.path)}">
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path class="calc" d="M5 3h14v18H5zM9 7h6M9 12h.1M15 12h.1M9 16h.1M15 16h.1"/>
+    <path class="chart" d="M3 18h18M5 14l5-5 4 3 6-7m-5 0h5v5"/>
+    <path class="exchange" d="M3 7h18l-4-4M21 17H3l4 4"/>
+    <path class="time" d="M12 3a9 9 0 1 1-9 9 9 9 0 0 1 9-9Zm0 4v5l4 2"/>
+  </svg>
+  <strong>${esc(t.titulo)}</strong>
+  <p>${esc(t.desc)}</p>
+  <small>Fuente: ${esc(t.fuente)}</small></a>`).join("\n");
+  return `<main class="wrap tools">
+<div class="tools-head">
 <p class="eyebrow">Herramientas gratis · datos oficiales</p>
-<h1 style="font-family:Fraunces,serif;font-size:clamp(30px,5.5vw,48px);line-height:1.05;margin:.2em 0">Calculadoras financieras para México y Latinoamérica</h1>
-<p style="font-size:18px;opacity:.85">Haz tus cuentas con datos oficiales y con la fecha de cada dato a la vista. Gratis y sin registro.</p>
-<div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:20px">
+<h1>Calculadoras financieras para México y Latinoamérica</h1>
+<p>Haz tus cuentas con datos oficiales y con la fecha de cada dato a la vista. Gratis y sin registro.</p>
+</div>
+<div class="w-route"><a href="/mundo.html">Mercados del mundo →</a><a href="/mundo.html#noticias">Noticias globales →</a><a href="/mundo.html#cuentas">12 calculadoras internacionales →</a><a href="/mundo.html#videos">Videos →</a></div>
+<div class="tool-list">
 ${tarjetas}
 </div>
-<div class="card" style="margin-top:22px;padding:18px;border-radius:14px;background:rgba(226,179,60,.12)"><p style="margin:0 0 6px;font-weight:700">📲 El dólar, CETES y las noticias del día en tu Telegram</p><p style="margin:0 0 12px;opacity:.85">Gratis, cada mañana, explicados en 1 minuto.</p><a class="btn" data-link="TELEGRAM_FREE" data-s="herramientas" href="/go/canal?s=herramientas">Unirme gratis al canal de Telegram</a></div>
-<p style="font-size:13px;opacity:.7;margin-top:24px">Información, no asesoría financiera. Los resultados son estimaciones; revisa siempre las condiciones de tu banco o institución.</p>
+<div class="tool-cta"><p style="margin:0 0 6px;font-weight:700">📲 El dólar, CETES y las noticias del día en tu Telegram</p><p style="margin:0 0 12px;opacity:.85">Gratis, cada mañana, explicados en 1 minuto.</p><a class="btn" data-link="TELEGRAM_FREE" data-s="herramientas" href="/go/canal?s=herramientas">Unirme gratis al canal de Telegram</a></div>
+<p class="note">Información, no asesoría financiera. Los resultados son estimaciones; revisa siempre las condiciones de tu banco o institución.</p>
 </main>`;
 }

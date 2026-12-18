@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mundo · Lana con Café</title>
+<meta name="description" content="Explora los mercados de seis regiones, consulta noticias financieras internacionales y haz tus cuentas en tu moneda.">
+<link rel="canonical" href="https://lanaconcafe.com/mundo.html">
+<meta property="og:site_name" content="Lana con Café">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mundo · Lana con Café">
+<meta property="og:description" content="Explora los mercados de seis regiones, consulta noticias financieras internacionales y haz tus cuentas en tu moneda.">
+<meta property="og:image" content="https://lanaconcafe.com/assets/og-home.jpg">
+<meta property="og:url" content="https://lanaconcafe.com/mundo.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#040506">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Lana con Café" href="/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script src="/config.js"></script>
+<style>
+.earth {background: radial-gradient(800px 540px at 70% 200px,#11212a8a,transparent),var(--bg)}
+.earth .top nav a{display:block;font-size:14px}
+.earth .top .wrap{max-width:1280px}
+.earth .top .btn{color:var(--brand)}
+.earth main{max-width:1280px}
+.earth section{scroll-margin-top:20px}
+.earth main a:not(.btn){color:var(--accent);font-size:14px;text-underline-offset:4px}
+.earth .back{text-decoration:none;display:inline-block;margin-bottom:38px}
+.horizon{display:grid;grid-template-columns: .76fr 1.24fr;align-items:center;gap:12px;padding:36px 0 46px}
+.w-intro h1{font:500 clamp(54px,5.7vw,84px)/1.02 var(--sans);letter-spacing:-.065em;margin:20px 0}
+.w-intro h1 span{background:linear-gradient(95deg,#edfcff 0%,#89f5ff 62%,#bcb0ff);background-clip:text;color:transparent}
+.w-intro>p:not(.eyebrow){color:var(--muted);max-width:36ch;font-size:17px;margin:0 0 22px}
+.geo{aspect-ratio:720/320;position:relative;background:radial-gradient(ellipse,#2a676b33,transparent 75%)}
+.geo svg{overflow:hidden;width:100%;height:100%;position:absolute;inset:0}
+.geo:before{content:"";position:absolute;inset:-8% 0;background:linear-gradient(90deg,#9ccaff19 1px,transparent 1px) center/8.333% 100%,linear-gradient(#9ccaff19 1px,transparent 1px) center/100% 15%;mask-image:radial-gradient(ellipse,#000,transparent 80%)}
+.geo button{position:absolute;transform:translate(-50%,-50%);color:white;background:none;border:none;padding:14px;cursor:pointer;z-index:1}
+.geo button:before{content:"";display:block;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px #7cf7ff22,0 0 20px #80ecff;-webkit-transition:.2s;transition:.2s}
+.geo button span{position:absolute;top:76%;left:50%;transform:translateX(-50%);font:500 12px/1.2 var(--mono);background:#060910e6;border:1px solid #9bd1ff4a;border-radius:4px;padding:5px 8px;white-space:nowrap}
+.geo button:is(:hover,:focus-visible,[aria-pressed=true]){z-index:2}
+.geo button:is(:hover,:focus-visible,[aria-pressed=true]) span{color:var(--ink);background:#2b2252;border-color:#b4a3ff}
+.geo button:is(:hover,:focus-visible,[aria-pressed=true]):before{background:#f0ebff;box-shadow:0 0 0 6px #9e7eff55,0 0 25px 6px #9b76ffbf}
+.w-options{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.w-options button[aria-pressed=true],.w-filters button[aria-pressed=true]{color:var(--accent-ink);background:var(--accent)}
+.market-board,.w-calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:32px;align-items:center;padding:clamp(18px,3vw,36px)}
+.earth h2{font:500 clamp(27px,3.3vw,43px)/1.12 var(--sans);margin:0;letter-spacing:-.05em}
+.w-clock{color:var(--muted);font:500 14px var(--mono);margin:12px 0 24px}
+.w-selects{display:grid;gap:14px;margin:0 0 15px}
+.earth label{display:block;font-size:14px;color:var(--muted);min-width:0}
+.earth :is(input,select){width:100%;min-width:0;background:#05080a;border:1px solid #cceeff36;border-radius:7px;color:var(--ink);font:500 16px var(--sans);padding:12px;min-height:46px}
+.earth label :is(input,select){display:block;margin-top:5px}
+.earth #w-chart{height:380px;min-width:0;padding:0;border-radius:6px;background:#080b0e}
+.w-section{padding-top:54px;margin:34px 0 54px;border-top:1px solid var(--line)}
+.w-head,.w-join{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.w-head{margin:0 0 24px}
+.w-filters{display:grid;grid-template-columns:1.6fr 1fr auto;gap:10px}
+#w-news{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 24px}
+.w-story{position:relative;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;padding:16px;min-width:0}
+.w-story img{display:block;aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:6px}
+.earth main .w-story h3 a{color:var(--ink);text-decoration:none;font-size:18px;line-height:1.3;letter-spacing:-.025em;font-weight:500}
+.earth main .w-story h3 a:hover{color:var(--accent)}
+.w-story p{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.w-story button{color:var(--accent);border:0;background:none;font-weight:500;cursor:pointer;padding:10px 0;min-height:40px}
+.w-story button[aria-pressed=true]{color:var(--brand)}
+.w-calc{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+#w-form,#w-inputs{display:grid;gap:16px}
+.w-result{background:radial-gradient(ellipse at 100% 0,#1a60634d,transparent 72%),#070b0e;border:1px solid #99f9ff33;padding:clamp(18px,2.5vw,30px);border-radius:10px;min-width:0}
+#w-result{display:block;font-size:clamp(28px,3.3vw,44px);font-weight:500;letter-spacing:-.045em;line-height:1.25;overflow-wrap:anywhere}
+#w-bars{margin:24px 0}
+#w-bars p{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin:14px 0 8px;font-size:14px;color:var(--muted)}
+#w-bars b{color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#w-bars i{display:block;height:5px;border-radius:4px;background:var(--accent)}
+#w-bars i:nth-of-type(even){background:var(--brand)}
+.w-join{padding:32px;background:linear-gradient(120deg,#141321,#0a1214)}
+.w-join div{flex:1 1 260px}
+.w-join h2{font-size:28px}
+@media(max-width:890px){
+ .horizon{grid-template-columns:1fr;padding-top:24px;gap:24px}
+ .w-intro .back{margin:0 0 24px}
+ .w-intro h1 br{display:none}.w-intro h1 span{display:inline-block;margin-left:.14em}
+ .w-intro>p:not(.eyebrow){max-width:58ch}
+ .market-board,.w-calc,#w-news{grid-template-columns:minmax(0,1fr)}
+ .w-selects{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .w-section{padding-top:30px;margin:26px 0 38px}
+ .earth section{scroll-margin-top:42px}
+}
+@media(max-width:700px){
+ .earth .top .wrap{flex-wrap:wrap;gap:0;padding-top:10px}
+ .earth .top nav{order:3;width:100%;justify-content:space-between;gap:0}
+ .earth .top nav a:not(.btn){display:block;padding:11px 0;font-size:13px}
+ .earth .w-intro h1 br{display:block}.w-intro h1 span{margin:0}
+ .geo button span{font-size:10px;padding:4px}.geo button{padding:11px}
+ .geo button:last-child span{left:auto;right:0;transform:none}
+ .geo button:nth-child(3) span{top:auto;bottom:75%}
+ .geo button:nth-child(4) span{top:105%;font-size:9px}
+ .geo button:nth-child(1) span{left:auto;right:5%;transform:none}
+ .geo button:nth-child(5) span{left:auto;right:0;transform:none}
+ .w-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .w-options button{padding:7px 2px;min-height:42px;font-size:clamp(11px,3.3vw,13px)}
+ .w-filters{grid-template-columns:minmax(0,1fr) auto}.w-filters input{grid-column:1/-1}
+ .w-selects{grid-template-columns:1fr}
+ .w-story{grid-template-columns:72px 1fr;padding:12px;gap:12px}
+ .w-story img{aspect-ratio:1}
+ .earth main .w-story h3 a{font-size:16px}
+ .w-calc,.market-board{gap:20px}.earth #w-chart{height:320px}
+ .w-join{padding:20px}
+}
+@media(forced-colors:active){.w-intro h1 span{color:CanvasText}}
+#w-regions{scroll-margin-top:112px}
+</style>
+</head>
+<body class="earth">
+<header class="top"><div class="wrap">
+ <a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="34" height="34"><span>Lana <em>con</em> Café</span></a>
+ <nav aria-label="Secciones de Mundo"><a href="#mercados">Mercados</a><a href="#noticias">Noticias</a><a href="#cuentas">Calculadoras</a><a href="#videos">Videos</a></nav>
+ <a class="btn sm ghost" href="/precios.html">Pro</a>
+</div></header>
+<main class="wrap">
+ <section class="horizon" id="mercados">
+  <div class="w-intro">
+   <a class="back" href="/">← Latinoamérica</a>
+   <p class="eyebrow">Lana con Café · Mundo</p>
+   <h1>El dinero<br><span>no duerme.</span></h1>
+   <p>Explora las bolsas del mundo, sigue las noticias y haz tus cuentas en tu moneda.</p>
+   <a class="btn" href="#cuentas">Hacer mis cuentas →</a>
+  </div>
+  <div class="geo">
+   <svg viewBox="0 0 720 320" aria-hidden="true" preserveAspectRatio="none">
+    <defs>
+     <linearGradient id="coast" x2="1" y2=".6"><stop stop-color="#9ffbff"/><stop offset=".5" stop-color="#78dff4"/><stop offset="1" stop-color="#b8a9ff"/></linearGradient>
+     <pattern id="terrain" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#b3eaff"/></pattern>
+     <path id="earth" d="M716,205 717,206 715,206ZM438,179 438,183 441,192 442,199 439,203 430,210 431,218 425,221 424,228 416,236 412,238 405,238 399,240 396,238 396,233 390,224 389,214 384,206 384,202 387,191 384,180 378,172 379,163 377,160 372,161 369,157 356,161 351,160 344,161 334,154 330,148 327,146 325,141 327,136 327,130 326,128 328,123 334,115 341,110 341,105 348,98 356,100 363,97 379,95 382,96 381,102 398,109 400,106 403,104 418,108 422,107 428,108 432,101 432,97 425,98 415,97 412,91 418,88 427,86 437,88 443,87 443,85 433,80 438,75 430,77 433,80 428,81 425,79 427,78 421,77 415,85 418,88 413,90 410,88 407,89 409,90 408,90 405,89 408,95 406,94 406,97 405,97 399,89 399,87 386,79 385,79 385,82 397,90 394,89 394,92 392,94 391,90 378,81 373,84 366,84 366,86 362,88 359,91 360,93 356,97 349,98 347,96 342,96 341,84 344,83 356,83 357,82 358,78 351,73 357,73 356,70 358,71 363,70 369,64 376,63 378,62 376,59 377,56 381,55 381,56 382,57 379,59 382,62 399,61 403,60 403,55 408,56 409,53 407,52 418,50 406,50 403,49 403,44 411,40 408,38 404,39 403,41 396,45 394,47 398,50 394,53 392,58 386,59 381,51 377,53 371,53 370,46 381,41 390,34 398,30 416,28 423,29 420,30 422,31 433,32 442,35 442,36 437,38 426,37 430,38 430,41 434,42 433,40 434,40 439,41 441,40 440,39 444,37 448,38 449,36 447,33 453,34 454,35 451,36 453,37 467,32 469,32 467,34 478,32 480,33 482,32 480,31 481,30 497,34 498,33 494,31 493,28 500,24 506,26 504,27 506,29 505,32 507,33 503,37 505,38 510,34 509,33 510,32 507,31 509,29 506,27 510,26 509,24 511,25 511,27 513,28 512,26 515,25 523,27 521,23 534,22 532,21 534,20 562,17 569,15 574,17 582,17 588,18 579,22 606,24 607,23 614,23 617,24 618,25 617,26 623,28 625,26 640,27 638,25 641,24 659,26 666,28 678,28 682,31 696,31 699,33 702,32 700,31 701,30 711,30 725,34 731,37 731,36 736,36 740,38 735,39 734,41 720,38 720,40 715,41 719,44 718,45 707,47 701,50 698,49 687,50 684,54 686,55 686,58 683,59 684,60 681,61 680,64 677,64 674,68 671,59 672,56 687,48 689,45 680,49 679,46 673,47 668,50 670,52 663,52 663,51 660,51 644,52 630,61 636,62 640,62 643,66 640,73 636,77 630,83 627,84 625,83 615,90 619,96 618,100 613,101 612,97 614,96 609,94 611,91 609,90 602,92 604,89 603,88 596,92 595,93 598,95 605,95 598,100 604,107 603,109 604,110 603,114 597,121 592,124 582,127 581,129 577,127 572,130 571,132 578,139 579,143 578,147 570,153 570,150 560,143 558,152 566,159 568,167 563,164 560,157 557,153 557,154 558,147 554,136 551,139 548,138 549,134 543,124 541,124 541,126 534,127 533,130 521,138 520,149 515,154 507,138 505,127 501,128 493,119 475,119 473,116 469,117 463,114 460,110 456,110 462,120 462,118 463,118 464,122 468,122 473,117 474,122 480,125 476,130 475,132 471,136 457,142 447,145 445,136 438,127 437,123 429,114 430,111 428,115 425,110 431,124 434,126 435,133 439,138 447,145 445,147 449,149 462,146 457,159 441,175ZM-282,179 -282,183 -279,192 -278,199 -281,203 -290,210 -289,218 -295,221 -296,228 -304,236 -308,238 -315,238 -321,240 -324,238 -324,233 -330,224 -331,214 -336,206 -336,202 -333,191 -336,180 -342,172 -341,163 -343,160 -348,161 -351,157 -364,161 -369,160 -376,161 -386,154 -390,148 -393,146 -395,141 -393,136 -393,130 -394,128 -392,123 -386,115 -379,110 -379,105 -372,98 -364,100 -357,97 -341,95 -338,96 -339,102 -322,109 -320,106 -317,104 -302,108 -298,107 -292,108 -288,101 -288,97 -295,98 -305,97 -308,91 -302,88 -293,86 -283,88 -277,87 -277,85 -287,80 -282,75 -290,77 -287,80 -292,81 -295,79 -293,78 -299,77 -305,85 -302,88 -307,90 -310,88 -313,89 -311,90 -312,90 -315,89 -312,95 -314,94 -314,97 -315,97 -321,89 -321,87 -334,79 -335,79 -335,82 -323,90 -326,89 -326,92 -328,94 -329,90 -342,81 -347,84 -354,84 -354,86 -358,88 -361,91 -360,93 -364,97 -371,98 -373,96 -378,96 -379,84 -376,83 -364,83 -363,82 -362,78 -369,73 -363,73 -364,70 -362,71 -357,70 -351,64 -344,63 -342,62 -344,59 -343,56 -339,55 -339,56 -338,57 -341,59 -338,62 -321,61 -317,60 -317,55 -312,56 -311,53 -313,52 -302,50 -314,50 -317,49 -317,44 -309,40 -312,38 -316,39 -317,41 -324,45 -326,47 -322,50 -326,53 -328,58 -334,59 -339,51 -343,53 -349,53 -350,46 -339,41 -330,34 -322,30 -304,28 -297,29 -300,30 -298,31 -287,32 -278,35 -278,36 -283,38 -294,37 -290,38 -290,41 -286,42 -287,40 -286,40 -281,41 -279,40 -280,39 -276,37 -272,38 -271,36 -273,33 -267,34 -266,35 -269,36 -267,37 -253,32 -251,32 -253,34 -242,32 -240,33 -238,32 -240,31 -239,30 -223,34 -222,33 -226,31 -227,28 -220,24 -214,26 -216,27 -214,29 -215,32 -213,33 -217,37 -215,38 -210,34 -211,33 -210,32 -213,31 -211,29 -214,27 -210,26 -211,24 -209,25 -209,27 -207,28 -208,26 -205,25 -197,27 -199,23 -186,22 -188,21 -186,20 -158,17 -151,15 -146,17 -138,17 -132,18 -141,22 -114,24 -113,23 -106,23 -103,24 -102,25 -103,26 -97,28 -95,26 -80,27 -82,25 -79,24 -61,26 -54,28 -42,28 -38,31 -24,31 -21,33 -18,32 -20,31 -19,30 -9,30 5,34 11,37 11,36 16,36 20,38 15,39 14,41 0,38 0,40 -5,41 -1,44 -2,45 -13,47 -19,50 -22,49 -33,50 -36,54 -34,55 -34,58 -37,59 -36,60 -39,61 -40,64 -43,64 -46,68 -49,59 -48,56 -33,48 -31,45 -40,49 -41,46 -47,47 -52,50 -50,52 -57,52 -57,51 -60,51 -76,52 -90,61 -84,62 -80,62 -77,66 -80,73 -84,77 -90,83 -93,84 -95,83 -105,90 -101,96 -102,100 -107,101 -108,97 -106,96 -111,94 -109,91 -111,90 -118,92 -116,89 -117,88 -124,92 -125,93 -122,95 -115,95 -122,100 -116,107 -117,109 -116,110 -117,114 -123,121 -128,124 -138,127 -139,129 -143,127 -148,130 -149,132 -142,139 -141,143 -142,147 -150,153 -150,150 -160,143 -162,152 -154,159 -152,167 -157,164 -160,157 -163,153 -163,154 -162,147 -166,136 -169,139 -172,138 -171,134 -177,124 -179,124 -179,126 -186,127 -187,130 -199,138 -200,149 -205,154 -213,138 -215,127 -219,128 -227,119 -245,119 -247,116 -251,117 -257,114 -260,110 -264,110 -258,120 -258,118 -257,118 -256,122 -252,122 -247,117 -246,122 -240,125 -244,130 -245,132 -249,136 -263,142 -273,145 -275,136 -282,127 -283,123 -291,114 -290,111 -292,115 -295,110 -289,124 -286,126 -285,133 -281,138 -273,145 -275,147 -271,149 -258,146 -263,159 -279,175ZM78,31 87,32 104,29 108,31 111,30 111,31 117,30 130,32 132,33 129,34 133,35 140,34 142,35 144,34 142,33 144,33 148,32 157,35 163,34 165,33 168,34 168,35 172,32 167,30 167,28 170,26 174,27 177,30 175,31 179,31 179,33 182,31 184,33 183,34 185,36 189,32 189,30 195,31 197,32 196,34 197,36 188,37 185,40 179,43 172,48 171,52 174,52 175,56 195,60 196,63 200,68 203,65 200,61 207,57 203,52 205,50 204,45 212,45 221,48 221,52 225,54 231,49 237,56 236,57 248,63 249,66 240,70 227,70 218,76 230,72 232,73 230,74 231,78 237,78 239,76 240,78 229,83 228,81 231,79 226,80 219,84 220,87 213,88 216,88 212,88 210,92 209,91 210,93 208,96 207,92 207,94 206,94 209,99 197,107 200,116 199,120 197,118 193,110 190,111 187,109 181,110 181,112 172,111 165,115 164,125 168,132 171,134 177,132 179,128 186,127 182,138 190,138 193,139 192,148 196,152 201,151 206,153 210,148 216,145 218,146 216,147 217,152 218,150 217,148 220,146 224,149 230,150 236,149 235,149 235,150 246,158 252,158 257,162 260,167 259,170 263,170 263,172 264,171 270,173 271,175 280,176 290,181 290,188 283,196 281,206 278,214 276,216 265,220 262,227 252,239 248,240 243,238 247,243 245,246 235,248 236,251 230,252 230,254 233,255 230,257 229,260 225,261 225,263 229,264 222,271 224,275 218,276 217,278 210,275 209,271 209,267 212,264 209,263 211,258 214,259 215,255 213,254 213,257 211,256 214,249 213,244 217,235 220,210 217,205 208,199 200,184 197,182 197,179 200,175 198,174 198,172 206,162 204,153 201,152 198,156 189,150 185,143 178,142 171,138 167,139 153,133 149,130 148,124 141,119 132,107 130,106 131,110 141,123 140,124 136,121 135,118 130,115 132,113 129,111 125,104 119,101 111,89 112,79 111,74 114,74 115,76 114,72 105,68 104,65 102,64 92,54 66,48 64,49 64,50 57,52 59,47 52,51 53,52 52,54 43,58 30,61 43,56 46,52 36,53 35,50 29,49 29,46 31,44 38,42 37,41 38,40 30,41 24,39 31,37 37,38 26,33 28,32 47,27ZM200,24 198,23 199,22 207,24ZM173,20 166,20 170,19ZM166,12 169,13 165,14 163,12ZM184,21 175,20 172,17 166,16 177,16 182,19 198,19 200,19 199,21ZM137,14 140,15 133,15ZM249,67 246,70 253,72 252,73 254,73 255,75 254,77 252,76 252,74 249,76 247,75 241,75 245,69ZM192,40 200,43 194,42 189,44 186,43 188,39ZM202,25 204,24 222,29 226,32 222,33 236,36 232,40 224,37 231,43 230,45 222,43 228,46 218,44 210,41 205,42 203,41 204,39 212,39 215,35 213,34 202,30 183,29 181,28 183,28 180,28 180,26 183,23 188,22 187,24 188,25 195,22 199,25 198,26ZM171,22 179,22 169,26 168,23ZM114,18 128,15 126,17ZM95,62 97,62 96,64 98,66 94,63ZM149,11 158,12 161,14 150,13 152,13ZM113,73 109,72 103,68 108,69ZM117,21 129,23 114,28 108,26 112,23 110,21ZM144,18 148,18 147,20 136,21 132,21 136,20 125,20 129,17 142,19 139,17 141,16ZM147,24 151,28 158,30 155,31 155,32 133,33 125,30 135,29 124,29 123,28 128,27 121,27 130,23 132,24 131,25 140,24 144,27 145,26 143,24ZM159,25 157,23 159,22 165,22 164,24 167,25 167,27 163,27 155,25ZM147,23 151,23 149,24ZM163,17 165,17 164,20 155,19 155,17ZM168,9 175,7 188,11 182,13 174,13 172,12 174,11 167,10ZM177,6 201,4 236,5 225,7 229,7 218,10 206,11 209,12 208,12 209,13 200,16 204,16 199,18 181,17 184,16 183,14 190,15 184,13 190,11 186,9 196,9 185,9ZM210,35 206,35 208,33ZM167,31 169,32 167,32 160,31 164,30ZM232,76 236,77 234,78 232,77ZM49,130 50,131 49,132 48,131ZM27,49 29,50 25,50ZM54,54 56,55 51,56ZM642,175 649,178 655,182 654,185 661,191 656,190 649,185 645,189 638,186 635,187 637,185 636,181 627,177 626,178 624,176 627,174 624,174 621,172 628,172 629,176 631,177 635,173ZM665,177 666,180 661,175ZM663,182 659,183 657,181 660,180 662,181 664,178ZM610,189 607,190 610,187 615,187ZM591,159 594,156 598,159 595,164 598,168 596,168 592,178 580,176 578,167 582,166ZM619,176 622,178 616,177ZM614,178 612,176 614,176ZM616,166 617,168 616,172 615,168ZM606,168 610,167 609,169 600,170 600,171 602,173 607,171 603,174 606,181 604,181 605,179 603,179 602,175 601,176 601,181 600,181 598,176 600,170 602,167ZM601,191 598,189 600,189 602,190ZM597,187 598,187 593,188ZM577,183 585,184 591,187 573,185 571,184 572,182ZM569,172 572,176 572,182 569,182 563,176 551,159 555,160 561,166 565,167ZM223,275 224,278 230,279 224,281 218,280 211,276 218,278 219,276ZM217,134 211,133 215,133 214,130 218,130 223,133ZM548,8 552,7 560,10 560,12 550,12 542,9ZM566,11 570,13 559,14 563,12ZM638,18 650,19 649,20 638,21 634,19ZM656,19 661,20 656,20 652,20ZM640,23 644,22 647,24ZM450,9 463,9 455,10ZM467,22 472,21 471,20 482,17 498,17 477,21 471,25 471,27 475,29 463,27 469,23ZM646,63 649,72 646,71 645,74 647,78 645,77 644,78 643,63 645,62 644,62ZM0,27 5,27 -2,28ZM720,27 725,27 718,28ZM390,11 394,10 403,12 398,13 394,16 392,16 381,11ZM415,10 406,11 395,9ZM409,14 401,15 406,13ZM266,5 283,3 306,3 318,5 297,6 314,6 316,7 314,8 328,6 336,7 320,10 325,10 321,12 321,15 323,16 317,17 320,18 321,20 319,20 321,21 313,23 315,26 310,25 316,29 313,29 309,27 310,28 307,30 315,30 280,39 274,45 275,46 273,50 270,50 263,48 257,43 252,36 258,30 251,31 251,28 257,29 248,27 251,25 243,19 223,18 217,16 226,15 213,14 229,11 224,10 236,7 235,6 259,5 271,7ZM498,267 501,269 497,270ZM377,85 379,84 378,87ZM227,133 228,134 226,134ZM205,133 208,134 204,134 203,134ZM195,124 203,125 212,129 204,130 206,129 203,127 196,125 190,126ZM459,195 461,201 459,201 454,220 451,221 448,220 447,216 449,209 448,205 449,202 453,202 458,194ZM348,62 346,65 340,66 342,64 341,62 345,60 349,61ZM692,212 694,214 692,214 688,210ZM714,250 712,253 709,253 710,251 708,249 709,245 705,239 709,241 712,245 717,245ZM699,257 706,251 708,253 705,257 706,258 703,258 699,263 693,262ZM655,252 657,252 656,256 652,257 649,251ZM612,234 607,238 600,238 596,240 590,238 592,234 587,222 588,223 587,219 587,215 593,211 602,209 606,203 608,204 607,203 611,198 614,198 619,200 621,195 625,194 624,193 625,192 631,194 633,194 634,195 631,200 640,205 643,203 645,191 648,199 649,198 651,200 653,208 658,211 659,215 661,215 666,221 667,226 666,233 660,245 653,248 650,246 647,248 641,246 639,242 636,241 636,239 634,241 636,236 632,240 629,235 623,233ZM524,155 523,157 521,158 519,154 520,150ZM579,134 577,131 582,130ZM604,121 601,126 600,123 603,119ZM390,94 391,94 390,97 385,95ZM377,88 380,89 379,92 378,92 376,88ZM385,58 384,60 382,59ZM354,63 350,58 349,59 348,56 350,53 354,53 352,55 356,55 354,58 363,65 361,68 350,70 353,67 349,66 352,65 351,63ZM331,37 331,38 333,40 323,43 314,42 316,41 312,40 316,39 311,39 316,37 319,39ZM602,145 601,143 603,144 603,146ZM605,150 608,148 606,152ZM613,153 613,156 612,157 612,155 611,156 611,159 608,158 607,154 604,156 607,153 611,152 611,150ZM597,151 594,153 599,147ZM605,134 603,141 608,142 608,145 606,143 601,142 602,141 600,139 601,133ZM604,147 606,147 604,149ZM611,146 612,148 610,147 610,150 609,145ZM644,92 641,100 634,101 632,103 630,101 622,102 624,104 623,107 620,107 621,105 619,103 625,99 631,99 633,95 635,96 639,94 641,88 643,87ZM649,82 651,81 651,83 646,86 643,85 642,87 640,87 640,85 643,83 644,79ZM625,103 628,101 630,102 626,105ZM425,100 429,99 426,101ZM237,148 238,148 238,150 236,150Z"/>
+    </defs>
+    <use href="#earth" fill="url(#coast)" opacity=".18"/>
+    <use href="#earth" fill="url(#terrain)" stroke="url(#coast)" opacity=".8" stroke-width=".7"/>
+    <path d="M212 89Q326 0 360 67T639 99M360 67Q490 120 416 222M262 217Q170 174 212 89M639 99Q577 185 662 238" stroke="url(#coast)" stroke-width="1" stroke-dasharray="3 5" fill="none" opacity=".8"/>
+   </svg>
+   <div id="w-pins"></div>
+  </div>
+ </section>
+ <section aria-label="Mercados del mundo">
+  <div id="w-regions" class="w-options"></div>
+  <div class="market-board panel">
+   <div><p class="eyebrow" id="w-region"></p><h2 id="w-exchange"></h2>
+    <p id="w-clock" class="w-clock"></p>
+    <div class="w-selects"><label>Ciudad<select id="w-city"></select></label><label>Instrumento<select id="w-symbol"></select></label></div>
+    <a id="w-source" class="note" target="_blank" rel="noopener noreferrer">Abrir en TradingView →</a>
+   </div>
+   <div class="tv-box" id="w-chart"></div>
+  </div>
+  <p class="note">Las horas son locales. Los precios de TradingView pueden tener retraso. Los ETF que se negocian en EE. UU. siguen el horario de esa bolsa. <a href="/mercados.html">Ver calendario económico y más activos →</a></p>
+ </section>
+ <section class="w-section" id="noticias">
+  <p class="eyebrow">Actualidad internacional</p>
+  <div class="w-head"><h2>Noticias del mundo</h2><button class="btn sm ghost" id="w-update">Actualizar</button></div>
+  <div class="w-filters"><input type="search" id="w-search" placeholder="Buscar país, empresa o tema" aria-label="Buscar en noticias internacionales"><select id="w-topic" aria-label="Tema"><option value="">Todos los temas</option></select>
+   <button class="btn ghost" id="w-read" aria-pressed="false">Guardadas</button></div>
+  <p id="w-status" role="status" class="note">Cargando noticias…</p>
+  <div id="w-news"></div>
+  <button id="w-more" class="btn ghost" hidden>Ver más noticias</button>
+ </section>
+ <section id="cuentas" class="w-section">
+  <p class="eyebrow">Simuladores internacionales</p>
+  <div class="w-head"><h2>Haz tus cuentas</h2><a href="/herramientas">Herramientas de Latinoamérica →</a></div>
+  <div class="w-calc panel">
+   <form id="w-form" novalidate>
+    <label>Calculadora<select id="w-kind"></select></label>
+    <label>Moneda<select id="w-money"></select></label>
+    <div id="w-inputs"></div>
+   </form>
+   <div class="w-result">
+    <p class="eyebrow" id="w-result-label"></p>
+    <output id="w-result" aria-live="polite" for="w-form"></output>
+    <div id="w-bars"></div>
+    <p id="w-assumptions" class="note"></p>
+    <button type="button" class="btn ghost sm" id="w-reset">Restablecer ejemplo</button>
+   </div>
+  </div>
+  <p class="note">Los valores iniciales son ejemplos. Elige la moneda en la que ingresas los importes. Cambiar de moneda solo modifica la unidad. Para convertir importes, usa <a href="/convertir">el conversor de Latinoamérica</a>. No se incluyen impuestos ni comisiones salvo que los indiques.</p>
+ </section>
+ <section id="videos" class="w-section" data-world-videos>
+  <p class="eyebrow">Lana con Café · YouTube</p>
+  <div class="w-head"><h2>En video</h2><a data-channel target="_blank" rel="noopener" hidden>Ver el canal →</a></div>
+  <div class="reel-list" aria-live="polite">Cargando videos…</div>
+ </section>
+ <aside class="panel w-join"><div><p class="eyebrow">Comunidad</p><h2>El café se disfruta más en compañía.</h2></div><a href="/go/canal?s=web" class="btn ghost">Únete gratis en Telegram</a><a href="/precios.html" class="btn">Descubre Pro →</a></aside>
+</main>
+<footer><div class="wrap">
+ <div class="links"><a href="/">Latinoamérica</a><a href="/herramientas">Calculadoras</a><a href="/mercados.html">Mercados</a><a href="/nosotros.html">Quiénes somos</a><a href="/precios.html">Pro</a></div>
+ <p class="note">Información educativa, sin asesoría financiera ni fiscal. Cartografía de Natural Earth. Las noticias conservan su fuente y fecha.</p>
+</div></footer>
+<script src="/app.js"></script>
+<script src="/cafecito.js" defer></script>
+<script>
+(() => {
+  // Los ETF se identifican como tales. Los relojes reflejan la hora local, no el estado de la bolsa.
+  const regions = [
+    ["Latinoamérica","São Paulo", -46.63,-23.55,[
+      ["São Paulo","America/Sao_Paulo","EWZ","Brasil","BRL"],
+      ["Ciudad de México","America/Mexico_City","EWW","México","MXN"],
+      ["Santiago","America/Santiago","ECH","Chile","CLP"],
+      ["Lima","America/Lima","EPU","Perú","PEN"],
+      ["Buenos Aires","America/Argentina/Buenos_Aires","ARGT","Argentina","ARS"],
+      ["Bogotá","America/Bogota","COLO","Colombia","COP"]]],
+    ["Norteamérica","Nueva York",-74,40.7,[
+      ["Nueva York","America/New_York","SPY","EE. UU.","USD"],
+      ["Toronto","America/Toronto","EWC","Canadá","CAD"]]],
+    ["Europa","Londres",-.12,51.5,[
+      ["Londres","Europe/London","EWU","Reino Unido","GBP"],
+      ["Madrid","Europe/Madrid","EWP","España","EUR"],
+      ["Fráncfort","Europe/Berlin","EWG","Alemania","EUR"],
+      ["París","Europe/Paris","EWQ","Francia","EUR"],
+      ["Milán","Europe/Rome","EWI","Italia","EUR"],
+      ["Zúrich","Europe/Zurich","EWL","Suiza","CHF"],
+      ["Ámsterdam","Europe/Amsterdam","EWN","Países Bajos","EUR"],
+      ["Estocolmo","Europe/Stockholm","EWD","Suecia","SEK"],
+      ["Varsovia","Europe/Warsaw","EPOL","Polonia","PLN"]]],
+    ["África","Johannesburgo",28.04,-26.2,[
+      ["Johannesburgo","Africa/Johannesburg","EZA","Sudáfrica","ZAR"],
+      ["El Cairo","Africa/Cairo","EGX30","Egipto","EGP"]]],
+    ["Asia","Tokio",139.7,35.7,[
+      ["Tokio","Asia/Tokyo","EWJ","Japón","JPY"],
+      ["Hong Kong","Asia/Hong_Kong","EWH","Hong Kong","HKD"],
+      ["Shanghái","Asia/Shanghai","FXI","China","CNY"],
+      ["Seúl","Asia/Seoul","EWY","Corea del Sur","KRW"],
+      ["Taipéi","Asia/Taipei","EWT","Taiwán","TWD"],
+      ["Bombay","Asia/Kolkata","INDA","India","INR"],
+      ["Singapur","Asia/Singapore","EWS","Singapur","SGD"],
+      ["Bangkok","Asia/Bangkok","THD","Tailandia","THB"],
+      ["Riad","Asia/Riyadh","KSA","Arabia Saudita","SAR"],
+      ["Yakarta","Asia/Jakarta","EIDO","Indonesia","IDR"]]],
+    ["Oceanía","Sídney",151.21,-33.86,[
+      ["Sídney","Australia/Sydney","EWA","Australia","AUD"],
+      ["Auckland","Pacific/Auckland","ENZL","Nueva Zelanda","NZD"]]]
+  ];
+  const city = $("#w-city"), symbol = $("#w-symbol"), chart = $("#w-chart");
+  let clock, frameReady = false;
+  function drawChart() {
+    $("#w-source").href = "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(symbol.value);
+    if (frameReady) advancedChart(chart, symbol.value);
+  }
+  function tick() {
+    if (!document.hidden) $("#w-clock").textContent = clock.format(Date.now());
+  }
+  function selectCity() {
+    const [name,zone,ticker,country,currency] = regions[+city.dataset.region][4][+city.value];
+    $("#w-exchange").textContent = name;
+    clock = new Intl.DateTimeFormat("es-MX",{timeZone:zone,weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+    tick();
+    const listing = ({INDA:"CBOE",ECH:"CBOE",ENZL:"NASDAQ",EGX30:"EGX"})[ticker] || "AMEX";
+    const instruments = [[listing+":"+ticker, country+(listing==="EGX"?" · Índice ":" · ETF ")+ticker]];
+    if (currency!=="USD") {
+      const pair = ["EUR","AUD","GBP","NZD"].includes(currency) ? currency+"USD" : "USD"+currency;
+      instruments.push(["FX_IDC:"+pair, pair.slice(0,3)+" / "+pair.slice(3)]);
+    }
+    instruments.push(["FOREXCOM:SPXUSD","S&P 500"],["FOREXCOM:NSXUSD","Nasdaq 100"],["BITSTAMP:BTCUSD","Bitcoin / USD"],["TVC:GOLD","Oro"],["TVC:USOIL","Petróleo WTI"]);
+    symbol.replaceChildren(...instruments.map(([key,text])=>new Option(text,key)));
+    drawChart();
+  }
+  function selectRegion(i) {
+    city.dataset.region = i;
+    $("#w-region").textContent = regions[i][0];
+    city.replaceChildren(...regions[i][4].map(([text],j)=>new Option(text,j)));
+    $$("[data-zone]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.zone===i));
+    selectCity();
+  }
+  regions.forEach(([region,name,lon,lat],i)=>{
+    const make = (el,label)=>{
+      const b=document.createElement("button");
+      b.dataset.zone=i;
+      b.className=el.id==="w-regions"?"btn ghost sm":"";
+      b.innerHTML="<span>"+label+"</span>";
+      b.onclick=()=>selectRegion(i);
+      el.append(b);
+      return b;
+    };
+    make($("#w-regions"),region);
+    const pin=make($("#w-pins"),name);
+    pin.style.left=(lon+180)/3.6+"%";
+    pin.style.top=(85-lat)/1.6+"%";
+  });
+  city.onchange=selectCity;
+  symbol.onchange=drawChart;
+// Enlaces del globo. Un identificador desconocido deja la selección predeterminada.
+  const ticker = location.hash.match(/^#bolsa-([A-Z0-9]+)$/)?.[1];
+  const zone = regions.findIndex(r => r[4].some(row => row[2] === ticker));
+  selectRegion(zone < 0 ? 0 : zone);
+  if (zone >= 0) {
+    city.value = String(regions[zone][4].findIndex(row => row[2] === ticker));
+    selectCity();
+    requestAnimationFrame(() => $("#w-regions").scrollIntoView({ block: "start" }));
+  }
+  setInterval(tick,30000);
+  document.addEventListener("visibilitychange",tick);
+  if ("IntersectionObserver" in window) {
+    const observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){frameReady=true;drawChart();observer.disconnect()}
+    }, {rootMargin:"220px"});
+    observer.observe(chart);
+  } else {frameReady=true;drawChart()}
+})();
+</script>
+<script>
+(() => {
+  const news=$("#w-news"), status=$("#w-status"), search=$("#w-search"), topics=$("#w-topic");
+  const saved=$("#w-read"), more=$("#w-more"), update=$("#w-update");
+  const key="lcc.mundo.lecturas.v1";
+  const valid=n=>n && typeof n.title==="string" && /^\/n\/[a-f0-9]{32}(?:-[a-z0-9-]+)?$/.test(n.url) && Number.isFinite(n.detected_at);
+  const normalize=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  let rows=[],marks=[],limit=6,onlySaved=false,delay=null,error=false;
+  try {marks=JSON.parse(localStorage.getItem(key)||"[]").filter(valid).slice(0,50)} catch {}
+  function render() {
+    const q=normalize(search.value.trim());
+    const matches=(onlySaved?marks:rows).filter(n=>(!topics.value||n.category===topics.value) &&
+      normalize([n.title,n.brief,n.source,n.category,...(Array.isArray(n.assets)?n.assets:[])].join(" ")).includes(q));
+    saved.textContent="Guardadas ("+marks.length+")";
+    saved.setAttribute("aria-pressed",onlySaved);
+    status.textContent=onlySaved?"En este navegador se guardan hasta 50 noticias.":error?
+      "No se pudo actualizar. Inténtalo de nuevo en unos minutos.":
+      matches.length+" noticias"+(delay?" · Con "+delay+" minutos de retraso.":"");
+    if (!matches.length && (!error||onlySaved)) status.textContent+=onlySaved&&!marks.length?" Pulsa Guardar en una noticia para leerla después.":" Prueba otro término o tema.";
+    more.hidden=limit>=matches.length;
+    news.replaceChildren(...matches.slice(0,limit).map(n=>{
+      const el=document.createElement("article");
+      el.className="panel w-story";
+      const date=new Date(n.published_at||n.detected_at).toLocaleString("es-MX",{dateStyle:"medium",timeStyle:"short"});
+      const picture=/^\/assets\/cat-[a-z0-9-]+\.jpg$/.test(n.cat_img)?n.cat_img:"/assets/cat-general.jpg";
+      const marked=marks.some(m=>m.url===n.url);
+      el.innerHTML=`<img loading="lazy" alt="" src="${picture}"><div><h3><a href="${esc(n.url)}">${esc(n.title)}</a></h3>
+        <p>${esc(n.source)} · ${esc(date)}</p><button type="button" aria-pressed="${marked}">${marked?"Quitar de guardadas":"Guardar"}</button></div>`;
+      const button=el.querySelector("button");
+      button.onclick=()=>{
+        const next=marked?marks.filter(m=>m.url!==n.url):[n,...marks].slice(0,50);
+        try{localStorage.setItem(key,JSON.stringify(next))}
+        catch{status.textContent="Tu navegador no permite guardar noticias.";return}
+        const index=[...news.children].indexOf(el);
+        marks=next;render();
+        (news.children[index]?.querySelector("button")||saved).focus({preventScroll:true});
+      };
+      return el;
+    }));
+  }
+  async function load(){
+    update.disabled=true;
+    status.textContent="Actualizando…";
+    try{
+      const data=await getJSON("/api/news?scope=global&limit=60&min_impact=2");
+      if(!Array.isArray(data.items))throw Error();
+      rows=data.items.filter(valid);
+      const current=topics.value;
+      const names=Array.from(new Set([...rows,...marks].map(n=>n.category).filter(Boolean))).sort();
+      topics.replaceChildren(new Option("Todos los temas",""), ...names.map(n=>new Option(n,n)));
+      if(names.includes(current))topics.value=current;
+      delay=data.delay_min;
+      error=false;
+    }catch{error=true}
+    update.disabled=false;render();
+  }
+  search.oninput=topics.onchange=()=>{limit=6;render()};
+  more.onclick=()=>{limit+=6;render()};
+  saved.onclick=()=>{onlySaved=!onlySaved;topics.value="";search.value="";limit=6;render()};
+  update.onclick=load;
+  load();
+})();
+</script>
+<script>
+(() => {
+  const kind=$("#w-kind"), money=$("#w-money"), fields=$("#w-inputs"), result=$("#w-result"), bars=$("#w-bars");
+  const monthly=["Aporte mensual",200], capital=["Capital inicial",1000];
+  const rate=["Tasa nominal anual (%)",6,0,1000], months=["Plazo en meses",60,1,1200,1];
+  const expenses=["Gastos al mes",1200], income=["Ingreso mensual neto",2000];
+  const credit=(loan,annual,n)=>{
+    const r=annual/1200;
+    return r===0?loan/n:loan*r/(-Math.expm1(-n*Math.log1p(r)));
+  };
+  const tools=[
+    ["Inversión compuesta","Saldo final",[capital,monthly,rate,months],
+      "Capitalización mensual y aportes al finalizar cada mes. La tasa se mantiene constante.",
+      (p,a,r,n)=>{
+        const growth=Math.expm1(n*Math.log1p(r/1200));
+        const total=p*(1+growth)+a*(r?growth/(r/1200):n);
+        return [total,["Capital aportado",p+n*a],["Intereses",total-p-n*a]];
+      }],
+    ["Hipoteca","Cuota mensual",[["Precio de la vivienda",180000],["Pago inicial",36000],["Tasa nominal anual (%)",5,0,1000],["Plazo en años",20,1,60,1]],
+      "Cuotas mensuales fijas de capital e intereses. No incluye seguros, gastos de compra ni impuestos.",
+      (price,deposit,r,y)=>{
+        if(deposit>price)throw Error("El pago inicial supera el precio.");
+        const p=price-deposit, m=credit(p,r,12*y);
+        return [m,["Préstamo",p],["Intereses totales",m*12*y-p]];
+      }],
+    ["Préstamo personal","Cuota mensual",[["Préstamo",10000],["Tasa nominal anual (%)",12,0,1000],months],
+      "Préstamo a tasa fija, con cuotas mensuales iguales y sin comisiones.",
+      (p,r,n)=>{const m=credit(p,r,n);return [m,["Total pagado",m*n],["Intereses",n*m-p]]}],
+    ["Meta de ahorro","Ahorro mensual necesario",[["Meta",12000],["Ya ahorrado",3000],months],
+      "Aportes iguales, sin contar intereses. Si ya llegaste a tu meta, el aporte necesario es cero.",
+      (goal,have,n)=>[Math.max(0,goal-have)/n,["Ya ahorrado",have],["Falta",Math.max(0,goal-have)]]],
+    ["Fondo de emergencia","Reserva recomendada según tu plazo",[expenses,["Meses de cobertura",6,1,120,1],["Fondo actual",2500]],
+      "Multiplica los gastos esenciales de un mes por el plazo elegido.",
+      (e,n,f)=>[e*n,["Fondo actual",f],["Falta",Math.max(0,e*n-f)]]],
+    ["Presupuesto 50/30/20","Ahorro y pago de deudas",[income],
+      "Una guía ajustable a tu situación. Separa el 50 % para necesidades, el 30 % para gustos y el 20 % para ahorro y deudas.",
+      i=>[i*.2,["Necesidades",i*.5],["Gustos",i*.3],["Ahorro y deudas",i*.2]]],
+    ["Saldo mensual","Disponible al mes",[income,expenses,["Cuotas de deuda",200]],
+      "Ingresa los gastos sin contar de nuevo las deudas. Un saldo negativo indica déficit.",
+      (i,e,d)=>[i-e-d,["Ingreso",i],["Gastos y deuda",e+d]]],
+    ["Inflación","Costo futuro de la misma compra",[["Precio actual",500],["Inflación anual (%)",4,-99,1000],["Años",5,1,100,1]],
+      "Inflación anual constante. Usa un supuesto propio o la tasa publicada en tu país.",
+      (v,r,y)=>[v*(1+r/100)**y,["Hoy",v],["En el futuro",v*(1+r/100)**y]]],
+    ["Inversión con inflación","Saldo en dinero de hoy",[capital,["Rendimiento anual efectivo (%)",8,-100,1000],["Inflación anual (%)",4,-99,1000],["Años",5,1,100,1]],
+      "El poder de compra se estima al dividir el valor nominal por la inflación acumulada.",
+      (p,r,f,y)=>{const nom=p*(1+r/100)**y,real=nom/(1+f/100)**y;return [real,["Nominal",nom],["Real",real]]}],
+    ["Remesas","Monto recibido en destino",[["Envío en moneda de origen",500],["Comisión fija en origen",5],["Comisión sobre el envío (%)",1,0,100],["Unidades de destino por unidad de origen",18,0.00000001,1e10]],
+      "Selecciona la moneda de destino. Usa la cotización ofrecida por tu proveedor. Las dos comisiones se restan antes de convertir.",
+      (p,f,r,t)=>{const cost=f+p*r/100;if(cost>p)throw Error("Las comisiones superan el envío.");return [(p-cost)*t,["Sin comisiones",p*t],["Costo en destino",cost*t]]}],
+    ["Descuento e impuesto","Precio final",[["Precio antes de impuestos",1000],["Descuento (%)",20,0,100],["Impuesto aplicable (%)",16,0,1000]],
+      "El impuesto se aplica después del descuento. Ingresa la tasa que corresponde a tu compra.",
+      (p,d,r)=>{const base=p*(1-d/100);return [base*(1+r/100),["Base",base],["Impuesto",base*r/100]]}],
+    ["Dividir una cuenta","Aporte por persona",[["Consumo total",120],["Propina (%)",10,0,100],["Personas",4,1,10000,1]],
+      "Reparto en partes iguales. Puede haber una diferencia de redondeo en el último pago.",
+      (v,t,n)=>[v*(1+t/100)/n,["Consumo",v],["Propina",v*t/100]]]
+  ];
+  const fallback="USD MXN EUR BRL COP ARS CLP PEN CAD GBP JPY INR CNY CHF AUD ZAR NZD HKD KRW SGD TWD THB EGP SAR IDR DOP UYU BOB CRC GTQ VES HNL PYG NIO".split(" ");
+  const currencyCodes=Intl.supportedValuesOf?.("currency")||fallback;
+  const names=Intl.DisplayNames?new Intl.DisplayNames(["es"],{type:"currency"}):null;
+  money.replaceChildren(...currencyCodes.map(code=>new Option(code+" · "+(names?.of(code)||code),code)));
+  money.value="MXN";
+  kind.replaceChildren(...tools.map(([name],i)=>new Option(name,i)));
+  const format=value=>new Intl.NumberFormat("es-MX",{style:"currency",currency:money.value,currencyDisplay:"code"}).format(value);
+  function calculate(){
+    bars.replaceChildren();
+    const [,label,,,solve]=tools[+kind.value];
+    $("#w-result-label").textContent=label;
+    try{
+      const values=$$("input",fields).map(input=>{
+        if(!input.validity.valid)throw Error(input.labels[0].textContent+" · "+input.validationMessage);
+        return input.valueAsNumber;
+      });
+      const [total,...parts]=solve(...values);
+      if(![total,...parts.map(x=>x[1])].every(x=>Number.isFinite(x)&&Math.abs(x)<=Number.MAX_SAFE_INTEGER))throw Error("Reduce el plazo o los importes.");
+      result.textContent=format(total);
+      const max=Math.max(...parts.map(x=>x[1]),Number.EPSILON);
+      for(const [key,value] of parts){
+        const line=document.createElement("p"), amount=document.createElement("b"),bar=document.createElement("i");
+        amount.textContent=format(value);
+        line.append(key,amount);
+        bar.style.width=Math.max(0,100*value/max)+"%";
+        bars.append(line,bar);
+      }
+    }catch(e){result.textContent="—";bars.textContent=e.message}
+  }
+  function setup(){
+    const [,,,hint]=tools[+kind.value];
+    fields.replaceChildren(...tools[+kind.value][2].map(([key,value,min=0,max=1e13,step="any"])=>{
+      const label=document.createElement("label"), input=document.createElement("input");
+      Object.assign(input,{type:"number",step,min,max,value,required:true,inputMode:step===1?"numeric":"decimal"});
+      label.append(key,input);return label;
+    }));
+    $("#w-assumptions").textContent=hint;
+    calculate();
+  }
+  $("#w-form").onsubmit=e=>e.preventDefault();
+  kind.onchange=setup;
+  money.onchange=calculate;
+  fields.oninput=calculate;
+  $("#w-reset").onclick=setup;
+  setup();
+})();
+</script>
+</body></html>

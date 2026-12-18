@@ -56,31 +56,54 @@ async function oficiales(env: Env, ctx: ExecutionContext): Promise<Record<string
 }
 
 const CSS = `<style>
-.cv{--bg:#140c08;--bg2:#1f140e;--bd:rgba(226,179,60,.2);--tx:#F5F1EA;--mu:#CFC6BA;--gd:#E2B33C;background:var(--bg);color:var(--tx);padding:28px 16px 48px}
-.cv .in{max-width:880px;margin:0 auto}
+.cv{--bg2:var(--paper);--bd:var(--line);--tx:var(--ink);--mu:var(--muted);--gd:var(--accent);color:var(--tx);padding:30px 16px 48px}
+.cv .in{max-width:1040px;margin:0 auto}
 .cv a{color:var(--gd)}
 .cv .crumbs{font-size:13px;color:var(--mu)} .cv .crumbs a{color:var(--mu)}
 .cv .eyebrow{color:var(--gd);letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:700;margin:14px 0 4px}
-.cv h1{font-family:Fraunces,serif;font-size:clamp(26px,5.5vw,44px);line-height:1.1;margin:.1em 0 .3em;color:var(--tx)}
-.cv h2{font-family:Fraunces,serif;color:var(--tx);margin:28px 0 10px}
-.cv .lead{color:var(--mu);font-size:17px}
-.cv .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:18px}
-.cv .card{background:var(--bg2);border:1px solid var(--bd);border-radius:16px;padding:18px;min-width:0}
+.cv h1{font-family:var(--sans);font-size:clamp(30px,4.5vw,52px);line-height:1.1;margin:.1em 0 .3em;color:var(--tx)}
+.cv h2{font-family:var(--sans);color:var(--tx);margin:28px 0 10px}
+.cv .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:26px}
+.cv .card{background:var(--glass);border:1px solid var(--bd);border-radius:var(--radius);padding:clamp(18px,2.4vw,28px);min-width:0}
 .cv .card p{display:block;-webkit-line-clamp:unset;overflow:visible}
 .cv .k{margin:0;color:var(--mu);font-size:14px}
-.cv .v{margin:6px 0;font:700 clamp(26px,6.5vw,40px)/1.15 "JetBrains Mono",ui-monospace,monospace;color:var(--gd);overflow-wrap:anywhere}
+.cv .v{margin:10px 0 0;letter-spacing:-.04em;font:500 clamp(28px,5.5vw,44px)/1.15 var(--sans);color:var(--gd);overflow-wrap:anywhere}
 .cv .v small{font-size:15px;color:var(--mu)}
 .cv .src{margin:4px 0 0;font-size:13px;color:var(--mu)}
 .cv label{display:block;font-size:14px;color:var(--mu);margin-top:8px}
-.cv input,.cv select{width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;font:600 19px "JetBrains Mono",ui-monospace,monospace;background:#0f0906;color:var(--tx);border:1px solid var(--bd);border-radius:10px}
+.cv input,.cv select{width:100%;box-sizing:border-box;margin-top:4px;padding:12px 14px;font:600 19px var(--mono);background:#080a0c;color:var(--tx);border:1px solid #d4e6ff36;border-radius:8px}
 .cv select{font:600 16px Inter,sans-serif}
 .cv input:focus,.cv select:focus{outline:2px solid var(--gd);outline-offset:1px}
 .cv table{width:100%;border-collapse:collapse;font-size:16px} .cv td{padding:8px 4px;border-bottom:1px solid var(--bd)} .cv td+td{text-align:right}
-.cv .btn{display:inline-block;background:var(--gd);color:#2B1D16;font-weight:700;padding:12px 18px;border-radius:999px;text-decoration:none;margin-top:10px;cursor:pointer;border:0}
-.cv .otros{display:flex;flex-wrap:wrap;gap:8px} .cv .otros a{border:1px solid var(--bd);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:14px}
-.cv .ad{margin:24px 0;min-height:90px;border:1px dashed var(--bd);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.cv details{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0} .cv summary{cursor:pointer;font-weight:600}
+.cv .btn{display:inline-block;background:var(--gd);color:var(--accent-ink);font-weight:700;padding:12px 18px;border-radius:8px;text-decoration:none;margin-top:10px;cursor:pointer;border:0}
+.cv .otros{display:flex;flex-wrap:wrap;gap:8px} .cv .otros a{border:1px solid var(--bd);border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+.cv .ad{margin:24px 0;min-height:90px;border:1px dashed var(--bd);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.cv details{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin:8px 0} .cv summary{cursor:pointer;font-weight:600}
 .cv .pie{font-size:13px;color:var(--mu);margin-top:28px;border-top:1px solid var(--bd);padding-top:14px}
+
+.cv #cvf{background:radial-gradient(ellipse at 12% 0,#1f8b9729,transparent 68%),var(--glass);border-color:#52e8ff50}
+.cv #cvf .k,.cv .grid .card>.k{font-weight:600;font-size:18px;color:var(--tx);letter-spacing:-.025em;margin-bottom:12px}
+.cv #cvf label{margin-top:12px}
+.cv #swap{margin-top:18px;background:#1b1825;color:#d0bdff;border:1px solid #b098ff63}
+.cv #swap:hover{border-color:var(--gd);background:#101c1e;color:var(--gd)}
+.cv #res{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}
+.cv .grid .card:not(#cvf) .src{font-size:15px;padding:14px 0;line-height:1.7;border-top:1px solid var(--line)}
+.cv .src a{text-underline-offset:4px;text-decoration-color:#58edff65}
+.cv .otros a:hover{background:#58edff14}
+.cv td+td{font-variant-numeric:tabular-nums;color:var(--gd)}
+.cv .btn{max-width:100%;white-space:normal}
+@media(max-width:520px){
+ .cv{padding-top:14px}
+ .cv .grid{margin-top:16px;gap:14px}
+ .cv .eyebrow{margin-top:6px}
+ .cv #cvf label{margin-top:7px;line-height:1.4}
+ .cv #cvf label:has(input){display:grid;grid-template-columns:3.25rem minmax(0,1fr);align-items:center}
+ .cv #cvf :is(input,select){min-height:46px;margin:0;padding:10px}
+ .cv #cvf select{margin-top:2px;font-size:clamp(14px,4vw,16px)}
+ .cv #cvf .k{margin-bottom:6px}
+ .cv #swap{margin-top:14px}
+ .cv #res{margin-top:14px;padding-top:12px}
+}
 </style>`;
 
 const PIE = `<p class="pie">Información con fines educativos. No es asesoría financiera ni fiscal. Cada tipo de cambio muestra su fuente oficial y su fecha; se actualiza cada 30 minutos. Entre dos monedas que no son el dólar, el tipo de cambio se calcula con el valor oficial de cada una frente al dólar.</p>`;

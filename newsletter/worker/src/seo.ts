@@ -93,7 +93,7 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin"): Promise<Re
     <div>
       <h1>${h(k.h1)}</h1>
       <p class="note">Actualizado el ${fecha} a las ${hora} h (CDMX) · Referencia de mercado</p>
-      <div class="price-now">1 ${k.unit} = <b>$${p}</b> <small>pesos mexicanos</small></div>
+      <div class="price-now" data-visual-value>1 ${k.unit} = <b>$${p}</b> <small>pesos mexicanos</small></div>
       <div class="kpis">${second}</div>
     </div>
     <div class="converter" data-rate="${price}" data-base="${k.base}">
