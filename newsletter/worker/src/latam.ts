@@ -204,7 +204,7 @@ ${real ? `<title>Lana con Café · El pulso del dinero en Latinoamérica</title>
 <link rel="alternate" type="application/rss+xml" title="Lana con Café" href="/rss.xml">` : `<title>Vista previa · Portada · ${env.BRAND}</title><meta name="robots" content="noindex,nofollow">`}<meta name="theme-color" content="#040506">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   color-scheme:dark;
@@ -451,17 +451,239 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
 @media(max-width:1050px){.actions .pill{display:none}.nav nav{gap:16px}}
 @media(max-width:500px){.nav .world-link{font-size:13px;gap:4px}.world-link svg{width:16px}.discover{display:grid;grid-template-columns:1fr 1fr}}
 @media(max-width:359px){.world-link svg{display:none}.nav .pro{padding-inline:8px}}
+
+/* Portada orbital */
+:root{--display:"Space Grotesk",var(--sans);--gd:#73f7ff;--cn:#b299ff;--bg:#04050a;--gl:linear-gradient(135deg,#10141ff2,#080a11ed)}
+body{background:radial-gradient(ellipse 43% 485px at 76% 405px,#112c50a6,transparent),radial-gradient(ellipse 42% 400px at 76% 560px,#390b6433,transparent)}
+header{background:#04050be8}
+body :is(h1,h2,h3,.btn,.pro,.reel-list strong,.mas b){font-family:var(--display)}
+.hero{padding:25px 0 36px;position:relative}
+.hero:before,.hero:after{content:"";position:absolute;inset:0;pointer-events:none;mask-image:radial-gradient(ellipse 61% 58% at 73% 47%,black 40%,transparent)}
+.hero:before{background:radial-gradient(1px 1px at 35% 17%,#ccf9ff,transparent) 0 0/101px 88px,radial-gradient(1px 1px at 74% 39%,#aaaaff,transparent) 0 0/79px 119px,radial-gradient(1.5px 1.5px at 29% 75%,#aceaff,transparent) 0 0/167px 145px}
+.hero:after{background-image:linear-gradient(#8cdeff0b 1px,transparent 1px),linear-gradient(90deg,#8cdeff0b 1px,transparent 1px);background-size:64px 64px;z-index:0}
+.intro h1{font:700 clamp(52px,5.92vw,86px)/.99 var(--display);letter-spacing:-.068em;margin:25px 0 24px}
+.intro h1 b{font-weight:inherit}
+.intro h1 span{background:none;color:inherit;display:inline;padding:0}
+.intro h1 strong{display:block;font-weight:inherit;width:fit-content;padding:0 .07em .09em 0;background:linear-gradient(103deg,#89ffff 4%,#55deff 40%,#909aff 74%,#d390ff);background-clip:text;color:transparent}
+.kick{font-size:12px;letter-spacing:.14em}
+.lead{max-width:45ch;color:#bbc5d5}
+.btn.s{background:linear-gradient(115deg,#94ffff,#50e9ff);box-shadow:0 5px 32px #19d2ff20,inset 0 1px #dcffff}
+.btn{font-size:16px;letter-spacing:-.015em}
+.btn.p{background:linear-gradient(130deg,#b2c1ff0f,#b2c1ff03);border-color:#b2caff4a}
+.nav .pro{color:#efe7ff;background:linear-gradient(120deg,#bd86ff29,#5733b51a);border-color:#b595ff7a}
+.mapbox{z-index:1}
+.mapwrap{width:min(100%,596px);margin:auto}
+.mapbox:before{content:"";position:absolute;inset:3%;border-radius:50%;background:radial-gradient(circle at 45% 40%,#07bcff33,transparent 66%);z-index:-2}
+.mapbox .mh{padding-inline:3%;min-height:45px}
+.clock-label,.is-markets .tabs{display:none}
+.is-markets .clock-label{display:block;font:500 13px var(--display);color:#c1b3ff}
+.quote.market{border-color:#af9cffb0;background:linear-gradient(120deg,#13152af7,#150f29ef);text-decoration:none}
+.quote.market small{display:block;color:#d6c6ff}
+.quote.market:hover{border-color:#fff}
+@media(max-width:540px){.quote.market small{letter-spacing:0;font-size:9px}.is-markets .clock-label{font-size:11px}}
+@media(min-width:901px) and (max-width:1140px){.globe-controls>span{display:none}}
+.tabs{border-bottom:1px solid #92b2ff27}
+.mapbox.is-globe :is(.orb,.map,#chips,#tip,#reset,.legend){visibility:hidden;pointer-events:none}
+.mapbox.is-globe .legend{display:none}
+#planet{position:absolute;inset:0;user-select:none;-webkit-user-select:none}
+.sphere{position:absolute;inset:7.2%;border-radius:50%;box-shadow:-4px -6px 16px #48f7ff66,-14px -8px 68px #008aff40,8px 8px 32px #9545ff85,0 0 80px #1b9efd26}
+.sphere canvas{display:block;border-radius:inherit;width:100%;height:100%;cursor:grab;touch-action:pan-y pinch-zoom}
+.sphere canvas:active{cursor:grabbing}
+.sphere:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 2px 2px 3px #86ffff,inset -3px -4px 9px #6337ee,inset 9px 7px 26px #00ccff70;mix-blend-mode:screen}
+.orbit{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.spark{filter:drop-shadow(0 0 5px #6cffff)}
+.quote{position:absolute;left:0;top:0;border-radius:8px;border:1px solid #8de4ff6e;box-shadow:0 6px 16px #0005,inset 0 1px #c8fcff12;background:linear-gradient(110deg,#0c1b2afc,#0a101df0);color:#fff;font:500 13px/1.45 var(--mono);white-space:nowrap;cursor:pointer;text-align:left;padding:7px 11px}
+.quote small{display:block;color:#b7faff;text-transform:uppercase;letter-spacing:.12em;font-size:10px;margin-bottom:1px}
+.quote b{display:none}
+.quote span{font-size:.88em}
+.quote:is(:hover,:focus-visible){background:#0b2637;border-color:var(--gd);box-shadow:0 0 22px #65ebff3b;z-index:2}
+.quote:before,.quote:after{content:"";position:absolute;top:var(--py);left:var(--px);pointer-events:none;background:#8bffff}
+.quote:before{height:1px;width:var(--length);transform:rotate(var(--angle));transform-origin:left center}
+.quote:after{width:6px;height:6px;border-radius:50%;box-shadow:0 0 0 4px #68faff47,0 0 10px 3px #00eaff;transform:translate(-50%,-50%)}
+.globe-controls:not([hidden]),.globe-controls>div,.globe-controls button{display:flex;align-items:center;justify-content:center}
+.globe-controls{gap:18px;color:#adb9d2;font:400 12px var(--sans)}
+.globe-controls>div{padding:3px;background:#060c17;border:1px solid #9cc9ff36;border-radius:9px}
+.globe-controls button{min-height:32px;cursor:pointer;font:500 13px var(--display);background:transparent;color:#c1ccde;border:none;border-radius:6px;padding:0 12px;gap:6px}
+.globe-controls button[aria-pressed=true]{color:var(--gd);background:#61eaff1f}
+.globe-controls button:hover{color:var(--gd)}
+.globe-controls svg{width:17px}
+.mapbox:not(.is-globe) .globe-controls :is(span,#center-earth){display:none}
+nav.discover{display:grid;grid-template-columns:repeat(4,1fr);padding:0;margin-bottom:28px;border:1px solid #9bc3fd36;border-radius:14px;background:linear-gradient(115deg,#0c1822,#0a0e19 48%,#110e20);gap:0;overflow:hidden}
+nav.discover a{display:flex;align-items:center;position:relative;gap:14px;font:500 clamp(14px,1.2vw,17px) var(--display);color:#eaf1ff;padding:26px clamp(12px,2vw,28px);letter-spacing:-.02em;height:100%;outline-offset:-4px}
+nav.discover a+a:before{content:"";position:absolute;inset:25% auto 25% 0;width:1px;background:#93aedd38}
+nav.discover a:hover{background:#75eeff0a;text-decoration:none;color:var(--gd)}
+nav.discover svg{width:26px;color:var(--gd);flex:none}
+nav.discover a:nth-child(even) svg{color:#b8a0ff}
+nav.discover span{margin-left:auto;color:#95a6c5;transition:transform .2s}
+nav.discover a:hover span{transform:translateX(4px);color:var(--gd)}
+@media(min-width:901px){
+ .intro h1 b:before{content:"";display:block}
+}
+@media(max-width:1100px){
+ .quote{padding:5px 7px;font-size:11px}
+ .hero .btn{font-size:14px}
+ nav.discover a{padding:22px 12px;gap:9px}
+ nav.discover svg{width:22px}
+}
+@media(max-width:900px){
+ .hero:after,.hero:before{mask-image:radial-gradient(ellipse 74% 47% at 50% 65%,black 40%,transparent)}
+ .hero{padding:34px 0 28px}
+ .hero .intro h1{margin:0;font-size:clamp(32px,9.22vw,64px);line-height:1.04}
+ .intro h1 b,.intro h1 span,.intro h1 strong{display:inline;margin:0}
+ .intro h1 span{display:block}
+ .mapwrap{max-width:540px}
+ nav.discover{grid-template-columns:1fr 1fr}
+ nav.discover a:nth-child(3):before{display:none}
+ nav.discover a:nth-child(n+3){border-top:1px solid #93aedd2b}
+ .mapbox .mh{padding-inline:0}
+ .hero .lead{max-width:52ch}
+ .hero .kick{font-size:11px;letter-spacing:.1em}
+}
+@media(max-width:740px){
+ .hero{padding-top:26px}
+ .hero .intro h1{font-size:clamp(28px,9.6vw,60px)}
+ .hero .btn{font-size:13px}
+ nav.discover a{padding:17px 12px;gap:10px;line-height:1.25}
+ .globe-controls{gap:10px;font-size:11px}
+ .globe-controls button{font-size:12px;padding:0 8px}
+ .globe-controls button#center-earth{padding-inline:2px}
+}
+@media(max-width:500px), (min-width:901px) and (max-width:1020px){
+ .quote small{display:none}
+ .quote b{display:inline;color:var(--gd);margin-right:4px}
+ .quote{font-size:10px;padding:7px 5px;border-radius:6px}
+ .quote:after{height:4px;width:4px}
+}
+@media(max-width:380px){
+ .globe-controls>span{display:none}
+ .quote{padding:6px 4px;font-size:9px}
+ nav.discover a{font-size:13px;gap:6px}
+ .hero .btn{font-size:12px}
+}
+@media(forced-colors:active){.intro h1 strong{color:CanvasText}}
+@media(prefers-reduced-motion:no-preference){
+ .orbit{animation:orbit-arrive .9s cubic-bezier(.2,.8,.2,1) both}
+ .spark{animation:starlight 3.2s ease-in-out infinite alternate}
+ .spark+.spark{animation-delay:-2s}
+ @keyframes orbit-arrive{from{opacity:0;transform:scale(.92) rotate(-9deg)}}
+ @keyframes starlight{from{opacity:.48}to{opacity:1}}
+}
+/* Atajos, ficha personal y actualidad */
+.finder,#find button,.favorite,.country-menu button,.filters button{background:#9fbcff09;border:1px solid #bdd5ff35;border-radius:7px;color:#dcecff;font:500 13px var(--display);cursor:pointer}
+.finder{display:flex;align-items:center;gap:10px;padding:7px 9px;min-height:38px}
+.finder svg{width:19px}
+.finder kbd{font:11px var(--mono);color:var(--mu)}
+.finder:hover,.country-menu button:hover,.filters button:hover{color:var(--gd);border-color:var(--gd)}
+#find{width:min(93%,540px);margin:12vh auto;color:var(--tx);padding:0;border-radius:16px;border:1px solid #81e4ff66;background:#090d18;box-shadow:0 18px 90px #000b}
+#find::backdrop{background:#02050bcf;backdrop-filter:blur(7px)}
+#find>div{display:flex;gap:12px;padding:14px 20px;border-bottom:1px solid var(--bd)}
+#find input{font:500 17px var(--display);background:none;border:0;color:white;width:100%;min-width:0;outline:none}
+#find input:focus{box-shadow:0 1px var(--gd)}
+#find button{font-size:24px;width:40px;height:40px}
+#find nav{max-height:50dvh;overflow-y:auto;padding:10px}
+#find nav a{font-size:15px;color:#e0eafa;text-decoration:none;display:flex;justify-content:space-between;padding:13px 12px;border-radius:8px;outline-offset:-2px}
+#find nav a:is(:hover,:focus-visible){background:#78dcff10;color:var(--gd)}
+#find a span{color:var(--gd)}
+#find p{padding:8px;margin:0}
+.country-menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.country-menu button,.filters button,.favorite{padding:8px 12px;min-height:36px}
+.country-menu button[aria-pressed=true],.favorite{color:#ddc7ff;background:#b594ff1c;border-color:#c49aff66}
+.favorite{margin-top:6px}
+.country-menu a,.trending>a,.pro-note{display:inline-block;color:var(--gd);font:500 15px/1.3 var(--display);text-decoration:none;padding:8px 0}
+.country-menu a:hover,.trending>a:hover,.pro-note:hover{text-decoration:underline}
+.country-menu output{width:100%;font-size:12px;color:var(--mu)}
+.country-menu output:empty{display:none}
+.country-menu textarea{background:var(--bg);color:var(--tx);width:100%;height:120px}
+.radar{display:grid;grid-template-columns:1fr 1fr;gap:20px;scroll-margin-top:92px;margin-top:28px}
+.radar>div{min-width:0;padding:clamp(18px,2.4vw,32px)}
+.report{background:radial-gradient(ellipse at 85% 0,#19447544,transparent 58%),linear-gradient(155deg,#0d131e,#080a12)}
+.overline{color:var(--gd);font:500 11px var(--mono);text-transform:uppercase;letter-spacing:.12em;margin-bottom:9px}
+.trending .overline{color:#c1a4ff}
+.radar h2,.join h2{font:600 clamp(25px,2.3vw,36px)/1.12 var(--display);letter-spacing:-.05em;margin:0}
+.report-bar,.filters,.hours{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.report-bar{margin-block:22px}
+#story-count{font:500 clamp(16px,1.5vw,21px) var(--display);letter-spacing:-.025em}
+.filters button[aria-pressed=true]{color:var(--gd);background:#67eaff14;border-color:#67eaff70}
+.plot{position:relative;height:150px;margin:0 5px 0 30px}
+.axis-max,.axis-min{position:absolute;right:calc(100% + 10px);font:11px var(--mono);color:var(--mu2)}
+.axis-max{top:3px}.axis-min{bottom:3px}
+.plot svg,.plot input{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.plot input{opacity:0;cursor:crosshair}
+.plot:focus-within{outline:1px solid var(--gd);outline-offset:7px}
+.crosshair{position:absolute;top:0;bottom:0;border-left:1px dashed #86ecff99}
+.crosshair:before{content:"";position:absolute;top:var(--offset);transform:translate(-55%,-50%);width:8px;height:8px;border:2px solid #a3ffff;box-shadow:0 0 12px #75ffff;background:#132135;border-radius:50%}
+.hours{margin:8px 0 16px 16px;font:11px var(--mono);color:var(--mu2)}
+#interval{color:#a4faff;font:500 14px var(--mono)}
+.pro-note{margin-top:12px;color:#c7acff}
+#highlights{margin:14px 0}
+#highlights a{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:center;gap:18px;padding:16px 0;color:#e2ebff;text-decoration:none;font:500 17px/1.35 var(--display);letter-spacing:-.01em;overflow-wrap:anywhere}
+#highlights a+a{border-top:1px solid var(--bd)}
+#highlights img{width:100%;height:78px;object-fit:cover;border-radius:7px;background:var(--bg)}
+#highlights small{display:block;font:500 11px/1.5 var(--mono);color:var(--mu2);margin-bottom:5px}
+#highlights a:hover{color:var(--gd)}
+.join{display:flex;align-items:center;gap:12px;padding:clamp(20px,3.25vw,48px);border-radius:15px;background:radial-gradient(ellipse 66% 125% at 100% 0,#643b984a,transparent),linear-gradient(108deg,#0c2331,#0a0c1a 65%);border:1px solid #a3d4ff42}
+.join>div{flex:1}.join p{color:var(--mu);margin:12px 0 0}
+.join h2{max-width:21ch}
+@media(max-width:1220px){
+ .finder kbd{display:none}.actions{gap:14px}
+ .nav nav{gap:16px}
+ #highlights a{grid-template-columns:90px minmax(0,1fr);gap:13px;font-size:16px}
+}
+@media(max-width:900px){
+ .radar{grid-template-columns:1fr}
+ .join{flex-wrap:wrap}.join>div{flex:1 1 100%;margin-bottom:10px}
+ .join h2{max-width:none}
+}
+@media(max-width:600px){
+ .nav .actions{gap:10px}
+ .finder{border:0;background:none;min-width:32px;min-height:42px;padding:6px}
+ .finder svg{width:20px}
+ .globe-controls>span{display:none}
+ .globe-controls{padding-right:22px}
+ #highlights a{grid-template-columns:75px minmax(0,1fr);font-size:15px}
+ #highlights img{height:70px}
+ .join .btn{font-size:14px;padding:12px 14px;width:100%}
+ .report-bar{gap:10px}
+ .hours{font-size:10px}
+ .filters button{font-size:12px}
+}
+@media(max-width:410px){
+ .nav .actions{gap:5px}
+ .nav .logo{font-size:18px;gap:6px}.nav .logo img{width:28px}
+}
+@media(max-width:360px){
+ .nav .logo{font-size:16px;gap:4px}.nav .logo img{width:24px}
+ .nav .actions{gap:4px}
+ .nav .pro{padding:0 8px}.nav .pro:before{display:none}
+}
 </style></head><body>
 <header><div class="nav"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
-<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><div class="actions"><a class="world-link" href="/mundo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>Mundo</a>${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}<a class="pro" href="/precios.html">Pro</a></div></div></header>
+<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><div class="actions"><button class="finder" hidden aria-label="Buscar en Lana con Café" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button><a class="world-link" href="/mundo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>Mundo</a>${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}<a class="pro" href="/precios.html">Pro</a></div></div></header>
+<dialog id="find" aria-label="Buscar en Lana con Café">
+ <div><input type="search" aria-label="Buscar una herramienta o sección" placeholder="Buscar dólar, retiro, noticias…" autocomplete="off"><button aria-label="Cerrar buscador">×</button></div>
+ <nav aria-label="Resultados de búsqueda"></nav>
+</dialog>
 <main class="wrap">
 <section class="hero"><div class="intro"><div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
-<h1 class="in d1">El pulso del dinero <span>en Latinoamérica</span></h1>
+<h1 class="in d1">El pulso del <b>dinero</b> <span>en <strong>Latinoamérica</strong></span></h1>
 <p class="lead in d2">Dólar, tasas de los bancos centrales e inflación de la región en un solo lugar, cada dato con su fuente oficial y su fecha. Explicado con el primer café.</p>
 <div class="ctas in d3"><a class="btn s" href="/herramientas">Calculadoras →</a><a class="btn p" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a></div>
 <div class="trust in d4"><span><b>5</b> países con datos</span><span><b>100 %</b> fuentes oficiales</span><span>Se revisa cada <b>30 min</b></span></div></div>
-<div class="mapbox in d2"><div class="mh"><h3><span class="dot"></span>Mapa en vivo</h3><div class="tabs" role="tablist" aria-label="Qué dato ver en el mapa"><button role="tab" data-m="dolar" class="on" aria-selected="true">Dólar</button><button role="tab" data-m="tasa" aria-selected="false">Tasa</button><button role="tab" data-m="inflacion" aria-selected="false">Inflación</button></div></div>
-<div class="mapwrap" id="mapwrap"><svg class="orb" viewBox="0 0 600 600" aria-hidden="true" focusable="false" fill="none">
+<div class="mapbox in d2"><div class="mh"><h3><span class="dot"></span>Mapa en vivo</h3><span class="clock-label">Hora local · Elige una ciudad</span><div class="tabs" role="tablist" aria-label="Qué dato ver en el mapa"><button role="tab" data-m="dolar" class="on" aria-selected="true">Dólar</button><button role="tab" data-m="tasa" aria-selected="false">Tasa</button><button role="tab" data-m="inflacion" aria-selected="false">Inflación</button></div></div>
+<div class="mapwrap" id="mapwrap">
+<div id="planet" hidden>
+ <div class="sphere"><canvas tabindex="0" role="img" aria-label="Tierra de noche. Arrastra o usa las flechas izquierda y derecha para girar. Inicio para centrar."></canvas></div>
+ <svg class="orbit" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+  <defs><linearGradient id="trail"><stop stop-color="#78faff"/><stop offset=".55" stop-color="#749eff" stop-opacity=".45"/><stop offset="1" stop-color="#cc96ff"/></linearGradient></defs>
+  <g stroke="url(#trail)"><circle cx="300" cy="300" r="270" opacity=".34" stroke-dasharray="270 14 53 5 3 5 70 160"/>
+   <circle cx="300" cy="300" r="282" opacity=".6" stroke-dasharray="1 12" stroke-width="4"/>
+   <path d="M51 346C-95 491 208 476 435 336S576 139 541 150" transform="rotate(-5 300 300)" opacity=".6"/>
+   <path d="M33 349C-25 453 192 466 416 342S601 153 531 145" transform="rotate(-5 300 300)" opacity=".28"/>
+  </g>
+  <g fill="white"><circle class="spark" cx="114" cy="462" r="3.5"/><circle class="spark" cx="528" cy="154" r="2.6"/></g>
+ </svg>
+ <div id="pins"></div>
+</div><svg class="orb" viewBox="0 0 600 600" aria-hidden="true" focusable="false" fill="none">
  <defs>
   <radialGradient id="night" cx=".57" cy=".57" r=".58">
    <stop stop-color="#030408"/><stop offset=".59" stop-color="#090d16"/>
@@ -490,9 +712,14 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
   <rect width="6" height="6" fill="#26254c" fill-opacity=".82"/><circle cx="3" cy="3" r="1.15" fill="#b0aeff" fill-opacity=".72"/>
 </pattern></defs><path class="grat" d="${grat}"/><g id="paises">${paths}</g><g id="arcs"></g><g id="pings"></g></svg>
 <div id="chips"></div><div id="tip" class="tip" hidden></div><button id="reset" class="reset" hidden>← Toda la región</button></div>
+<div class="globe-controls" hidden>
+ <div><button data-mode="globe" aria-pressed="true">Globo 3D</button><button data-mode="markets" aria-pressed="false">Bolsas</button><button data-mode="atlas" aria-pressed="false">Mapa</button></div>
+ <span>↔ Arrastra para girar</span>
+ <button id="center-earth" aria-label="Centrar en Latinoamérica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5"/></svg>Centrar</button>
+</div>
 <div class="legend" id="legend"></div></div>
 </section>
-<nav class="discover" aria-label="Explorar"><a href="/mundo.html#mercados">Mercados mundiales →</a><a href="/mundo.html#noticias">Noticias globales →</a><a href="/mundo.html#cuentas">Calculadoras globales →</a><a href="#videos">Videos ↓</a></nav>
+<nav class="discover" aria-label="Explorar"><a href="/mundo.html#mercados"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25h24M6 20v-7m6 7V9m6 11v-4m6 4V8M3 9l9-5 6 6 9-7"/></svg>Mercados mundiales <span>→</span></a><a href="/mundo.html#noticias"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h21v20H5a3 3 0 0 1-3-3V10h4v12m5-12h11m-11 5h11m-11 5h6"/></svg>Noticias globales <span>→</span></a><a href="/mundo.html#cuentas"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h16a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM10 9h10m-10 6h1m4 0h1m4 0h1m-11 6h1m4 0h1m4 0h1"/></svg>Calculadoras globales <span>→</span></a><a href="#videos"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h14q6 0 6 6v10q0 6-6 6H8q-6 0-6-6V10q0-6 6-6Zm4 6 8 5-8 5Z"/></svg>Videos <span>↓</span></a></nav>
 <div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div>
 <small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real).</small></div>
@@ -503,15 +730,51 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
 <div class="glass card in d3" id="det" aria-live="polite"><p class="soon">Cargando datos oficiales…</p></div>
 <aside id="noticias" class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
 </section>
+<section class="radar" id="pulso" aria-label="Actualidad financiera">
+ <div class="report glass">
+  <div class="overline">Cobertura · Últimas 24 h</div>
+  <h2>Ritmo de las noticias</h2>
+  <div id="chart-message" class="note">Cargando actividad…</div>
+  <div id="activity" hidden>
+   <div class="report-bar"><strong id="story-count"></strong><div class="filters">
+    <button data-series="n" aria-pressed="true">Todas</button><button data-series="hot" aria-pressed="false">Alto impacto</button>
+   </div></div>
+   <div class="plot">
+    <svg viewBox="0 0 460 140" preserveAspectRatio="none" aria-hidden="true">
+     <defs>
+      <linearGradient id="series-stroke"><stop stop-color="#bc99ff"/><stop offset="1" stop-color="#58faff"/></linearGradient>
+      <linearGradient id="series-area" x2="0" y2="1"><stop stop-color="#56e7ff" stop-opacity=".37"/><stop offset="1" stop-color="#816bff" stop-opacity=".025"/></linearGradient>
+     </defs>
+     <path d="M0 10H460M0 50H460M0 90H460M0 130H460" stroke="#acc9fa30" stroke-dasharray="3 5"/>
+     <path id="area" fill="url(#series-area)"/>
+     <path id="trace" stroke="url(#series-stroke)" fill="none" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="axis-max" aria-hidden="true"></div><div class="axis-min" aria-hidden="true">0</div><div class="crosshair"></div>
+    <input type="range" aria-label="Hora de las noticias" min="0" max="23" value="23" step="1">
+   </div>
+   <div class="hours"></div><output id="interval"></output>
+   <p class="note">Noticias por hora en tu zona horaria. «Todas» incluye impacto 2 a 5. «Alto impacto» incluye 4 y 5.</p>
+  </div>
+  <a class="pro-note" href="/precios.html">Recibe alertas con Pro →</a>
+ </div>
+ <div class="trending glass"><div class="overline">Últimos 3 días</div><h2>Lo más leído</h2>
+  <div id="highlights"></div><a href="/mundo.html#noticias">Más noticias del mundo →</a>
+ </div>
+</section>
 <section id="videos" data-world-videos="3" class="home-reels">
  <div><h2>Lana con Café en video</h2><a data-channel target="_blank" rel="noopener" hidden>Ver el canal →</a></div>
  <div class="reel-list" aria-live="polite">Cargando videos…</div>
  <div class="discover"><a href="/mundo.html#videos">Ver más videos →</a></div>
 </section>
+<section class="join">
+ <div><h2>El café se disfruta más en compañía.</h2><p>Elige el canal gratuito o descubre las alertas personalizadas de Pro.</p></div>
+ <a class="btn s" href="/go/canal?s=portada" rel="noopener">Únete gratis en Telegram</a><a class="btn p" href="/precios.html">Explora Pro →</a>
+</section>
 </main>
 <section id="ediciones" class="wrap mas"><a class="glass" href="/edicion.html"><b>📰 Newsletter del día</b><span>La edición de hoy, lunes a viernes a las 5:17 a.m.</span></a><a class="glass" href="/guia"><b>📘 Guía gratis</b><span>Tu primera inversión en México.</span></a><a class="glass" href="/precios.html"><b>⚡ Plan Pro</b><span>Alertas al instante y radar personal.</span></a><a class="glass" href="/herramientas"><b>🧮 Calculadoras</b><span>CETES, inflación y más.</span></a></section>
 <footer><nav class="fl"><a href="/go/canal?s=portada" rel="noopener">Telegram</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
-<p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p></footer><script src="/config.js" defer></script><script src="/app.js" defer></script>${real ? `<script src="/cafecito.js" defer></script>` : ""}
+<p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p>
+<p>Textura de la Tierra nocturna de <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, basada en datos de la NASA · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Proyección y color adaptados. Costas de <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>.</p></footer><script src="/config.js" defer></script><script src="/app.js?v=orb1" defer></script>${real ? `<script src="/cafecito.js" defer></script>` : ""}
 <script>
 (function(){
 var D={},sel="MX",CAP=${JSON.stringify(CAP)},VB0=[0,0,${MAPA_W},${MAPA_H}],vb=VB0.slice(),metric="dolar",M2=true,BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nombres, ...extra })};

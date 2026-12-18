@@ -491,3 +491,12 @@ main.ic .btn{border-radius:8px;color:var(--accent-ink)}
 main.ic .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .w-route{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center;margin:0 0 24px}
 .w-route a{color:var(--accent);text-underline-offset:4px}
+
+/* La marca conserva Fraunces. Titulares geométricos y cifras tabulares. */
+:root{--display:"Space Grotesk",var(--sans)}
+body :is(h1,h2,h3),body.earth :is(h1,h2),body.earth .w-intro h1,body main.ic :is(h1,h2),
+body .card h3,body .panel h2,body .reel-list strong{
+ font-family:var(--display);font-weight:600;letter-spacing:-.035em
+}
+body h1,body.earth .w-intro h1{font-weight:700;letter-spacing:-.055em;line-height:1.04}
+body :is(.price,.v,.w-result){font-variant-numeric:tabular-nums}

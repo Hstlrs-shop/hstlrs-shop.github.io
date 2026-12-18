@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Lana con Café" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script src="/config.js"></script>
 <style>
@@ -108,6 +108,7 @@
  .w-join{padding:20px}
 }
 @media(forced-colors:active){.w-intro h1 span{color:CanvasText}}
+#w-regions{scroll-margin-top:112px}
 </style>
 </head>
 <body class="earth">
@@ -282,7 +283,15 @@
   });
   city.onchange=selectCity;
   symbol.onchange=drawChart;
-  selectRegion(0);
+// Enlaces del globo. Un identificador desconocido deja la selección predeterminada.
+  const ticker = location.hash.match(/^#bolsa-([A-Z0-9]+)$/)?.[1];
+  const zone = regions.findIndex(r => r[4].some(row => row[2] === ticker));
+  selectRegion(zone < 0 ? 0 : zone);
+  if (zone >= 0) {
+    city.value = String(regions[zone][4].findIndex(row => row[2] === ticker));
+    selectCity();
+    requestAnimationFrame(() => $("#w-regions").scrollIntoView({ block: "start" }));
+  }
   setInterval(tick,30000);
   document.addEventListener("visibilitychange",tick);
   if ("IntersectionObserver" in window) {
