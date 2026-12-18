@@ -415,9 +415,45 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
  .pkt{display:none}
 }
 @media(forced-colors:active){h1 span{color:CanvasText}}
+.reel-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 18px}
+.reel-list a{display:block;color:inherit!important;text-decoration:none;min-width:0}
+.reel-list a>div{position:relative;overflow:hidden;border-radius:10px;border:1px solid #b9d7ff30;background:#0c1014}
+.reel-list img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .25s}
+.reel-list a:is(:hover,:focus-visible) img{transform:scale(1.045)}
+.reel-list i{display:grid;place-items:center;position:absolute;left:12px;bottom:12px;width:40px;height:40px;background:#080e12e6;border-radius:50%;color:#90f6ff;border:1px solid #91f2ff66}
+.reel-list i:after{content:"";border-block:7px solid transparent;border-left:11px solid currentColor;margin-left:3px}
+.reel-list small{display:block;font:500 12px/1.6 var(--mono);color:#9facb4;margin:12px 0 4px}
+.reel-list strong{display:block;font:500 17px/1.4 var(--sans);letter-spacing:-.02em}
+.reel-list a:hover strong{color:#8cf6ff}
+.lcc-player{width:min(880px,95vw,142vh);max-width:96vw;max-height:95dvh;background:#090d10;color:#eef8ff;padding:10px 12px 12px;border:1px solid #c3f2ff40;border-radius:12px}
+.lcc-player::backdrop{background:#000d}
+.lcc-player>div{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.lcc-player :is(button,a),.reel-list button{background:transparent;color:#92f2ff;border:0;cursor:pointer;font:500 14px var(--sans);min-height:40px;display:inline-flex;align-items:center}
+.lcc-player iframe{display:block;border:0;width:100%;aspect-ratio:16/9;max-height:78dvh}
+.lcc-player.vertical{width:min(440px,95vw,46dvh)}
+.lcc-player.vertical iframe{aspect-ratio:9/16}
+@media(max-width:760px){
+ .reel-list{grid-template-columns:1fr;gap:16px}
+ .reel-list a{display:grid;grid-template-columns:35% minmax(0,1fr);gap:2px 12px;align-items:start}
+ .reel-list a>div{grid-row:1/3}.reel-list small{margin:0}.reel-list strong{font-size:15px}
+ .reel-list i{width:29px;height:29px;bottom:4px;left:4px}
+}
+
+.nav .world-link{font:500 14px var(--sans);color:var(--gd);text-decoration:none;display:flex;gap:7px;align-items:center;min-height:42px}
+.world-link svg{width:18px;height:18px}
+.discover{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:16px 0 28px}
+.discover a,.home-reels a[data-channel]{text-decoration:none;color:var(--gd);font-size:14px}
+.discover a:hover,.home-reels a[data-channel]:hover{text-decoration:underline}
+.home-reels{padding:26px 0 16px;margin:38px 0 10px;border-top:1px solid var(--bd);scroll-margin-top:72px}
+.home-reels>div:first-child{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.home-reels h2{font-size:clamp(24px,3vw,38px);letter-spacing:-.04em;font-weight:500;margin:0}
+#noticias,#ediciones{scroll-margin-top:90px}
+@media(max-width:1050px){.actions .pill{display:none}.nav nav{gap:16px}}
+@media(max-width:500px){.nav .world-link{font-size:13px;gap:4px}.world-link svg{width:16px}.discover{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:359px){.world-link svg{display:none}.nav .pro{padding-inline:8px}}
 </style></head><body>
 <header><div class="nav"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
-<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><div class="actions">${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}<a class="pro" href="/precios.html">Pro</a></div></div></header>
+<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><div class="actions"><a class="world-link" href="/mundo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>Mundo</a>${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}<a class="pro" href="/precios.html">Pro</a></div></div></header>
 <main class="wrap">
 <section class="hero"><div class="intro"><div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
 <h1 class="in d1">El pulso del dinero <span>en Latinoamérica</span></h1>
@@ -456,6 +492,7 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
 <div id="chips"></div><div id="tip" class="tip" hidden></div><button id="reset" class="reset" hidden>← Toda la región</button></div>
 <div class="legend" id="legend"></div></div>
 </section>
+<nav class="discover" aria-label="Explorar"><a href="/mundo.html#mercados">Mercados mundiales →</a><a href="/mundo.html#noticias">Noticias globales →</a><a href="/mundo.html#cuentas">Calculadoras globales →</a><a href="#videos">Videos ↓</a></nav>
 <div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div>
 <small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real).</small></div>
@@ -464,11 +501,17 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
 <div id="rows"><p class="soon">Cargando datos oficiales…</p></div>
 <p class="note">Cambio contra el día hábil anterior, con el dato oficial de cada banco central. La cinta de arriba mide el mercado durante el día, por eso a veces va en otra dirección.</p></div>
 <div class="glass card in d3" id="det" aria-live="polite"><p class="soon">Cargando datos oficiales…</p></div>
-<aside class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
-</section></main>
-<section class="wrap mas"><a class="glass" href="/edicion.html"><b>📰 Newsletter del día</b><span>La edición de hoy, lunes a viernes a las 5:17 a.m.</span></a><a class="glass" href="/guia"><b>📘 Guía gratis</b><span>Tu primera inversión en México.</span></a><a class="glass" href="/precios.html"><b>⚡ Plan Pro</b><span>Alertas al instante y radar personal.</span></a><a class="glass" href="/herramientas"><b>🧮 Calculadoras</b><span>CETES, inflación y más.</span></a></section>
+<aside id="noticias" class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
+</section>
+<section id="videos" data-world-videos="3" class="home-reels">
+ <div><h2>Lana con Café en video</h2><a data-channel target="_blank" rel="noopener" hidden>Ver el canal →</a></div>
+ <div class="reel-list" aria-live="polite">Cargando videos…</div>
+ <div class="discover"><a href="/mundo.html#videos">Ver más videos →</a></div>
+</section>
+</main>
+<section id="ediciones" class="wrap mas"><a class="glass" href="/edicion.html"><b>📰 Newsletter del día</b><span>La edición de hoy, lunes a viernes a las 5:17 a.m.</span></a><a class="glass" href="/guia"><b>📘 Guía gratis</b><span>Tu primera inversión en México.</span></a><a class="glass" href="/precios.html"><b>⚡ Plan Pro</b><span>Alertas al instante y radar personal.</span></a><a class="glass" href="/herramientas"><b>🧮 Calculadoras</b><span>CETES, inflación y más.</span></a></section>
 <footer><nav class="fl"><a href="/go/canal?s=portada" rel="noopener">Telegram</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
-<p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p></footer>${real ? `<script src="/cafecito.js" defer></script>` : ""}
+<p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p></footer><script src="/config.js" defer></script><script src="/app.js" defer></script>${real ? `<script src="/cafecito.js" defer></script>` : ""}
 <script>
 (function(){
 var D={},sel="MX",CAP=${JSON.stringify(CAP)},VB0=[0,0,${MAPA_W},${MAPA_H}],vb=VB0.slice(),metric="dolar",M2=true,BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nombres, ...extra })};

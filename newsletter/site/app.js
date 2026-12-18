@@ -240,3 +240,69 @@ if (Element.prototype.animate && !matchMedia("(prefers-reduced-motion: reduce)")
     new MutationObserver(reveal).observe(node, { childList: true, characterData: true, subtree: true });
   });
 }
+
+// Reproductor bajo demanda. El iframe se elimina al cerrar para detener imagen y audio.
+const gallery = $("[data-world-videos]");
+if (gallery) {
+  const list = $(".reel-list",gallery);
+  const channel = $("[data-channel]",gallery);
+  function playClip(video) {
+    const dialog=document.createElement("dialog");
+    dialog.className="lcc-player"+(video.short?" vertical":"");
+    dialog.setAttribute("aria-label",video.title);
+    dialog.innerHTML=`<div><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=${video.id}">Ver en YouTube →</a>
+      <button autofocus type="button">Cerrar ×</button></div>`;
+    const frame=document.createElement("iframe");
+    frame.src="https://www.youtube-nocookie.com/embed/"+video.id+"?autoplay=1&playsinline=1&rel=0";
+    frame.title=video.title;
+    frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen=true;
+    frame.referrerPolicy="strict-origin-when-cross-origin";
+    dialog.append(frame);
+    $("button",dialog).onclick=()=>dialog.close();
+    dialog.addEventListener("close",()=>dialog.remove(),{once:true});
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+  async function loadClips(){
+    try {
+      const data=await getJSON("/api/videos");
+      if(/^https:\/\/www\.youtube\.com\/channel\/UC[\w-]{22}(\?|$)/.test(data.channel)){
+        channel.href=data.channel;
+        channel.hidden=false;
+      }
+      const clips=data.videos.filter(v=>/^[\w-]{11}$/.test(v.id)).slice(0,Number(gallery.dataset.worldVideos)||6);
+      if (!clips.length) {list.textContent="Todavía no hay videos publicados.";return}
+      list.replaceChildren(...clips.map((v,i)=>{
+        const link=document.createElement("a");
+        link.href="https://www.youtube.com/watch?v="+v.id;
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        link.innerHTML=`<div><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i aria-hidden="true"></i></div>
+          <small>${v.short?"Short":"Video"} · ${esc(ago(v.published))}</small><strong>${esc(v.title)}</strong>`;
+        const cover=$("img",link);
+        cover.addEventListener("error",()=>{
+          const image=["bancos-centrales","divisas","empleo","general","empresas","inflacion"][i];
+          cover.src="/assets/cat-"+image+".jpg";
+        },{once:true});
+        if (window.HTMLDialogElement?.prototype.showModal) link.onclick=e=>{
+          if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+          e.preventDefault();playClip(v);
+        };
+        return link;
+      }));
+    } catch {
+      list.textContent="No pudimos cargar los videos. ";
+      const retry=document.createElement("button");
+      retry.textContent="Reintentar";
+      retry.onclick=loadClips;
+      list.append(retry);
+    }
+  }
+  if("IntersectionObserver" in window){
+    const watch=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting)){watch.disconnect();loadClips()}
+    },{rootMargin:"480px"});
+    watch.observe(gallery);
+  }else loadClips();
+}

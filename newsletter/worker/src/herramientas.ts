@@ -54,6 +54,7 @@ export function htmlHerramientas(lista: Herramienta[] = HERRAMIENTAS): string {
 <h1>Calculadoras financieras para México y Latinoamérica</h1>
 <p>Haz tus cuentas con datos oficiales y con la fecha de cada dato a la vista. Gratis y sin registro.</p>
 </div>
+<div class="w-route"><a href="/mundo.html">Mercados del mundo →</a><a href="/mundo.html#noticias">Noticias globales →</a><a href="/mundo.html#cuentas">12 calculadoras internacionales →</a><a href="/mundo.html#videos">Videos →</a></div>
 <div class="tool-list">
 ${tarjetas}
 </div>
