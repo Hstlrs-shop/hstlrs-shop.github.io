@@ -214,7 +214,7 @@ async function count(env: Env, src: string, dest: string, req?: Request) {
 }
 // Visitas a las herramientas (sin robots): misma tabla de clics, con src = "vista" y dest = slug de la herramienta
 export const contarVista = (env: Env, slug: string, req?: Request) => count(env, "vista", slug, req);
-const SRC = new Set(["ig", "tt", "yt", "x", "igdm", "web", "portada", "noticia", "dolar", "dolarpais", "convertir", "yo65", "herramientas", "footer", "cetes"]);
+const SRC = new Set(["ig", "tt", "yt", "x", "igdm", "web", "portada", "noticia", "dolar", "dolarpais", "convertir", "yo65", "herramientas", "footer", "cetes", "interes"]);
 const DEST: Record<string, string> = { canal: CANAL, guia: `${BOT}?start=guia`, plan: `${BOT}?start=plan`, pro: `${BOT}?start=pro`, bot: `${BOT}?start=ayuda`, prueba: `${BOT}?start=prueba`, ahorro: `${BOT}?start=ahorro`, accion: `${BOT}?start=accion`, radar: `${BOT}?start=radar` };
 
 export async function go(env: Env, dest: string, src: string, ctx: ExecutionContext, req?: Request, id?: string | null): Promise<Response> {

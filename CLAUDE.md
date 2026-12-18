@@ -230,6 +230,7 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 - Lista y orden en `worker/src/herramientas.ts` (`HERRAMIENTAS`): cada una aparece sola en `/herramientas` y el panel cuenta sus vistas.
 - **#2 Dólar hoy por país** (`worker/src/dolarpais.ts`): `/dolar-hoy-colombia`, `/dolar-hoy-argentina` (oficial BCRA + blue marcado "no oficial"), `/dolar-hoy-peru`, `/dolar-hoy-chile`. Usa los mismos datos de `/api/latam` (`datosLatam` en `latam.ts`, caché 30 min). México sigue en `/dolar-hoy`. Pruebas: `test/dolarpais.test.ts`.
 - **#3 Convertidor de monedas** (`worker/src/convertir.ts`): `/convertir` (elige cualquier par) y 30 páginas fijas `/convertir-mxn-a-cop`, etc., entre USD, MXN, COP, ARS, PEN y CLP. Mismos datos oficiales de `/api/latam`; entre dos monedas latinoamericanas el tipo de cambio es cruzado vía dólar y la página lo dice. Pruebas: `test/convertir.test.ts`.
+- **#4 Interés compuesto** (`worker/src/interes.ts`, `/interes-compuesto`, 17/12/2026): selector de moneda (MXN, COP, ARS, PEN, CLP); tasa del banco central e inflación de cada país como referencia, de `/api/latam`. Colombia y Argentina hoy no traen tasa ni inflación oficial en `/api/latam`: la calculadora funciona en su moneda, pero sin referencia. Pruebas: `test/interes.test.ts`.
 - **Vista previa «Tu yo de 65 años»** (`worker/src/yo65.ts`, `/vista-yo65`, sin indexar ni enlazar): la foto se procesa solo en el navegador; espera el sí de Fraga.
 
 ## Seguridad del sitio (03/12/2026)

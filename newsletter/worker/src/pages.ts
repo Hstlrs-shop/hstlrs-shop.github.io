@@ -75,7 +75,7 @@ ${o.body}
 <footer><div class="wrap foot">
   <div><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
   <p>Las noticias que mueven tu dinero, con el primer café.</p></div>
-  <div class="links"><a data-link="TELEGRAM_FREE" data-s="footer" href="/go/canal?s=footer">Telegram</a><a href="/precios.html">Pro</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/dolar-hoy-colombia">Dólar Colombia</a><a href="/dolar-hoy-argentina">Dólar Argentina</a><a href="/dolar-hoy-peru">Dólar Perú</a><a href="/dolar-hoy-chile">Dólar Chile</a><a href="/convertir">Convertir monedas</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/yo-a-los-65">Tu yo de 65 años</a><a href="/herramientas">Calculadoras</a><a href="/guia">Guía</a><a href="/marca.html">Marca</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></div>
+  <div class="links"><a data-link="TELEGRAM_FREE" data-s="footer" href="/go/canal?s=footer">Telegram</a><a href="/precios.html">Pro</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/dolar-hoy-colombia">Dólar Colombia</a><a href="/dolar-hoy-argentina">Dólar Argentina</a><a href="/dolar-hoy-peru">Dólar Perú</a><a href="/dolar-hoy-chile">Dólar Chile</a><a href="/convertir">Convertir monedas</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/interes-compuesto">Interés compuesto</a><a href="/yo-a-los-65">Tu yo de 65 años</a><a href="/herramientas">Calculadoras</a><a href="/guia">Guía</a><a href="/marca.html">Marca</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></div>
   <p class="legal">Información, no asesoría de inversión. Titulares y fotos enlazan a sus fuentes originales; resúmenes de redacción propia. Datos de mercado: TradingView.</p>
 </div></footer>
 <script src="/app.js?v=${ASSET_V}"></script>
@@ -181,6 +181,7 @@ export async function sitemap(env: Env): Promise<Response> {
     `<url><loc>${env.SITE_URL}/convertir</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,
     ...CONVERTIR_CODES.flatMap((d) => CONVERTIR_CODES.filter((x) => x !== d && conversorIndexable(`/convertir-${d}-a-${x}`)).map((x) => `<url><loc>${env.SITE_URL}/convertir-${d}-a-${x}</loc><changefreq>daily</changefreq><priority>0.6</priority></url>`)),
     `<url><loc>${env.SITE_URL}/herramientas</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
+    `<url><loc>${env.SITE_URL}/interes-compuesto</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${env.SITE_URL}/yo-a-los-65</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${env.SITE_URL}/guia</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`,
     `<url><loc>${env.SITE_URL}/mercados.html</loc></url>`,
