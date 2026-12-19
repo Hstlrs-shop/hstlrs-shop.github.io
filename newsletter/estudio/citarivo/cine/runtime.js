@@ -453,6 +453,12 @@
     const pie = h("div", "txt", `position:absolute;${ZW}top:${o.y + 326}px;text-align:center;font-family:var(--display);font-weight:700;font-size:38px;letter-spacing:1px;color:${R.enfasis}`, esc(DATA.marca.pie));
     const av = h("div", "txt", `position:absolute;${ZW}top:${o.y + 396}px;text-align:center;font-family:var(--display);font-weight:500;font-size:32px;color:${R.tenue}`, esc(DATA.marca.cierre));
     capa.append(anillo, logo, nom, pie, av);
+    if (FUT) { // la taza grande, en vidrio y luz, es la firma del video
+      logo.style.display = "none"; const tz = taza(300); tz.style.left = `${W / 2 - 150}px`; tz.style.top = `${o.y - 110}px`; capa.appendChild(tz);
+      anillo.style.width = anillo.style.height = "460px"; anillo.style.left = `${W / 2 - 230}px`; anillo.style.top = `${o.y - 190}px`;
+      UPD.push((t) => { const p = E.outQuint(prog(t, t0, 1.1)); tz.style.opacity = clamp(p * 1.6).toFixed(3);
+        tz.style.transform = `translateY(${((1 - p) * 60 + Math.sin(t * 1.3) * 6).toFixed(1)}px) scale(${(0.7 + 0.3 * p).toFixed(4)})`;
+        tz.style.filter = `blur(${((1 - p) * 12).toFixed(2)}px) drop-shadow(0 0 ${(30 + 14 * Math.sin(t * 2)).toFixed(1)}px ${R.brillo})`; animTaza(tz, t, t0 + 0.2); }); }
     [nom, pie, av].forEach((e) => TEXTOS.push({ el: e, vis: () => +e.style.opacity * S.vis() }));
     UPD.push((t) => {
       const p = E.outQuint(prog(t, t0, 0.9)); logo.style.opacity = clamp(p * 2); logo.style.transform = `translateY(${(1 - p) * 40}px) scale(${0.85 + 0.15 * p})`;
@@ -478,7 +484,7 @@
     const S = { i, R: Rs, oscuro, mov: sc.movimiento, a, b, fin: b, d, k, capa: (n) => (capas[n] || capas.medio).c, at: (x) => a + 0.3 + (x || 0) * k, op: 0, vis: () => S.op };
     if (sc.atmosfera) C.atmosfera(S, sc.atmosfera);
     for (const comp of sc.comp || []) { if (!C[comp.tipo]) throw new Error(`componente desconocido: ${comp.tipo} (escena ${i + 1})`); C[comp.tipo](S, comp); }
-    ESC.push({ S, d, capas, ultima: i === DATA.escenas.length - 1, cam: sc.camara || P.camara, trans: sc.transicion || P.transiciones[i % P.transiciones.length] });
+    ESC.push({ S, d, capas, ultima: i === DATA.escenas.length - 1, cam: sc.camara || P.camara, trans: FUT ? (FUTTR.includes(sc.transicion) ? sc.transicion : FUTTR[(i + 5) % FUTTR.length]) : sc.transicion || P.transiciones[i % P.transiciones.length] });
   }
 
   // Cámara: empuje lento + deriva; cada capa se mueve según su profundidad (parallax). Salida escalonada: el frente se va primero.
@@ -499,7 +505,7 @@
     const T = next.S.a, p = E.inOutQuart(prog(t, T - TR, 2 * TR));
     const nd = next.d.style, pd = prev.d.style;
     nd.visibility = p > 0 ? "visible" : "hidden"; pd.visibility = p < 1 ? "visible" : "hidden";
-    nd.clipPath = pd.clipPath = nd.webkitMaskImage = ""; pd.filter = nd.filter = "none"; nd.transform = pd.transform = "";
+    nd.clipPath = pd.clipPath = nd.webkitMaskImage = pd.webkitMaskImage = ""; pd.filter = nd.filter = "none"; nd.transform = pd.transform = "";
     switch (next.trans) {
       case "cortina": { // un paño del color de acento cubre y descubre, de abajo hacia arriba
         const y = p < 0.5 ? lerp(100, 0, E.inOutCubic(p * 2)) : lerp(0, -100, E.inOutCubic((p - 0.5) * 2));
@@ -526,7 +532,10 @@
     const cortina = h("div", "", `position:absolute;inset:0;visibility:hidden;background:linear-gradient(180deg, ${R.acento2}, ${R.acento} 40%, ${R.enfasis})`);
     cortina.appendChild(h("div", "", `position:absolute;left:0;right:0;top:0;height:6px;background:${R.fondo2};opacity:.6`));
     const destello = h("div", "", `position:absolute;inset:0;visibility:hidden;background:radial-gradient(ellipse at 50% 40%, rgba(255,226,190,.95), ${R.acento} 55%, transparent 100%);mix-blend-mode:screen`);
-    fx.append(cortina, destello); FX = { cortina, destello };
+    const linea = h("div", "", `position:absolute;left:0;right:0;top:0;height:4px;visibility:hidden;background:${R.acento};box-shadow:0 0 24px 6px ${R.brillo}`);
+    const borde = h("div", "", `position:absolute;left:0;top:0;visibility:hidden;filter:drop-shadow(0 0 18px ${R.brillo})`);
+    borde.innerHTML = `<svg viewBox="0 0 64 64" width="100%" height="100%" style="overflow:visible;display:block"><g fill="none" stroke="${R.acento}" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linecap="round"><path vector-effect="non-scaling-stroke" d="M9 24h40v15c0 9.4-7.6 17-17 17h-6C16.6 56 9 48.4 9 39z"/><path vector-effect="non-scaling-stroke" d="M49 26h3.5a9.5 9.5 0 0 1 0 19H48"/></g></svg>`;
+    fx.append(cortina, destello, linea, borde); FX = { cortina, destello, linea, borde };
   }
 
   // ---------- interfaz fija: progreso por capítulos, marca, contador de escena y subtítulos ----------
@@ -541,6 +550,8 @@
     const lg = h("div", "", `width:60px;height:60px;border-radius:17px;background:${R.marcaFondo};display:flex;align-items:center;justify-content:center`, DATA.marca.logoSvg);
     lg.firstElementChild.setAttribute("width", 44); lg.firstElementChild.setAttribute("height", 44);
     const nm = h("div", "txt", `font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:4px;color:${R.marcaTexto}`, esc(DATA.marca.encabezado));
+    if (FUT) { lg.innerHTML = ""; lg.style.background = R.fondoProfundo; lg.style.boxShadow = `inset 0 0 0 1.5px ${R.acento}`; const tz = taza(48); tz.style.position = "relative"; lg.appendChild(tz);
+      animTaza(tz, 0.3, -5); UPD.push((t) => { lg.style.visibility = t < 1.15 ? "hidden" : "visible"; }); }
     marca.append(lg, nm); ui.appendChild(marca); TEXTOS.push({ el: nm, vis: () => 1 });
     const cnt = h("div", "txt", `position:absolute;right:${W - SAFE.x1 + 12}px;top:${SAFE.y0 + 26}px;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:3px;font-variant-numeric:tabular-nums`); ui.appendChild(cnt);
     TEXTOS.push({ el: cnt, vis: () => 1 });
@@ -640,6 +651,77 @@
 
   // ---------- estilo «futurista» (sitio nuevo, 18/12/2026): retícula, horizonte en perspectiva, barrido de luz y esquinas HUD ----------
   // Solo decoración: sin textos (no entra en la auditoría de textos) y determinista (depende solo de t).
+  // ---------- estilo futurista: la taza de Lana con Café como protagonista ----------
+  const FUT = DATA.marca.estilo === "futurista";
+  const FUTTR = ["apple", "corte", "taza", "apple", "taza", "corte"];
+  let NTZ = 0;
+  // Taza en vidrio oscuro con borde de luz, vapor vivo y la gráfica verde que sube: café + mercados.
+  function taza(size) {
+    const u = "tz" + NTZ++, V = R.positivo || R.acento, fino = size < 100, F = (x) => (fino ? "" : x), w = h("div", "", `position:absolute;width:${size}px;height:${size}px`);
+    const graf = (sw, op, f) => `<g class="graf" fill="none" stroke="${V}" stroke-width="${sw}" opacity="${op}" stroke-linecap="round" stroke-linejoin="round"${f}><path pathLength="1" stroke-dasharray="1" d="M15 46l7.5-7 5.5 4 10-11"/><path pathLength="1" stroke-dasharray="1" d="M33 31.5h6.5V38"/></g>`;
+    w.innerHTML = `<svg viewBox="0 0 64 64" width="${size}" height="${size}" style="overflow:visible;display:block"><defs>
+<linearGradient id="${u}c" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${R.fondoOscuro2}"/><stop offset="1" stop-color="${R.fondoProfundo}"/></linearGradient>
+<linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${R.acento}"/><stop offset="1" stop-color="${R.acento2}"/></linearGradient>
+<filter id="${u}g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
+<g class="vapor" fill="none" stroke="${R.tinta}" stroke-width="2.6" stroke-linecap="round"><path d="M20 19c-3-4 3-6 0-11"/><path d="M30 19c-3-4 3-6 0-11"/><path d="M40 19c-3-4 3-6 0-11"/></g>
+<path d="M49 28h3.5a7.5 7.5 0 0 1 0 15H48" fill="none" stroke="url(#${u}b)" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M9 24h40v15c0 9.4-7.6 17-17 17h-6C16.6 56 9 48.4 9 39z" fill="url(#${u}c)" stroke="url(#${u}b)" stroke-width="1.5"/>
+${F(`<path d="M10 24.6h38" stroke="${R.acento}" stroke-width="2" filter="url(#${u}g)"/>`)}
+${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}
+<rect x="5" y="58" width="48" height="3.5" rx="1.75" fill="url(#${u}b)"/>${F(`<rect x="5" y="58" width="48" height="3.5" rx="1.75" fill="${R.acento}" filter="url(#${u}g)" opacity=".7"/>`)}</svg>`;
+    w._vap = [...w.querySelectorAll(".vapor path")]; w._graf = [...w.querySelectorAll(".graf")].map((g) => [...g.children]);
+    return w;
+  }
+  // vapor que sube y se desvanece en bucle; la gráfica se traza a partir de t0 (todo depende solo de t)
+  function animTaza(w, t, t0) {
+    w._vap.forEach((p, i) => { const f = (t * 0.55 + i * 0.33) % 1; p.setAttribute("transform", `translate(${(Math.sin((t + i) * 2.2) * 0.8).toFixed(2)} ${(-f * 5).toFixed(2)})`); p.setAttribute("opacity", (Math.sin(Math.PI * f) * 0.9).toFixed(3)); });
+    const q = E.outQuint(prog(t, t0, 0.9)), q2 = E.outQuint(prog(t, t0 + 0.55, 0.45));
+    w._graf.forEach(([a, b]) => { a.setAttribute("stroke-dashoffset", (1 - q).toFixed(4)); b.setAttribute("stroke-dashoffset", (1 - q2).toFixed(4)); });
+  }
+  // Apertura tipo comercial: negro, la taza nace de la luz y vuela al sello de la marca mientras se abre la escena 1.
+  function apertura() {
+    if (!FUT) return;
+    const capa = h("div", "", `position:absolute;inset:0;pointer-events:none;background:${R.fondoProfundo}`); root.appendChild(capa);
+    const cy0 = H * 0.42, halo = h("div", "", `position:absolute;left:${W / 2 - 480}px;top:${cy0 - 480}px;width:960px;height:960px;border-radius:50%;background:radial-gradient(circle, ${R.brillo} 0%, transparent 62%)`); capa.appendChild(halo);
+    const barra = h("div", "", `position:absolute;left:0;right:0;top:${cy0 + 230}px;height:2px;background:linear-gradient(90deg, transparent, ${R.acento}, ${R.acento2}, transparent)`); capa.appendChild(barra);
+    const S0 = 420, tz = taza(S0); tz.style.left = `${W / 2 - S0 / 2}px`; tz.style.top = `${cy0 - S0 / 2}px`; tz.style.transformOrigin = "50% 50%"; root.appendChild(tz);
+    const dx = SAFE.x0 + 12 + 30, dy = SAFE.y0 + 10 + 30;
+    UPD.push((t) => {
+      const ap = E.outQuint(prog(t, 0, 0.55)), vu = E.inOutCubic(prog(t, 0.62, 0.55));
+      const sc = lerp(0.86 + 0.14 * ap, 48 / S0, vu), x = lerp(W / 2, dx, vu) - W / 2, y = lerp(cy0, dy, vu) - cy0;
+      tz.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(4)})`;
+      tz.style.opacity = (t >= 1.17 ? 0 : clamp(ap * 1.6)).toFixed(3);
+      tz.style.filter = `blur(${((1 - ap) * 14).toFixed(2)}px) drop-shadow(0 0 ${Math.round(40 * (1 - vu) + 6)}px ${R.brillo})`;
+      capa.style.opacity = (1 - E.inOutCubic(prog(t, 0.6, 0.5))).toFixed(3);
+      halo.style.transform = `scale(${(0.5 + 0.5 * ap).toFixed(3)})`; barra.style.transform = `scaleX(${ap.toFixed(3)})`;
+      capa.style.display = tz.style.display = t > 1.2 ? "none" : "block"; if (t > 1.2) tz.style.filter = "none";
+      animTaza(tz, t, 0.1);
+    });
+  }
+  // silueta de la taza como máscara (para la transición "taza")
+  const MASCARA_TAZA = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M9 24h40v15c0 9.4-7.6 17-17 17h-6C16.6 56 9 48.4 9 39z'/><path d='M49 28h3.5a7.5 7.5 0 0 1 0 15H48' fill='none' stroke='black' stroke-width='4'/></svg>")}")`;
+  // Transiciones estilo comercial: empuje con foco (apple), revelado por la silueta de la taza (taza) y corte de señal (corte).
+  TRX.apple = (pd, nd, p) => {
+    const a = E.inOutCubic(clamp(p / 0.6)), b = E.outQuint(clamp((p - 0.4) / 0.6)), en = p > 0 && p < 1;
+    pd.opacity = (1 - a).toFixed(3); pd.transform = `scale(${(1 + 0.22 * a).toFixed(4)})`; pd.filter = en ? `blur(${(16 * a).toFixed(2)}px) brightness(${(1 - 0.6 * a).toFixed(3)})` : "none";
+    nd.opacity = b.toFixed(3); nd.transform = `scale(${(0.88 + 0.12 * b).toFixed(4)})`; nd.filter = en ? `blur(${(14 * (1 - b)).toFixed(2)}px) brightness(${(0.5 + 0.5 * b).toFixed(3)})` : "none";
+  };
+  TRX.taza = (pd, nd, p, fx) => {
+    const q = E.inOutCubic(p), sz = Math.round(150 * Math.pow(60, q)), b = fx.borde.style; // de 150 px a 9000 px: acercamiento exponencial a través de la taza
+    b.visibility = p > 0.02 && p < 0.97 ? "visible" : "hidden"; b.width = b.height = `${sz}px`; b.opacity = clamp(2.5 - 2.5 * q).toFixed(3);
+    b.transform = `translate(${(W / 2 - sz * 0.453).toFixed(1)}px, ${(H / 2 - sz * 0.625).toFixed(1)}px)`;
+    nd.opacity = 1;
+    if (p < 1) { nd.webkitMaskImage = MASCARA_TAZA; nd.webkitMaskRepeat = "no-repeat"; nd.webkitMaskSize = `${sz}px ${sz}px`; nd.webkitMaskPosition = `${(W / 2 - sz * 0.453).toFixed(1)}px ${(H / 2 - sz * 0.625).toFixed(1)}px`; }
+    pd.opacity = 1; pd.transform = `scale(${(1 + 0.08 * q).toFixed(4)})`; pd.filter = p > 0 && p < 1 ? `brightness(${(1 - 0.7 * Math.min(1, q * 3)).toFixed(3)})` : "none";
+  };
+  TRX.corte = (pd, nd, p, fx) => {
+    const on = p >= 0.5, k = 1 - Math.abs(p - 0.5) * 2, d = on ? nd : pd;
+    pd.opacity = on ? 0 : 1; nd.opacity = on ? 1 : 0;
+    d.transform = `scale(${(1 + 0.05 * k).toFixed(4)}) translateX(${((on ? 1 : -1) * 26 * k).toFixed(1)}px)`;
+    d.filter = p > 0 && p < 1 ? `brightness(${(1 + 0.8 * k).toFixed(3)}) saturate(${(1 + 0.4 * k).toFixed(3)})` : "none";
+    fx.linea.style.visibility = p > 0 && p < 1 ? "visible" : "hidden"; fx.linea.style.top = `${lerp(-10, H, E.inOutCubic(p)).toFixed(1)}px`; fx.linea.style.opacity = k.toFixed(3);
+  };
+
   function hud() {
     if (DATA.marca.estilo !== "futurista") return;
     const A = R.acento, A2 = R.acento2, capa = h("div", "", "position:absolute;inset:0;pointer-events:none;overflow:hidden"); root.appendChild(capa);
@@ -664,7 +746,7 @@
     // espera a que se ejecuten todos los <script> (motion.js registra componentes) y a las fuentes
     await new Promise((r) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", r) : r()));
     // carga explícita de las fuentes web locales (Fraunces) antes de medir textos: el render no depende del azar de la carga
-    await Promise.all(["700 100px Fraunces", "italic 700 100px Fraunces", "400 100px Fraunces"].map((f) => document.fonts.load(f, "Aá¿?$0").catch(() => {})));
+    await Promise.all(["700 100px Fraunces", "italic 700 100px Fraunces", "400 100px Fraunces", "700 100px D-DIN", "400 100px D-DIN", "italic 400 100px D-DIN"].map((f) => document.fonts.load(f, "Aá¿?$0").catch(() => {})));
     await document.fonts.ready;
     if (DATA.poster) { await poster(DATA.poster); hud(); UPD.forEach((f) => f(1.2)); window.seek = () => {}; window.done = true; return; }
     fondo(P.fondo, escenasCapa);
@@ -673,11 +755,12 @@
     pelicula(P.fondo);
     hud();
     interfaz();
+    apertura();
     await Promise.all(FOTOS.map((i) => i.decode().catch(() => {})));
     ajustar();
     window.seek = (t) => {
       ESC.forEach((e) => { const st = e.d.style; st.visibility = "hidden"; st.transform = st.clipPath = st.webkitMaskImage = ""; st.filter = "none"; st.opacity = 1; e.S.op = 0; });
-      FX.cortina.style.visibility = FX.destello.style.visibility = "hidden";
+      FX.cortina.style.visibility = FX.destello.style.visibility = FX.linea.style.visibility = FX.borde.style.visibility = "hidden";
       for (let i = 0; i < ESC.length; i++) {
         const e = ESC[i], nx = ESC[i + 1];
         if (t >= e.S.a - TR && t < e.S.b + TR) {

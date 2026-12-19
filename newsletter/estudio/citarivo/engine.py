@@ -419,7 +419,7 @@ def componentes_disponibles():
     return set(re.findall(r"\bC\.(\w+)\s*=", txt))
 
 
-TRANSICIONES = {"cortina", "deslizar", "zoom", "luz", "iris", "empuje", "enfoque", "mascara", "escala", None}
+TRANSICIONES = {"cortina", "deslizar", "zoom", "luz", "iris", "empuje", "enfoque", "mascara", "escala", "apple", "taza", "corte", None}
 HEX = __import__("re").compile(r"#[0-9a-fA-F]{3,8}\b")
 
 

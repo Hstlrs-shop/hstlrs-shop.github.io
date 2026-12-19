@@ -157,7 +157,8 @@
      "brillo": "rgba(115,247,255,.42)",
      "papelSombra": "#04050A",
      "cifraA": "#F4F8FA",
-     "cifraB": "#73F7FF"
+     "cifraB": "#73F7FF",
+     "positivo": "#6BF2A8"
     },
     "rolesOscuro": {
      "fondo": "#04050A",
@@ -173,14 +174,15 @@
      "brillo": "rgba(178,153,255,.5)",
      "cifraA": "#F4F8FA",
      "cifraB": "#B299FF",
-     "subFondo": "rgba(4,5,10,.86)"
+     "subFondo": "rgba(4,5,10,.86)",
+     "positivo": "#6BF2A8"
     },
     "tipografia": {
-     "titulares": "'Inter Display', Inter, sans-serif",
-     "texto": "Inter, sans-serif",
-     "display": "'Inter Display', Inter, sans-serif",
+     "titulares": "'D-DIN', 'Inter Display', Inter, sans-serif",
+     "texto": "'D-DIN', Inter, sans-serif",
+     "display": "'D-DIN', 'Inter Display', Inter, sans-serif",
      "mono": "'DejaVu Sans Mono', ui-monospace, monospace",
-     "nota": "Fuentes instaladas en el entorno de render (sin red)."
+     "nota": "D-DIN (Datto, SIL OFL 1.1), la letra de estilo SpaceX; va en cine/fuentes/ y se carga local, sin red."
     }
    }
   }

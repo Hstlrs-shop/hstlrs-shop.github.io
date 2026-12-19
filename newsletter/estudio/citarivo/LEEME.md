@@ -167,4 +167,11 @@ node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html 
 - Para usarlo, agrega `"estilo": "futurista"` al JSON del reel. Sin esa línea el video sale igual que antes.
 - El motor agrega una capa HUD (`hud()` en `cine/runtime.js`): retícula, piso en perspectiva, línea de horizonte, barrido de luz y esquinas de pantalla. No dibuja texto.
 - En este estilo los planos de acento claro (`"claro:acento"`) se oscurecen solos para que el texto claro mantenga el contraste (`C.plano` en `cine/motion.js`).
+- **Letra:** D-DIN, la del sitio de SpaceX. Es de Datto, con licencia libre (SIL OFL 1.1): `cine/fuentes/d-din-*.woff2` y `OFL-D-DIN.txt`. Se carga local, sin red.
+- **La taza protagonista** (`taza()` en `cine/runtime.js`): taza de vidrio oscuro con borde cian-violeta, vapor en movimiento y la gráfica verde que se traza.
+  - **Apertura** (`apertura()`, primer 1.2 s): fondo negro; la taza nace de la luz y vuela al sello de la marca mientras se abre la escena 1.
+  - **Sello:** la taza va arriba a la izquierda en todo el video.
+  - **Cierre:** la taza grande flota sobre el nombre y el aviso.
+- **Transiciones estilo comercial** (solo en este estilo, en orden): `apple` (la escena se acerca y se desenfoca; la nueva llega a foco), `corte` (corte seco con una línea de luz) y `taza` (la escena nueva aparece dentro de la silueta de la taza, que crece hasta llenar la pantalla).
+- La animación de apertura se quita del todo al terminar (`display:none`). Así cada cuadro sale idéntico en la prueba de repetición.
 - No es el estilo por defecto: los videos publicados lo usarán solo cuando el dueño lo apruebe.
