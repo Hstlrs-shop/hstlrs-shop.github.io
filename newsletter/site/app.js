@@ -413,7 +413,6 @@ async function initEarth(planet) {
     $("#pins").replaceChildren();
     fly(tour.countries[tour.id].lon);
   }
-  planet.addEventListener("locate", e => enterTour(e.detail));
   canvas.addEventListener("pointerup", e => {
     if (!tour || !drag || Math.abs(e.clientX - drag.x) > 6 || Math.abs(e.clientY - drag.y) > 6) return;
     const rect = canvas.getBoundingClientRect();
@@ -535,6 +534,7 @@ async function initEarth(planet) {
   }
   // Respuesta inmediata al arrastre. Preparar la versión nítida en segundo plano.
   const fast = await projection(340);
+  planet.addEventListener("locate", e => enterTour(e.detail));
   let full, detail, preparing = false;
   function paint() {
     frame = 0;
@@ -856,6 +856,133 @@ if ($("#pulso")) {
   } else loadRadar();
 }
 
+// Tarjetas generadas en el navegador. No se sube la selección ni se envían datos del lector.
+function drawAtlasPost(canvas, model, story, art) {
+  const h = story ? 1920 : 1350;
+  canvas.width = 1080;
+  canvas.height = h;
+  const g = canvas.getContext("2d");
+  const { rows, indicator, year, quiz, years } = model;
+  const cyan = "#73f5ff", lilac = "#c4a1ff", white = "#f4f9ff", grey = "#aec0d9";
+  const colors = [cyan,lilac], top = story ? 170 : 64, x = 74;
+  const display = '"Space Grotesk", Arial, sans-serif', mono = '"JetBrains Mono", monospace';
+  function label(text, left, y, size, color, width = 934, font = display, weight = 600) {
+    g.font = weight+" "+size+"px "+font;
+    g.fillStyle = color;
+    g.textBaseline = "middle";
+    g.fillText(text,left,y,width);
+  }
+  function line(x1,y1,x2,y2,color,width = 2) {
+    g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2,y2);
+    g.strokeStyle = color; g.lineWidth = width; g.stroke();
+  }
+  function point(cx,cy,r,color) {
+    g.fillStyle = color; g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.fill();
+  }
+  const background = g.createLinearGradient(0,0,0,h);
+  background.addColorStop(0,"#050913");background.addColorStop(.63,"#0a1223");background.addColorStop(1,"#090919");
+  g.fillStyle = background;g.fillRect(0,0,1080,h);
+  if (art.photo) {
+    const sy = top - 210;
+    g.drawImage(art.photo,0,sy,1080,719);
+    const shade = g.createLinearGradient(0,sy,0,sy+720);
+    shade.addColorStop(0,"#03081740");shade.addColorStop(.38,"#03081732");shade.addColorStop(1,"#08101fff");
+    g.fillStyle = shade;g.fillRect(0,sy,1080,721);
+    const vignette = g.createLinearGradient(0,0,1080,0);
+    vignette.addColorStop(0,"#020614eb");vignette.addColorStop(.56,"#071027b8");vignette.addColorStop(1,"#04081405");
+    g.fillStyle=vignette;g.fillRect(0,sy,1080,720);
+  }
+  const halo = g.createRadialGradient(944,top+242,1,944,top+242,700);
+  halo.addColorStop(0,"#106aca44");halo.addColorStop(.55,"#623b9b22");halo.addColorStop(1,"#060b1800");
+  g.fillStyle=halo;g.fillRect(0,0,1080,h);
+  if (art.logo) g.drawImage(art.logo,x,top,62,62);
+  label("Lana con Café",x+76,top+34,42,white,500,'"Fraunces",Georgia,serif',800);
+  label(quiz ? "RETO" : "ATLAS",747,top+35,25,cyan,112,mono);
+  line(846,top+34,888,top+34,cyan);
+  label(String(year),910,top+35,28,white,100,mono);
+  const growth=indicator==="gdp";
+  const lines = quiz ? (growth ? (model.heading?.includes("cayó") ? ["¿Dónde cayó","menos el PIB?"] : ["¿Qué economía","creció más?"]) : ["¿Dónde fue mayor","la inflación?"]) :
+    (growth ? ["Crecimiento","del PIB real"] : ["Inflación","anual"]);
+  label(lines[0],x,top+190,102,white,925,display,700);
+  label(lines[1],x,top+295,104,cyan,920,display,700);
+  label((growth ? "Variación anual" : "Precios al consumidor")+"  /  "+year,x,top+402,31,white,920,mono,500);
+  const y0 = top+(story ? 534 : 492), gap = story ? 174 : 134;
+  const valueText = n => Number.isFinite(n) ? n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2})+" %" : "Sin dato";
+  for (const [i,row] of rows.entries()) {
+    const cy=y0+i*gap;
+    line(x,cy,1006,cy,"#364459");
+    point(x+13,cy+gap/2,10,colors[i]);
+    const nameX=x+48, nameWidth=quiz ? 755 : 510;
+    g.font="600 49px "+display;
+    const name=row.name, width=g.measureText(name).width;
+    if (width>nameWidth && name.includes(" ")) {
+      const words=name.split(" ");
+      let best=1;
+      for(let k=2;k<words.length;k++){
+        if(Math.abs(words.slice(0,k).join(" ").length-name.length/2)<Math.abs(words.slice(0,best).join(" ").length-name.length/2)) best=k;
+      }
+      [words.slice(0,best),words.slice(best)].forEach((part,j)=>label(part.join(" "),nameX,cy+gap/2+(j-.5)*44,41,white,nameWidth));
+    } else label(name,nameX,cy+gap/2,49,white,nameWidth);
+    g.textAlign="right";
+    label(quiz ? (i ? "B" : "A") : valueText(row.values[years.indexOf(year)]),996,cy+gap/2,quiz ? 54:64,colors[i],336);
+    g.textAlign="left";
+  }
+  const y1 = y0 + rows.length*gap;
+  line(x,y1,1006,y1,"#364459");
+  const footer = h-(story ? 352 : 132);
+  if (quiz) {
+    label("Elige A o B",x,y1+88,58,white);
+    label("Descubre la respuesta en el atlas.",x,y1+157,39,grey);
+    // Dos órbitas sin valores ni indicios de la respuesta.
+    const ry = story ? 83 : 49, cy = (footer+y1+182)/2;
+    for(const [i,color] of colors.entries()) {
+      const theta = (i===0 ? 1 : -1)*ry/510;
+      g.save();
+      g.translate(540,cy);
+      g.rotate(theta);
+      g.strokeStyle=color+"8a";g.lineWidth=2;
+      g.beginPath();g.ellipse(0,0,438,ry,0,0,Math.PI*2);g.stroke();
+      const t = i===0 ? Math.PI*.75 : Math.PI*.25;
+      g.shadowBlur=25;g.shadowColor=color;
+      point(438*Math.cos(t),ry*Math.sin(t),11,color);
+      g.restore();
+    }
+  } else {
+    const values = rows.flatMap(row=>row.values.filter(Number.isFinite));
+    const lo=Math.min(0,...values), hi=Math.max(0,...values) || (lo===0 ? 1 : 0);
+    const yMax=y1+59, yMin=footer-111;
+    const px = i=>x+131+i*(783/(years.length-1));
+    const py = v=>yMin-(v-lo)*(yMin-yMax)/(hi-lo);
+    const fmt = n=>n.toLocaleString("es-MX",{maximumFractionDigits:2})+"%";
+    const sel=px(years.indexOf(year));
+    for(const tick of [lo,(lo+hi)/2,hi]) {
+      label(fmt(tick),x,py(tick),23,grey,113,mono,500);
+      line(px(0),py(tick),px(years.length-1),py(tick),"#31415a");
+    }
+    if (lo<0 && hi>0) line(px(0),py(0),px(years.length-1),py(0),"#8da2bb");
+    line(sel,yMax-16,sel,yMin+12,"#cedcf1",2);
+    for(const [i,row] of rows.entries()) {
+      row.values.forEach((n,j)=>{
+        if(!Number.isFinite(n))return;
+        if(Number.isFinite(row.values[j-1]))line(px(j-1),py(row.values[j-1]),px(j),py(n),colors[i],5);
+        point(px(j),py(n),6,colors[i]);
+      });
+    }
+    for(const [i,row] of rows.entries()){
+      const v=row.values[years.indexOf(year)];
+      if(Number.isFinite(v)){point(sel,py(v),14,colors[i]);point(sel,py(v),7,"#070916");}
+    }
+    g.textAlign="center";
+    for(const j of [0,5,10]) label(String(years[j]),px(j),yMin+47,25,grey,96,mono);
+    g.textAlign="left";
+  }
+  line(x,footer,1006,footer,"#53657a");
+  label("lanaconcafe.com",x,footer+55,34,white,395);
+  g.textAlign="right";
+  label("Banco Mundial  /  WDI",1006,footer+55,26,grey,480,mono,500);
+  label("CC BY 4.0  ·  Foto ISS / NASA",1006,footer+96,20,grey,520,mono,500);
+}
+
 // Atlas mundial. Fuentes locales con fechas independientes de las cotizaciones regionales.
 if ($("#atlas")) {
   const panel = $("#atlas"), picker = $("#ax-picker"), query = $("#ax-filter");
@@ -988,6 +1115,7 @@ if ($("#atlas")) {
   const selected = () => peer ? [id,peer] : [id];
   function inspect(i) {
     score.value = i;
+    $("#ax-image").hidden = !selected().some(k=>has(series[k][indicator][i]));
     const values = selected().map(k=>[countries[k].name,percent(series[k][indicator][i])]);
     $("#ax-figures").innerHTML = values.map(([name,v])=>`<div><small>${esc(name)} · ${years[i]}</small><strong>${v}</strong></div>`).join("");
     score.setAttribute("aria-valuetext",years[i]+" · "+values.map(x=>x.join(" ")).join(" · "));
@@ -998,6 +1126,7 @@ if ($("#atlas")) {
     const source = indicator === "gdp" ? "NY.GDP.MKTP.KD.ZG" : "FP.CPI.TOTL.ZG";
     $("#ax-source").href = "https://datos.bancomundial.org/indicador/"+source;
     $("#ax-plot").hidden = true;
+    $("#ax-image").hidden = true;
     $("#ax-status").replaceChildren();
     $("#ax-figures").replaceChildren();
     if (!series) { note.textContent = "Los indicadores no están disponibles en este momento.";return; }
@@ -1043,9 +1172,104 @@ if ($("#atlas")) {
     history.replaceState(null,"","#pais-"+id+(peer ? "-"+peer : "")+(indicator==="cpi" ? "-ipc":""));
     chart();
   });
+  // Al compartir fijamos países, indicador y año. Ninguna publicación es automática.
+  const post=$("#post"), preview=$("canvas",post), save=$("#post-save");
+  const toggle=$("#post-quiz input"), send=$("#post-file"), output=$("#post-result");
+  let postData, art, revision=0, imageFile, fileURL, postLink;
+  const canPlay=(a,b,metric,i)=>{
+    if (!series || !valid(a) || !valid(b) || a===b || i<0) return false;
+    const x=series[a][metric][i], y=series[b][metric][i];
+    return has(x) && has(y) && x!==y;
+  };
+  const challengeTitle=(metric,a,b,i)=>{
+    if (metric==="cpi") return "¿Dónde fue mayor la inflación?";
+    return Math.max(series[a].gdp[i],series[b].gdp[i])<=0 ?
+      "¿Dónde cayó menos el PIB?" : "¿Qué economía creció más?";
+  };
+  function routeLink(codes,metric,year,asQuiz) {
+    const slug=(asQuiz ? "duelo-" : "pais-")+codes.join("-")+(metric==="cpi" ? "-ipc":"")+(year ? "-"+year:"");
+    return location.origin+"/?utm_source=lector&utm_medium=referral&utm_campaign="+(asQuiz ? "reto" : "atlas")+"#"+slug;
+  }
+  function clearPost() {
+    if (fileURL) URL.revokeObjectURL(fileURL);
+    imageFile=fileURL=null;
+    save.removeAttribute("href");
+    send.hidden=true;
+    output.replaceChildren();
+  }
+  function prepareArt() {
+    async function get(src) {
+      const image=new Image();
+      image.src="/assets/"+src;
+      try { await image.decode();return image; } catch { return null; }
+    }
+    if (!art) art=Promise.all([get("iss040e090540.jpg"),get("logo-mark-light.svg"),document.fonts?.ready])
+      .then(([photo,logo])=>({photo,logo}));
+    return art;
+  }
+  async function refreshPost() {
+    const token=++revision;
+    clearPost();
+    const {codes,metric,year} = postData;
+    const yearIndex=years.indexOf(year);
+    const rows=codes.map(k=>({name:countries[k].name,code:k,values:series[k][metric]}));
+    const quiz=toggle.checked, story=$('[data-size="story"]',post).getAttribute("aria-pressed")==="true";
+    postLink=routeLink(codes,metric,year,quiz);
+    const heading = quiz ? challengeTitle(metric,codes[0],codes[1],yearIndex) : metric==="cpi" ? "Inflación anual" : "Crecimiento del PIB real";
+    const summary=rows.map(row=>row.name+(quiz ? "" : " "+percent(row.values[yearIndex]))).join(" · ");
+    $("#post-title").textContent=quiz ? "Invita a un duelo" : "Comparte la gráfica";
+    $("#post-desc").textContent=quiz ? "El enlace conserva esta pregunta y oculta el resultado hasta que elijan A o B." : "La imagen incluye el año, los datos y su fuente. El enlace abre esta misma selección.";
+    preview.setAttribute("aria-label",heading+" · "+year+" · "+summary);
+    try {
+      const assets=await prepareArt();
+      if(!post.open || token!==revision) return;
+      drawAtlasPost(preview,{rows,year,indicator:metric,quiz,years,heading},story,assets);
+      const png=await new Promise(resolve=>preview.toBlob(resolve,"image/png"));
+      if(!post.open || token!==revision) return;
+      if (!png) throw Error();
+      const filename=["lana",quiz ? "reto":"atlas",...codes,metric,year,story ? "historia":"post"].join("-")+".png";
+      fileURL=URL.createObjectURL(png);
+      save.href=fileURL;
+      save.download=filename;
+      if (navigator.share && navigator.canShare && window.File) {
+        imageFile=new File([png],filename,{type:"image/png"});
+        send.hidden=!navigator.canShare({files:[imageFile]});
+      }
+    } catch { output.textContent="No se pudo crear la imagen. Puedes copiar el enlace."; }
+  }
+  function openPost(codes,metric,year,quiz) {
+    postData={codes,metric,year};
+    $("#post-quiz").hidden=quiz || !canPlay(codes[0],codes[1],metric,years.indexOf(year));
+    toggle.checked=quiz;
+    post.showModal();
+    post.scrollTop=0;
+    refreshPost();
+  }
+  $("#ax-image").onclick=()=>openPost(selected(),indicator,years[+score.value],false);
+  $("#post-close").onclick=()=>post.close();
+  post.addEventListener("close",()=>{revision++;clearPost();preview.width=preview.height=1;});
+  toggle.onchange=refreshPost;
+  $$("[data-size]",post).forEach(b=>b.onclick=()=>{
+    $$("[data-size]",post).forEach(el=>el.setAttribute("aria-pressed",el===b));
+    refreshPost();
+  });
+  $("#post-copy").onclick=async()=>{
+    try { await navigator.clipboard.writeText(postLink);output.textContent="Enlace copiado."; }
+    catch {
+      const field=document.createElement("input");
+      field.value=postLink;field.readOnly=true;field.setAttribute("aria-label","Copia el enlace");
+      output.replaceChildren(field);field.select();
+    }
+    output.scrollIntoView({block:"nearest"});
+  };
+  send.onclick=async()=>{
+    if(!imageFile) return;
+    try { await navigator.share({files:[imageFile],title:"Lana con Café",text:preview.getAttribute("aria-label"),url:postLink}); }
+    catch(e){if(e.name!=="AbortError")output.textContent="Descarga la imagen y copia el enlace para enviarlos juntos.";}
+  };
   $("#ax-share").onclick = async () => {
     const year = $("#ax-plot").hidden ? null : years[+score.value];
-    const url = location.origin+"/?utm_source=lector&utm_medium=referral&utm_campaign=atlas#pais-"+id+(peer ? "-"+peer : "")+(indicator==="cpi" ? "-ipc":"")+(year ? "-"+year : "");
+    const url = routeLink(selected(),indicator,year,false);
     const text = selected().map(k=>countries[k].name).join(" y ")+" · Lana con Café";
     try {
       if (navigator.share) await navigator.share({title:text,text,url});
@@ -1098,6 +1322,8 @@ if ($("#atlas")) {
   }
   async function route() {
     const hash = location.hash;
+    if (post.open) post.close();
+    if (series) dailyQuiz();
     if (hash === "#paises-del-mundo") { choose();return; }
     if (picker.open) picker.close();
     const parts = hash.match(/^#pais-([A-Z]{2})(?:-([A-Z]{2}))?(-ipc)?(?:-(20\d\d))?$/);
@@ -1118,48 +1344,76 @@ if ($("#atlas")) {
       $(".hero").classList.remove("in-atlas");
       globe.dispatchEvent(new CustomEvent("locate",{detail:null}));
     }
-    if (hash==="#reto") {
+    if (hash==="#reto" || hash.startsWith("#duelo-")) {
       try { await load(); } catch { return; }
-      if (location.hash===hash) $("#reto").scrollIntoView();
+      if (location.hash===hash || location.hash==="#reto") $("#reto").scrollIntoView();
     }
   }
+  let midnight, game;
+  // Las invitaciones llevan su propia pregunta y no suman días a la racha.
   function dailyQuiz() {
+    if (!series) return;
     const day = Math.floor(Date.now()/86400000);
-    const roster = ids.filter(k=>has(series[k].gdp[9]));
-    const latam = "MX CO AR CL PE BR CR PA UY DO GT SV EC PY HN BO".split(" ");
-    const a = latam[day%latam.length];
-    const candidates = roster.filter(k => Math.abs(series[a]?.gdp[9] - series[k].gdp[9]) >= .2);
-    if (!has(series[a]?.gdp[9]) || !candidates.length) return;
-    const b = candidates[(day*31)%candidates.length];
-    const winner = series[a].gdp[9] > series[b].gdp[9] ? a:b;
+    const match = location.hash.match(/^#duelo-([A-Z]{2})-([A-Z]{2})(-ipc)?-(20\d\d)$/);
+    const metric = match?.[3] ? "cpi" : "gdp";
+    const year = match ? Number(match[4]) : 2024;
+    const i = years.indexOf(year);
+    let a,b;
+    if (match) {
+      [,a,b] = match;
+      if (!canPlay(a,b,metric,i)) {
+        history.replaceState(null,"","#reto");
+        dailyQuiz();
+        return;
+      }
+    } else {
+      const latam = "MX CO AR CL PE BR CR PA UY DO GT SV EC PY HN BO".split(" ");
+      a = latam[day%latam.length];
+      const candidates = ids.filter(k=>canPlay(a,k,metric,i) && Math.abs(series[a].gdp[i]-series[k].gdp[i])>=.2);
+      if (!candidates.length) return;
+      b = candidates[(day*31)%candidates.length];
+    }
+    const identity=match ? match[0] : String(day);
+    if (game===identity) return;
+    game=identity;
+    clearTimeout(midnight);
+    const value=k=>series[k][metric][i];
+    const winner=value(a)>value(b) ? a:b;
     const key = "lcc-quiz", [,last,choice,streak] = read(key).match(/^(\d+):([A-Z]{2}):(\d+)$/) || [];
     const votes=$("#ax-votes"), answer=$("#ax-answer"), follow=$("#ax-follow");
     votes.replaceChildren();answer.replaceChildren();follow.hidden=true;
-    $("#ax-date").textContent = " / "+new Date().toLocaleDateString("es-MX",{day:"numeric",month:"short",timeZone:"UTC"});
-    $("#ax-question").textContent = "Compara el crecimiento anual del PIB real en 2024.";
+    $("#ax-kind").textContent=match ? "Duelo entre países" : "Reto del día";
+    $("#ax-date").textContent=match ? " / "+year : " / "+new Date().toLocaleDateString("es-MX",{day:"numeric",month:"short",timeZone:"UTC"});
+    $("#reto-title").textContent=challengeTitle(metric,a,b,i);
+    $("#ax-question").textContent=metric==="gdp" ? "Compara el crecimiento anual del PIB real en "+year+"." :
+      "Compara la variación anual de precios al consumidor en "+year+".";
+    $("#quiz-source").href="https://datos.bancomundial.org/indicador/"+(metric==="gdp" ? "NY.GDP.MKTP.KD.ZG":"FP.CPI.TOTL.ZG");
+    $("#ax-actual").hidden=!match;
+    $("#ax-timer").hidden=!!match;
+    $("#ax-invite").onclick=()=>openPost([a,b],metric,year,true);
     function reveal(pick,stored) {
       const count = stored ? +streak : +last===day-1 ? +streak+1 : 1;
-      const saved = stored || write(key,day+":"+pick+":"+count);
+      const saved = !match && (stored || write(key,day+":"+pick+":"+count));
       for (const button of $$("button",votes)) {
         button.disabled=true;
         button.classList.toggle("wins",button.dataset.id===winner);
-        button.textContent = countries[button.dataset.id].name+"  "+percent(series[button.dataset.id].gdp[9]);
+        button.textContent = countries[button.dataset.id].name+"  "+percent(value(button.dataset.id));
       }
-      answer.textContent = (pick===winner ? "¡Acertaste! " : "La respuesta es ")+countries[winner].name+
-        (pick===winner ? " tuvo el mayor crecimiento." : ".") + (saved && count>1 ? " Llevas "+count+" días participando." : "");
-      $("#ax-review").href="#pais-"+a+"-"+b+"-2024";
+      answer.textContent=(pick===winner ? "¡Acertaste! " : "La respuesta es ")+countries[winner].name+
+        (pick===winner ? " registró la tasa más alta." : ".")+(saved && count>1 ? " Llevas "+count+" días participando." : "");
+      $("#ax-review").href="#pais-"+a+"-"+b+(metric==="cpi" ? "-ipc":"")+"-"+year;
       follow.hidden=false;
     }
     for (const k of [a,b]) {
       const button=document.createElement("button");button.type="button";
-      button.textContent=flag(k)+"  "+countries[k].name;
+      button.textContent=(k===a?"A":"B")+" · "+flag(k)+"  "+countries[k].name;
       button.dataset.id=k;
       button.onclick=()=>reveal(k,false);
       votes.append(button);
     }
-    if (+last===day && [a,b].includes(choice)) reveal(choice,true);
+    if (!match && +last===day && [a,b].includes(choice)) reveal(choice,true);
     $("#reto").hidden=false;
-    setTimeout(dailyQuiz, (day+1)*86400000-Date.now()+1000);
+    if (!match) midnight=setTimeout(dailyQuiz, (day+1)*86400000-Date.now()+1000);
   }
   addEventListener("hashchange",route);
   route();

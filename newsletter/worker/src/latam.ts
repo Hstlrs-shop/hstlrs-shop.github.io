@@ -827,12 +827,82 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
  @keyframes descend{50%{transform:translateY(5px)}}
 }
 @media(forced-colors:active){.intro h1 strong{color:CanvasText}}
+/* Exportar una comparación o un duelo */
+#post{color:#f4f7ff;background:linear-gradient(145deg,#111a2c,#080b12 60%);border:1px solid #85dfff50;border-radius:18px;width:min(812px,95vw);max-height:94dvh;overscroll-behavior:contain;padding:24px}
+#post::backdrop{background:#020309dc;backdrop-filter:blur(12px)}
+.post-bar,.post-pick,.post-buttons,#post-quiz,#post button,#post-save{display:flex;align-items:center;justify-content:center;gap:10px}
+.post-bar{justify-content:space-between;margin-bottom:18px}
+.post-bar h2{font:600 clamp(21px,3vw,30px)/1.12 var(--display);letter-spacing:-.045em;margin:0}
+#post button,#post-save,#ax-invite{font:500 15px var(--display);cursor:pointer;color:#ecf7ff;text-decoration:none;border:1px solid #b1ccff41;background:#bbccff06;border-radius:8px;min-height:45px;padding:10px 13px}
+#post #post-close{font:400 26px var(--sans);border:0;min-height:36px;padding:0 10px}
+.post-layout{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:28px}
+.post-preview{height:min(56dvh,482px);background:#040711;border-radius:9px;overflow:hidden;display:grid;place-items:center;border:1px solid #92aee52b}
+.post-preview canvas{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.post-options small{font:500 11px var(--mono);letter-spacing:.13em;color:var(--mu2)}
+.post-pick{margin-top:8px}
+#post .post-pick button{flex:1;flex-wrap:wrap;font-size:14px;gap:4px 8px}
+#post .post-pick span{font:11px var(--mono);opacity:.8}
+#post :is(button,a):hover,#post button[aria-pressed=true],#ax-invite:hover{background:#72f1ff10;color:var(--gd);border-color:#72f1ff80}
+#post-quiz{justify-content:flex-start;margin:14px 0;font:500 15px var(--display);cursor:pointer}
+#post-quiz input{width:18px;height:18px;accent-color:var(--gd);margin:0}
+#post-desc{color:#c4d2e5;font-size:14px;overflow-wrap:anywhere}
+.post-buttons{flex-wrap:wrap}
+.post-buttons :is(button,a){flex:1 1 132px;white-space:nowrap}
+#post #post-save{background:var(--gd);color:#061119;font-weight:700}
+#post #post-save:not([href]){opacity:.55;pointer-events:none}
+#post #post-file{flex-basis:100%}
+#post-result{display:block;margin-top:12px;font-size:13px;color:var(--gd)}
+#post-result input{width:100%;color:white;background:#0b1320;border:1px solid var(--bd);padding:9px}
+.post-credit{font-size:12px;color:var(--mu2);margin:0}
+#ax-invite{margin-top:18px;color:#9ffaff;min-height:40px}
+#ax-image{color:var(--gd)!important}
+#ax-actual{color:var(--gd);font:500 14px var(--display);margin-left:16px}
+@media(max-width:690px){
+ #post{padding:16px;width:min(95vw,435px)}
+ .post-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .post-preview{height:clamp(185px,37dvh,350px)}
+ .post-bar{margin-bottom:12px}
+ #post-quiz,#post-desc{margin:9px 0;font-size:13px}
+ #post button,#post-save{font-size:13px;min-height:40px;padding:8px}
+ .post-pick{margin-top:4px}
+ .post-options>small{display:none}
+ .post-buttons{gap:6px}
+}
+@media(max-width:375px) and (max-height:700px){
+ #post{padding:12px}
+ #post .post-pick button{gap:2px 5px;padding:5px}
+ .post-preview{height:clamp(144px,29dvh,196px)}
+ .post-layout{gap:7px}
+ .post-buttons :is(button,a){flex-basis:116px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #post[open]{animation:rise .32s var(--ease)}
+}
 </style></head><body id="inicio">
 <header><div class="nav"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
 <nav><a href="#paises-del-mundo">Países</a><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><div class="actions"><button class="finder" hidden aria-label="Buscar en Lana con Café" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button><a class="world-link" href="/mundo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>Mundo</a>${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}<a class="pro" href="/precios.html">Pro</a></div></div></header>
 <dialog id="find" aria-label="Buscar en Lana con Café">
  <div><input type="search" aria-label="Buscar una herramienta o sección" placeholder="Buscar dólar, retiro, noticias…" autocomplete="off"><button aria-label="Cerrar buscador">×</button></div>
  <nav aria-label="Resultados de búsqueda"></nav>
+</dialog>
+<dialog id="post" aria-labelledby="post-title">
+ <div class="post-bar"><h2 id="post-title">Comparte la gráfica</h2><button id="post-close" aria-label="Cerrar">×</button></div>
+ <div class="post-layout">
+  <div class="post-preview"><canvas aria-label="Vista previa de la publicación" role="img"></canvas></div>
+  <div class="post-options">
+   <small>FORMATO</small>
+   <div class="post-pick"><button data-size="feed" aria-pressed="true">Publicación <span>4:5</span></button><button data-size="story" aria-pressed="false">Historia <span>9:16</span></button></div>
+   <label id="post-quiz"><input type="checkbox"> Publicar como reto</label>
+   <p id="post-desc"></p>
+   <div class="post-buttons">
+    <button id="post-file" hidden>Compartir imagen</button>
+    <a id="post-save" download>Descargar PNG</a>
+    <button id="post-copy">Copiar enlace</button>
+   </div>
+   <output id="post-result" aria-live="polite"></output>
+   <p class="post-credit"><a href="/assets/atlas-licenses.txt" rel="noopener" target="_blank">Datos y licencias</a> · Generado en tu dispositivo.</p>
+  </div>
+ </div>
 </dialog>
 <main class="wrap">
 <section class="hero"><div class="intro"><div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
@@ -863,6 +933,7 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
    <button class="ax-compare" type="button">+ Comparar</button>
    <button type="button" id="ax-remove" hidden>Quitar</button>
    <button type="button" id="ax-share">Compartir →</button>
+   <button type="button" id="ax-image" hidden>Crear imagen</button>
    <a id="ax-market" hidden></a>
   </div>
   <output id="ax-status"></output>
@@ -942,7 +1013,7 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 </section>
 <section id="reto" aria-labelledby="reto-title" hidden>
  <div class="ax-daily">
-  <div class="overline">Reto del día <span id="ax-date"></span></div>
+  <div class="overline"><span id="ax-kind">Reto del día</span> <span id="ax-date"></span></div>
   <h2 id="reto-title">¿Qué economía creció más?</h2>
   <p id="ax-question"></p>
   <div id="ax-votes"></div>
@@ -951,7 +1022,8 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
    <a id="ax-review">Compara los dos países →</a>
    <a href="/go/canal?s=portada" rel="noopener">Sigue el canal gratis →</a>
   </div>
-  <small>Fuente: <a href="https://datos.bancomundial.org/indicador/NY.GDP.MKTP.KD.ZG" rel="noopener" target="_blank">Banco Mundial</a> · Nuevo reto cada día a las 00:00 UTC.</small>
+  <div><button type="button" id="ax-invite">Retar a alguien →</button><a id="ax-actual" href="#reto" hidden>Reto de hoy</a></div>
+  <small>Fuente: <a id="quiz-source" href="https://datos.bancomundial.org/indicador/NY.GDP.MKTP.KD.ZG" rel="noopener" target="_blank">Banco Mundial</a><span id="ax-timer"> · Nuevo reto cada día a las 00:00 UTC.</span></small>
  </div>
 </section>
 <section class="radar" id="pulso" aria-label="Actualidad financiera">
@@ -998,7 +1070,7 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 <section id="ediciones" class="wrap mas"><a class="glass" href="/edicion.html"><b>📰 Newsletter del día</b><span>La edición de hoy, lunes a viernes a las 5:17 a.m.</span></a><a class="glass" href="/guia"><b>📘 Guía gratis</b><span>Tu primera inversión en México.</span></a><a class="glass" href="/precios.html"><b>⚡ Plan Pro</b><span>Alertas al instante y radar personal.</span></a><a class="glass" href="/herramientas"><b>🧮 Calculadoras</b><span>CETES, inflación y más.</span></a></section>
 <footer><nav class="fl"><a href="/go/canal?s=portada" rel="noopener">Telegram</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
 <p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p>
-<p>Textura de la Tierra nocturna de <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, basada en datos de la NASA · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Proyección y color adaptados. Costas de <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>. Foto de la estación espacial · <a href="https://images.nasa.gov/details/iss040e090540" rel="noopener">NASA, ISS040-E-090540</a>. <a href="/assets/atlas-licenses.txt">Fuentes del atlas</a>.</p><p><a href="#paises-del-mundo">Explorar el atlas económico mundial</a> · <a href="#reto">Reto del día</a></p></footer><script src="/config.js" defer></script><script src="/app.js?v=atlas1" defer></script>${real ? `<script src="/cafecito.js" defer></script>` : ""}
+<p>Textura de la Tierra nocturna de <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, basada en datos de la NASA · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Proyección y color adaptados. Costas de <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>. Foto de la estación espacial · <a href="https://images.nasa.gov/details/iss040e090540" rel="noopener">NASA, ISS040-E-090540</a>. <a href="/assets/atlas-licenses.txt">Fuentes del atlas</a>.</p><p><a href="#paises-del-mundo">Explorar el atlas económico mundial</a> · <a href="#reto">Reto del día</a></p></footer><script src="/config.js" defer></script><script src="/app.js?v=duelo1" defer></script>${real ? `<script src="/cafecito.js" defer></script>` : ""}
 <script>
 (function(){
 var D={},sel="MX",CAP=${JSON.stringify(CAP)},VB0=[0,0,${MAPA_W},${MAPA_H}],vb=VB0.slice(),metric="dolar",M2=true,BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nombres, ...extra })};
