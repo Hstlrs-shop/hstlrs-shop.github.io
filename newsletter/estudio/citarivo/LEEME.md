@@ -160,3 +160,29 @@ node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html 
 - Música y fotos: Mixkit (licencia libre de Mixkit).
 - Voz: Speko (Cartesia sonic-3), pagada por uso.
 - Sin servicios de IA de imagen ni de video.
+
+## Estilo futurista (estilo por defecto desde el 19/12/2026, aprobado por el dueño)
+
+- Con los colores del sitio nuevo: fondo azul noche, texto claro, acento cian `#73F7FF` y violeta `#B299FF`. Está en `marcas/lana-con-cafe.json` → `v02.estilos.futurista`.
+- Es el estilo por defecto (`v02.estilo_defecto` en la marca). Para el estilo anterior, pon `"estilo": "clasico"` en el reel.
+- **Gancho automático** (`gancho_auto` en `engine.py`): si el reel no trae `gancho`, se arma solo con la primera oración de la voz de la escena 1 (máximo 5 trozos, que terminen antes de 6.5 s).
+- El motor agrega una capa HUD (`hud()` en `cine/runtime.js`): retícula, piso en perspectiva, línea de horizonte, barrido de luz y esquinas de pantalla. No dibuja texto.
+- En este estilo los planos de acento claro (`"claro:acento"`) se oscurecen solos para que el texto claro mantenga el contraste (`C.plano` en `cine/motion.js`).
+- **Letra:** D-DIN, la del sitio de SpaceX. Es de Datto, con licencia libre (SIL OFL 1.1): `cine/fuentes/d-din-*.woff2` y `OFL-D-DIN.txt`. Se carga local, sin red.
+- **La taza protagonista** (`taza()` en `cine/runtime.js`): taza de vidrio oscuro con borde cian-violeta, vapor en movimiento y la gráfica verde que se traza.
+  - **Apertura** (`apertura()`, primer 1.2 s): fondo negro; la taza nace de la luz y vuela al sello de la marca mientras se abre la escena 1.
+  - **Sello:** la taza va arriba a la izquierda en todo el video.
+  - **Cierre:** la taza grande flota sobre el nombre y el aviso.
+- **Transiciones estilo comercial** (solo en este estilo, en orden): `apple` (la escena se acerca y se desenfoca; la nueva llega a foco), `corte` (corte seco con una línea de luz) y `taza` (la escena nueva aparece dentro de la silueta de la taza, que crece hasta llenar la pantalla).
+- La animación de apertura se quita del todo al terminar (`display:none`). Así cada cuadro sale idéntico en la prueba de repetición.
+- **Versión 3 (19/12):**
+  - **Gancho:** frases gigantes al ritmo de la voz, después de la apertura. Van en el campo `"gancho": {"items": [{"texto", "at"}], "fin"}` del reel.
+  - **Taza que reacciona:** cada escena puede llevar `"taza": "sube"` (el sello late y la flecha verde se vuelve a trazar) o `"taza": "baja"` (flecha roja hacia abajo). Úsalo solo si el dato de la escena de verdad sube o baja.
+  - **Cifra con golpe de luz:** cada vez que la cifra llega a su valor hay un destello, y luego una pausa dramática que oscurece el resto un momento.
+  - **Transición `cafe`:** una ola de café con borde de crema.
+  - **Tacita en la barra de progreso:** avanza con el video.
+  - **Cafecito en el cierre,** con borde de luz y su etiqueta «Imagen hecha con IA».
+  - **Portada con la taza grande.**
+  - **Sonidos de edición** (`SFX` y `eventos_sonido` en `engine.py`): whoosh, clic, golpe, café y el sello sonoro de dos notas al abrir y al cerrar. Se generan con ffmpeg, sin derechos de terceros ni costo.
+  - **Música:** `--musica` con una pista de Mixkit, por ejemplo la 623 «Deep Urban», con `--inicio 6`.
+- Publicar sigue necesitando el ✅ del dueño en Telegram.

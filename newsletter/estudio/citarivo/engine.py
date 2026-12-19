@@ -297,10 +297,25 @@ const { chromium } = require("playwright"); const fs = require("fs");
 """
 
 
+def con_estilo(marca, estilo):
+    """Copia de la marca con el estilo visual pedido (p. ej. "futurista") encima de sus roles y tipografía. Sin estilo, la marca tal cual."""
+    if estilo is None:  # sin estilo en el reel: el estilo por defecto de la marca (Lana con Café: "futurista" desde el 19/12/2026)
+        estilo = marca.get("v02", {}).get("estilo_defecto")
+    if not estilo or estilo == "clasico":
+        return marca
+    est = marca["v02"].get("estilos", {}).get(estilo)
+    if not est:
+        raise Bloqueo(f"estilo desconocido para {marca['id']}: {estilo}")
+    m = json.loads(json.dumps(marca)); v = m["v02"]
+    v["roles"] = dict(v["roles"], **est["roles"]); v["rolesOscuro"] = dict(v["rolesOscuro"], **est["rolesOscuro"])
+    v["tipografia"] = dict(v["tipografia"], **est["tipografia"]); v["estilo"] = estilo
+    return m
+
+
 def datos_marca_v2(marca):
     v = marca["v02"]
     return {"nombre": marca["nombre"], "encabezado": marca["encabezado"], "pie": marca["pie"], "cierre": marca["cierre_obligatorio"],
-            "roles": v["roles"], "rolesOscuro": v["rolesOscuro"], "tipografia": v["tipografia"],
+            "roles": v["roles"], "rolesOscuro": v["rolesOscuro"], "tipografia": v["tipografia"], "estilo": v.get("estilo"),
             "logoSvg": open(os.path.join(NEWS, marca["logo"])).read()}
 
 
@@ -406,7 +421,7 @@ def componentes_disponibles():
     return set(re.findall(r"\bC\.(\w+)\s*=", txt))
 
 
-TRANSICIONES = {"cortina", "deslizar", "zoom", "luz", "iris", "empuje", "enfoque", "mascara", "escala", None}
+TRANSICIONES = {"cortina", "deslizar", "zoom", "luz", "iris", "empuje", "enfoque", "mascara", "escala", "apple", "taza", "corte", "cafe", None}
 HEX = __import__("re").compile(r"#[0-9a-fA-F]{3,8}\b")
 
 
@@ -535,6 +550,7 @@ def validar_reel(reel, con_voz):
 
 def datos_reel(reel, marca):
     import director
+    marca = con_estilo(marca, reel.get("estilo"))
     v = marca["v02"]; preset_id = reel.get("preset") or v["preset_defecto"]; fmt = formato_de(reel)
     seg = fmt.get("seguro") or zona_segura(marca)
     escenas = []
@@ -543,8 +559,8 @@ def datos_reel(reel, marca):
         e = {"voz": sc["voz"], "elementos": [], "comp": list(sc["comp"]), "tono": "oscuro" if ep["look"] in ("oscuro", "canela") else None,
              "atmosfera": sc.get("atmosfera", ep["atmosfera"]), "camara": sc.get("camara", ep["camara"]), "movimiento": sc.get("movimiento", ep["movimiento"]),
              "transicion": sc.get("transicion", ep["transicion"]) if i else None, "subs": trozos(sc.get("subtitulo", sc["voz"])),
-             "intencion": sc["intencion"], "look": ep["look"], "protagonista": ep["protagonista"]}
-        if ep.get("roles"):
+             "intencion": sc["intencion"], "look": ep["look"], "protagonista": ep["protagonista"], "taza": sc.get("taza")}
+        if ep.get("roles") and not v.get("estilo"):
             e["roles"] = ep["roles"]
         for f in reel.get("fuentes", []):  # la fuente se ve en pantalla en la escena donde aparece la cifra
             if f.get("escena") == i + 1 and f.get("texto"):
@@ -554,6 +570,11 @@ def datos_reel(reel, marca):
     for k in ("subtitulosY", "subtitulosX", "subtitulosW"):
         if fmt.get(k):
             d[k] = fmt[k]
+    if v.get("estilo") == "futurista":
+        if reel.get("gancho"):
+            d["gancho"] = reel["gancho"]
+        import base64  # Cafecito (imagen hecha con IA, aprobada el 28/11/2026) va incrustada: el motor no lee archivos sueltos
+        d["marca"]["cafecito"] = "data:image/png;base64," + base64.b64encode(open(os.path.join(NEWS, "site/assets/cafecito.png"), "rb").read()).decode()
     return d
 
 
@@ -566,6 +587,78 @@ def auditar_build(trabajo):
             "problemas": r["zona_segura"]["problemas"][:20], "n_problemas": len(r["zona_segura"]["problemas"]), "errores_consola": r["errores_consola"][:5]}
 
 
+# ---------- estilo futurista: sonidos de edición (generados aquí con ffmpeg: sin derechos de terceros, $0) ----------
+FUT_TRANS = ["apple", "corte", "cafe", "apple", "taza", "cafe"]  # mismo orden que FUTTR en cine/runtime.js
+SFX = {  # cada sonido: cadena de filtros de ffmpeg (fuente + forma), mono 48 kHz
+    "whoosh": "anoisesrc=d=0.7:c=pink:r=48000:a=0.6,highpass=f=250,lowpass=f=3800,afade=t=in:d=0.5:curve=exp,afade=t=out:st=0.5:d=0.2,volume=0.55",
+    "clic": "sine=f=1900:d=0.035:r=48000,volume=0.45",
+    "golpe": "sine=f=62:d=0.32:r=48000,afade=t=out:d=0.32:curve=exp,volume=1.1",
+    "cafe": "anoisesrc=d=0.9:c=brown:r=48000:a=0.7,lowpass=f=650,tremolo=f=8:d=0.7,afade=t=in:d=0.35,afade=t=out:st=0.55:d=0.35,volume=0.8",
+    "brillo": "sine=f=1318.5:d=0.7:r=48000,afade=t=out:st=0.02:d=0.68:curve=exp,volume=0.12",
+    "nota1": "sine=f=659.25:d=1.0:r=48000,afade=t=out:st=0.02:d=0.98:curve=exp,volume=0.28,aecho=0.8:0.6:180:0.25",
+    "nota2": "sine=f=987.77:d=1.1:r=48000,afade=t=out:st=0.02:d=1.08:curve=exp,volume=0.24,aecho=0.8:0.6:180:0.25",
+}
+
+
+def gancho_auto(voz, dur):
+    """Frases gigantes del inicio a partir de la primera oración de la voz de la escena 1. Cada trozo cierra en una
+    palabra con peso (5+ letras o una cifra); las palabras cortas se pegan a la siguiente. El tiempo de cada trozo sale
+    de su posición en el texto (la voz habla a ritmo parejo). Sin oración corta al inicio, no hay gancho."""
+    import re
+    m = re.match(r"\s*[¿¡]?((?:[^.?!]|(?<=\d)\.(?=\d)){8,90}?)(?<!\d)[.?!](?!\d)", voz)
+    if not m or dur <= 0:
+        return None
+    pal = m.group(1).split()
+    if len(pal) < 3:
+        return None
+    trozos, cur = [], []
+    for w in pal:
+        cur.append(w)
+        if len(w.strip(",;:")) >= 5 or any(c.isdigit() for c in w):
+            trozos.append(cur); cur = []
+    if cur:
+        trozos[-1:] = [trozos[-1] + cur] if trozos else [cur]
+    if len(trozos) > 1 and len(" ".join(trozos[-1])) < 7:  # que no quede un trozo corto al final
+        trozos[-2:] = [trozos[-2] + trozos[-1]]
+    while len(trozos) > 5:  # máximo 5: se juntan los dos vecinos más cortos
+        k = min(range(len(trozos) - 1), key=lambda i: len(" ".join(trozos[i] + trozos[i + 1])))
+        trozos[k:k + 2] = [trozos[k] + trozos[k + 1]]
+    cps = dur / max(1, len(voz)); ini = voz.find(m.group(1)); items, n = [], 0
+    for t in trozos:
+        items.append({"texto": " ".join(t).strip(",;:"), "at": round(max(1.2, (ini + len(" ".join(pal[:n])) + (1 if n else 0)) * cps), 2)}); n += len(t)
+    for x, y in zip(items, items[1:]):  # al menos 0.45 s por trozo
+        y["at"] = max(y["at"], round(x["at"] + 0.45, 2))
+    fin = round(max(items[-1]["at"] + 0.7, (ini + len(m.group(1))) * cps + 0.25), 2)
+    return {"items": items, "fin": fin} if fin < 6.5 else None
+
+
+def eventos_sonido(reel, build):
+    """Lista (segundo, sonido): sello sonoro al abrir y al cerrar, golpes del gancho y un sonido por transición."""
+    g = (reel.get("gancho") or {}).get("items", [])
+    vuelo = ((reel["gancho"].get("fin") or g[-1]["at"] + 1.0) - 0.1) if g else 0.62  # la taza vuela al sello
+    ev = [(0.12, "nota1"), (0.28, "nota2"), (vuelo, "whoosh")]
+    for it in g:
+        ev += [(it["at"], "golpe"), (it["at"], "clic")]
+    esc = build["escenas"]
+    for i in range(1, len(esc)):
+        T = esc[i]["t"][0]; tr = FUT_TRANS[(i - 1) % len(FUT_TRANS)]
+        ev += {"apple": [(T - 0.5, "whoosh")], "corte": [(T, "clic"), (T, "golpe")], "cafe": [(T - 0.45, "cafe")],
+               "taza": [(T - 0.45, "whoosh"), (T - 0.1, "brillo")]}[tr]
+    firma = next((c for c in reel["escenas"][-1]["comp"] if c.get("tipo") == "firma"), None)
+    if firma:
+        t = esc[-1]["t"][0] + 0.3 + firma.get("at", 0); ev += [(t, "nota1"), (t + 0.16, "nota2")]
+    return [(max(0.0, round(t, 3)), n) for t, n in ev]
+
+
+def mezclar_sonidos(final, eventos):
+    """Agrega los sonidos de edición a la pista del video (el video no se vuelve a codificar)."""
+    partes = [f"{SFX[n]},adelay={int(t * 1000)}:all=1[s{k}]" for k, (t, n) in enumerate(eventos)]
+    fc = ";".join(partes) + ";[0:a]aformat=sample_rates=48000[v];[v]" + "".join(f"[s{k}]" for k in range(len(eventos))) + f"amix=inputs={len(eventos) + 1}:normalize=0:duration=first[a]"
+    tmp = final + ".sfx.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
+    os.replace(tmp, final)
+
+
 def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6"):
     t0 = time.time(); reel = json.load(open(ruta))
     n = len(reel["escenas"])
@@ -573,6 +666,11 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     con_voz = all(os.path.exists(os.path.join(voces, f"voz_{i+1}.wav")) for i in range(n))
     marca = validar_reel(reel, con_voz)
     datos = datos_reel(reel, marca)
+    if datos["marca"].get("estilo") == "futurista" and not datos.get("gancho") and con_voz:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(voces, "voz_1.wav")], capture_output=True, text=True).stdout or 0)
+        g = gancho_auto(reel["escenas"][0]["voz"], dur)
+        if g:
+            datos["gancho"] = g
     salida = os.path.abspath(salida or os.path.join(AQUI, "salida", reel["id"]))
     trabajo = os.path.join(salida, "_trabajo"); shutil.rmtree(salida, ignore_errors=True); os.makedirs(trabajo)
     for i, sc in enumerate(reel["escenas"]):
@@ -588,6 +686,8 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     tr = round(time.time() - tr, 1)
     final = os.path.join(salida, f"{reel['id']}_{formato_de(reel)['w']}x{formato_de(reel)['h']}.mp4"); shutil.move(os.path.join(trabajo, "final.mp4"), final)
     tms = tiempos(reel, trabajo)
+    if datos["marca"].get("estilo") == "futurista" and con_voz:
+        mezclar_sonidos(final, eventos_sonido(dict(reel, gancho=datos.get("gancho")), json.load(open(os.path.join(trabajo, "_build.json")))))
     open(os.path.join(salida, f"{reel['id']}.srt"), "w").write(srt(reel, tms))
     port = reel.get("portada") or {}
     pos = {"marca": datos["marca"], "preset": datos["preset"],

@@ -134,7 +134,10 @@
 
   // Plano de color de la marca (p. ej. canela) con degradado y viñeta interna: fondo para tipografía monumental.
   C.plano = (S, o) => {
-    const R = S.R, a = rol(S, o.de, R.acento), b = rol(S, o.a, R.enfasis), capa = S.capa(o.capa || "fondo");
+    const R = S.R, capa = S.capa(o.capa || "fondo");
+    let a = rol(S, o.de, R.acento), b = rol(S, o.a, R.enfasis);
+    // estilo futurista: el texto es claro, así que un plano de acento se vuelve un brillo oscuro (contraste ≥ 4.5:1)
+    if (window.DATA?.marca?.estilo === "futurista") { a = mezcla(a, R.fondo, 0.8); b = mezcla(b, R.fondoProfundo || R.fondo, 0.92); }
     capa.appendChild(h("div", "", `position:absolute;inset:-8%;background:radial-gradient(ellipse 110% 75% at ${o.luz?.[0] ?? 35}% ${o.luz?.[1] ?? 30}%, ${mezcla(a, "#fff", 0.12)} 0%, ${a} 45%, ${b} 100%)`));
     const tex = h("div", "", `position:absolute;inset:-8%;opacity:${o.textura ?? 0.5};background-image:repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 2px, transparent 2px 22px)`); capa.appendChild(tex);
   };
@@ -428,6 +431,24 @@
   TRX.escala = (pd, nd, p) => {
     const q = E.inOutQuart(p); nd.clipPath = `circle(${(q * 120).toFixed(2)}% at 50% 52%)`; nd.opacity = 1; nd.transform = `scale(${(1.08 - 0.08 * q).toFixed(4)})`;
     pd.opacity = 1; pd.transform = `scale(${(1 + 0.06 * q).toFixed(4)})`; pd.filter = p > 0 && p < 1 ? `blur(${(6 * q).toFixed(2)}px)` : "none";
+  };
+
+  // Estilo futurista: cada vez que la cifra llega a su valor, golpe de luz y "pausa dramática" (el resto se oscurece un momento).
+  const cifraBase = C.cifra3d;
+  C.cifra3d = (S, o) => {
+    const capa = S.capa(o.capa || "frente"), antes = capa.children.length; cifraBase(S, o);
+    if (window.DATA?.marca?.estilo !== "futurista") return;
+    const box = capa.children[antes], R = S.R, seq = (o.secuencia || [{ at: o.at ?? 0 }]).map((x) => S.at(x.at) + 0.35), fin = seq[seq.length - 1];
+    const fs = parseFloat(box.style.fontSize) || o.size, cx = o.x + o.w / 2, cy = o.y + fs * 0.6;
+    const halo = h("div", "", `position:absolute;left:${cx - 520}px;top:${cy - 320}px;width:1040px;height:640px;border-radius:50%;background:radial-gradient(ellipse, ${R.brillo} 0%, transparent 65%);opacity:0;pointer-events:none`);
+    const velo = h("div", "", `position:absolute;inset:-10%;pointer-events:none;opacity:0;background:radial-gradient(ellipse 60% 26% at ${cx}px ${cy}px, transparent 0%, ${R.fondoProfundo} 100%)`);
+    capa.insertBefore(halo, box); capa.insertBefore(velo, halo);
+    UPD.push((t) => {
+      const golpe = Math.max(0, ...seq.map((tk) => (t >= tk ? Math.exp(-(t - tk) * 4.5) : 0)));
+      const pausa = t < fin ? 0 : Math.min(1, (t - fin) / 0.15) * (1 - prog(t, fin + 0.55, 0.45));
+      halo.style.opacity = (0.95 * golpe).toFixed(3); velo.style.opacity = (0.7 * pausa).toFixed(3);
+      box.style.transform = `${box.style.transform || ""} scale(${(1 + 0.07 * golpe).toFixed(4)})`;
+    });
   };
 
   window.CITARIVO_MOTION = { version: "0.4", componentes: ["plano", "iso", "reticula", "luzvol", "enfoque", "ilustracion", "monedas", "cifra3d", "titular", "barras3d"], transiciones: ["enfoque", "mascara", "escala"], curvas: ["citarivo", "anticipa", "asentar"] };
