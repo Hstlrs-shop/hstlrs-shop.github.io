@@ -500,3 +500,16 @@ body .card h3,body .panel h2,body .reel-list strong{
 }
 body h1,body.earth .w-intro h1{font-weight:700;letter-spacing:-.055em;line-height:1.04}
 body :is(.price,.v,.w-result){font-variant-numeric:tabular-nums}
+
+/* Navegación y capas de movimiento */
+body.earth #w-origin{font-size:14px;color:var(--muted)}
+body.earth #w-origin a{color:var(--accent)}
+.earth .w-intro .btn{margin:0 4px 8px 0}
+@media(prefers-reduced-motion:no-preference){
+ .btn,.tool,header a:not(.logo){transition:background .3s,color .3s,border-color .3s,transform .38s cubic-bezier(.2,.7,.2,1)}
+ .tool:hover,.btn:hover{transform:translateY(-2px)}
+ .earth .horizon .geo{animation:world-entry 1s cubic-bezier(.19,1,.22,1) both}
+ .page-hero h1,.earth .w-intro h1,.tools-head h1{animation:headline-entry .85s cubic-bezier(.19,1,.22,1) both}
+ @keyframes world-entry{from{opacity:.25;transform:scale(.94)}}
+ @keyframes headline-entry{from{opacity:.3;transform:translateY(22px)}}
+}

@@ -125,6 +125,7 @@
    <h1>El dinero<br><span>no duerme.</span></h1>
    <p>Explora las bolsas del mundo, sigue las noticias y haz tus cuentas en tu moneda.</p>
    <a class="btn" href="#cuentas">Hacer mis cuentas →</a>
+   <a class="btn ghost" href="/#paises-del-mundo">Ver el atlas mundial →</a>
   </div>
   <div class="geo">
    <svg viewBox="0 0 720 320" aria-hidden="true" preserveAspectRatio="none">
@@ -164,6 +165,7 @@
  <section id="cuentas" class="w-section">
   <p class="eyebrow">Simuladores internacionales</p>
   <div class="w-head"><h2>Haz tus cuentas</h2><a href="/herramientas">Herramientas de Latinoamérica →</a></div>
+  <p id="w-origin" hidden></p>
   <div class="w-calc panel">
    <form id="w-form" novalidate>
     <label>Calculadora<select id="w-kind"></select></label>
@@ -362,7 +364,20 @@
   more.onclick=()=>{limit+=6;render()};
   saved.onclick=()=>{onlySaved=!onlySaved;topics.value="";search.value="";limit=6;render()};
   update.onclick=load;
-  load();
+  // Una noticia tardía desplaza las secciones siguientes. Respetar el destino inicial
+  // únicamente mientras el lector aún no haya tomado el control.
+  const hash = location.hash, target = /^#cuentas(?:-|$)/.test(hash) ? $("#cuentas") : hash==="#videos" ? $("#videos") : null;
+  const newsReady=load();
+  if (target) {
+    const stop=new AbortController();
+    for (const event of ["wheel","touchstart","pointerdown","keydown","hashchange"])
+      addEventListener(event,()=>stop.abort(),{passive:true,signal:stop.signal});
+    const align=()=>{
+      if (!stop.signal.aborted && location.hash===hash) target.scrollIntoView({block:"start",behavior:"instant"});
+    };
+    requestAnimationFrame(align);
+    Promise.allSettled([newsReady,document.fonts.ready]).then(()=>requestAnimationFrame(()=>{align();stop.abort()}));
+  }
 })();
 </script>
 <script>
@@ -466,6 +481,28 @@
   fields.oninput=calculate;
   $("#w-reset").onclick=setup;
   setup();
+  // El atlas abre la misma calculadora en la moneda elegida, sin cambiar importes ni tasas.
+  const origin = location.hash.match(/^#cuentas-([A-Z]{2})-([A-Z]{3})$/);
+  if (origin) {
+    const [, code, unit] = origin;
+    const info = $("#w-origin");
+    let edited = false;
+    money.addEventListener("change",()=>{edited=true},{once:true});
+    fetch("/assets/paises-v1.txt").then(r => r.json()).then(({countries}) => {
+      const country = countries[code];
+      if (!country?.money.includes(unit)) return;
+      if (![...money.options].some(o => o.value === unit)) money.add(new Option(unit,unit));
+      if (!edited) { money.value = unit; calculate(); }
+      const link = document.createElement("a");
+      link.href = "/#pais-" + code;
+      link.textContent = "← Volver a " + country.name;
+      info.append(link, " · Selección inicial en " + unit + ". Ajusta las tasas a tu caso.");
+      info.hidden = false;
+    }).catch(() => {
+      info.textContent = "Elige la moneda manualmente.";
+      info.hidden = false;
+    });
+  }
 })();
 </script>
 </body></html>

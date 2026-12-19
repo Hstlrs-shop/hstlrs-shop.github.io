@@ -308,6 +308,7 @@ if (gallery) {
 }
 
 // Tierra nocturna. El mapa regional sigue disponible sin Canvas o en ahorro de datos.
+let activeTour = null;
 async function initEarth(planet) {
   const load = async (url) => {
     const image = new Image();
@@ -360,6 +361,69 @@ async function initEarth(planet) {
       return { el, id, clock, coordinates: [lambda, phi] };
     });
   }
+
+  // Vista mundial: proyectar las ubicaciones sobre la misma esfera que las cotizaciones.
+  let tour = null, motion = null, points = [];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  function fly(target) {
+    const delta = ((target - lon) % 360 + 540) % 360 - 180;
+    if (reduce.matches || Math.abs(delta) < 2) {
+      lon = target;
+      motion = null;
+    } else motion = { from: lon, delta, start: performance.now(), duration: 460 + 3 * Math.abs(delta) };
+    draw();
+  }
+  function plotCountries() {
+    points = [];
+    const size = canvas.width, radius = size / 2;
+    ctx.save();
+    for (const [id, c] of Object.entries(tour.countries)) {
+      const lambda = (c.lon - lon) * radians, phi = c.lat * radians;
+      const y = Math.sin(phi), z = Math.cos(phi) * Math.cos(lambda);
+      if (sin * y + cos * z <= .005) continue;
+      const px = radius * (1 + Math.cos(phi) * Math.sin(lambda));
+      const py = radius * (1 - (cos * y - sin * z));
+      const active = id === tour.id, other = id === tour.peer;
+      points.push({ id, x: px / size, y: py / size });
+      ctx.beginPath();
+      ctx.arc(px, py, (active || other ? .008 : .0033) * size, 0, Math.PI * 2);
+      ctx.fillStyle = active ? "#75fcff" : other ? "#d79bff" : "#dcfaffab";
+      ctx.fill();
+      if (active || other) {
+        ctx.beginPath();
+        ctx.arc(px, py, .024 * size, 0, Math.PI * 2);
+        ctx.strokeStyle = ctx.fillStyle;
+        ctx.lineWidth = size / 330;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  function enterTour(detail) {
+    tour = detail;
+    if (!tour) {
+      motion = null;
+      switchMode("globe");
+      return;
+    }
+    planet.hidden = false;
+    box.classList.add("is-globe");
+    box.classList.remove("is-markets");
+    pins = [];
+    $("#pins").replaceChildren();
+    fly(tour.countries[tour.id].lon);
+  }
+  planet.addEventListener("locate", e => enterTour(e.detail));
+  canvas.addEventListener("pointerup", e => {
+    if (!tour || !drag || Math.abs(e.clientX - drag.x) > 6 || Math.abs(e.clientY - drag.y) > 6) return;
+    const rect = canvas.getBoundingClientRect();
+    let distance = 18, nearest;
+    for (const p of points) {
+      const d = Math.hypot(p.x * rect.width + rect.left - e.clientX, p.y * rect.height + rect.top - e.clientY);
+      if (d < distance) { distance = d; nearest = p.id; }
+    }
+    if (nearest) tour.pick(nearest);
+  });
 
   // Inversa de la proyección ortográfica. Al girar sólo cambia la columna de origen.
   async function projection(size) {
@@ -448,6 +512,7 @@ async function initEarth(planet) {
     }
   }
   function syncPins() {
+    if (tour) return;
     // Reutiliza las etiquetas oficiales de la capa elegida, incluida su precisión.
     pins = mode === "markets" ? marketPins() : $$("#chips .chip").filter(c => capitals[c.dataset.id]).map(c => {
       const id = c.dataset.id, name = $("#p-" + id).getAttribute("aria-label");
@@ -485,16 +550,24 @@ async function initEarth(planet) {
         draw();
       }).catch(() => { /* Mantener la vista ligera si el dispositivo tiene poca memoria. */ });
     }
-    const preview = drag || target !== detail;
+    if (motion) {
+      const t = Math.min(1, (performance.now() - motion.start) / motion.duration);
+      lon = motion.from + motion.delta * (t*t*(3-2*t));
+      if (t === 1 || reduce.matches) { lon = motion.from + motion.delta; motion = null; }
+      else draw();
+    }
+    const preview = drag || motion || target !== detail;
     const size = preview ? 340 : target;
     if (size !== canvas.width) canvas.width = canvas.height = size;
     (preview ? fast : full)(lon);
+    if (tour) plotCountries();
     positionPins();
   }
   function draw() { if (!frame) frame = requestAnimationFrame(paint); }
   canvas.onpointerdown = e => {
     if (!e.isPrimary || e.button !== 0) return;
-    drag = { x: e.clientX, lon, id: e.pointerId };
+    motion = null;
+    drag = { x: e.clientX, y: e.clientY, lon, id: e.pointerId };
     canvas.setPointerCapture(e.pointerId);
   };
   canvas.onpointermove = e => {
@@ -506,13 +579,13 @@ async function initEarth(planet) {
   canvas.onkeydown = e => {
     if (!["Home", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
     e.preventDefault();
-    lon = e.key === "Home" ? center() : lon + (e.key === "ArrowRight" ? 15 : -15);
-    draw();
+    fly(e.key === "Home" ? center() : lon + (e.key === "ArrowRight" ? 15 : -15));
   };
-  const center = () => mode === "markets" ? 68 : home;
+  const center = () => tour ? tour.countries[tour.id].lon : mode === "markets" ? 68 : home;
   const reset = $("#center-earth");
-  reset.onclick = () => { lon = center(); draw(); };
+  reset.onclick = () => fly(center());
   function switchMode(next) {
+    motion = null;
     mode = next;
     planet.hidden = next === "atlas";
     box.classList.toggle("is-globe", !planet.hidden);
@@ -520,13 +593,17 @@ async function initEarth(planet) {
     reset.setAttribute("aria-label", mode === "markets" ? "Centrar mercados" : "Centrar en Latinoamérica");
     $$("[data-mode]", box).forEach(el => el.setAttribute("aria-pressed", el.dataset.mode === mode));
     if (!planet.hidden) {
-      lon = center();
       syncPins();
-      paint();
+      fly(center());
     } else if (!$("#reset").hidden) $("#reset").click();
   }
   $$("[data-mode]", box).forEach(el => el.onclick = () => switchMode(el.dataset.mode));
   switchMode("globe");
+  if (activeTour) enterTour(activeTour);
+  else if (!reduce.matches && !location.hash && !location.search) {
+    lon = home - 16;
+    fly(home);
+  }
   setInterval(updateClocks, 30000);
   document.addEventListener("visibilitychange", updateClocks);
   $(".globe-controls").hidden = false;
@@ -552,6 +629,8 @@ if ($("#planet") && !navigator.connection?.saveData && window.ResizeObserver) {
 if ($("#find")?.showModal) {
   const dialog = $("#find"), trigger = $(".finder"), input = $("input", dialog), results = $("nav", dialog);
   const pages = [
+    ["Atlas de países y territorios", "#paises-del-mundo", "crecimiento PIB inflación comparar monedas"],
+    ["Reto del día", "#reto", "juego trivia"],
     ["Mercados mundiales", "/mundo.html#mercados", "bolsas acciones índices"],
     ["Noticias del mundo", "/mundo.html#noticias", "actualidad global"],
     ["Calculadoras globales", "/mundo.html#cuentas", "hipoteca presupuesto ahorro"],
@@ -576,7 +655,8 @@ if ($("#find")?.showModal) {
   function filterPages() {
     const words = normalize(input.value.trim()).split(/\s+/);
     const matches = pages.filter(([label,,tags]) => words.every(t => normalize(label+" "+tags).includes(t)));
-    results.innerHTML = matches.map(([label,href]) => `<a href="${href}">${label}<span>→</span></a>`).join("") ||
+    if (input.value.trim() && window.atlasSearch) matches.push(...window.atlasSearch(input.value));
+    results.innerHTML = matches.map(([label,href]) => `<a href="${href}">${esc(label)}<span>→</span></a>`).join("") ||
       "<p>Sin resultados. Prueba con dólar, inflación o noticias.</p>";
   }
   function openSearch() {
@@ -774,4 +854,354 @@ if ($("#pulso")) {
     }, { rootMargin: "260px" });
     lazy.observe($("#pulso"));
   } else loadRadar();
+}
+
+// Atlas mundial. Fuentes locales con fechas independientes de las cotizaciones regionales.
+if ($("#atlas")) {
+  const panel = $("#atlas"), picker = $("#ax-picker"), query = $("#ax-filter");
+  const filter = $("#ax-region"), list = $("#ax-results"), globe = $("#planet");
+  const score = $("#ax-plot input"), plot = $("#ax-plot svg");
+  const title = $("#ax-name"), note = $("#ax-note");
+  const normalize = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const aliases = { US:"usa eeuu ee uu estados unidos de america", GB:"uk inglaterra gran bretaña", AE:"emiratos",
+    CI:"costa de marfil", CZ:"republica checa", KR:"corea del sur", KP:"corea del norte", TR:"turquia türkiye",
+    NL:"holanda", MM:"birmania", CD:"congo kinshasa", CG:"congo brazzaville", PS:"palestina", VA:"santa sede" };
+  const tickers = { BR:"EWZ", MX:"EWW", CL:"ECH", PE:"EPU", AR:"ARGT", CO:"COLO", US:"SPY", CA:"EWC",
+    GB:"EWU", ES:"EWP", DE:"EWG", FR:"EWQ", IT:"EWI", CH:"EWL", NL:"EWN", SE:"EWD", PL:"EPOL",
+    ZA:"EZA", EG:"EGX30", JP:"EWJ", HK:"EWH", CN:"FXI", KR:"EWY", TW:"EWT", IN:"INDA", SG:"EWS",
+    TH:"THD", SA:"KSA", ID:"EIDO", AU:"EWA", NZ:"ENZL" };
+  const flag = id => String.fromCodePoint(...[...id].map(c => c.charCodeAt(0) + 127397));
+  const has = value => Number.isFinite(value);
+  const percent = n => has(n) ? n.toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2}) + " %" : "Sin dato";
+  const read = key => { try { return localStorage.getItem(key) || ""; } catch { return ""; } };
+  const write = (key,value) => { try { localStorage.setItem(key,value);return true; } catch { return false; } };
+  let countries, ids, years, series, data, index, id, peer, selectingPeer = false, indicator = "gdp";
+  let request, pinned = read("lcc-world");
+  const valid = code => countries && Object.hasOwn(countries,code);
+  const file = name => fetch("/assets/" + name + "-v1.txt").then(r => {
+    if (!r.ok) throw Error(name);
+    return r.json();
+  });
+  function load() {
+    if (request) return request;
+    request = Promise.all([file("paises"), file("indicadores").catch(() => null)]).then(([geo,stats]) => {
+      countries = geo.countries;
+      data = stats;
+      years = stats?.years || [];
+      series = stats?.series;
+      ids = Object.keys(countries).sort((a,b)=>countries[a].name.localeCompare(countries[b].name,"es"));
+      index = Object.fromEntries(ids.map(k => {
+        const c = countries[k];
+        return [k,normalize([c.name,k,c.iso,...c.money,aliases[k] || ""].join(" "))];
+      }));
+      for (const area of [...new Set(ids.map(k=>countries[k].region))].sort((a,b)=>a.localeCompare(b,"es")))
+        filter.add(new Option(area,area));
+      window.atlasSearch = term => find(term).slice(0,8).map(k=>[countries[k].name + " · " + k,"#pais-"+k]);
+      if (stats) dailyQuiz();
+      else $("#reto").hidden = true;
+    }).catch(err => { request = null; throw err; });
+    return request;
+  }
+  function find(term) {
+    const q = normalize(term);
+    const matches = ids.filter(k=>index[k].includes(q));
+    const exact = q.toUpperCase();
+    if (matches.includes(exact)) return [exact,...matches.filter(k=>k!==exact)];
+    return matches;
+  }
+  function drawList() {
+    if (!ids) return;
+    const results = find(query.value).filter(k=>(!selectingPeer || k !== id) && (!filter.value || countries[k].region === filter.value));
+    if (!query.value && results.includes(pinned)) results.unshift(...results.splice(results.indexOf(pinned),1));
+    $("#ax-count").textContent = results.length + (results.length === 1 ? " resultado" : " resultados");
+    list.replaceChildren(...results.map(k=>{
+      const c = countries[k], b = document.createElement("button");
+      b.type = "button";
+      b.dataset.code = k;
+      b.innerHTML = `<span aria-hidden="true">${flag(k)}</span><span>${esc(c.name)}${pinned === k ? " ★" : ""}</span><small>${k} · ${c.money[0] || "—"}</small>`;
+      return b;
+    }));
+    if (!results.length) list.textContent = "No hay coincidencias. Prueba otro nombre o cambia la región.";
+    list.scrollTop = 0;
+  }
+  function choose(compare = false) {
+    selectingPeer = compare;
+    $("#ax-title").textContent = compare ? "Comparar con…" : "Explora el mundo";
+    query.value = filter.value = "";
+    if (!picker.open) picker.showModal();
+    query.focus();
+    list.textContent = "Cargando países…";
+    load().then(drawList).catch(()=>{
+      list.innerHTML = '<button type="button" id="ax-retry">Sin conexión. Volver a intentar →</button>';
+      $("#ax-retry").onclick = () => choose(compare);
+    });
+  }
+  function openCountry(k,second,metric = "gdp",year) {
+    if (!valid(k)) return;
+    const target = "#pais-" + k + (valid(second) && k!==second ? "-"+second : "") +
+      (metric === "cpi" ? "-ipc" : "") + (years.includes(year) ? "-"+year : "");
+    if (picker.open) picker.close();
+    if (target === location.hash) route();
+    else location.hash = target;
+  }
+  $("#ax-close").onclick = () => picker.close();
+  picker.addEventListener("close", () => {
+    if (location.hash === "#paises-del-mundo") {
+      const back = activeTour ? "#pais-"+id+(peer?"-"+peer:"")+(indicator==="cpi"?"-ipc":"") : "";
+      history.replaceState(null,"",location.pathname+location.search+back);
+    }
+  });
+  picker.addEventListener("click",e=>{ if(e.target === picker) {
+    const r = picker.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) picker.close();
+  }});
+  query.oninput = filter.onchange = drawList;
+  query.onkeydown = e => {
+    const first = $("[data-code]",list);
+    if (e.key === "Enter") first?.click();
+    if (e.key === "ArrowDown") { e.preventDefault(); first?.focus(); }
+  };
+  list.onclick = e => {
+    const k = e.target.closest("[data-code]")?.dataset.code;
+    if (!k) return;
+    if (selectingPeer) openCountry(id,k,indicator);
+    else openCountry(k,activeTour ? peer : null,activeTour ? indicator : "gdp");
+  };
+  $(".ax-choose").onclick = () => choose();
+  $(".ax-compare").onclick = () => choose(true);
+  $("#ax-remove").onclick = () => openCountry(id,null,indicator);
+  $("#ax-next").onclick = () => openCountry(ids[(ids.indexOf(id)+1)%ids.length],peer,indicator);
+  $("#ax-prev").onclick = () => openCountry(ids[(ids.indexOf(id)+ids.length-1)%ids.length],peer,indicator);
+  $("#ax-center").onclick = () => globe.dispatchEvent(new CustomEvent("locate",{detail:activeTour}));
+  function renderPin() {
+    const b = $(".ax-pin");
+    b.setAttribute("aria-pressed",id===pinned);
+    b.textContent = pinned===id ? "★ Guardado" : "☆ Guardar";
+  }
+  $(".ax-pin").onclick = () => {
+    const next = pinned === id ? "" : id;
+    const ok = write("lcc-world",next);
+    if (ok) { pinned = next; renderPin(); }
+    $("#ax-status").textContent = !ok ? "El navegador no permite guardar." : next ?
+      "Aparecerá primero en tu lista de países en este navegador." : "Quitado de tu lista.";
+  };
+  const selected = () => peer ? [id,peer] : [id];
+  function inspect(i) {
+    score.value = i;
+    const values = selected().map(k=>[countries[k].name,percent(series[k][indicator][i])]);
+    $("#ax-figures").innerHTML = values.map(([name,v])=>`<div><small>${esc(name)} · ${years[i]}</small><strong>${v}</strong></div>`).join("");
+    score.setAttribute("aria-valuetext",years[i]+" · "+values.map(x=>x.join(" ")).join(" · "));
+    $("#ax-cursor",plot).setAttribute("transform","translate("+(4+i*49.2)+" 0)");
+  }
+  function chart(year) {
+    $$("[data-indicator]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.indicator===indicator));
+    const source = indicator === "gdp" ? "NY.GDP.MKTP.KD.ZG" : "FP.CPI.TOTL.ZG";
+    $("#ax-source").href = "https://datos.bancomundial.org/indicador/"+source;
+    $("#ax-plot").hidden = true;
+    $("#ax-status").replaceChildren();
+    $("#ax-figures").replaceChildren();
+    if (!series) { note.textContent = "Los indicadores no están disponibles en este momento.";return; }
+    const curves = selected().map(k=>series[k][indicator]);
+    const numbers = curves.flat().filter(has);
+    if (!numbers.length) {
+      note.textContent = "El Banco Mundial no publicó cifras de este indicador para esta selección en 2015–2025.";
+      return;
+    }
+    const lo = Math.min(0,...numbers), hi = Math.max(0,...numbers);
+    const scale = n => n.toLocaleString("es-MX",{maximumFractionDigits:2})+"%";
+    $("#ax-top").textContent = scale(hi || (lo === 0 ? 1 : 0));
+    $("#ax-bottom").textContent = scale(lo);
+    const x = i => 4+i*49.2, y = n => 110 - 102*(n-lo)/(hi-lo || 1);
+    let markup = `<path d="M4 ${y(0)}H496" stroke="#c5dbf96e" stroke-dasharray="4 5"/>`;
+    curves.forEach((values,idx)=>{
+      let path = "", dots = "";
+      values.forEach((v,i)=>{
+        if (!has(v)) return;
+        path += (has(values[i-1]) ? "L":"M")+x(i)+" "+y(v);
+        dots += `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" />`;
+      });
+      const color = idx ? "#c19bff":"#75faff";
+      markup += `<g fill="${color}"><path d="${path}" fill="none" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>${dots}</g>`;
+    });
+    plot.innerHTML = markup+'<g id="ax-cursor"><path d="M0 0V118" stroke="white" opacity=".64"/></g>';
+    const common = years.filter((_,i)=>curves.every(values=>has(values[i])));
+    const latest = years.filter((_,i)=>curves.some(values=>has(values[i]))).pop();
+    const initial = years.includes(year) ? year : common.at(-1) ?? latest;
+    $("#ax-plot").hidden = false;
+    inspect(years.indexOf(initial));
+    const hint = peer && !common.length ? "Sin años en común." : "Desliza para ver cada año.";
+    note.textContent = hint+" "+(indicator==="gdp" ? "PIB real, variación anual." : "Precios al consumidor, variación anual.")+" Corte "+data[indicator+"Date"]+".";
+  }
+  score.oninput = () => inspect(Number(score.value));
+  score.onpointermove = e => {
+    if (e.pointerType !== "mouse") return;
+    const r=score.getBoundingClientRect();
+    inspect(Math.max(0, Math.min(10, Math.round((e.clientX-r.left)*10/r.width))));
+  };
+  $$("[data-indicator]").forEach(b=>b.onclick=()=>{
+    indicator = b.dataset.indicator;
+    history.replaceState(null,"","#pais-"+id+(peer ? "-"+peer : "")+(indicator==="cpi" ? "-ipc":""));
+    chart();
+  });
+  $("#ax-share").onclick = async () => {
+    const year = $("#ax-plot").hidden ? null : years[+score.value];
+    const url = location.origin+"/?utm_source=lector&utm_medium=referral&utm_campaign=atlas#pais-"+id+(peer ? "-"+peer : "")+(indicator==="cpi" ? "-ipc":"")+(year ? "-"+year : "");
+    const text = selected().map(k=>countries[k].name).join(" y ")+" · Lana con Café";
+    try {
+      if (navigator.share) await navigator.share({title:text,text,url});
+      else { await navigator.clipboard.writeText(url); $("#ax-status").textContent = "Enlace copiado."; }
+    } catch(e) {
+      if (e.name==="AbortError") return;
+      const f=document.createElement("input");f.readOnly=true;f.value=url;
+      f.setAttribute("aria-label","Copia este enlace");$("#ax-status").replaceChildren(f);f.select();
+    }
+  };
+
+  function showCountry(year) {
+    const c = countries[id];
+    $(".hero").classList.add("in-atlas");
+    panel.hidden = false;
+    $("#ax-status").replaceChildren();
+    $("#ax-meta").textContent = c.region + "  /  " + c.iso;
+    title.textContent = c.name;
+    title.classList.toggle("long",c.name.length>15);
+    const money = $("#ax-money"), calc = $("#ax-calc");
+    money.replaceChildren();
+    function currency(unit) {
+      calc.textContent = unit ? "Calcular en "+unit+" →" : "Calculadoras →";
+      calc.href = "/mundo.html#cuentas" + (unit ? "-"+id+"-"+unit : "");
+    }
+    if (c.money.length) {
+      const names = Intl.DisplayNames ? new Intl.DisplayNames(["es"],{type:"currency"}) : null;
+      const text = k => [k,names?.of(k)].filter((s,i,a)=>s && a.indexOf(s)===i).join(" · ");
+      if (c.money.length===1) money.textContent=text(c.money[0]);
+      else {
+        const select=document.createElement("select");select.setAttribute("aria-label","Moneda de referencia");
+        select.append(...c.money.map(k=>new Option(text(k),k)));
+        select.onchange=()=>currency(select.value);
+        money.append(select);
+      }
+    } else money.textContent = "Sin moneda común oficial";
+    currency(c.money[0]);
+    const market=$("#ax-market");
+    market.hidden = !tickers[id];
+    if (!market.hidden) { market.href="/mundo.html#bolsa-"+tickers[id];market.textContent="Mercado →"; }
+    $("#ax-remove").hidden = !peer;
+    $(".ax-compare").textContent = peer ? "Cambiar comparación" : "+ Comparar";
+    renderPin();
+    chart(year);
+    activeTour={ id,peer,countries,pick:k=>openCountry(k,peer,indicator) };
+    globe.dispatchEvent(new CustomEvent("locate",{detail:activeTour}));
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && title.animate)
+      title.animate([{opacity:0,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:420,easing:"cubic-bezier(.18,.7,.22,1)"});
+    if (scrollY > 60) window.scrollTo(0,0);
+  }
+  async function route() {
+    const hash = location.hash;
+    if (hash === "#paises-del-mundo") { choose();return; }
+    if (picker.open) picker.close();
+    const parts = hash.match(/^#pais-([A-Z]{2})(?:-([A-Z]{2}))?(-ipc)?(?:-(20\d\d))?$/);
+    if (parts) {
+      try { await load(); } catch { choose();return; }
+      if (hash!==location.hash) return;
+      if (valid(parts[1])) {
+        id = parts[1];
+        peer = valid(parts[2]) && parts[2]!==id ? parts[2] : null;
+        indicator = parts[3] ? "cpi" : "gdp";
+        showCountry(Number(parts[4]));
+        return;
+      }
+    }
+    if (activeTour) {
+      activeTour = null;
+      panel.hidden = true;
+      $(".hero").classList.remove("in-atlas");
+      globe.dispatchEvent(new CustomEvent("locate",{detail:null}));
+    }
+    if (hash==="#reto") {
+      try { await load(); } catch { return; }
+      if (location.hash===hash) $("#reto").scrollIntoView();
+    }
+  }
+  function dailyQuiz() {
+    const day = Math.floor(Date.now()/86400000);
+    const roster = ids.filter(k=>has(series[k].gdp[9]));
+    const latam = "MX CO AR CL PE BR CR PA UY DO GT SV EC PY HN BO".split(" ");
+    const a = latam[day%latam.length];
+    const candidates = roster.filter(k => Math.abs(series[a]?.gdp[9] - series[k].gdp[9]) >= .2);
+    if (!has(series[a]?.gdp[9]) || !candidates.length) return;
+    const b = candidates[(day*31)%candidates.length];
+    const winner = series[a].gdp[9] > series[b].gdp[9] ? a:b;
+    const key = "lcc-quiz", [,last,choice,streak] = read(key).match(/^(\d+):([A-Z]{2}):(\d+)$/) || [];
+    const votes=$("#ax-votes"), answer=$("#ax-answer"), follow=$("#ax-follow");
+    votes.replaceChildren();answer.replaceChildren();follow.hidden=true;
+    $("#ax-date").textContent = " / "+new Date().toLocaleDateString("es-MX",{day:"numeric",month:"short",timeZone:"UTC"});
+    $("#ax-question").textContent = "Compara el crecimiento anual del PIB real en 2024.";
+    function reveal(pick,stored) {
+      const count = stored ? +streak : +last===day-1 ? +streak+1 : 1;
+      const saved = stored || write(key,day+":"+pick+":"+count);
+      for (const button of $$("button",votes)) {
+        button.disabled=true;
+        button.classList.toggle("wins",button.dataset.id===winner);
+        button.textContent = countries[button.dataset.id].name+"  "+percent(series[button.dataset.id].gdp[9]);
+      }
+      answer.textContent = (pick===winner ? "¡Acertaste! " : "La respuesta es ")+countries[winner].name+
+        (pick===winner ? " tuvo el mayor crecimiento." : ".") + (saved && count>1 ? " Llevas "+count+" días participando." : "");
+      $("#ax-review").href="#pais-"+a+"-"+b+"-2024";
+      follow.hidden=false;
+    }
+    for (const k of [a,b]) {
+      const button=document.createElement("button");button.type="button";
+      button.textContent=flag(k)+"  "+countries[k].name;
+      button.dataset.id=k;
+      button.onclick=()=>reveal(k,false);
+      votes.append(button);
+    }
+    if (+last===day && [a,b].includes(choice)) reveal(choice,true);
+    $("#reto").hidden=false;
+    setTimeout(dailyQuiz, (day+1)*86400000-Date.now()+1000);
+  }
+  addEventListener("hashchange",route);
+  route();
+  $(".finder").addEventListener("focus",()=>load().catch(()=>{}));
+  $("#find").addEventListener("toggle",()=>{
+    if (!$("#find").open) return;
+    load().then(()=>$("#find input").dispatchEvent(new Event("input"))).catch(()=>{});
+  });
+  if ("requestIdleCallback" in window) requestIdleCallback(()=>load().catch(()=>{}),{timeout:2600});
+  else setTimeout(()=>load().catch(()=>{}),1100);
+}
+
+// Una sola actualización por cuadro al desplazarse. Sin secuestrar el scroll.
+if (matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const elements = $$("main > :is(.panel,.w-section,.join,.home-reels,.radar,.grid,.tool-list),.ax-daily,.tool-list .tool,.mas a");
+  if ("IntersectionObserver" in window && Element.prototype.animate) {
+    const once = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        once.unobserve(entry.target);
+        if (entry.boundingClientRect.top > 80) entry.target.animate(
+          [{opacity:.4,transform:"translateY(25px)"},{opacity:1,transform:"none"}],
+          {duration:680,easing:"cubic-bezier(.19,1,.22,1)"});
+      }
+    },{rootMargin:"0px 0px -5%"});
+    elements.forEach(node=>once.observe(node));
+  }
+  if ($("#atlas")) {
+    const hero=$(".hero"), quiz=$("#reto"), head=$("header");
+    let pending = false;
+    function update() {
+      pending = false;
+      const r=quiz.getBoundingClientRect(), h=innerHeight, max=document.documentElement.scrollHeight-h;
+      head.style.setProperty("--progress",Math.max(0,Math.min(1,scrollY/Math.max(1,max))));
+      if (scrollY<1.5*h) hero.style.setProperty("--sky",Math.round(scrollY*.06)+"px");
+      if(r.top < h && r.bottom>0) quiz.style.setProperty("--parallax",Math.round((h/2-r.top-r.height/2)*.05)+"px");
+    }
+    function schedule() {
+      if (!pending) { pending=true; requestAnimationFrame(update); }
+    }
+    addEventListener("scroll",schedule,{passive:true});
+    addEventListener("resize",schedule);
+    schedule();
+  }
 }
