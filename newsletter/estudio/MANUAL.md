@@ -91,6 +91,12 @@ Referencia: el comercial v5–v7 (comerciales de Apple, Tesla y Nvidia como **es
 `citarivo/` (lee `citarivo/LEEME.md` y síguelo al pie de la letra).
 
 El estilo es editorial premium: titulares Fraunces, cifras y barras en 3D, cubos isométricos, luz y retícula, subtítulos automáticos y aviso legal al cierre.
+
+**Desde el 19/12/2026 el estilo por defecto es «futurista»** (aprobado por el dueño). Usa los colores del sitio nuevo y la letra D-DIN, la de SpaceX. El detalle está en `citarivo/LEEME.md`, sección «Estilo futurista». Sale solo, sin poner nada en el reel. Lo que tienes que cuidar:
+- La taza abre y cierra cada video y queda como sello. Las frases gigantes del inicio se arman solas con la **primera oración de la escena 1**: escríbela corta y con gancho, de 4 a 12 palabras.
+- Pon `"taza": "sube"` o `"taza": "baja"` en una escena **solo si su dato de verdad sube o baja**. Nunca para adornar.
+- Siempre pasa `--musica` con una pista de Mixkit, como ya se hacía. Los sonidos de edición se agregan solos.
+- Para el estilo anterior (raro): `"estilo": "clasico"` en el reel.
 Lo demás del flujo no cambia:
 - voz Daniela (Speko, Cartesia sonic-3);
 - música de Mixkit con ducking;

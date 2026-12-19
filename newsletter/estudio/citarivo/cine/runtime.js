@@ -560,7 +560,7 @@
     const nm = h("div", "txt", `font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:4px;color:${R.marcaTexto}`, esc(DATA.marca.encabezado));
     if (FUT) { lg.innerHTML = ""; lg.style.background = R.fondoProfundo; lg.style.boxShadow = `inset 0 0 0 1.5px ${R.acento}`; const tz = taza(48); tz.style.position = "relative"; lg.appendChild(tz);
       UPD.push((t) => {
-        lg.style.visibility = t < 1.15 ? "hidden" : "visible";
+        lg.style.visibility = t < ATERRIZA ? "hidden" : "visible";
         const k = ESC.findIndex((e) => t >= e.S.a && t < e.S.b), tend = k >= 0 ? DATA.escenas[k].taza : null, a = k >= 0 ? ESC[k].S.a : 0;
         animTaza(tz, t, tend ? a + 0.2 : -5); const baja = tend === "baja";
         tz._baja.setAttribute("opacity", baja ? 1 : 0); tz._graf.forEach((g) => g.forEach((x) => (x.style.opacity = baja ? 0 : 1)));
@@ -569,7 +569,7 @@
       }); }
     marca.append(lg, nm); ui.appendChild(marca);
     if (FUT) { const tc = taza(34); tc.style.top = `${SAFE.y0 - 40 - 36}px`; ui.appendChild(tc); const x0 = SAFE.x0, x1 = W - SAFE.x0 - 34;
-      UPD.push((t) => { const f = clamp(t / DATA.total); tc.style.left = `${(x0 + (x1 - x0) * f).toFixed(1)}px`; tc.style.visibility = t < 1.15 ? "hidden" : "visible"; animTaza(tc, t, -5); }); } TEXTOS.push({ el: nm, vis: () => 1 });
+      UPD.push((t) => { const f = clamp(t / DATA.total); tc.style.left = `${(x0 + (x1 - x0) * f).toFixed(1)}px`; tc.style.visibility = t < ATERRIZA ? "hidden" : "visible"; animTaza(tc, t, -5); }); } TEXTOS.push({ el: nm, vis: () => 1 });
     const cnt = h("div", "txt", `position:absolute;right:${W - SAFE.x1 + 12}px;top:${SAFE.y0 + 26}px;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:3px;font-variant-numeric:tabular-nums`); ui.appendChild(cnt);
     TEXTOS.push({ el: cnt, vis: () => 1 });
     // subtítulos dinámicos: cristal oscuro con la palabra actual resaltada
@@ -672,6 +672,9 @@
   // Solo decoración: sin textos (no entra en la auditoría de textos) y determinista (depende solo de t).
   // ---------- estilo futurista: la taza de Lana con Café como protagonista ----------
   const FUT = DATA.marca.estilo === "futurista";
+  // si hay gancho, la taza se queda arriba durante las frases y vuela al sello al terminar; sin gancho vuela de inmediato
+  const GFIN = FUT && DATA.gancho?.items?.length ? DATA.gancho.fin ?? DATA.gancho.items[DATA.gancho.items.length - 1].at + 1.0 : null;
+  const ATERRIZA = GFIN ? GFIN + 0.5 : 1.15;
   const FUTTR = ["apple", "corte", "cafe", "apple", "taza", "cafe"];
   let NTZ = 0;
   // Taza en vidrio oscuro con borde de luz, vapor vivo y la gráfica verde que sube: café + mercados.
@@ -706,14 +709,15 @@ ${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}<g class="baja" f
     const S0 = 420, tz = taza(S0); tz.style.left = `${W / 2 - S0 / 2}px`; tz.style.top = `${cy0 - S0 / 2}px`; tz.style.transformOrigin = "50% 50%"; root.appendChild(tz);
     const dx = SAFE.x0 + 12 + 30, dy = SAFE.y0 + 10 + 30;
     UPD.push((t) => {
-      const ap = E.outQuint(prog(t, 0, 0.55)), vu = E.inOutCubic(prog(t, 0.62, 0.55));
-      const sc = lerp(0.86 + 0.14 * ap, 48 / S0, vu), x = lerp(W / 2, dx, vu) - W / 2, y = lerp(cy0, dy, vu) - cy0;
+      const ap = E.outQuint(prog(t, 0, 0.55)), sube = GFIN ? E.inOutCubic(prog(t, 0.75, 0.45)) : 0, vu = E.inOutCubic(prog(t, GFIN ? GFIN - 0.05 : 0.62, 0.55));
+      const sc0 = lerp(0.86 + 0.14 * ap, 0.42, sube), cy1 = lerp(cy0, H * 0.22, sube);
+      const sc = lerp(sc0, 48 / S0, vu), x = lerp(W / 2, dx, vu) - W / 2, y = lerp(cy1, dy, vu) - cy0;
       tz.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(4)})`;
-      tz.style.opacity = (t >= 1.17 ? 0 : clamp(ap * 1.6)).toFixed(3);
+      tz.style.opacity = (t >= ATERRIZA + 0.02 ? 0 : clamp(ap * 1.6)).toFixed(3);
       tz.style.filter = `blur(${((1 - ap) * 14).toFixed(2)}px) drop-shadow(0 0 ${Math.round(40 * (1 - vu) + 6)}px ${R.brillo})`;
-      capa.style.opacity = (1 - E.inOutCubic(prog(t, 0.6, 0.5))).toFixed(3);
+      capa.style.opacity = (1 - E.inOutCubic(GFIN ? prog(t, 0.75, 0.4) : prog(t, 0.6, 0.5))).toFixed(3);
       halo.style.transform = `scale(${(0.5 + 0.5 * ap).toFixed(3)})`; barra.style.transform = `scaleX(${ap.toFixed(3)})`;
-      capa.style.display = tz.style.display = t > 1.2 ? "none" : "block"; if (t > 1.2) tz.style.filter = "none";
+      capa.style.display = t > (GFIN ? 1.2 : 1.2) ? "none" : "block"; tz.style.display = t > ATERRIZA + 0.05 ? "none" : "block"; if (t > ATERRIZA + 0.05) tz.style.filter = "none";
       animTaza(tz, t, 0.1);
     });
   }
@@ -730,8 +734,8 @@ ${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}<g class="baja" f
     }); med.remove();
     const barra = h("div", "", `position:absolute;left:${SAFE.x0 + 20}px;right:${SAFE.x0 + 20}px;top:${Math.round(H * 0.6)}px;height:3px;background:linear-gradient(90deg, ${R.acento}, ${R.acento2});transform-origin:left`); capa.appendChild(barra);
     UPD.push((t) => {
-      const vis = t >= t0 - 0.05 && t < fin + 0.35; capa.style.display = vis ? "block" : "none"; if (!vis) return;
-      capa.style.opacity = Math.min(prog(t, t0 - 0.05, 0.12), 1 - E.inOutCubic(prog(t, fin, 0.3))).toFixed(3);
+      const vis = t < fin + 0.35; capa.style.display = vis ? "block" : "none"; if (!vis) return;
+      capa.style.opacity = (1 - E.inOutCubic(prog(t, fin, 0.3))).toFixed(3);
       els.forEach(({ e, a, b }) => { const p = E.outQuint(prog(t, a, 0.35)), q = b >= fin ? 0 : prog(t, b - 0.06, 0.14);
         e.style.opacity = (t < a ? 0 : (1 - q) * clamp(p * 1.5)).toFixed(3); e.style.filter = p < 1 ? `blur(${((1 - p) * 16).toFixed(2)}px)` : "none";
         e.style.transform = `scale(${(1.18 - 0.18 * p - 0.06 * q).toFixed(4)}) translateY(${(-40 * q).toFixed(1)}px)`; });
@@ -801,8 +805,8 @@ ${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}<g class="baja" f
     pelicula(P.fondo);
     hud();
     interfaz();
-    apertura();
     gancho();
+    apertura();
     await Promise.all(FOTOS.map((i) => i.decode().catch(() => {})));
     ajustar();
     window.seek = (t) => {

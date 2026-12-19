@@ -161,10 +161,11 @@ node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html 
 - Voz: Speko (Cartesia sonic-3), pagada por uso.
 - Sin servicios de IA de imagen ni de video.
 
-## Estilo futurista (rama `claude/motor-futurista`, 19/12/2026, en prueba)
+## Estilo futurista (estilo por defecto desde el 19/12/2026, aprobado por el dueño)
 
 - Con los colores del sitio nuevo: fondo azul noche, texto claro, acento cian `#73F7FF` y violeta `#B299FF`. Está en `marcas/lana-con-cafe.json` → `v02.estilos.futurista`.
-- Para usarlo, agrega `"estilo": "futurista"` al JSON del reel. Sin esa línea el video sale igual que antes.
+- Es el estilo por defecto (`v02.estilo_defecto` en la marca). Para el estilo anterior, pon `"estilo": "clasico"` en el reel.
+- **Gancho automático** (`gancho_auto` en `engine.py`): si el reel no trae `gancho`, se arma solo con la primera oración de la voz de la escena 1 (máximo 5 trozos, que terminen antes de 6.5 s).
 - El motor agrega una capa HUD (`hud()` en `cine/runtime.js`): retícula, piso en perspectiva, línea de horizonte, barrido de luz y esquinas de pantalla. No dibuja texto.
 - En este estilo los planos de acento claro (`"claro:acento"`) se oscurecen solos para que el texto claro mantenga el contraste (`C.plano` en `cine/motion.js`).
 - **Letra:** D-DIN, la del sitio de SpaceX. Es de Datto, con licencia libre (SIL OFL 1.1): `cine/fuentes/d-din-*.woff2` y `OFL-D-DIN.txt`. Se carga local, sin red.
@@ -184,4 +185,4 @@ node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html 
   - **Portada con la taza grande.**
   - **Sonidos de edición** (`SFX` y `eventos_sonido` en `engine.py`): whoosh, clic, golpe, café y el sello sonoro de dos notas al abrir y al cerrar. Se generan con ffmpeg, sin derechos de terceros ni costo.
   - **Música:** `--musica` con una pista de Mixkit, por ejemplo la 623 «Deep Urban», con `--inicio 6`.
-- No es el estilo por defecto: los videos publicados lo usarán solo cuando el dueño lo apruebe.
+- Publicar sigue necesitando el ✅ del dueño en Telegram.

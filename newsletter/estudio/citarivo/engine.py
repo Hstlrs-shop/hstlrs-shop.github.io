@@ -299,7 +299,9 @@ const { chromium } = require("playwright"); const fs = require("fs");
 
 def con_estilo(marca, estilo):
     """Copia de la marca con el estilo visual pedido (p. ej. "futurista") encima de sus roles y tipografía. Sin estilo, la marca tal cual."""
-    if not estilo:
+    if estilo is None:  # sin estilo en el reel: el estilo por defecto de la marca (Lana con Café: "futurista" desde el 19/12/2026)
+        estilo = marca.get("v02", {}).get("estilo_defecto")
+    if not estilo or estilo == "clasico":
         return marca
     est = marca["v02"].get("estilos", {}).get(estilo)
     if not est:
@@ -598,10 +600,44 @@ SFX = {  # cada sonido: cadena de filtros de ffmpeg (fuente + forma), mono 48 kH
 }
 
 
+def gancho_auto(voz, dur):
+    """Frases gigantes del inicio a partir de la primera oración de la voz de la escena 1. Cada trozo cierra en una
+    palabra con peso (5+ letras o una cifra); las palabras cortas se pegan a la siguiente. El tiempo de cada trozo sale
+    de su posición en el texto (la voz habla a ritmo parejo). Sin oración corta al inicio, no hay gancho."""
+    import re
+    m = re.match(r"\s*[¿¡]?((?:[^.?!]|(?<=\d)\.(?=\d)){8,90}?)(?<!\d)[.?!](?!\d)", voz)
+    if not m or dur <= 0:
+        return None
+    pal = m.group(1).split()
+    if len(pal) < 3:
+        return None
+    trozos, cur = [], []
+    for w in pal:
+        cur.append(w)
+        if len(w.strip(",;:")) >= 5 or any(c.isdigit() for c in w):
+            trozos.append(cur); cur = []
+    if cur:
+        trozos[-1:] = [trozos[-1] + cur] if trozos else [cur]
+    if len(trozos) > 1 and len(" ".join(trozos[-1])) < 7:  # que no quede un trozo corto al final
+        trozos[-2:] = [trozos[-2] + trozos[-1]]
+    while len(trozos) > 5:  # máximo 5: se juntan los dos vecinos más cortos
+        k = min(range(len(trozos) - 1), key=lambda i: len(" ".join(trozos[i] + trozos[i + 1])))
+        trozos[k:k + 2] = [trozos[k] + trozos[k + 1]]
+    cps = dur / max(1, len(voz)); ini = voz.find(m.group(1)); items, n = [], 0
+    for t in trozos:
+        items.append({"texto": " ".join(t).strip(",;:"), "at": round(max(1.2, (ini + len(" ".join(pal[:n])) + (1 if n else 0)) * cps), 2)}); n += len(t)
+    for x, y in zip(items, items[1:]):  # al menos 0.45 s por trozo
+        y["at"] = max(y["at"], round(x["at"] + 0.45, 2))
+    fin = round(max(items[-1]["at"] + 0.7, (ini + len(m.group(1))) * cps + 0.25), 2)
+    return {"items": items, "fin": fin} if fin < 6.5 else None
+
+
 def eventos_sonido(reel, build):
     """Lista (segundo, sonido): sello sonoro al abrir y al cerrar, golpes del gancho y un sonido por transición."""
-    ev = [(0.12, "nota1"), (0.28, "nota2"), (0.62, "whoosh")]
-    for it in (reel.get("gancho") or {}).get("items", []):
+    g = (reel.get("gancho") or {}).get("items", [])
+    vuelo = ((reel["gancho"].get("fin") or g[-1]["at"] + 1.0) - 0.1) if g else 0.62  # la taza vuela al sello
+    ev = [(0.12, "nota1"), (0.28, "nota2"), (vuelo, "whoosh")]
+    for it in g:
         ev += [(it["at"], "golpe"), (it["at"], "clic")]
     esc = build["escenas"]
     for i in range(1, len(esc)):
@@ -630,6 +666,11 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     con_voz = all(os.path.exists(os.path.join(voces, f"voz_{i+1}.wav")) for i in range(n))
     marca = validar_reel(reel, con_voz)
     datos = datos_reel(reel, marca)
+    if datos["marca"].get("estilo") == "futurista" and not datos.get("gancho") and con_voz:
+        dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(voces, "voz_1.wav")], capture_output=True, text=True).stdout or 0)
+        g = gancho_auto(reel["escenas"][0]["voz"], dur)
+        if g:
+            datos["gancho"] = g
     salida = os.path.abspath(salida or os.path.join(AQUI, "salida", reel["id"]))
     trabajo = os.path.join(salida, "_trabajo"); shutil.rmtree(salida, ignore_errors=True); os.makedirs(trabajo)
     for i, sc in enumerate(reel["escenas"]):
@@ -646,7 +687,7 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     final = os.path.join(salida, f"{reel['id']}_{formato_de(reel)['w']}x{formato_de(reel)['h']}.mp4"); shutil.move(os.path.join(trabajo, "final.mp4"), final)
     tms = tiempos(reel, trabajo)
     if datos["marca"].get("estilo") == "futurista" and con_voz:
-        mezclar_sonidos(final, eventos_sonido(reel, json.load(open(os.path.join(trabajo, "_build.json")))))
+        mezclar_sonidos(final, eventos_sonido(dict(reel, gancho=datos.get("gancho")), json.load(open(os.path.join(trabajo, "_build.json")))))
     open(os.path.join(salida, f"{reel['id']}.srt"), "w").write(srt(reel, tms))
     port = reel.get("portada") or {}
     pos = {"marca": datos["marca"], "preset": datos["preset"],
