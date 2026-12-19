@@ -638,6 +638,27 @@
   const TRX = {};
   window.CINE = { C, E, TRX, h, s, UPD, TEXTOS, FOTOS, W, H, R0, RO, SAFE, DATA, FONT, clamp, lerp, prog, fmt, esc, union, mulberry32, icono, tarjeta, MOV };
 
+  // ---------- estilo «futurista» (sitio nuevo, 18/12/2026): retícula, horizonte en perspectiva, barrido de luz y esquinas HUD ----------
+  // Solo decoración: sin textos (no entra en la auditoría de textos) y determinista (depende solo de t).
+  function hud() {
+    if (DATA.marca.estilo !== "futurista") return;
+    const A = R.acento, A2 = R.acento2, capa = h("div", "", "position:absolute;inset:0;pointer-events:none;overflow:hidden"); root.appendChild(capa);
+    capa.appendChild(h("div", "", `position:absolute;inset:0;opacity:.5;background-image:linear-gradient(${R.linea} 1px,transparent 1px),linear-gradient(90deg,${R.linea} 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 85% 70% at 50% 40%,#000 0%,transparent 78%);mask-image:radial-gradient(ellipse 85% 70% at 50% 40%,#000 0%,transparent 78%);opacity:.22`));
+    const piso = h("div", "", `position:absolute;left:-50%;width:200%;top:${H * 0.66}px;height:${H * 0.6}px;transform-origin:50% 0;transform:perspective(${H * 0.5}px) rotateX(72deg);background-image:linear-gradient(${A}55 2px,transparent 2px),linear-gradient(90deg,${A}44 2px,transparent 2px);background-size:120px 120px;-webkit-mask-image:linear-gradient(#0000,#000 30%,#0000 95%);mask-image:linear-gradient(#0000,#000 30%,#0000 95%);opacity:.32`);
+    capa.appendChild(piso);
+    capa.appendChild(h("div", "", `position:absolute;left:0;right:0;top:${H * 0.66 - 2}px;height:3px;background:linear-gradient(90deg,transparent,${A},${A2},transparent);opacity:.55;filter:blur(1px)`));
+    const barrido = h("div", "", `position:absolute;left:0;right:0;height:220px;background:linear-gradient(transparent,${A}14 45%,${A}38 50%,${A}14 55%,transparent);mix-blend-mode:screen`);
+    capa.appendChild(barrido);
+    const L = 54, g = 3, m = 36, esq = [[m, m, "top", "left"], [W - m - L, m, "top", "right"], [m, H - m - L, "bottom", "left"], [W - m - L, H - m - L, "bottom", "right"]];
+    for (const [x, y, v, hz] of esq) capa.appendChild(h("div", "", `position:absolute;left:${x}px;top:${y}px;width:${L}px;height:${L}px;border-${v}:${g}px solid ${A};border-${hz}:${g}px solid ${A};opacity:.7;filter:drop-shadow(0 0 6px ${A})`));
+    const punto = h("div", "", `position:absolute;left:${W - m - L - 26}px;top:${m + 6}px;width:12px;height:12px;border-radius:50%;background:${A2};box-shadow:0 0 14px ${A2}`); capa.appendChild(punto);
+    UPD.push((t) => {
+      piso.style.backgroundPosition = `0 ${(t * 60) % 120}px, 0 0`;
+      barrido.style.top = `${((t % 6) / 6) * (H + 440) - 220}px`;
+      punto.style.opacity = 0.35 + 0.65 * (0.5 + 0.5 * Math.cos(t * Math.PI));
+    });
+  }
+
   // ---------- arranque ----------
   (async () => {
     // espera a que se ejecuten todos los <script> (motion.js registra componentes) y a las fuentes
@@ -645,11 +666,12 @@
     // carga explícita de las fuentes web locales (Fraunces) antes de medir textos: el render no depende del azar de la carga
     await Promise.all(["700 100px Fraunces", "italic 700 100px Fraunces", "400 100px Fraunces"].map((f) => document.fonts.load(f, "Aá¿?$0").catch(() => {})));
     await document.fonts.ready;
-    if (DATA.poster) { await poster(DATA.poster); window.seek = () => {}; window.done = true; return; }
+    if (DATA.poster) { await poster(DATA.poster); hud(); UPD.forEach((f) => f(1.2)); window.seek = () => {}; window.done = true; return; }
     fondo(P.fondo, escenasCapa);
     DATA.escenas.forEach(escena);
     efectos();
     pelicula(P.fondo);
+    hud();
     interfaz();
     await Promise.all(FOTOS.map((i) => i.decode().catch(() => {})));
     ajustar();

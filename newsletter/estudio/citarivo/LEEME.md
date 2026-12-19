@@ -160,3 +160,11 @@ node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html 
 - Música y fotos: Mixkit (licencia libre de Mixkit).
 - Voz: Speko (Cartesia sonic-3), pagada por uso.
 - Sin servicios de IA de imagen ni de video.
+
+## Estilo futurista (rama `claude/motor-futurista`, 19/12/2026, en prueba)
+
+- Con los colores del sitio nuevo: fondo azul noche, texto claro, acento cian `#73F7FF` y violeta `#B299FF`. Está en `marcas/lana-con-cafe.json` → `v02.estilos.futurista`.
+- Para usarlo, agrega `"estilo": "futurista"` al JSON del reel. Sin esa línea el video sale igual que antes.
+- El motor agrega una capa HUD (`hud()` en `cine/runtime.js`): retícula, piso en perspectiva, línea de horizonte, barrido de luz y esquinas de pantalla. No dibuja texto.
+- En este estilo los planos de acento claro (`"claro:acento"`) se oscurecen solos para que el texto claro mantenga el contraste (`C.plano` en `cine/motion.js`).
+- No es el estilo por defecto: los videos publicados lo usarán solo cuando el dueño lo apruebe.

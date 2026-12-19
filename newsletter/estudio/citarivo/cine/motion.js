@@ -134,7 +134,10 @@
 
   // Plano de color de la marca (p. ej. canela) con degradado y viñeta interna: fondo para tipografía monumental.
   C.plano = (S, o) => {
-    const R = S.R, a = rol(S, o.de, R.acento), b = rol(S, o.a, R.enfasis), capa = S.capa(o.capa || "fondo");
+    const R = S.R, capa = S.capa(o.capa || "fondo");
+    let a = rol(S, o.de, R.acento), b = rol(S, o.a, R.enfasis);
+    // estilo futurista: el texto es claro, así que un plano de acento se vuelve un brillo oscuro (contraste ≥ 4.5:1)
+    if (window.DATA?.marca?.estilo === "futurista") { a = mezcla(a, R.fondo, 0.8); b = mezcla(b, R.fondoProfundo || R.fondo, 0.92); }
     capa.appendChild(h("div", "", `position:absolute;inset:-8%;background:radial-gradient(ellipse 110% 75% at ${o.luz?.[0] ?? 35}% ${o.luz?.[1] ?? 30}%, ${mezcla(a, "#fff", 0.12)} 0%, ${a} 45%, ${b} 100%)`));
     const tex = h("div", "", `position:absolute;inset:-8%;opacity:${o.textura ?? 0.5};background-image:repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 2px, transparent 2px 22px)`); capa.appendChild(tex);
   };

@@ -129,6 +129,60 @@
    "y0": 180,
    "y1": 1440,
    "nota": "Zona conservadora de Citarivo Motion v0.4 (dirección del 7/12/2026): deja 180 px a la derecha para los botones de Instagram/TikTok/YouTube."
+  },
+  "estilos": {
+   "futurista": {
+    "nota": "Estilo del sitio nuevo (rediseño de Codex, 18/12/2026): fondo casi negro, cristal, cian #73F7FF y violeta #B299FF, retícula y HUD. Se elige con \"estilo\": \"futurista\" en el reel.",
+    "roles": {
+     "fondo": "#070B14",
+     "fondo2": "#0D1524",
+     "fondoOscuro": "#04050A",
+     "fondoOscuro2": "#101A33",
+     "tinta": "#F4F8FA",
+     "tenue": "#A9B6C2",
+     "acento": "#73F7FF",
+     "acento2": "#B299FF",
+     "enfasis": "#73F7FF",
+     "superficie": "rgba(16,22,36,.78)",
+     "superficieFuerte": "rgba(24,32,52,.92)",
+     "linea": "rgba(142,234,247,.28)",
+     "sombra": "rgba(0,0,0,.55)",
+     "negativo": "#FF988E",
+     "subFondo": "rgba(4,5,10,.86)",
+     "subTexto": "#F4F8FA",
+     "subActivo": "#73F7FF",
+     "marcaFondo": "#0D1524",
+     "marcaTexto": "#F4F8FA",
+     "fondoProfundo": "#020306",
+     "brillo": "rgba(115,247,255,.42)",
+     "papelSombra": "#04050A",
+     "cifraA": "#F4F8FA",
+     "cifraB": "#73F7FF"
+    },
+    "rolesOscuro": {
+     "fondo": "#04050A",
+     "tinta": "#F4F8FA",
+     "tenue": "#C1C9CF",
+     "enfasis": "#B299FF",
+     "superficie": "rgba(115,247,255,.07)",
+     "superficieFuerte": "rgba(115,247,255,.13)",
+     "linea": "rgba(142,234,247,.3)",
+     "sombra": "rgba(0,0,0,.55)",
+     "marcaFondo": "#0D1524",
+     "marcaTexto": "#F4F8FA",
+     "brillo": "rgba(178,153,255,.5)",
+     "cifraA": "#F4F8FA",
+     "cifraB": "#B299FF",
+     "subFondo": "rgba(4,5,10,.86)"
+    },
+    "tipografia": {
+     "titulares": "'Inter Display', Inter, sans-serif",
+     "texto": "Inter, sans-serif",
+     "display": "'Inter Display', Inter, sans-serif",
+     "mono": "'DejaVu Sans Mono', ui-monospace, monospace",
+     "nota": "Fuentes instaladas en el entorno de render (sin red)."
+    }
+   }
   }
  }
 }

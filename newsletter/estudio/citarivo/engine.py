@@ -297,10 +297,23 @@ const { chromium } = require("playwright"); const fs = require("fs");
 """
 
 
+def con_estilo(marca, estilo):
+    """Copia de la marca con el estilo visual pedido (p. ej. "futurista") encima de sus roles y tipografía. Sin estilo, la marca tal cual."""
+    if not estilo:
+        return marca
+    est = marca["v02"].get("estilos", {}).get(estilo)
+    if not est:
+        raise Bloqueo(f"estilo desconocido para {marca['id']}: {estilo}")
+    m = json.loads(json.dumps(marca)); v = m["v02"]
+    v["roles"] = dict(v["roles"], **est["roles"]); v["rolesOscuro"] = dict(v["rolesOscuro"], **est["rolesOscuro"])
+    v["tipografia"] = dict(v["tipografia"], **est["tipografia"]); v["estilo"] = estilo
+    return m
+
+
 def datos_marca_v2(marca):
     v = marca["v02"]
     return {"nombre": marca["nombre"], "encabezado": marca["encabezado"], "pie": marca["pie"], "cierre": marca["cierre_obligatorio"],
-            "roles": v["roles"], "rolesOscuro": v["rolesOscuro"], "tipografia": v["tipografia"],
+            "roles": v["roles"], "rolesOscuro": v["rolesOscuro"], "tipografia": v["tipografia"], "estilo": v.get("estilo"),
             "logoSvg": open(os.path.join(NEWS, marca["logo"])).read()}
 
 
@@ -535,6 +548,7 @@ def validar_reel(reel, con_voz):
 
 def datos_reel(reel, marca):
     import director
+    marca = con_estilo(marca, reel.get("estilo"))
     v = marca["v02"]; preset_id = reel.get("preset") or v["preset_defecto"]; fmt = formato_de(reel)
     seg = fmt.get("seguro") or zona_segura(marca)
     escenas = []
@@ -544,7 +558,7 @@ def datos_reel(reel, marca):
              "atmosfera": sc.get("atmosfera", ep["atmosfera"]), "camara": sc.get("camara", ep["camara"]), "movimiento": sc.get("movimiento", ep["movimiento"]),
              "transicion": sc.get("transicion", ep["transicion"]) if i else None, "subs": trozos(sc.get("subtitulo", sc["voz"])),
              "intencion": sc["intencion"], "look": ep["look"], "protagonista": ep["protagonista"]}
-        if ep.get("roles"):
+        if ep.get("roles") and not v.get("estilo"):
             e["roles"] = ep["roles"]
         for f in reel.get("fuentes", []):  # la fuente se ve en pantalla en la escena donde aparece la cifra
             if f.get("escena") == i + 1 and f.get("texto"):
