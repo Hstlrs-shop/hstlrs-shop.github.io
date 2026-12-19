@@ -170,7 +170,7 @@ export const INDICES = [
   { proName: "INDEX:ME", title: "S&P/BMV IPC (México)" }, { proName: "BMFBOVESPA:IBOV", title: "Ibovespa (Brasil)" },
   { proName: "INDEX:IAR", title: "S&P Merval (Argentina)" }, { proName: "BVC:ICAP", title: "MSCI COLCAP (Colombia)" },
   { proName: "BCS:MXIPSAPC", title: "MSCI IPSA (Chile)" },
-  { proName: "FX_IDC:USDMXN", title: "Dólar / peso MX" },
+  { proName: "FX_IDC:USDMXN", title: "Dólar / peso MX (mercado)" },
 ];
 
 const BANDERA: Record<string, string> = { MX: "🇲🇽", CO: "🇨🇴", AR: "🇦🇷", PE: "🇵🇪", CL: "🇨🇱" };
@@ -722,7 +722,7 @@ nav.discover a:hover span{transform:translateX(4px);color:var(--gd)}
 <nav class="discover" aria-label="Explorar"><a href="/mundo.html#mercados"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25h24M6 20v-7m6 7V9m6 11v-4m6 4V8M3 9l9-5 6 6 9-7"/></svg>Mercados mundiales <span>→</span></a><a href="/mundo.html#noticias"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h21v20H5a3 3 0 0 1-3-3V10h4v12m5-12h11m-11 5h11m-11 5h6"/></svg>Noticias globales <span>→</span></a><a href="/mundo.html#cuentas"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h16a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM10 9h10m-10 6h1m4 0h1m4 0h1m-11 6h1m4 0h1m4 0h1"/></svg>Calculadoras globales <span>→</span></a><a href="#videos"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h14q6 0 6 6v10q0 6-6 6H8q-6 0-6-6V10q0-6 6-6Zm4 6 8 5-8 5Z"/></svg>Videos <span>↓</span></a></nav>
 <div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div>
-<small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real).</small></div>
+<small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real). El dólar de esta cinta es el precio de mercado; el del tablero es el tipo de cambio oficial que publica cada banco central, por eso pueden no coincidir.</small></div>
 <section class="grid">
 <div class="glass board in d2" id="board"><div class="bh"><h2><span class="dot"></span>Dólar hoy en la región</h2><small id="act">Cargando…</small></div>
 <div id="rows"><p class="soon">Cargando datos oficiales…</p></div>
@@ -781,6 +781,9 @@ var D={},sel="MX",CAP=${JSON.stringify(CAP)},VB0=[0,0,${MAPA_W},${MAPA_H}],vb=VB
 var fmt=function(v,d){return v.toLocaleString("es-MX",{minimumFractionDigits:d,maximumFractionDigits:d})};
 var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 function fe(f){var b=String(f).split("/");if(b.length===3&&!isNaN(+b[1]))return (+b[0])+" "+MES[+b[1]-1]+" "+b[2];var p=String(f).split("-");if(p.length<2||isNaN(+p[1]))return f;return p.length>2?(+p[2])+" "+MES[+p[1]-1]+" "+p[0]:MES[+p[1]-1]+" "+p[0]}
+var MAXF="";function iso(f){var b=String(f).split("/");return b.length===3?b[2]+"-"+b[1]+"-"+b[0]:String(f).slice(0,10)}
+/* MAXF es la fecha más común entre los países (Colombia publica la TRM con la fecha en que rige, un día adelante). Un dólar con fecha anterior es el último que publicó su banco central (p. ej. el BCRP marca «n.d.» en días recientes). */
+function viejo(x){return MAXF&&x&&iso(x.fecha)<MAXF?"último dato publicado · ":""}
 function dd(v){return v<100?4:2}
 function pct(x){if(!x||x.previo==null||!x.previo)return null;return (x.valor-x.previo)/x.previo*100}
 /* Dólar: cambio en %. Tasas e inflación: cambio en puntos (de 5.25 % a 6.27 % son +1.02 puntos, no +19 %). */
@@ -790,14 +793,14 @@ function chg(x,pts){if(!x||x.previo==null)return"";var q=pts?x.valor-x.previo:pc
 function cuenta(el){var fin=+el.dataset.v,dec=+el.dataset.d,suf=el.dataset.s||"",t0=null;if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=fmt(fin,dec)+suf;return}
  requestAnimationFrame(function f(t){if(t0===null)t0=t;var k=Math.max(0,Math.min(1,(t-t0)/900));el.textContent=fmt(fin*(1-Math.pow(1-k,4)),dec)+suf;if(k<1)requestAnimationFrame(f)})}
 function fila(lbl,x,dec,suf,pts,vs){if(!x)return'<div class="row"><div class="k"><span>'+lbl+'</span></div><div class="soon">Pronto</div></div>';
- var c=chg(x,pts);return'<div class="row"><div class="k"><span>'+lbl+'</span>'+(c?'<span class="c">'+c+'<small>'+vs+'</small></span>':'')+'</div><div class="v" data-v="'+x.valor+'" data-d="'+dec+'" data-s="'+suf+'">'+fmt(x.valor,dec)+suf+'</div><div class="s"><a href="'+x.url+'" rel="noopener">'+x.fuente+'</a> · '+fe(x.fecha)+'</div></div>'}
+ var c=chg(x,pts);return'<div class="row"><div class="k"><span>'+lbl+'</span>'+(c?'<span class="c">'+c+'<small>'+vs+'</small></span>':'')+'</div><div class="v" data-v="'+x.valor+'" data-d="'+dec+'" data-s="'+suf+'">'+fmt(x.valor,dec)+suf+'</div><div class="s"><a href="'+x.url+'" rel="noopener">'+x.fuente+'</a> · '+(lbl.indexOf("Dólar")===0?viejo(x):'')+fe(x.fecha)+'</div></div>'}
 function pinta(){var p=D[sel],det=document.getElementById("det");
  document.querySelectorAll("#paises path").forEach(function(e){e.classList.toggle("sel",e.dataset.id===sel)});
  document.querySelectorAll(".br").forEach(function(e){e.classList.toggle("sel",e.dataset.id===sel)});
  if(!p){det.innerHTML='<div class="flag">🌎</div><h2>'+(NOM[sel]||sel)+'</h2><div class="sub">Llega pronto</div><p class="soon">Estamos conectando su banco central como fuente oficial.</p>';return}
  var dol=p.dolar?dd(p.dolar.valor):2;
  det.innerHTML='<div class="flag">'+(BAND[p.id]||"")+'</div><h2>'+p.nombre+'</h2><div class="sub">'+(p.id==="PE"?"Soles":"Pesos")+' por dólar · '+p.moneda+'</div>'
-  +fila(p.id==="AR"?"Dólar oficial":"Dólar",p.dolar,dol,"",false,"vs. día hábil anterior")+(p.id==="AR"?fila("Dólar blue",p.blue,2,"",false,"vs. día anterior"):"")
+  +fila(p.id==="MX"?"Dólar oficial (FIX)":"Dólar oficial",p.dolar,dol,"",false,"vs. día hábil anterior")+(p.id==="AR"?fila("Dólar blue",p.blue,2,"",false,"vs. día anterior"):"")
   +fila("Tasa del banco central",p.tasa,2," %",true,"vs. dato anterior")+fila("Inflación anual",p.inflacion,2," %",true,"vs. mes anterior");
  det.querySelectorAll(".v[data-v]").forEach(cuenta)}
 function elegir(id,ir){sel=id;pinta();if(M2)zoom(id);if(ir||innerWidth<760)document.getElementById("det").scrollIntoView({behavior:"smooth",block:"start"})}
@@ -848,10 +851,10 @@ map.addEventListener("pointerleave",function(){tip.hidden=true});
 addEventListener("resize",ubica);
 map.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.dataset.id){e.preventDefault();elegir(e.target.dataset.id)}});
 fetch("/api/latam").then(function(r){return r.json()}).then(function(j){var rows=document.getElementById("rows"),g=document.getElementById("pings"),ns="http://www.w3.org/2000/svg",max=0.01,bars=[];
- rows.innerHTML="";document.getElementById("act").textContent="Revisado "+new Date(j.actualizado).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
+ rows.innerHTML="";var cu={};j.paises.forEach(function(p){if(p.dolar){var f=iso(p.dolar.fecha);cu[f]=(cu[f]||0)+1}});MAXF=Object.keys(cu).sort(function(x,y){return cu[y]-cu[x]||(y>x?1:-1)})[0]||"";document.getElementById("act").textContent="Revisado "+new Date(j.actualizado).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
  j.paises.forEach(function(p){if(!p.dolar&&!p.tasa)return;D[p.id]=p;var q=pct(p.dolar);if(q!==null)max=Math.max(max,Math.abs(q));
   if(p.dolar){var a=document.createElement("div");a.className="br";a.tabIndex=0;a.setAttribute("role","button");a.dataset.id=p.id;
-   a.innerHTML='<span class="f">'+(BAND[p.id]||"")+'</span><span class="n">'+p.nombre+(p.id==="AR"?" (oficial)":"")+'<small>'+p.moneda+'<span class="src"> · '+p.dolar.fuente.split(" (")[0]+'</span> · '+fe(p.dolar.fecha)+'</small></span><span><span class="v" data-v="'+p.dolar.valor+'" data-d="'+dd(p.dolar.valor)+'">'+fmt(p.dolar.valor,dd(p.dolar.valor))+'</span><span class="c">'+(chg(p.dolar,false)||"&nbsp;")+'</span></span><span class="bar"><i></i></span>';
+   a.innerHTML='<span class="f">'+(BAND[p.id]||"")+'</span><span class="n">'+p.nombre+(p.id==="AR"?" (oficial)":"")+'<small>'+p.moneda+'<span class="src"> · '+p.dolar.fuente.split(" (")[0]+'</span> · '+viejo(p.dolar)+fe(p.dolar.fecha)+'</small></span><span><span class="v" data-v="'+p.dolar.valor+'" data-d="'+dd(p.dolar.valor)+'">'+fmt(p.dolar.valor,dd(p.dolar.valor))+'</span><span class="c">'+(chg(p.dolar,false)||"&nbsp;")+'</span></span><span class="bar"><i></i></span>';
    a.addEventListener("click",function(){elegir(p.id,true)});a.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();elegir(p.id,true)}});
    rows.appendChild(a);cuenta(a.querySelector(".v"));bars.push([a.querySelector(".bar i"),q])}});
  setTimeout(function(){bars.forEach(function(x){if(x[1]===null)return;x[0].style.width=Math.max(4,Math.abs(x[1])/max*100)+"%";x[0].style.background=x[1]>=0?"var(--up)":"var(--dn)"})},150);red();colorea();pinta()})

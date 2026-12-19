@@ -1,3 +1,4 @@
+import { sinRepetidas } from "./repetidas";
 import { limpiarDecisiones, fechaCdmx, tecladoTriada, resumenRespuestas, triadaTick, type Triada } from "./triada";
 import { buildDigest } from "./digest";
 import { num, type Env } from "./env";
@@ -201,9 +202,9 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (p === "/api/top") {
       const q = await env.DB.prepare(
         `SELECT * FROM news WHERE detected_at <= ?1 AND detected_at > ?2 AND impact >= 3
-         ORDER BY views DESC, impact DESC, detected_at DESC LIMIT 6`,
+         ORDER BY views DESC, impact DESC, detected_at DESC LIMIT 12`,
       ).bind(Date.now() - num(env.FREE_DELAY_MIN, 15) * 60_000, Date.now() - 3 * 86400_000).all<any>();
-      return json({ items: q.results.map(mapNews) }, 200, { "cache-control": "public, max-age=60" });
+      return json({ items: sinRepetidas(q.results.map(mapNews), 6) }, 200, { "cache-control": "public, max-age=60" });
     }
 
     // Datos para las gráficas de la portada
@@ -237,18 +238,20 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
 
     if (p === "/api/news" && req.method === "GET") {
       const plan = await memberFromAuth(req, env);
-      const items = await listNews(env, {
+      const limite = Math.min(num(url.searchParams.get("limit") ?? undefined, 30), 100);
+      // Se piden de más para que, al quitar las repetidas del mismo tema, sigan saliendo `limite`.
+      const items = sinRepetidas(await listNews(env, {
         realtime: plan !== null,
-        limit: Math.min(num(url.searchParams.get("limit") ?? undefined, 30), 100),
+        limit: Math.min(limite * 2, 100),
         scope: url.searchParams.get("scope") ?? undefined,
         minImpact: num(url.searchParams.get("min_impact") ?? undefined, 2),
-      });
+      }), limite);
       return json({ realtime: plan !== null, delay_min: plan ? 0 : num(env.FREE_DELAY_MIN, 15), items }, 200,
         { "cache-control": plan ? "no-store" : "public, max-age=30" });
     }
 
     if (p === "/rss.xml") {
-      const items = await listNews(env, { realtime: false, limit: 50, minImpact: 3 });
+      const items = sinRepetidas(await listNews(env, { realtime: false, limit: 80, minImpact: 3 }), 50);
       return new Response(rss(env, items), { headers: { "content-type": "application/rss+xml; charset=utf-8", "cache-control": "public, max-age=60", ...CORS } });
     }
 
