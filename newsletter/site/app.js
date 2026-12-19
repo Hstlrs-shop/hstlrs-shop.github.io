@@ -411,6 +411,7 @@ async function initEarth(planet) {
 
   function positionPins() {
     const size = planet.clientWidth, r = canvas.clientWidth / 2;
+    if (!size) return;
     const rects = [];
     for (const { el, id, coordinates } of pins) {
       const [lambda, phi] = coordinates;
@@ -430,7 +431,13 @@ async function initEarth(planet) {
           dy = rect.bottom + 3;
       }
       rects.push({ x: dx, y: dy, right: dx + bw, bottom: dy + bh });
-      el.style.transform = `translate(${dx}px,${dy}px)`;
+      // Usar el espacio disponible (contenedor menos etiqueta) mantiene la ficha dentro
+      // de la esfera incluso en el cuadro en que cambia la distribución de columnas.
+      const xPct = 100 * dx / (size - bw);
+      const yPct = 100 * dy / (size - bh);
+      el.style.left = xPct + "%";
+      el.style.top = yPct + "%";
+      el.style.transform = `translate(-${xPct}%,-${yPct}%)`;
       const sx = px - dx, sy = py - dy;
       const lineX = Math.min(bw, Math.max(0, sx)) - sx;
       const lineY = bh / 2 - sy;
@@ -524,7 +531,14 @@ async function initEarth(planet) {
   document.addEventListener("visibilitychange", updateClocks);
   $(".globe-controls").hidden = false;
   new MutationObserver(syncPins).observe($("#chips"), { childList: true });
-  new ResizeObserver(draw).observe(planet);
+  // Reubicar las etiquetas antes de pintar el nuevo ancho. El lienzo puede esperar al siguiente cuadro.
+  function align() {
+    if (planet.hidden) return;
+    positionPins();
+    draw();
+  }
+  new ResizeObserver(align).observe(planet);
+  document.fonts?.ready.then(align);
 }
 if ($("#planet") && !navigator.connection?.saveData && window.ResizeObserver) {
   initEarth($("#planet")).catch(() => {
