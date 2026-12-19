@@ -419,7 +419,7 @@ def componentes_disponibles():
     return set(re.findall(r"\bC\.(\w+)\s*=", txt))
 
 
-TRANSICIONES = {"cortina", "deslizar", "zoom", "luz", "iris", "empuje", "enfoque", "mascara", "escala", "apple", "taza", "corte", None}
+TRANSICIONES = {"cortina", "deslizar", "zoom", "luz", "iris", "empuje", "enfoque", "mascara", "escala", "apple", "taza", "corte", "cafe", None}
 HEX = __import__("re").compile(r"#[0-9a-fA-F]{3,8}\b")
 
 
@@ -557,7 +557,7 @@ def datos_reel(reel, marca):
         e = {"voz": sc["voz"], "elementos": [], "comp": list(sc["comp"]), "tono": "oscuro" if ep["look"] in ("oscuro", "canela") else None,
              "atmosfera": sc.get("atmosfera", ep["atmosfera"]), "camara": sc.get("camara", ep["camara"]), "movimiento": sc.get("movimiento", ep["movimiento"]),
              "transicion": sc.get("transicion", ep["transicion"]) if i else None, "subs": trozos(sc.get("subtitulo", sc["voz"])),
-             "intencion": sc["intencion"], "look": ep["look"], "protagonista": ep["protagonista"]}
+             "intencion": sc["intencion"], "look": ep["look"], "protagonista": ep["protagonista"], "taza": sc.get("taza")}
         if ep.get("roles") and not v.get("estilo"):
             e["roles"] = ep["roles"]
         for f in reel.get("fuentes", []):  # la fuente se ve en pantalla en la escena donde aparece la cifra
@@ -568,6 +568,11 @@ def datos_reel(reel, marca):
     for k in ("subtitulosY", "subtitulosX", "subtitulosW"):
         if fmt.get(k):
             d[k] = fmt[k]
+    if v.get("estilo") == "futurista":
+        if reel.get("gancho"):
+            d["gancho"] = reel["gancho"]
+        import base64  # Cafecito (imagen hecha con IA, aprobada el 28/11/2026) va incrustada: el motor no lee archivos sueltos
+        d["marca"]["cafecito"] = "data:image/png;base64," + base64.b64encode(open(os.path.join(NEWS, "site/assets/cafecito.png"), "rb").read()).decode()
     return d
 
 
@@ -578,6 +583,44 @@ def auditar_build(trabajo):
     r = json.load(open(out))
     return {"deterministas": all(x["igual"] for x in r["determinismo"]), "cuadros_revisados": r["zona_segura"]["revisados"],
             "problemas": r["zona_segura"]["problemas"][:20], "n_problemas": len(r["zona_segura"]["problemas"]), "errores_consola": r["errores_consola"][:5]}
+
+
+# ---------- estilo futurista: sonidos de edición (generados aquí con ffmpeg: sin derechos de terceros, $0) ----------
+FUT_TRANS = ["apple", "corte", "cafe", "apple", "taza", "cafe"]  # mismo orden que FUTTR en cine/runtime.js
+SFX = {  # cada sonido: cadena de filtros de ffmpeg (fuente + forma), mono 48 kHz
+    "whoosh": "anoisesrc=d=0.7:c=pink:r=48000:a=0.6,highpass=f=250,lowpass=f=3800,afade=t=in:d=0.5:curve=exp,afade=t=out:st=0.5:d=0.2,volume=0.55",
+    "clic": "sine=f=1900:d=0.035:r=48000,volume=0.45",
+    "golpe": "sine=f=62:d=0.32:r=48000,afade=t=out:d=0.32:curve=exp,volume=1.1",
+    "cafe": "anoisesrc=d=0.9:c=brown:r=48000:a=0.7,lowpass=f=650,tremolo=f=8:d=0.7,afade=t=in:d=0.35,afade=t=out:st=0.55:d=0.35,volume=0.8",
+    "brillo": "sine=f=1318.5:d=0.7:r=48000,afade=t=out:st=0.02:d=0.68:curve=exp,volume=0.12",
+    "nota1": "sine=f=659.25:d=1.0:r=48000,afade=t=out:st=0.02:d=0.98:curve=exp,volume=0.28,aecho=0.8:0.6:180:0.25",
+    "nota2": "sine=f=987.77:d=1.1:r=48000,afade=t=out:st=0.02:d=1.08:curve=exp,volume=0.24,aecho=0.8:0.6:180:0.25",
+}
+
+
+def eventos_sonido(reel, build):
+    """Lista (segundo, sonido): sello sonoro al abrir y al cerrar, golpes del gancho y un sonido por transición."""
+    ev = [(0.12, "nota1"), (0.28, "nota2"), (0.62, "whoosh")]
+    for it in (reel.get("gancho") or {}).get("items", []):
+        ev += [(it["at"], "golpe"), (it["at"], "clic")]
+    esc = build["escenas"]
+    for i in range(1, len(esc)):
+        T = esc[i]["t"][0]; tr = FUT_TRANS[(i - 1) % len(FUT_TRANS)]
+        ev += {"apple": [(T - 0.5, "whoosh")], "corte": [(T, "clic"), (T, "golpe")], "cafe": [(T - 0.45, "cafe")],
+               "taza": [(T - 0.45, "whoosh"), (T - 0.1, "brillo")]}[tr]
+    firma = next((c for c in reel["escenas"][-1]["comp"] if c.get("tipo") == "firma"), None)
+    if firma:
+        t = esc[-1]["t"][0] + 0.3 + firma.get("at", 0); ev += [(t, "nota1"), (t + 0.16, "nota2")]
+    return [(max(0.0, round(t, 3)), n) for t, n in ev]
+
+
+def mezclar_sonidos(final, eventos):
+    """Agrega los sonidos de edición a la pista del video (el video no se vuelve a codificar)."""
+    partes = [f"{SFX[n]},adelay={int(t * 1000)}:all=1[s{k}]" for k, (t, n) in enumerate(eventos)]
+    fc = ";".join(partes) + ";[0:a]aformat=sample_rates=48000[v];[v]" + "".join(f"[s{k}]" for k in range(len(eventos))) + f"amix=inputs={len(eventos) + 1}:normalize=0:duration=first[a]"
+    tmp = final + ".sfx.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", final, "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
+    os.replace(tmp, final)
 
 
 def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6"):
@@ -602,6 +645,8 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     tr = round(time.time() - tr, 1)
     final = os.path.join(salida, f"{reel['id']}_{formato_de(reel)['w']}x{formato_de(reel)['h']}.mp4"); shutil.move(os.path.join(trabajo, "final.mp4"), final)
     tms = tiempos(reel, trabajo)
+    if datos["marca"].get("estilo") == "futurista" and con_voz:
+        mezclar_sonidos(final, eventos_sonido(reel, json.load(open(os.path.join(trabajo, "_build.json")))))
     open(os.path.join(salida, f"{reel['id']}.srt"), "w").write(srt(reel, tms))
     port = reel.get("portada") or {}
     pos = {"marca": datos["marca"], "preset": datos["preset"],

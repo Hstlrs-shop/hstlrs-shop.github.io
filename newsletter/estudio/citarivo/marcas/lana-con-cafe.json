@@ -158,7 +158,9 @@
      "papelSombra": "#04050A",
      "cifraA": "#F4F8FA",
      "cifraB": "#73F7FF",
-     "positivo": "#6BF2A8"
+     "positivo": "#6BF2A8",
+     "cafe": "#2A170D",
+     "crema": "#D9944A"
     },
     "rolesOscuro": {
      "fondo": "#04050A",
@@ -175,7 +177,9 @@
      "cifraA": "#F4F8FA",
      "cifraB": "#B299FF",
      "subFondo": "rgba(4,5,10,.86)",
-     "positivo": "#6BF2A8"
+     "positivo": "#6BF2A8",
+     "cafe": "#2A170D",
+     "crema": "#D9944A"
     },
     "tipografia": {
      "titulares": "'D-DIN', 'Inter Display', Inter, sans-serif",

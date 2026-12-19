@@ -458,7 +458,13 @@
       anillo.style.width = anillo.style.height = "460px"; anillo.style.left = `${W / 2 - 230}px`; anillo.style.top = `${o.y - 190}px`;
       UPD.push((t) => { const p = E.outQuint(prog(t, t0, 1.1)); tz.style.opacity = clamp(p * 1.6).toFixed(3);
         tz.style.transform = `translateY(${((1 - p) * 60 + Math.sin(t * 1.3) * 6).toFixed(1)}px) scale(${(0.7 + 0.3 * p).toFixed(4)})`;
-        tz.style.filter = `blur(${((1 - p) * 12).toFixed(2)}px) drop-shadow(0 0 ${(30 + 14 * Math.sin(t * 2)).toFixed(1)}px ${R.brillo})`; animTaza(tz, t, t0 + 0.2); }); }
+        tz.style.filter = `blur(${((1 - p) * 12).toFixed(2)}px) drop-shadow(0 0 ${(30 + 14 * Math.sin(t * 2)).toFixed(1)}px ${R.brillo})`; animTaza(tz, t, t0 + 0.2); });
+      if (DATA.marca.cafecito) { // Cafecito, la presentadora, con borde de luz y su etiqueta obligatoria
+        const cf = h("img", "", `position:absolute;left:${SAFE.x0 + 34}px;top:${o.y - 70}px;width:200px;height:200px;filter:drop-shadow(0 0 3px ${R.acento}) drop-shadow(0 0 22px ${R.brillo})`); cf.src = DATA.marca.cafecito; capa.appendChild(cf); FOTOS.push(cf);
+        const et = h("div", "txt", `position:absolute;left:${SAFE.x0 + 22}px;width:280px;top:${o.y + 136}px;text-align:left;white-space:nowrap;font-family:var(--display);font-weight:400;font-size:28px;color:${R.tenue}`, "Imagen hecha con IA"); capa.appendChild(et);
+        TEXTOS.push({ el: et, vis: () => +et.style.opacity * S.vis() });
+        UPD.push((t) => { const q = E.outQuint(prog(t, t0 + 0.6, 0.8)); cf.style.opacity = et.style.opacity = q.toFixed(3); cf.style.transform = `translateY(${((1 - q) * 50 + Math.sin(t * 1.6) * 5).toFixed(1)}px)`; });
+      } }
     [nom, pie, av].forEach((e) => TEXTOS.push({ el: e, vis: () => +e.style.opacity * S.vis() }));
     UPD.push((t) => {
       const p = E.outQuint(prog(t, t0, 0.9)); logo.style.opacity = clamp(p * 2); logo.style.transform = `translateY(${(1 - p) * 40}px) scale(${0.85 + 0.15 * p})`;
@@ -484,7 +490,7 @@
     const S = { i, R: Rs, oscuro, mov: sc.movimiento, a, b, fin: b, d, k, capa: (n) => (capas[n] || capas.medio).c, at: (x) => a + 0.3 + (x || 0) * k, op: 0, vis: () => S.op };
     if (sc.atmosfera) C.atmosfera(S, sc.atmosfera);
     for (const comp of sc.comp || []) { if (!C[comp.tipo]) throw new Error(`componente desconocido: ${comp.tipo} (escena ${i + 1})`); C[comp.tipo](S, comp); }
-    ESC.push({ S, d, capas, ultima: i === DATA.escenas.length - 1, cam: sc.camara || P.camara, trans: FUT ? (FUTTR.includes(sc.transicion) ? sc.transicion : FUTTR[(i + 5) % FUTTR.length]) : sc.transicion || P.transiciones[i % P.transiciones.length] });
+    ESC.push({ S, d, capas, ultima: i === DATA.escenas.length - 1, cam: sc.camara || P.camara, trans: FUT ? (FUTTR.includes(sc.transicion) ? sc.transicion : FUTTR[(i - 1) % FUTTR.length]) : sc.transicion || P.transiciones[i % P.transiciones.length] });
   }
 
   // Cámara: empuje lento + deriva; cada capa se mueve según su profundidad (parallax). Salida escalonada: el frente se va primero.
@@ -535,7 +541,9 @@
     const linea = h("div", "", `position:absolute;left:0;right:0;top:0;height:4px;visibility:hidden;background:${R.acento};box-shadow:0 0 24px 6px ${R.brillo}`);
     const borde = h("div", "", `position:absolute;left:0;top:0;visibility:hidden;filter:drop-shadow(0 0 18px ${R.brillo})`);
     borde.innerHTML = `<svg viewBox="0 0 64 64" width="100%" height="100%" style="overflow:visible;display:block"><g fill="none" stroke="${R.acento}" stroke-width="7" vector-effect="non-scaling-stroke" stroke-linecap="round"><path vector-effect="non-scaling-stroke" d="M9 24h40v15c0 9.4-7.6 17-17 17h-6C16.6 56 9 48.4 9 39z"/><path vector-effect="non-scaling-stroke" d="M49 26h3.5a9.5 9.5 0 0 1 0 19H48"/></g></svg>`;
-    fx.append(cortina, destello, linea, borde); FX = { cortina, destello, linea, borde };
+    const ola = h("div", "", `position:absolute;left:-4%;width:108%;top:0;height:${Math.round(H * 1.5)}px;visibility:hidden`);
+    ola.innerHTML = `<svg viewBox="0 0 100 150" preserveAspectRatio="none" width="100%" height="100%" style="display:block"><path d="M0 8 C12 0 25 0 37 6 S62 14 75 7 S92 0 100 5 V145 C88 150 75 150 63 144 S38 136 25 143 S8 150 0 145 Z" fill="${R.cafe || R.fondoOscuro2}"/><path d="M0 8 C12 0 25 0 37 6 S62 14 75 7 S92 0 100 5" fill="none" stroke="${R.crema || R.acento}" vector-effect="non-scaling-stroke" style="stroke-width:10px"/></svg>`;
+    fx.append(cortina, destello, linea, borde, ola); FX = { cortina, destello, linea, borde, ola };
   }
 
   // ---------- interfaz fija: progreso por capítulos, marca, contador de escena y subtítulos ----------
@@ -551,8 +559,17 @@
     lg.firstElementChild.setAttribute("width", 44); lg.firstElementChild.setAttribute("height", 44);
     const nm = h("div", "txt", `font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:4px;color:${R.marcaTexto}`, esc(DATA.marca.encabezado));
     if (FUT) { lg.innerHTML = ""; lg.style.background = R.fondoProfundo; lg.style.boxShadow = `inset 0 0 0 1.5px ${R.acento}`; const tz = taza(48); tz.style.position = "relative"; lg.appendChild(tz);
-      animTaza(tz, 0.3, -5); UPD.push((t) => { lg.style.visibility = t < 1.15 ? "hidden" : "visible"; }); }
-    marca.append(lg, nm); ui.appendChild(marca); TEXTOS.push({ el: nm, vis: () => 1 });
+      UPD.push((t) => {
+        lg.style.visibility = t < 1.15 ? "hidden" : "visible";
+        const k = ESC.findIndex((e) => t >= e.S.a && t < e.S.b), tend = k >= 0 ? DATA.escenas[k].taza : null, a = k >= 0 ? ESC[k].S.a : 0;
+        animTaza(tz, t, tend ? a + 0.2 : -5); const baja = tend === "baja";
+        tz._baja.setAttribute("opacity", baja ? 1 : 0); tz._graf.forEach((g) => g.forEach((x) => (x.style.opacity = baja ? 0 : 1)));
+        const pulso = tend && t > a + 0.2 ? Math.exp(-(t - a - 0.2) * 3.5) : 0;
+        lg.style.transform = `scale(${(1 + 0.22 * pulso).toFixed(4)})`; lg.style.boxShadow = `inset 0 0 0 1.5px ${baja ? R.negativo : R.acento}`;
+      }); }
+    marca.append(lg, nm); ui.appendChild(marca);
+    if (FUT) { const tc = taza(34); tc.style.top = `${SAFE.y0 - 40 - 36}px`; ui.appendChild(tc); const x0 = SAFE.x0, x1 = W - SAFE.x0 - 34;
+      UPD.push((t) => { const f = clamp(t / DATA.total); tc.style.left = `${(x0 + (x1 - x0) * f).toFixed(1)}px`; tc.style.visibility = t < 1.15 ? "hidden" : "visible"; animTaza(tc, t, -5); }); } TEXTOS.push({ el: nm, vis: () => 1 });
     const cnt = h("div", "txt", `position:absolute;right:${W - SAFE.x1 + 12}px;top:${SAFE.y0 + 26}px;font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:3px;font-variant-numeric:tabular-nums`); ui.appendChild(cnt);
     TEXTOS.push({ el: cnt, vis: () => 1 });
     // subtítulos dinámicos: cristal oscuro con la palabra actual resaltada
@@ -605,11 +622,13 @@
     if (o.foto) C.foto(S, { src: o.foto, x: vertical ? 0 : Math.round(W * 0.42), w: vertical ? W : Math.round(W * 0.58), h: vertical ? Math.round(H * 0.72) : H, velo: vertical ? "linear-gradient(180deg, rgba(20,11,7,.55), rgba(20,11,7,.35) 40%, #140B07 100%)" : "linear-gradient(90deg, #140B07 0%, rgba(20,11,7,.55) 45%, rgba(20,11,7,.25))", zoom: [1.06, 1.06] });
     const halo = h("div", "", `position:absolute;left:${vertical ? W * 0.55 - 500 : W * 0.75 - 400}px;top:${vertical ? H * 0.3 - 500 : H * 0.5 - 400}px;width:${vertical ? 1000 : 800}px;height:${vertical ? 1000 : 800}px;border-radius:50%;background:radial-gradient(circle, ${RO.brillo} 0%, transparent 62%);opacity:.45`); root.appendChild(halo);
     // v0.4: en lugar de foto, la estructura isométrica de la pieza (los compartimentos, con el protagonista encendido)
+    if (FUT) { const tz = taza(380); tz.style.left = `${W / 2 - 190}px`; tz.style.top = `${vertical ? 470 : H * 0.5 - 190}px`; tz.style.filter = `drop-shadow(0 0 44px ${RO.brillo})`; root.appendChild(tz); animTaza(tz, 1.2, -5); o.iso = null; }
     if (o.iso && C.iso) C.iso(S, Object.assign({}, o.iso, vertical ? { x: W * 0.56, y: 760, escala: 150 } : { x: W * 0.76, y: 470, escala: 96 }, { capa: "medio", at: -10, etiquetaSize: vertical ? 40 : 26 }));
-    const gq = o.iso ? null : h("div", "", `position:absolute;${vertical ? "right:-40px;top:180px;font-size:1000px" : "right:40px;top:-40px;font-size:820px"};font-family:var(--serif);font-style:italic;font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,248,238,.22)`, "?"); if (gq) root.appendChild(gq);
+    const gq = o.iso || FUT ? null : h("div", "", `position:absolute;${vertical ? "right:-40px;top:180px;font-size:1000px" : "right:40px;top:-40px;font-size:820px"};font-family:var(--serif);font-style:italic;font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,248,238,.22)`, "?"); if (gq) root.appendChild(gq);
     const lg = h("div", "", `position:absolute;left:${m}px;top:${vertical ? 150 : 48}px;display:flex;align-items:center;gap:18px;font-family:var(--display);font-weight:800;font-size:${vertical ? 32 : 26}px;letter-spacing:4px;color:${RO.marcaTexto}`);
     const lgi = h("div", "", `width:${vertical ? 72 : 56}px;height:${vertical ? 72 : 56}px;border-radius:20px;background:${RO.marcaFondo};display:flex;align-items:center;justify-content:center`, DATA.marca.logoSvg);
     lgi.firstElementChild.setAttribute("width", vertical ? 52 : 40); lgi.firstElementChild.setAttribute("height", vertical ? 52 : 40);
+    if (FUT) { lgi.innerHTML = ""; lgi.style.background = RO.fondoProfundo; lgi.style.boxShadow = `inset 0 0 0 1.5px ${RO.acento}`; const tz = taza(vertical ? 54 : 42); tz.style.position = "relative"; lgi.appendChild(tz); animTaza(tz, 1.2, -5); }
     lg.append(lgi, h("span", "", "", esc(DATA.marca.encabezado))); root.appendChild(lg);
     const kick = h("div", "", `position:absolute;left:${m}px;top:${vertical ? 1010 : 150}px;display:flex;align-items:center;gap:18px;font-family:var(--display);font-weight:700;font-size:${vertical ? 34 : 26}px;letter-spacing:6px;text-transform:uppercase;color:${RO.enfasis}`, `<span style="display:inline-block;width:70px;height:3px;background:${RO.enfasis}"></span>${esc(o.etiqueta)}`); root.appendChild(kick);
     const tit = h("div", "", `position:absolute;left:${m}px;${vertical ? `width:${W - 2 * m - 60}px;top:1090px` : `top:210px;width:${Math.round(W * 0.56)}px`};font-family:var(--serif);font-weight:700;font-size:${vertical ? 168 : 100}px;line-height:.98;letter-spacing:${vertical ? -4 : -2.5}px;color:${RO.tinta}`);
@@ -653,7 +672,7 @@
   // Solo decoración: sin textos (no entra en la auditoría de textos) y determinista (depende solo de t).
   // ---------- estilo futurista: la taza de Lana con Café como protagonista ----------
   const FUT = DATA.marca.estilo === "futurista";
-  const FUTTR = ["apple", "corte", "taza", "apple", "taza", "corte"];
+  const FUTTR = ["apple", "corte", "cafe", "apple", "taza", "cafe"];
   let NTZ = 0;
   // Taza en vidrio oscuro con borde de luz, vapor vivo y la gráfica verde que sube: café + mercados.
   function taza(size) {
@@ -667,9 +686,9 @@
 <path d="M49 28h3.5a7.5 7.5 0 0 1 0 15H48" fill="none" stroke="url(#${u}b)" stroke-width="3.4" stroke-linecap="round"/>
 <path d="M9 24h40v15c0 9.4-7.6 17-17 17h-6C16.6 56 9 48.4 9 39z" fill="url(#${u}c)" stroke="url(#${u}b)" stroke-width="1.5"/>
 ${F(`<path d="M10 24.6h38" stroke="${R.acento}" stroke-width="2" filter="url(#${u}g)"/>`)}
-${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}
+${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}<g class="baja" fill="none" stroke="${R.negativo}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"><path d="M15 33l7.5 7 5.5-4 10 11"/><path d="M33 47.5h6.5V41"/></g>
 <rect x="5" y="58" width="48" height="3.5" rx="1.75" fill="url(#${u}b)"/>${F(`<rect x="5" y="58" width="48" height="3.5" rx="1.75" fill="${R.acento}" filter="url(#${u}g)" opacity=".7"/>`)}</svg>`;
-    w._vap = [...w.querySelectorAll(".vapor path")]; w._graf = [...w.querySelectorAll(".graf")].map((g) => [...g.children]);
+    w._vap = [...w.querySelectorAll(".vapor path")]; w._baja = w.querySelector(".baja"); w._graf = [...w.querySelectorAll(".graf")].map((g) => [...g.children]);
     return w;
   }
   // vapor que sube y se desvanece en bucle; la gráfica se traza a partir de t0 (todo depende solo de t)
@@ -698,6 +717,27 @@ ${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}
       animTaza(tz, t, 0.1);
     });
   }
+  // Gancho: frases gigantes palabra por palabra sobre negro, al ritmo de la voz (DATA.gancho = {items: [{texto, at}], fin}).
+  function gancho() {
+    const G = DATA.gancho; if (!FUT || !G || !G.items?.length) return;
+    const fin = G.fin ?? G.items[G.items.length - 1].at + 1.0, t0 = G.items[0].at;
+    const capa = h("div", "", `position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 90% 60% at 50% 45%, ${R.fondoOscuro2} 0%, ${R.fondoProfundo} 70%)`); root.appendChild(capa);
+    const ancho = W - 2 * (SAFE.x0 + 20), med = h("span", "", "position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:100px;letter-spacing:2px"); document.body.appendChild(med);
+    const els = G.items.map((it, i) => {
+      med.textContent = it.texto.toUpperCase(); const fs = Math.min(230, Math.floor((100 * ancho) / med.getBoundingClientRect().width));
+      const ult = i === G.items.length - 1, e = h("div", "", `position:absolute;left:0;right:0;top:${Math.round(H * 0.44 - fs * 0.55)}px;text-align:center;white-space:nowrap;font-family:var(--display);font-weight:700;font-size:${fs}px;letter-spacing:2px;line-height:1.1;color:${ult ? R.acento : R.tinta};${ult ? `text-shadow:0 0 40px ${R.brillo}` : ""}`, esc(it.texto.toUpperCase()));
+      capa.appendChild(e); return { e, a: it.at, b: G.items[i + 1]?.at ?? fin };
+    }); med.remove();
+    const barra = h("div", "", `position:absolute;left:${SAFE.x0 + 20}px;right:${SAFE.x0 + 20}px;top:${Math.round(H * 0.6)}px;height:3px;background:linear-gradient(90deg, ${R.acento}, ${R.acento2});transform-origin:left`); capa.appendChild(barra);
+    UPD.push((t) => {
+      const vis = t >= t0 - 0.05 && t < fin + 0.35; capa.style.display = vis ? "block" : "none"; if (!vis) return;
+      capa.style.opacity = Math.min(prog(t, t0 - 0.05, 0.12), 1 - E.inOutCubic(prog(t, fin, 0.3))).toFixed(3);
+      els.forEach(({ e, a, b }) => { const p = E.outQuint(prog(t, a, 0.35)), q = b >= fin ? 0 : prog(t, b - 0.06, 0.14);
+        e.style.opacity = (t < a ? 0 : (1 - q) * clamp(p * 1.5)).toFixed(3); e.style.filter = p < 1 ? `blur(${((1 - p) * 16).toFixed(2)}px)` : "none";
+        e.style.transform = `scale(${(1.18 - 0.18 * p - 0.06 * q).toFixed(4)}) translateY(${(-40 * q).toFixed(1)}px)`; });
+      barra.style.transform = `scaleX(${prog(t, t0, fin - t0).toFixed(4)})`;
+    });
+  }
   // silueta de la taza como máscara (para la transición "taza")
   const MASCARA_TAZA = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M9 24h40v15c0 9.4-7.6 17-17 17h-6C16.6 56 9 48.4 9 39z'/><path d='M49 28h3.5a7.5 7.5 0 0 1 0 15H48' fill='none' stroke='black' stroke-width='4'/></svg>")}")`;
   // Transiciones estilo comercial: empuje con foco (apple), revelado por la silueta de la taza (taza) y corte de señal (corte).
@@ -713,6 +753,12 @@ ${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}
     nd.opacity = 1;
     if (p < 1) { nd.webkitMaskImage = MASCARA_TAZA; nd.webkitMaskRepeat = "no-repeat"; nd.webkitMaskSize = `${sz}px ${sz}px`; nd.webkitMaskPosition = `${(W / 2 - sz * 0.453).toFixed(1)}px ${(H / 2 - sz * 0.625).toFixed(1)}px`; }
     pd.opacity = 1; pd.transform = `scale(${(1 + 0.08 * q).toFixed(4)})`; pd.filter = p > 0 && p < 1 ? `brightness(${(1 - 0.7 * Math.min(1, q * 3)).toFixed(3)})` : "none";
+  };
+  // Ola de café: una ola oscura con borde de crema sube y cubre; detrás ya está la escena nueva.
+  TRX.cafe = (pd, nd, p, fx) => {
+    const q = E.inOutCubic(p), o = fx.ola.style, on = p >= 0.5;
+    o.visibility = p > 0 && p < 1 ? "visible" : "hidden"; o.transform = `translateY(${lerp(H, -1.6 * H, q).toFixed(1)}px)`;
+    pd.opacity = on ? 0 : 1; nd.opacity = on ? 1 : 0; pd.transform = `translateY(${(-70 * q).toFixed(1)}px)`; nd.transform = `translateY(${(70 * (1 - q)).toFixed(1)}px)`;
   };
   TRX.corte = (pd, nd, p, fx) => {
     const on = p >= 0.5, k = 1 - Math.abs(p - 0.5) * 2, d = on ? nd : pd;
@@ -756,11 +802,12 @@ ${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}
     hud();
     interfaz();
     apertura();
+    gancho();
     await Promise.all(FOTOS.map((i) => i.decode().catch(() => {})));
     ajustar();
     window.seek = (t) => {
       ESC.forEach((e) => { const st = e.d.style; st.visibility = "hidden"; st.transform = st.clipPath = st.webkitMaskImage = ""; st.filter = "none"; st.opacity = 1; e.S.op = 0; });
-      FX.cortina.style.visibility = FX.destello.style.visibility = FX.linea.style.visibility = FX.borde.style.visibility = "hidden";
+      FX.cortina.style.visibility = FX.destello.style.visibility = FX.linea.style.visibility = FX.borde.style.visibility = FX.ola.style.visibility = "hidden";
       for (let i = 0; i < ESC.length; i++) {
         const e = ESC[i], nx = ESC[i + 1];
         if (t >= e.S.a - TR && t < e.S.b + TR) {

@@ -174,4 +174,14 @@ node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html 
   - **Cierre:** la taza grande flota sobre el nombre y el aviso.
 - **Transiciones estilo comercial** (solo en este estilo, en orden): `apple` (la escena se acerca y se desenfoca; la nueva llega a foco), `corte` (corte seco con una línea de luz) y `taza` (la escena nueva aparece dentro de la silueta de la taza, que crece hasta llenar la pantalla).
 - La animación de apertura se quita del todo al terminar (`display:none`). Así cada cuadro sale idéntico en la prueba de repetición.
+- **Versión 3 (19/12):**
+  - **Gancho:** frases gigantes al ritmo de la voz, después de la apertura. Van en el campo `"gancho": {"items": [{"texto", "at"}], "fin"}` del reel.
+  - **Taza que reacciona:** cada escena puede llevar `"taza": "sube"` (el sello late y la flecha verde se vuelve a trazar) o `"taza": "baja"` (flecha roja hacia abajo). Úsalo solo si el dato de la escena de verdad sube o baja.
+  - **Cifra con golpe de luz:** cada vez que la cifra llega a su valor hay un destello, y luego una pausa dramática que oscurece el resto un momento.
+  - **Transición `cafe`:** una ola de café con borde de crema.
+  - **Tacita en la barra de progreso:** avanza con el video.
+  - **Cafecito en el cierre,** con borde de luz y su etiqueta «Imagen hecha con IA».
+  - **Portada con la taza grande.**
+  - **Sonidos de edición** (`SFX` y `eventos_sonido` en `engine.py`): whoosh, clic, golpe, café y el sello sonoro de dos notas al abrir y al cerrar. Se generan con ffmpeg, sin derechos de terceros ni costo.
+  - **Música:** `--musica` con una pista de Mixkit, por ejemplo la 623 «Deep Urban», con `--inicio 6`.
 - No es el estilo por defecto: los videos publicados lo usarán solo cuando el dueño lo apruebe.
