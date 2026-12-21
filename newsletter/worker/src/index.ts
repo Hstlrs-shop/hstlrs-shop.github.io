@@ -160,6 +160,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (p === "/herramientas") return herramientasPage(env);
     if (p === "/vista-portada") return vistaPortada(env);
     if (p === "/interes-compuesto") return (await import("./interes")).interesPage(env, ctx);
+    if (p === "/sueldo-neto") return (await import("./sueldo")).sueldoPage(env);
     if (p === "/yo-a-los-65") return (await import("./yo65")).yo65Page(env, ctx);
     if (p === "/vista-yo65") return Response.redirect(`${env.SITE_URL}/yo-a-los-65`, 301);
     if (p === "/api/latam" && req.method === "GET") return latamApi(req, env, ctx);
