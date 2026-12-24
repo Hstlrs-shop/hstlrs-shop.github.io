@@ -1,5 +1,5 @@
-// Calculadora de sueldo neto (#5 de la lista, 21/12/2026). Por ahora solo México: los demás países se agregan
-// cuando sus tablas oficiales estén verificadas (si no hay fuente oficial, ese país no se publica).
+// Calculadora de sueldo neto (#5 de la lista, 21/12/2026). Aquí México; Colombia, Chile, Argentina y Perú están en
+// src/sueldo-latam.ts (24/12/2026), con sus cuentas en site/sueldo-latam.js.
 // México, febrero a diciembre de 2026 (fuentes oficiales, revisadas el 21/12/2026):
 //  - ISR: tarifa mensual del art. 96 LISR, Anexo 8 de la RMF 2026, apartado B.V (SAT, DOF 28/12/2025).
 //  - Subsidio para el empleo: 15.02 % de la UMA mensual si el ingreso del mes es de hasta $11,492.66
@@ -64,20 +64,8 @@ export function sueldoNetoMX(bruto: number, zona: "general" | "frontera" = "gene
   return { bruto: r2(bruto), isr, subsidio: Math.min(subsidio, isr), isrNeto, imss, neto: r2(bruto - isrNeto - imss), sbcDiario, minimo };
 }
 
-const pesos = (n: number) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(n);
-const h = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-export async function sueldoPage(env: Env): Promise<Response> {
-  const { layout } = await import("./pages");
-  const url = `${env.SITE_URL}/sueldo-neto`;
-  const M = MX_SUELDO;
-  const ej = sueldoNetoMX(15000);
-  const filas = M.tarifa.map(([li, c, p], i) => {
-    const ls = i + 1 < M.tarifa.length ? pesos(r2(M.tarifa[i + 1][0] - 0.01)) : "En adelante";
-    return `<tr><td>${pesos(li)}</td><td>${ls}</td><td>${pesos(c)}</td><td>${p.toFixed(2)} %</td></tr>`;
-  }).join("");
-  const body = `<main class="sn"><style>
-.sn{--bg:#140c08;--bg2:#1f140e;--bd:rgba(226,179,60,.2);--tx:#F5F1EA;--mu:#CFC6BA;--gd:#E2B33C;background:var(--bg);color:var(--tx);padding:28px 16px 48px}
+/** Estilos de las calculadoras de sueldo neto (México y los demás países, src/sueldo-latam.ts). */
+export const SN_CSS = `.sn{--bg:#140c08;--bg2:#1f140e;--bd:rgba(226,179,60,.2);--tx:#F5F1EA;--mu:#CFC6BA;--gd:#E2B33C;background:var(--bg);color:var(--tx);padding:28px 16px 48px}
 .sn .in{max-width:860px;margin:0 auto} .sn a{color:var(--gd)}
 .sn .crumbs{font-size:13px;color:var(--mu)} .sn .crumbs a{color:var(--mu)}
 .sn .eyebrow{color:var(--gd);letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:700;margin:14px 0 4px}
@@ -97,17 +85,31 @@ export async function sueldoPage(env: Env): Promise<Response> {
 .sn .ad{margin:24px 0;min-height:90px;border:1px dashed var(--bd);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--mu);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 .sn details{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:8px 0} .sn summary{cursor:pointer;font-weight:600}
 .sn .pie{font-size:13px;color:var(--mu);margin-top:28px;border-top:1px solid var(--bd);padding-top:14px}
-</style><div class="in">
+`;
+
+const pesos = (n: number) => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(n);
+const h = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+export async function sueldoPage(env: Env): Promise<Response> {
+  const [{ layout }, { selectorPaises }] = await Promise.all([import("./pages"), import("./sueldo-latam")]);
+  const url = `${env.SITE_URL}/sueldo-neto`;
+  const M = MX_SUELDO;
+  const ej = sueldoNetoMX(15000);
+  const filas = M.tarifa.map(([li, c, p], i) => {
+    const ls = i + 1 < M.tarifa.length ? pesos(r2(M.tarifa[i + 1][0] - 0.01)) : "En adelante";
+    return `<tr><td>${pesos(li)}</td><td>${ls}</td><td>${pesos(c)}</td><td>${p.toFixed(2)} %</td></tr>`;
+  }).join("");
+  const body = `<main class="sn"><style>${SN_CSS}</style><div class="in">
 <nav class="crumbs"><a href="/">Inicio</a> › <a href="/herramientas">Herramientas</a> › Sueldo neto</nav>
 <p class="eyebrow">Calculadora gratis · México · ${h(M.periodo)}</p>
 <h1>Calculadora de sueldo neto</h1>
 <p class="lead">Escribe tu sueldo bruto del mes y mira cuánto te llega después del ISR (con el subsidio para el empleo) y de tu cuota del IMSS.</p>
 <div class="grid">
 <form class="card" id="snf" data-m='${h(JSON.stringify(M))}' onsubmit="return false">
-<label>País<select id="pais"><option value="mx">México · MXN</option></select></label>
+${selectorPaises("/sueldo-neto")}
 <label>Sueldo bruto mensual (MXN)<input id="bruto" type="number" inputmode="decimal" min="0" step="any" value="15000"></label>
 <label>Zona del salario mínimo<select id="zona"><option value="general">Resto del país</option><option value="frontera">Zona Libre de la Frontera Norte</option></select></label>
-<p class="src">Colombia, Argentina, Perú y Chile llegan pronto, cuando tengamos sus tablas oficiales verificadas.</p>
+<p class="src">¿Trabajas en otro país? Elige Colombia, Chile, Argentina o Perú arriba.</p>
 </form>
 <div class="card" aria-live="polite">
 <p class="k">Te llega al mes (aprox.)</p><p class="v" id="neto">${h(pesos(ej.neto))}</p>
