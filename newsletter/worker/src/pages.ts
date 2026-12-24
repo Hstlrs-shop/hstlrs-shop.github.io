@@ -185,6 +185,7 @@ export async function sitemap(env: Env): Promise<Response> {
     `<url><loc>${env.SITE_URL}/interes-compuesto</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${env.SITE_URL}/sueldo-neto</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
     ...["colombia", "chile", "argentina", "peru"].map((c) => `<url><loc>${env.SITE_URL}/sueldo-neto-${c}</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`),
+    `<url><loc>${env.SITE_URL}/calculadora-liquidacion</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${env.SITE_URL}/yo-a-los-65</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${env.SITE_URL}/guia</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>`,
     `<url><loc>${env.SITE_URL}/mercados.html</loc></url>`,

@@ -166,6 +166,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
       const ps = sl.sueldoLatamDePath(p);
       if (ps) return sl.sueldoLatamPage(env, ps);
     }
+    if (p === "/calculadora-liquidacion" || p === "/calculadora-finiquito") return (await import("./liquidacion")).liquidacionPage(env);
     if (p === "/yo-a-los-65") return (await import("./yo65")).yo65Page(env, ctx);
     if (p === "/vista-yo65") return Response.redirect(`${env.SITE_URL}/yo-a-los-65`, 301);
     if (p === "/api/latam" && req.method === "GET") return latamApi(req, env, ctx);
