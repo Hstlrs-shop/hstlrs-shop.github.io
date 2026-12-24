@@ -1,0 +1,343 @@
+{
+  "id": "ATLAS-MX-US-2024",
+  "marca": "lana-con-cafe",
+  "tema": "Crecimiento del PIB real de México y Estados Unidos en 2024",
+  "portada": {
+    "titular": "¿Qué economía creció más?",
+    "etiqueta": "México y Estados Unidos · 2024"
+  },
+  "fuentes": [
+    {
+      "nombre": "Banco Mundial · Crecimiento anual del PIB real · MEX",
+      "escena": 3,
+      "texto": "Banco Mundial · PIB real · 2024",
+      "url": "https://api.worldbank.org/v2/country/MEX/indicator/NY.GDP.MKTP.KD.ZG?date=2024&format=json",
+      "cita": "MEX · 2024 · 1.45993529688812 %",
+      "consultada": "2026-12-19",
+      "y": 1110,
+      "at": 0.25
+    },
+    {
+      "nombre": "Banco Mundial · Crecimiento anual del PIB real · USA",
+      "escena": 4,
+      "texto": "Banco Mundial · PIB real · 2024",
+      "url": "https://api.worldbank.org/v2/country/USA/indicator/NY.GDP.MKTP.KD.ZG?date=2024&format=json",
+      "cita": "USA · 2024 · 2.79318715363841 %",
+      "consultada": "2026-12-19",
+      "y": 1110,
+      "at": 0.25
+    }
+  ],
+  "escenas": [
+    {
+      "voz": "¿México o Estados Unidos? ¿Qué economía creció más en dos mil veinticuatro? Elige antes de ver la respuesta.",
+      "intencion": "pregunta_inicial",
+      "comp": [
+        {
+          "tipo": "reticula",
+          "columnas": 6,
+          "x0": 96,
+          "x1": 900,
+          "at": -0.3
+        },
+        {
+          "tipo": "luzvol",
+          "x": 650,
+          "y": -200,
+          "haces": 4,
+          "abanico": [
+            -8,
+            28
+          ],
+          "at": -0.2,
+          "fuerza": 0.55
+        },
+        {
+          "tipo": "kicker",
+          "texto": "Duelo del atlas · 2024",
+          "num": "01",
+          "x": 120,
+          "y": 300,
+          "at": 0,
+          "capa": "frente"
+        },
+        {
+          "tipo": "texto",
+          "texto": "¿Qué economía creció más?",
+          "fuente": "display",
+          "size": 102,
+          "x": 120,
+          "y": 390,
+          "w": 756,
+          "fit": 310,
+          "at": 0.1,
+          "peso": 700,
+          "capa": "frente"
+        },
+        {
+          "tipo": "texto",
+          "texto": "A   México",
+          "fuente": "display",
+          "size": 64,
+          "x": 120,
+          "y": 795,
+          "w": 756,
+          "fit": 100,
+          "at": 0.8,
+          "peso": 700,
+          "capa": "frente"
+        },
+        {
+          "tipo": "texto",
+          "texto": "B   Estados Unidos",
+          "fuente": "display",
+          "size": 64,
+          "x": 120,
+          "y": 933,
+          "w": 756,
+          "fit": 100,
+          "at": 1.3,
+          "peso": 700,
+          "capa": "frente"
+        }
+      ]
+    },
+    {
+      "voz": "La clave es el ritmo. Comparamos cuánto creció la producción de cada país en un año, descontando el efecto de los precios.",
+      "intencion": "explicacion_conceptual",
+      "comp": [
+        {
+          "tipo": "reticula",
+          "columnas": 6,
+          "x0": 96,
+          "x1": 900,
+          "at": -0.3
+        },
+        {
+          "tipo": "luzvol",
+          "x": 650,
+          "y": -200,
+          "haces": 4,
+          "abanico": [
+            -8,
+            28
+          ],
+          "at": -0.2,
+          "fuerza": 0.55
+        },
+        {
+          "tipo": "kicker",
+          "texto": "PIB real · 2024",
+          "num": "02",
+          "x": 120,
+          "y": 300,
+          "at": 0,
+          "capa": "frente"
+        },
+        {
+          "tipo": "texto",
+          "texto": "¿Qué medimos?",
+          "fuente": "display",
+          "size": 97,
+          "x": 120,
+          "y": 398,
+          "w": 756,
+          "fit": 270,
+          "at": 0.1,
+          "peso": 700,
+          "capa": "frente"
+        },
+        {
+          "tipo": "texto",
+          "texto": "El cambio anual de la producción, ajustado por inflación.",
+          "fuente": "display",
+          "size": 57,
+          "x": 120,
+          "y": 735,
+          "w": 756,
+          "fit": 315,
+          "at": 0.95,
+          "peso": 700,
+          "capa": "frente"
+        }
+      ]
+    },
+    {
+      "voz": "En México, el producto interno bruto real creció uno punto cuarenta y seis por ciento. ¿Crees que eso alcanzó para ganar el duelo?",
+      "intencion": "visualizacion_cifras",
+      "comp": [
+        {
+          "tipo": "reticula",
+          "columnas": 6,
+          "x0": 96,
+          "x1": 900,
+          "at": -0.3
+        },
+        {
+          "tipo": "luzvol",
+          "x": 650,
+          "y": -200,
+          "haces": 4,
+          "abanico": [
+            -8,
+            28
+          ],
+          "at": -0.2,
+          "fuerza": 0.55
+        },
+        {
+          "tipo": "kicker",
+          "texto": "A   México · 2024",
+          "num": "03",
+          "x": 120,
+          "y": 300,
+          "at": 0,
+          "capa": "frente"
+        },
+        {
+          "tipo": "cifra3d",
+          "valor": 1.46,
+          "prefijo": "",
+          "sufijo": " %",
+          "decimales": 2,
+          "x": 120,
+          "y": 520,
+          "w": 756,
+          "size": 220,
+          "profundidad": 19,
+          "at": 0.6,
+          "capa": "frente"
+        },
+        {
+          "tipo": "texto",
+          "texto": "Crecimiento anual del PIB real",
+          "fuente": "display",
+          "size": 44,
+          "x": 120,
+          "y": 893,
+          "w": 756,
+          "fit": 136,
+          "at": 0.5,
+          "peso": 700,
+          "capa": "frente"
+        }
+      ],
+      "taza": "sube"
+    },
+    {
+      "voz": "En Estados Unidos, dos punto setenta y nueve por ciento. Si elegiste la opción B, acertaste. Su economía creció más rápido ese año.",
+      "intencion": "visualizacion_cifras",
+      "comp": [
+        {
+          "tipo": "reticula",
+          "columnas": 6,
+          "x0": 96,
+          "x1": 900,
+          "at": -0.3
+        },
+        {
+          "tipo": "luzvol",
+          "x": 650,
+          "y": -200,
+          "haces": 4,
+          "abanico": [
+            -8,
+            28
+          ],
+          "at": -0.2,
+          "fuerza": 0.55
+        },
+        {
+          "tipo": "kicker",
+          "texto": "B   Estados Unidos · 2024",
+          "num": "04",
+          "x": 120,
+          "y": 300,
+          "at": 0,
+          "capa": "frente"
+        },
+        {
+          "tipo": "cifra3d",
+          "valor": 2.79,
+          "prefijo": "",
+          "sufijo": " %",
+          "decimales": 2,
+          "x": 120,
+          "y": 520,
+          "w": 756,
+          "size": 220,
+          "profundidad": 19,
+          "at": 0.6,
+          "capa": "frente"
+        },
+        {
+          "tipo": "texto",
+          "texto": "La respuesta es B",
+          "fuente": "display",
+          "size": 66,
+          "x": 120,
+          "y": 886,
+          "w": 756,
+          "fit": 148,
+          "at": 3.8,
+          "peso": 700,
+          "capa": "frente"
+        }
+      ],
+      "taza": "sube"
+    },
+    {
+      "voz": "¿Cambia el resultado en otro año? Abre el atlas de Lana con Café y mueve la gráfica. Información, no asesoría financiera.",
+      "intencion": "conclusion",
+      "comp": [
+        {
+          "tipo": "reticula",
+          "columnas": 6,
+          "x0": 96,
+          "x1": 900,
+          "at": -0.3
+        },
+        {
+          "tipo": "luzvol",
+          "x": 650,
+          "y": -200,
+          "haces": 4,
+          "abanico": [
+            -8,
+            28
+          ],
+          "at": -0.2,
+          "fuerza": 0.55
+        },
+        {
+          "tipo": "kicker",
+          "texto": "lanaconcafe.com",
+          "num": "05",
+          "x": 120,
+          "y": 300,
+          "at": 0,
+          "capa": "frente"
+        },
+        {
+          "tipo": "texto",
+          "texto": "Ahora elige otro año",
+          "fuente": "display",
+          "size": 98,
+          "x": 120,
+          "y": 380,
+          "w": 756,
+          "fit": 282,
+          "at": 0.1,
+          "peso": 700,
+          "capa": "frente"
+        },
+        {
+          "tipo": "firma",
+          "y": 766,
+          "at": 2.2,
+          "capa": "frente"
+        }
+      ]
+    }
+  ]
+}

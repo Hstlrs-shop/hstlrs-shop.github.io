@@ -622,7 +622,8 @@
     if (o.foto) C.foto(S, { src: o.foto, x: vertical ? 0 : Math.round(W * 0.42), w: vertical ? W : Math.round(W * 0.58), h: vertical ? Math.round(H * 0.72) : H, velo: vertical ? "linear-gradient(180deg, rgba(20,11,7,.55), rgba(20,11,7,.35) 40%, #140B07 100%)" : "linear-gradient(90deg, #140B07 0%, rgba(20,11,7,.55) 45%, rgba(20,11,7,.25))", zoom: [1.06, 1.06] });
     const halo = h("div", "", `position:absolute;left:${vertical ? W * 0.55 - 500 : W * 0.75 - 400}px;top:${vertical ? H * 0.3 - 500 : H * 0.5 - 400}px;width:${vertical ? 1000 : 800}px;height:${vertical ? 1000 : 800}px;border-radius:50%;background:radial-gradient(circle, ${RO.brillo} 0%, transparent 62%);opacity:.45`); root.appendChild(halo);
     // v0.4: en lugar de foto, la estructura isométrica de la pieza (los compartimentos, con el protagonista encendido)
-    if (FUT) { const tz = taza(380); tz.style.left = `${W / 2 - 190}px`; tz.style.top = `${vertical ? 470 : H * 0.5 - 190}px`; tz.style.filter = `drop-shadow(0 0 44px ${RO.brillo})`; root.appendChild(tz); animTaza(tz, 1.2, -5); o.iso = null; }
+    if (FUT) { const tz = taza(380); tz.style.left = `${(vertical ? W / 2 : W * 0.78) - 190}px`; // miniatura: la taza a la derecha, sin tapar el titular
+      tz.style.top = `${vertical ? 470 : H * 0.5 - 190}px`; tz.style.filter = `drop-shadow(0 0 44px ${RO.brillo})`; root.appendChild(tz); animTaza(tz, 1.2, -5); o.iso = null; }
     if (o.iso && C.iso) C.iso(S, Object.assign({}, o.iso, vertical ? { x: W * 0.56, y: 760, escala: 150 } : { x: W * 0.76, y: 470, escala: 96 }, { capa: "medio", at: -10, etiquetaSize: vertical ? 40 : 26 }));
     const gq = o.iso || FUT ? null : h("div", "", `position:absolute;${vertical ? "right:-40px;top:180px;font-size:1000px" : "right:40px;top:-40px;font-size:820px"};font-family:var(--serif);font-style:italic;font-weight:700;line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,248,238,.22)`, "?"); if (gq) root.appendChild(gq);
     const lg = h("div", "", `position:absolute;left:${m}px;top:${vertical ? 150 : 48}px;display:flex;align-items:center;gap:18px;font-family:var(--display);font-weight:800;font-size:${vertical ? 32 : 26}px;letter-spacing:4px;color:${RO.marcaTexto}`);
@@ -679,18 +680,18 @@
   let NTZ = 0;
   // Taza en vidrio oscuro con borde de luz, vapor vivo y la gráfica verde que sube: café + mercados.
   function taza(size) {
-    const u = "tz" + NTZ++, V = R.positivo || R.acento, fino = size < 100, F = (x) => (fino ? "" : x), w = h("div", "", `position:absolute;width:${size}px;height:${size}px`);
+    const u = "tz" + NTZ++, V = R.tazaGrafica || R.positivo || R.acento, CU = R.tazaCuerpo, BA = R.tazaBase, VA = R.tazaVapor || R.tinta, fino = size < 100, F = (x) => (fino ? "" : x), w = h("div", "", `position:absolute;width:${size}px;height:${size}px`);
     const graf = (sw, op, f) => `<g class="graf" fill="none" stroke="${V}" stroke-width="${sw}" opacity="${op}" stroke-linecap="round" stroke-linejoin="round"${f}><path pathLength="1" stroke-dasharray="1" d="M15 46l7.5-7 5.5 4 10-11"/><path pathLength="1" stroke-dasharray="1" d="M33 31.5h6.5V38"/></g>`;
     w.innerHTML = `<svg viewBox="0 0 64 64" width="${size}" height="${size}" style="overflow:visible;display:block"><defs>
 <linearGradient id="${u}c" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="${R.fondoOscuro2}"/><stop offset="1" stop-color="${R.fondoProfundo}"/></linearGradient>
 <linearGradient id="${u}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${R.acento}"/><stop offset="1" stop-color="${R.acento2}"/></linearGradient>
 <filter id="${u}g" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.4"/></filter></defs>
-<g class="vapor" fill="none" stroke="${R.tinta}" stroke-width="2.6" stroke-linecap="round"><path d="M20 19c-3-4 3-6 0-11"/><path d="M30 19c-3-4 3-6 0-11"/><path d="M40 19c-3-4 3-6 0-11"/></g>
-<path d="M49 28h3.5a7.5 7.5 0 0 1 0 15H48" fill="none" stroke="url(#${u}b)" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M9 24h40v15c0 9.4-7.6 17-17 17h-6C16.6 56 9 48.4 9 39z" fill="url(#${u}c)" stroke="url(#${u}b)" stroke-width="1.5"/>
+<g class="vapor" fill="none" stroke="${VA}" stroke-width="2.6" stroke-linecap="round"><path d="M20 19c-3-4 3-6 0-11"/><path d="M30 19c-3-4 3-6 0-11"/><path d="M40 19c-3-4 3-6 0-11"/></g>
+<path d="M49 28h3.5a7.5 7.5 0 0 1 0 15H48" fill="none" stroke="${CU || `url(#${u}b)`}" stroke-width="${CU ? 2.6 : 3.4}" stroke-linecap="round"/>
+<path d="M9 24h40v15c0 9.4-7.6 17-17 17h-6C16.6 56 9 48.4 9 39z" fill="url(#${u}c)" stroke="${CU || `url(#${u}b)`}" stroke-width="${CU ? 2.6 : 1.5}" stroke-linejoin="round"/>
 ${F(`<path d="M10 24.6h38" stroke="${R.acento}" stroke-width="2" filter="url(#${u}g)"/>`)}
 ${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}<g class="baja" fill="none" stroke="${R.negativo}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity="0"><path d="M15 33l7.5 7 5.5-4 10 11"/><path d="M33 47.5h6.5V41"/></g>
-<rect x="5" y="58" width="48" height="3.5" rx="1.75" fill="url(#${u}b)"/>${F(`<rect x="5" y="58" width="48" height="3.5" rx="1.75" fill="${R.acento}" filter="url(#${u}g)" opacity=".7"/>`)}</svg>`;
+<rect x="5" y="58" width="48" height="3.5" rx="1.75" fill="${BA || `url(#${u}b)`}"/>${F(`<rect x="5" y="58" width="48" height="3.5" rx="1.75" fill="${BA || R.acento}" filter="url(#${u}g)" opacity=".7"/>`)}</svg>`;
     w._vap = [...w.querySelectorAll(".vapor path")]; w._baja = w.querySelector(".baja"); w._graf = [...w.querySelectorAll(".graf")].map((g) => [...g.children]);
     return w;
   }

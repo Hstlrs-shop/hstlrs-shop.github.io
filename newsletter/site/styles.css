@@ -204,6 +204,22 @@ code.key { display: block; padding: 10px; background: var(--bg); border: 1px sol
 .swatch p { margin: 0; padding: 10px 12px; font-size: 13px; }
 .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%,260px), 1fr)); gap: 18px; }
 .logo-tile { display: grid; place-items: center; min-height: 180px; border-radius: 10px; }
+/* Solo marca.html: identidad aprobada el 24/12/2026 */
+:root { --mk-canela: #e39a55; }
+.mk-tile { margin: 0; gap: 12px; padding: 24px 16px 16px; background: var(--bg); border: 1px solid var(--line); align-content: center; }
+.mk-tile img { max-height: 96px; width: auto; }
+.mk-tile img.mk-avatar { max-height: 128px; border-radius: 50%; }
+.mk-tile figcaption { color: var(--muted); font-size: 13px; }
+.swatch .mk-sw { box-shadow: inset 0 -1px var(--line); }
+.mk-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
+.mk-up { color: var(--up); } .mk-down { color: var(--down); }
+.mk-demo .mk-up, .mk-demo .mk-down { font: 700 18px "Space Grotesk", var(--sans); font-variant-numeric: tabular-nums; }
+.mk-label { font: 600 12px/1 "JetBrains Mono", var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brand); padding: 6px 9px; border-radius: 8px; background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.mk-grotesk { font: 700 36px/1.1 "Space Grotesk", var(--sans); letter-spacing: -.02em; margin: 0; }
+.mk-num { font-size: 24px; font-weight: 600; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.mk-brand { font: 800 34px/1.1 var(--serif); letter-spacing: -.02em; margin: 0; }
+.mk-brand em { font-style: italic; font-weight: 600; color: var(--accent); }
+.mk-mono { font: 600 20px/1.2 "JetBrains Mono", var(--mono); letter-spacing: .06em; text-transform: uppercase; margin: 0; color: var(--brand); }
 
 /* ---------- Dólar hoy / Bitcoin hoy ---------- */
 .seo { padding: 24px 16px 40px; }
@@ -500,3 +516,16 @@ body .card h3,body .panel h2,body .reel-list strong{
 }
 body h1,body.earth .w-intro h1{font-weight:700;letter-spacing:-.055em;line-height:1.04}
 body :is(.price,.v,.w-result){font-variant-numeric:tabular-nums}
+
+/* Navegación y capas de movimiento */
+body.earth #w-origin{font-size:14px;color:var(--muted)}
+body.earth #w-origin a{color:var(--accent)}
+.earth .w-intro .btn{margin:0 4px 8px 0}
+@media(prefers-reduced-motion:no-preference){
+ .btn,.tool,header a:not(.logo){transition:background .3s,color .3s,border-color .3s,transform .38s cubic-bezier(.2,.7,.2,1)}
+ .tool:hover,.btn:hover{transform:translateY(-2px)}
+ .earth .horizon .geo{animation:world-entry 1s cubic-bezier(.19,1,.22,1) both}
+ .page-hero h1,.earth .w-intro h1,.tools-head h1{animation:headline-entry .85s cubic-bezier(.19,1,.22,1) both}
+ @keyframes world-entry{from{opacity:.25;transform:scale(.94)}}
+ @keyframes headline-entry{from{opacity:.3;transform:translateY(22px)}}
+}

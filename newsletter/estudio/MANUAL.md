@@ -3,6 +3,8 @@
 Manual que siguen las tareas programadas de producción. Los IDs de cuentas y la carpeta de Drive
 **no** están aquí (el repositorio es público): vienen en el prompt de cada tarea.
 
+Para trabajar en la serie de duelos, lee [Atlas de Lana con Café](ATLAS.md). El piloto es un borrador. Mantén los horarios, cupos y aprobaciones de este manual.
+
 ## Calendario (hora del centro de México, America/Mexico_City)
 
 | Hora | Pieza | Se produce en |

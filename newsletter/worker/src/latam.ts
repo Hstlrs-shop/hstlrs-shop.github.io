@@ -656,19 +656,298 @@ nav.discover a:hover span{transform:translateX(4px);color:var(--gd)}
  .nav .actions{gap:4px}
  .nav .pro{padding:0 8px}.nav .pro:before{display:none}
 }
-</style></head><body>
+/* Vista orbital. Las animaciones acompañan el movimiento de la página. */
+:root{--bg:#020307;--ease:cubic-bezier(.19,1,.22,1)}
+body{background:radial-gradient(ellipse 46% 530px at 80% 420px,#12355777,transparent),radial-gradient(ellipse 52% 460px at 71% 590px,#4824803b,transparent)}
+header{background:#020409cf}
+header:after{content:"";position:absolute;bottom:-1px;height:2px;left:0;right:0;transform:scaleX(var(--progress,0));transform-origin:left;background:linear-gradient(90deg,#72ffff,#aca2ff)}
+.nav nav{gap:clamp(11px,1.66vw,25px)}
+.hero{min-height:clamp(710px,calc(97svh - 120px),900px);padding:32px 0 24px;column-gap:18px}
+.hero:before{transform:translate3d(0,var(--sky,0px),0)}
+.hero:after{opacity:.52}
+.intro h1{font-size:clamp(52px,6vw,91px);letter-spacing:-.067em;line-height:1;margin:24px 0 20px}
+.intro h1 strong{background:linear-gradient(105deg,#bfffff,#79ebff 40%,#9faaff 78%,#c7aeff);background-clip:text}
+.intro .lead{max-width:46ch;font-size:clamp(16px,1.24vw,18px)}
+.mapwrap{width:min(100%,640px);max-height:640px}
+.mapbox .mh{padding-inline:4%}
+.sphere{inset:6.9%;box-shadow:-6px -8px 19px #54faff50,-24px -16px 83px #068fff55,12px 10px 40px #854cff61,0 0 100px #2e64ff20}
+.sphere:before{content:"";position:absolute;z-index:1;pointer-events:none;inset:-2%;background:radial-gradient(ellipse 17% 2% at 50% 2%,#fff9,#76fdff3b 40%,transparent 90%);transform:rotate(-32deg);mix-blend-mode:screen}
+#pins{position:absolute;inset:0;pointer-events:none;z-index:2}
+#pins button,#pins a{pointer-events:auto}
+.launch{margin-top:28px}
+.launch a,.chapter,.chapter a,.ax-tools,.ax-select,.ax-tabs,.ax-links,.ax-actions,.ax-orbit,.ax-orbit>div,#ax-votes,#ax-follow{display:flex;align-items:center}
+.launch a{position:relative;overflow:hidden;gap:13px;justify-content:flex-start;width:fit-content;background:#eafaff;color:#050c13;font:700 17px var(--display);letter-spacing:-.025em;border:1px solid #fff;text-decoration:none;border-radius:6px;padding:15px 21px;min-height:55px;transition:background .45s var(--ease),box-shadow .4s}
+.launch a:hover{background:#99faff;box-shadow:0 0 42px #74eeff38}
+.launch span{margin-left:12px;font-size:22px;transition:transform .45s var(--ease)}
+.launch a:hover span{transform:translateX(6px)}
+.launch svg{width:22px}
+.ctas{gap:14px;margin:17px 0 20px}
+.ctas .btn{min-height:40px;font:500 15px var(--display);border:0;box-shadow:none;padding:0;background:none;color:#def7ff;flex:none}
+.ctas .btn.s{color:#77f8ff}
+.ctas .btn.p:before{content:"";height:16px;width:1px;background:#7f9ebc6b;margin-right:6px}
+.ctas .btn:hover,.ctas .btn:focus-visible{color:white;text-decoration:underline;text-underline-offset:6px}
+.chapter{gap:24px;padding:0 0 25px}
+.chapter i{height:1px;background:linear-gradient(90deg,#abe8ff57,#8aacff24);flex:1}
+.chapter a{color:#adb6cb;gap:12px;font:500 11px var(--mono);letter-spacing:.1em;text-decoration:none;text-transform:uppercase;min-height:35px}
+.chapter a:first-child,.chapter a:hover{color:var(--gd)}
+.chapter span{font:500 18px var(--display)}
+nav.discover{border-radius:6px}
+nav.discover a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--gd),var(--cn));transition:transform .5s var(--ease)}
+nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+#board,#reto{scroll-margin-top:90px}
+#reto{position:relative;isolation:isolate;min-height:480px;display:flex;align-items:center;margin:55px 0;padding:54px 5%;overflow:hidden;border-block:1px solid #acddff33;background:#03060b}
+#reto:before,#reto:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#reto:before{inset:-11% 0;background:url('/assets/iss040e090540.jpg') center 40%/cover no-repeat;transform:translate3d(0,var(--parallax,0px),0)}
+#reto:after{background:linear-gradient(90deg,#02040afc,#030610db 34%,#04051136 77%,transparent),linear-gradient(0deg,#0006,transparent)}
+.ax-daily{max-width:550px}
+.ax-daily h2{font:700 clamp(36px,4.4vw,64px)/1.03 var(--display);letter-spacing:-.057em;margin:20px 0 16px;text-wrap:balance}
+.ax-daily p,.ax-daily small{color:#c9d4df}
+.ax-daily small{display:block;font-size:12px;margin-top:20px}
+#ax-votes,#ax-follow{gap:12px;flex-wrap:wrap}
+#ax-votes button{font:600 16px var(--display);background:#050810b3;color:#fff;border:1px solid #aac9db75;border-radius:6px;padding:14px 22px;cursor:pointer;transition:background .45s var(--ease)}
+#ax-votes button:not(:disabled):hover,#ax-votes .wins{color:#001219;background:var(--gd)}
+#ax-votes button:disabled{cursor:default}
+#ax-follow a{font:600 15px var(--display);text-decoration:none;color:var(--gd)}
+#ax-follow a:hover{text-decoration:underline}
+#ax-answer:not(:empty){margin:16px 0;font-size:15px}
+#ax-date{color:#c0ceec}
+#atlas{z-index:1;min-width:0;width:100%;max-width:570px;padding-block:12px}
+.ax-orbit,.in-atlas :is(.intro,.globe-controls,.mapbox .mh,.legend),.in-atlas .mapbox:not(.is-globe){display:none!important}
+.in-atlas .ax-orbit{display:flex!important;justify-content:center;gap:16px;flex-wrap:wrap}
+.ax-orbit span{font-size:12px;color:var(--mu2)}
+.ax-orbit>div{gap:6px}
+#atlas button,#ax-picker button,.ax-orbit button,#ax-market{padding:9px 12px;min-height:39px;color:#d9e6ff;border:1px solid #cae5ff38;font:500 14px var(--display);cursor:pointer;background:#99beff08;border-radius:6px}
+#atlas button:hover,#atlas button[aria-pressed=true],#ax-picker button:hover,.ax-orbit button:hover,.ax-orbit button:focus-visible,#ax-market:hover{color:var(--gd);border-color:#8cfaff7a;background:#6fbfff14}
+.ax-tools{gap:10px}
+.ax-exit{font:500 14px var(--display);text-decoration:none;color:var(--mu);margin-right:auto}
+.ax-choose span{display:none}
+#ax-meta{margin:24px 0 9px}
+#ax-name{font:700 clamp(44px,5.7vw,84px)/1.02 var(--display);margin:0;letter-spacing:-.062em;text-wrap:balance;overflow-wrap:anywhere}
+#ax-name.long{font-size:clamp(30px,3.6vw,52px)}
+#ax-money{font:500 14px/1.6 var(--mono);color:#bccee4;margin-top:10px}
+#ax-money select,#ax-region{font:500 14px var(--display);padding:9px;background:#0a111d;color:#eff7ff;border:1px solid var(--bd);border-radius:6px;max-width:100%}
+.ax-tabs{gap:6px;margin:24px 0 14px}
+#ax-figures{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#ax-figures small{display:block;color:#cdf4ff;font-size:12px;line-height:1.3}
+#ax-figures strong{display:block;color:var(--gd);font:600 clamp(21px,2.4vw,34px)/1.4 var(--display);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#ax-figures>div+div :is(strong,small){color:#c9afff}
+#ax-plot{position:relative;margin:12px 0 0 64px}
+#ax-plot small{position:absolute;right:calc(100% + 6px);color:var(--mu2);font:11px var(--mono);white-space:nowrap}
+#ax-top{top:0}#ax-bottom{bottom:18px}
+@media(max-width:590px){#ax-plot{margin-left:54px}#ax-plot small{font-size:10px}}
+#ax-plot svg{display:block;width:100%;height:clamp(90px,12vh,147px);background:repeating-linear-gradient(180deg,#9fcfff1d 0 1px,transparent 1px 25%)}
+#ax-plot input{position:absolute;inset:0;margin:0;opacity:0;width:100%;height:100%;cursor:crosshair}
+#ax-plot>div{display:flex;justify-content:space-between;color:var(--mu2);font:11px var(--mono);margin-top:4px}
+#ax-plot:focus-within{outline:1px solid var(--gd);outline-offset:3px}
+#ax-note,.ax-source,#ax-status{font:400 12px/1.6 var(--sans);color:#a0b1c6}
+.ax-source{display:block;margin-top:13px}
+.ax-links,.ax-actions{flex-wrap:wrap;gap:9px}
+#ax-market{text-decoration:none}
+.ax-actions{margin-top:18px}
+#ax-status{color:#c6f3ff}
+#ax-status input{width:100%}
+#ax-picker{padding:24px;width:min(540px,94vw);margin:auto;border:1px solid #9fe8ff52;background:linear-gradient(150deg,#101a2a,#070a12 70%);color:white;border-radius:15px;max-height:94dvh}
+#ax-picker::backdrop{background:#01050be3;backdrop-filter:blur(8px)}
+#ax-picker .ax-tools,#ax-picker .ax-select{justify-content:space-between}
+#ax-picker h2{font:600 27px/1.1 var(--display);letter-spacing:-.04em;margin:0}
+#ax-picker #ax-close{font-size:25px;padding:0 12px}
+#ax-filter{width:100%;font:500 17px var(--display);padding:15px;background:#060a12;color:white;border:1px solid #bfeaff46;border-radius:7px;margin:20px 0 14px}
+#ax-count,#ax-picker small{font:12px/1.5 var(--sans);color:#adc2db}
+#ax-results{margin:12px 0;overflow:auto;height:min(43dvh,410px);overscroll-behavior:contain;scrollbar-width:thin}
+#ax-results button{width:100%;padding:12px;display:flex;text-align:left;align-items:center;gap:14px;border:0;border-bottom:1px solid #728baa30;background:transparent;font-size:16px;outline-offset:-3px}
+#ax-results button>span:first-child{font-size:22px}
+#ax-results button small{margin-left:auto;white-space:nowrap;font:11px var(--mono)}
+#ax-results button:hover{background:#98f7ff0d}
+#ax-picker>small{display:block}
+@media(max-width:1160px){.nav nav{gap:12px}.nav nav a{font-size:13px}.nav{gap:12px}.nav .actions{gap:11px}.nav .pill{display:none}}
+@media(max-width:960px){.nav nav{display:none}}
+@media(max-width:900px){
+ .hero{min-height:0;padding:28px 0}
+ .hero:before{transform:none}
+ .launch,.hero .intro .ctas{margin:0}
+ .launch a,#atlas{margin:auto}
+ .in-atlas .mapbox{max-width:480px}
+ .hero .mapwrap{max-height:none}
+ .chapter{gap:12px;flex-wrap:wrap}
+ .chapter a{font-size:10px;letter-spacing:.03em}
+ #reto{min-height:420px}
+}
+@media(max-width:740px){
+ .hero{padding:22px 0;gap:14px}
+ .hero .intro h1{font-size:clamp(28px,10.5vw,64px)}
+ .intro .lead{font-size:15px}
+ .launch a{margin:0;font-size:15px;gap:10px;padding:10px 14px;min-height:46px}
+ .launch svg{width:19px}
+ .hero .intro .ctas{gap:10px;margin-top:-8px}
+ .ctas .btn{font-size:14px;min-height:36px}
+ .ctas .btn.p:before{margin-right:2px}
+ .mapbox{margin:0 auto}
+ #atlas{padding:0}
+ #ax-name{font-size:clamp(32px,10.5vw,48px)}
+ #ax-name.long{font-size:32px}
+ #ax-meta{margin-top:18px}
+ #ax-plot svg{height:96px}
+ #atlas button,#ax-market,.ax-orbit button{font-size:13px;padding:8px}
+ .ax-tools,.ax-actions,.ax-links{gap:6px}
+ .ax-actions .btn{font-size:14px;min-height:44px;padding:10px 14px}
+ .ax-tabs{margin:15px 0}
+ .in-atlas .ax-orbit{gap:8px;padding-right:35px}
+ #ax-picker{padding:17px}
+ #ax-results button{padding:10px 4px;gap:8px}
+ #ax-results button small{font-size:10px}
+ #reto{padding:110px 20px 35px;min-height:430px;margin:32px 0}
+ #reto:after{background:linear-gradient(0deg,#030710 2%,#040914e6 50%,#04091422)}
+ #reto:before{background-position:center 70%;background-size:cover}
+ #ax-votes button{padding:11px;font-size:14px}
+ .chapter a:nth-last-child(2),.chapter a:last-child{display:none}
+ .chapter{padding-right:38px}
+ .hero .intro .ctas{justify-content:flex-start}
+ .ax-actions .btn{white-space:nowrap}
+}
+@media(max-width:379px){
+ .nav .actions{gap:4px}
+ .launch a{font-size:14px;padding:8px 11px;gap:7px}
+ .launch span{margin-left:3px}
+ .ctas .btn{font-size:13px}
+ .hero .intro .ctas{gap:6px}
+ #atlas button,.ax-exit,#ax-market{font-size:12px}
+ .ax-actions .btn{font-size:13px;padding:9px 11px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .intro h1.in{animation:cinema-title 1.08s var(--ease) both}
+ .hero .mapbox.in{animation:cinema-earth 1.3s var(--ease) both}
+ .hero .orbit{animation:cinema-orbit 1.6s var(--ease) both}
+ .hero .lead.in,.hero .launch.in,.hero .ctas.in{animation-duration:.75s}
+ .chapter span{animation:descend 2.3s ease-in-out infinite}
+ #ax-plot path[fill="none"]{animation:line-draw .65s var(--ease) both}
+ @keyframes line-draw{from{stroke-dasharray:1000;stroke-dashoffset:1000}to{stroke-dasharray:1000;stroke-dashoffset:0}}
+ @keyframes cinema-title{from{opacity:.2;transform:translateY(25px);clip-path:inset(0 0 45% 0)}to{opacity:1;transform:none;clip-path:inset(-4%)}}
+ @keyframes cinema-earth{from{opacity:.3;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+ @keyframes cinema-orbit{from{opacity:0;transform:rotate(-19deg) scale(.85)}to{opacity:1;transform:none}}
+ @keyframes descend{50%{transform:translateY(5px)}}
+}
+@media(forced-colors:active){.intro h1 strong{color:CanvasText}}
+/* Exportar una comparación o un duelo */
+#post{color:#f4f7ff;background:linear-gradient(145deg,#111a2c,#080b12 60%);border:1px solid #85dfff50;border-radius:18px;width:min(812px,95vw);max-height:94dvh;overscroll-behavior:contain;padding:24px}
+#post::backdrop{background:#020309dc;backdrop-filter:blur(12px)}
+.post-bar,.post-pick,.post-buttons,#post-quiz,#post button,#post-save{display:flex;align-items:center;justify-content:center;gap:10px}
+.post-bar{justify-content:space-between;margin-bottom:18px}
+.post-bar h2{font:600 clamp(21px,3vw,30px)/1.12 var(--display);letter-spacing:-.045em;margin:0}
+#post button,#post-save,#ax-invite{font:500 15px var(--display);cursor:pointer;color:#ecf7ff;text-decoration:none;border:1px solid #b1ccff41;background:#bbccff06;border-radius:8px;min-height:45px;padding:10px 13px}
+#post #post-close{font:400 26px var(--sans);border:0;min-height:36px;padding:0 10px}
+.post-layout{display:grid;grid-template-columns:1.08fr 1fr;align-items:center;gap:28px}
+.post-preview{height:min(56dvh,482px);background:#040711;border-radius:9px;overflow:hidden;display:grid;place-items:center;border:1px solid #92aee52b}
+.post-preview canvas{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+.post-options small{font:500 11px var(--mono);letter-spacing:.13em;color:var(--mu2)}
+.post-pick{margin-top:8px}
+#post .post-pick button{flex:1;flex-wrap:wrap;font-size:14px;gap:4px 8px}
+#post .post-pick span{font:11px var(--mono);opacity:.8}
+#post :is(button,a):hover,#post button[aria-pressed=true],#ax-invite:hover{background:#72f1ff10;color:var(--gd);border-color:#72f1ff80}
+#post-quiz{justify-content:flex-start;margin:14px 0;font:500 15px var(--display);cursor:pointer}
+#post-quiz input{width:18px;height:18px;accent-color:var(--gd);margin:0}
+#post-desc{color:#c4d2e5;font-size:14px;overflow-wrap:anywhere}
+.post-buttons{flex-wrap:wrap}
+.post-buttons :is(button,a){flex:1 1 132px;white-space:nowrap}
+#post #post-save{background:var(--gd);color:#061119;font-weight:700}
+#post #post-save:not([href]){opacity:.55;pointer-events:none}
+#post #post-file{flex-basis:100%}
+#post-result{display:block;margin-top:12px;font-size:13px;color:var(--gd)}
+#post-result input{width:100%;color:white;background:#0b1320;border:1px solid var(--bd);padding:9px}
+.post-credit{font-size:12px;color:var(--mu2);margin:0}
+#ax-invite{margin-top:18px;color:#9ffaff;min-height:40px}
+#ax-image{color:var(--gd)!important}
+#ax-actual{color:var(--gd);font:500 14px var(--display);margin-left:16px}
+@media(max-width:690px){
+ #post{padding:16px;width:min(95vw,435px)}
+ .post-layout{grid-template-columns:minmax(0,1fr);gap:12px}
+ .post-preview{height:clamp(185px,37dvh,350px)}
+ .post-bar{margin-bottom:12px}
+ #post-quiz,#post-desc{margin:9px 0;font-size:13px}
+ #post button,#post-save{font-size:13px;min-height:40px;padding:8px}
+ .post-pick{margin-top:4px}
+ .post-options>small{display:none}
+ .post-buttons{gap:6px}
+}
+@media(max-width:375px) and (max-height:700px){
+ #post{padding:12px}
+ #post .post-pick button{gap:2px 5px;padding:5px}
+ .post-preview{height:clamp(144px,29dvh,196px)}
+ .post-layout{gap:7px}
+ .post-buttons :is(button,a){flex-basis:116px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #post[open]{animation:rise .32s var(--ease)}
+}
+</style></head><body id="inicio">
 <header><div class="nav"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
-<nav><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><div class="actions"><button class="finder" hidden aria-label="Buscar en Lana con Café" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button><a class="world-link" href="/mundo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>Mundo</a>${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}<a class="pro" href="/precios.html">Pro</a></div></div></header>
+<nav><a href="#paises-del-mundo">Países</a><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><div class="actions"><button class="finder" hidden aria-label="Buscar en Lana con Café" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button><a class="world-link" href="/mundo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>Mundo</a>${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}<a class="pro" href="/precios.html">Pro</a></div></div></header>
 <dialog id="find" aria-label="Buscar en Lana con Café">
  <div><input type="search" aria-label="Buscar una herramienta o sección" placeholder="Buscar dólar, retiro, noticias…" autocomplete="off"><button aria-label="Cerrar buscador">×</button></div>
  <nav aria-label="Resultados de búsqueda"></nav>
+</dialog>
+<dialog id="post" aria-labelledby="post-title">
+ <div class="post-bar"><h2 id="post-title">Comparte la gráfica</h2><button id="post-close" aria-label="Cerrar">×</button></div>
+ <div class="post-layout">
+  <div class="post-preview"><canvas aria-label="Vista previa de la publicación" role="img"></canvas></div>
+  <div class="post-options">
+   <small>FORMATO</small>
+   <div class="post-pick"><button data-size="feed" aria-pressed="true">Publicación <span>4:5</span></button><button data-size="story" aria-pressed="false">Historia <span>9:16</span></button></div>
+   <label id="post-quiz"><input type="checkbox"> Publicar como reto</label>
+   <p id="post-desc"></p>
+   <div class="post-buttons">
+    <button id="post-file" hidden>Compartir imagen</button>
+    <a id="post-save" download>Descargar PNG</a>
+    <button id="post-copy">Copiar enlace</button>
+   </div>
+   <output id="post-result" aria-live="polite"></output>
+   <p class="post-credit"><a href="/assets/atlas-licenses.txt" rel="noopener" target="_blank">Datos y licencias</a> · Generado en tu dispositivo.</p>
+  </div>
+ </div>
 </dialog>
 <main class="wrap">
 <section class="hero"><div class="intro"><div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
 <h1 class="in d1">El pulso del <b>dinero</b> <span>en <strong>Latinoamérica</strong></span></h1>
 <p class="lead in d2">Dólar, tasas de los bancos centrales e inflación de la región en un solo lugar, cada dato con su fuente oficial y su fecha. Explicado con el primer café.</p>
+<div class="launch in d3"><a href="#paises-del-mundo" id="ax-open"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Explorar 250 países y territorios <span>→</span></a></div>
 <div class="ctas in d3"><a class="btn s" href="/herramientas">Calculadoras →</a><a class="btn p" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a></div>
-<div class="trust in d4"><span><b>5</b> países con datos</span><span><b>100 %</b> fuentes oficiales</span><span>Se revisa cada <b>30 min</b></span></div></div>
+<div class="trust in d4"><span><b>5</b> países con dólar oficial</span><span><b>100 %</b> fuentes oficiales</span><span>Se revisa cada <b>30 min</b></span></div></div>
+<section id="atlas" hidden aria-label="Atlas económico internacional">
+ <div class="ax-tools"><a class="ax-exit" href="#inicio">← Portada</a><button class="ax-choose" type="button">Buscar país <span>⌕</span></button><button type="button" class="ax-pin" aria-pressed="false">Guardar</button></div>
+ <div id="ax-card">
+  <p id="ax-meta" class="overline"></p>
+  <h2 id="ax-name" aria-live="polite"></h2>
+  <div id="ax-money"></div>
+  <div class="ax-tabs">
+   <button data-indicator="gdp" aria-pressed="true">Crecimiento del PIB</button>
+   <button data-indicator="cpi" aria-pressed="false">Inflación</button>
+  </div>
+  <div id="ax-figures"></div>
+  <div id="ax-plot" hidden>
+   <small id="ax-top"></small><small id="ax-bottom"></small>
+   <svg viewBox="0 0 500 118" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <input type="range" min="0" max="10" value="10" aria-label="Año de referencia">
+   <div><span>2015</span><span>2020</span><span>2025</span></div>
+  </div>
+  <p id="ax-note"></p>
+  <div class="ax-links">
+   <button class="ax-compare" type="button">+ Comparar</button>
+   <button type="button" id="ax-remove" hidden>Quitar</button>
+   <button type="button" id="ax-share">Compartir →</button>
+   <button type="button" id="ax-image" hidden>Crear imagen</button>
+   <a id="ax-market" hidden></a>
+  </div>
+  <output id="ax-status"></output>
+  <div class="ax-actions"><a class="btn s" id="ax-calc" href="/mundo.html#cuentas">Calculadoras →</a><a class="btn p" href="/precios.html">Conocer Pro</a></div>
+  <small class="ax-source">Tasas anuales · <a id="ax-source" href="https://datos.bancomundial.org/" rel="noopener" target="_blank">Banco Mundial</a> · <a href="/assets/atlas-licenses.txt" target="_blank" rel="noopener">Fuentes y licencias</a></small>
+ </div>
+</section>
+<dialog id="ax-picker" aria-labelledby="ax-title">
+ <div class="ax-tools"><h2 id="ax-title">Explora el mundo</h2><button aria-label="Cerrar" id="ax-close" type="button">×</button></div>
+ <input type="search" id="ax-filter" placeholder="País, territorio o moneda" aria-label="País, territorio o moneda" autocomplete="off">
+ <div class="ax-select"><select id="ax-region" aria-label="Filtrar por continente"><option value="">Todo el mundo</option></select><output id="ax-count"></output></div>
+ <div id="ax-results"></div>
+ <small>249 códigos ISO 3166-1 y Kosovo (XK). La cobertura de los indicadores varía según la fuente.</small>
+</dialog>
 <div class="mapbox in d2"><div class="mh"><h3><span class="dot"></span>Mapa en vivo</h3><span class="clock-label">Hora local · Elige una ciudad</span><div class="tabs" role="tablist" aria-label="Qué dato ver en el mapa"><button role="tab" data-m="dolar" class="on" aria-selected="true">Dólar</button><button role="tab" data-m="tasa" aria-selected="false">Tasa</button><button role="tab" data-m="inflacion" aria-selected="false">Inflación</button></div></div>
 <div class="mapwrap" id="mapwrap">
 <div id="planet" hidden>
@@ -717,8 +996,10 @@ nav.discover a:hover span{transform:translateX(4px);color:var(--gd)}
  <span>↔ Arrastra para girar</span>
  <button id="center-earth" aria-label="Centrar en Latinoamérica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 0v5m0 14v5M0 12h5m14 0h5"/></svg>Centrar</button>
 </div>
+<div class="ax-orbit"><div><button id="ax-prev" aria-label="País anterior">←</button><button id="ax-center">Centrar</button><button id="ax-next" aria-label="País siguiente">→</button></div><span>Toca un punto o gira la Tierra</span></div>
 <div class="legend" id="legend"></div></div>
 </section>
+<div class="chapter"><a href="#reto">Reto del día <span>↓</span></a><i></i><a href="#board">Dólar hoy</a><a href="#pulso">Actualidad</a><a href="#videos">Videos</a></div>
 <nav class="discover" aria-label="Explorar"><a href="/mundo.html#mercados"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 25h24M6 20v-7m6 7V9m6 11v-4m6 4V8M3 9l9-5 6 6 9-7"/></svg>Mercados mundiales <span>→</span></a><a href="/mundo.html#noticias"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5h21v20H5a3 3 0 0 1-3-3V10h4v12m5-12h11m-11 5h11m-11 5h6"/></svg>Noticias globales <span>→</span></a><a href="/mundo.html#cuentas"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h16a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM10 9h10m-10 6h1m4 0h1m4 0h1m-11 6h1m4 0h1m4 0h1"/></svg>Calculadoras globales <span>→</span></a><a href="#videos"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h14q6 0 6 6v10q0 6-6 6H8q-6 0-6-6V10q0-6 6-6Zm4 6 8 5-8 5Z"/></svg>Videos <span>↓</span></a></nav>
 <div class="tape"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div>
@@ -729,6 +1010,21 @@ nav.discover a:hover span{transform:translateX(4px);color:var(--gd)}
 <p class="note">Cambio contra el día hábil anterior, con el dato oficial de cada banco central. La cinta de arriba mide el mercado durante el día, por eso a veces va en otra dirección.</p></div>
 <div class="glass card in d3" id="det" aria-live="polite"><p class="soon">Cargando datos oficiales…</p></div>
 <aside id="noticias" class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
+</section>
+<section id="reto" aria-labelledby="reto-title" hidden>
+ <div class="ax-daily">
+  <div class="overline"><span id="ax-kind">Reto del día</span> <span id="ax-date"></span></div>
+  <h2 id="reto-title">¿Qué economía creció más?</h2>
+  <p id="ax-question"></p>
+  <div id="ax-votes"></div>
+  <div id="ax-answer" aria-live="polite"></div>
+  <div id="ax-follow" hidden>
+   <a id="ax-review">Compara los dos países →</a>
+   <a href="/go/canal?s=portada" rel="noopener">Sigue el canal gratis →</a>
+  </div>
+  <div><button type="button" id="ax-invite">Retar a alguien →</button><a id="ax-actual" href="#reto" hidden>Reto de hoy</a></div>
+  <small>Fuente: <a id="quiz-source" href="https://datos.bancomundial.org/indicador/NY.GDP.MKTP.KD.ZG" rel="noopener" target="_blank">Banco Mundial</a><span id="ax-timer"> · Nuevo reto cada día a las 00:00 UTC.</span></small>
+ </div>
 </section>
 <section class="radar" id="pulso" aria-label="Actualidad financiera">
  <div class="report glass">
@@ -774,7 +1070,7 @@ nav.discover a:hover span{transform:translateX(4px);color:var(--gd)}
 <section id="ediciones" class="wrap mas"><a class="glass" href="/edicion.html"><b>📰 Newsletter del día</b><span>La edición de hoy, lunes a viernes a las 5:17 a.m.</span></a><a class="glass" href="/guia"><b>📘 Guía gratis</b><span>Tu primera inversión en México.</span></a><a class="glass" href="/precios.html"><b>⚡ Plan Pro</b><span>Alertas al instante y radar personal.</span></a><a class="glass" href="/herramientas"><b>🧮 Calculadoras</b><span>CETES, inflación y más.</span></a></section>
 <footer><nav class="fl"><a href="/go/canal?s=portada" rel="noopener">Telegram</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
 <p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p>
-<p>Textura de la Tierra nocturna de <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, basada en datos de la NASA · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Proyección y color adaptados. Costas de <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>.</p></footer><script src="/config.js" defer></script><script src="/app.js?v=orb1" defer></script>${real ? `<script src="/cafecito.js" defer></script>` : ""}
+<p>Textura de la Tierra nocturna de <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, basada en datos de la NASA · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Proyección y color adaptados. Costas de <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>. Foto de la estación espacial · <a href="https://images.nasa.gov/details/iss040e090540" rel="noopener">NASA, ISS040-E-090540</a>. <a href="/assets/atlas-licenses.txt">Fuentes del atlas</a>.</p><p><a href="#paises-del-mundo">Explorar el atlas económico mundial</a> · <a href="#reto">Reto del día</a></p></footer><script src="/config.js" defer></script><script src="/app.js?v=duelo1" defer></script>${real ? `<script src="/cafecito.js" defer></script>` : ""}
 <script>
 (function(){
 var D={},sel="MX",CAP=${JSON.stringify(CAP)},VB0=[0,0,${MAPA_W},${MAPA_H}],vb=VB0.slice(),metric="dolar",M2=true,BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nombres, ...extra })};

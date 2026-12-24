@@ -17,6 +17,12 @@
 7. **Datos privados fuera del repositorio:** IDs de cuentas de redes, la carpeta de Drive, la llave de la cola de aprobaciones, el texto de la guía de pago y el conflicto de interés del dueño.
 8. **Las señales de Bitcoin (`scalp*.ts`) no se publican ni se venden sin aprobación explícita del dueño.** Hoy son solo para el dueño. Cualquier cambio que las muestre a otras personas (canal, bot, sitio, plan de pago) necesita su permiso por escrito en el chat.
 
+## Encargo de contenido del atlas · PR #6
+
+Al dueño le gustaron los duelos entre países y pidió que Claude continúe la serie. Empieza por el [piloto de México y Estados Unidos](newsletter/estudio/ATLAS.md). Entrega la primera revisión y el siguiente guion en borrador. El encargo conserva la aprobación por pieza en Telegram y el trabajo en curso de sueldo neto.
+
+El atlas, sus datos y la calculadora de sueldo neto conviven en la rama del [PR #6](https://github.com/Hstlrs-shop/hstlrs-shop.github.io/pull/6). Antes de publicar cambios del sitio comprueba que tu copia conserve las dos funciones. Una copia anterior puede quitar los duelos aunque la calculadora siga disponible.
+
 ## Qué es Lana con Café
 
 Noticias de economía y mercados explicadas en 1 minuto, para ahorradores e inversionistas comunes en México. El tono es cercano y claro, "con el primer café". Nunca es alarmista ni de "hazte rico".
