@@ -453,7 +453,7 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
 @media(max-width:359px){.world-link svg{display:none}.nav .pro{padding-inline:8px}}
 
 /* Portada orbital */
-:root{--display:"Space Grotesk",var(--sans);--gd:#73f7ff;--cn:#b299ff;--bg:#04050a;--gl:linear-gradient(135deg,#10141ff2,#080a11ed)}
+:root{--display:"Space Grotesk",var(--sans);--gd:#8cf6ff;--cn:#b9a6ff;--bg:#04050a;--gl:linear-gradient(135deg,#10141ff2,#080a11ed)}
 body{background:radial-gradient(ellipse 43% 485px at 76% 405px,#112c50a6,transparent),radial-gradient(ellipse 42% 400px at 76% 560px,#390b6433,transparent)}
 header{background:#04050be8}
 body :is(h1,h2,h3,.btn,.pro,.reel-list strong,.mas b){font-family:var(--display)}
