@@ -7,6 +7,7 @@ import { ASSET_V } from "./site-files";
 import { askLink } from "./telegram";
 import { CONVERTIR_CODES } from "./herramientas";
 import { conversorIndexable, notaIndexable } from "./indexable";
+import { pathsPaisesHoy } from "./paises-hoy";
 
 const CAT_SLUG: [RegExp, string][] = [
   [/banco|central|monetari/i, "bancos-centrales"],
@@ -179,6 +180,7 @@ export async function sitemap(env: Env): Promise<Response> {
     `<url><loc>${env.SITE_URL}/calculadora-inflacion</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     ...["colombia", "argentina", "peru", "chile"].map((c) => `<url><loc>${env.SITE_URL}/dolar-hoy-${c}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`),
     `<url><loc>${env.SITE_URL}/convertir</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,
+    ...pathsPaisesHoy().map((x) => `<url><loc>${env.SITE_URL}${x}</loc><changefreq>daily</changefreq><priority>0.7</priority></url>`),
     ...CONVERTIR_CODES.flatMap((d) => CONVERTIR_CODES.filter((x) => x !== d && conversorIndexable(`/convertir-${d}-a-${x}`)).map((x) => `<url><loc>${env.SITE_URL}/convertir-${d}-a-${x}</loc><changefreq>daily</changefreq><priority>0.6</priority></url>`)),
     `<url><loc>${env.SITE_URL}/herramientas</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>`,
     `<url><loc>${env.SITE_URL}/interes-compuesto</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`,

@@ -132,6 +132,11 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (p === "/bitcoin-hoy" || p === "/precio-bitcoin-hoy") return marketPage(env, "bitcoin");
     const dpais = req.method === "GET" || req.method === "HEAD" ? paisDolarDePath(p) : undefined;
     if (dpais) return dolarPaisPage(env, ctx, dpais);
+    if (/^\/(bolsa|inflacion)-[a-z]+-hoy$/.test(p) && (req.method === "GET" || req.method === "HEAD")) {
+      const ph = await import("./paises-hoy");
+      const pg = ph.paginaPaisDePath(p);
+      if (pg) return ph.paisHoyPage(env, ctx, pg);
+    }
     if (p === "/convertir" && (req.method === "GET" || req.method === "HEAD")) return convertirIndex(env, ctx);
     const cpar = req.method === "GET" || req.method === "HEAD" ? parDePath(p) : undefined;
     if (cpar) return convertirParPage(env, ctx, cpar);
