@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseBcra, parseBcrp, parseFix, parseTrm, MAPA } from "../src/latam.ts";
+import { parseBcra, parseBcrp, parseFix, parseTrm, parseSgs, ipca12m, DOLARIZADOS, MAPA } from "../src/latam.ts";
 
 test("Perú (BCRP): ignora n.d. y toma los 2 últimos días con dato", () => {
   const j = { periods: [{ name: "04.Dic.26", values: ["3.4767"] }, { name: "07.Dic.26", values: ["3.4679"] }, { name: "08.Dic.26", values: ["n.d."] }] };
@@ -35,4 +35,29 @@ test("Mapa: los 5 países con datos están en el mosaico y no hay casillas repet
   for (const id of ["MX", "CO", "AR", "PE", "CL"]) assert.ok(MAPA.some((t) => t.id === id), id);
   const pos = new Set(MAPA.map((t) => `${t.c},${t.r}`));
   assert.equal(pos.size, MAPA.length);
+});
+
+test("Brasil (BCB, SGS): fechas DD/MM/AAAA y sin días futuros de la meta Selic", () => {
+  const j = [{ data: "22/12/2026", valor: "5.4012" }, { data: "23/12/2026", valor: "5.3890" }, { data: "28/01/2027", valor: "11.75" }];
+  assert.deepEqual(parseSgs(j, "2026-12-24"), [{ v: 5.4012, f: "2026-12-22" }, { v: 5.389, f: "2026-12-23" }]);
+  assert.deepEqual(parseSgs(null), []);
+  assert.deepEqual(parseSgs([{ data: "x", valor: "1" }, { data: "01/12/2026", valor: "n/d" }]), []);
+});
+
+test("Brasil (IPCA): inflación de 12 meses compuesta con la variación mensual", () => {
+  // 12 meses de 0.5 %: (1.005^12 − 1) × 100 = 6.17 %
+  const doce = Array.from({ length: 12 }, (_, i) => ({ v: 0.5, f: `2026-${String(i + 1).padStart(2, "0")}-01` }));
+  assert.deepEqual(ipca12m(doce), { valor: 6.17, previo: undefined, fecha: "2026-12" });
+  // 13 meses: el primero (1 %) entra solo en la del mes anterior
+  const trece = [{ v: 1, f: "2025-11-01" }, ...doce.slice(0, 11), { v: 0, f: "2026-11-01" }];
+  const r = ipca12m(trece)!;
+  assert.equal(r.fecha, "2026-11");
+  assert.equal(r.valor, 5.64);  // 11 × 0.5 % y un 0 %
+  assert.equal(r.previo, 6.7);  // 1 % y 11 × 0.5 %
+  assert.equal(ipca12m(doce.slice(0, 11)), null);
+});
+
+test("Países que usan el dólar: Ecuador, El Salvador y Panamá están en el mosaico", () => {
+  for (const { id } of DOLARIZADOS) assert.ok(MAPA.some((t) => t.id === id), id);
+  assert.ok(MAPA.some((t) => t.id === "BR"));
 });
