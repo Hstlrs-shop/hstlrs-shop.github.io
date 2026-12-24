@@ -9,6 +9,8 @@ export interface Dato { valor: number; previo?: number; fecha: string; fuente: s
 export interface Pais {
   id: string; nombre: string; moneda: string;
   dolar?: Dato; blue?: Dato; tasa?: Dato; inflacion?: Dato;
+  /** El país usa el dólar estadounidense como moneda (no tiene tipo de cambio propio). */
+  usd?: boolean;
 }
 
 const UA = { "user-agent": "Mozilla/5.0 lanaconcafe", accept: "application/json, text/html" };
@@ -51,6 +53,23 @@ export function parseBcra(j: any): { valor: number; fecha: string } | null {
 export function parseFix(j: any): number | null {
   const m = j?.body?.[0]?.mensaje; const v = parseFloat(m);
   return j?.header?.exito && isFinite(v) && v > 0 ? v : null;
+}
+
+/** BCB (Brasil, SGS): [{ data: "DD/MM/AAAA", valor: "5.4321" }, …], del más viejo al más nuevo.
+ * Ignora fechas posteriores a "hoy" (la serie 432 de la Selic publica la meta hasta la próxima reunión del Copom). */
+export function parseSgs(j: any, hoy = new Date().toISOString().slice(0, 10)): { v: number; f: string }[] {
+  return (Array.isArray(j) ? j : [])
+    .map((x: any) => { const m = String(x?.data ?? "").match(/^(\d{2})\/(\d{2})\/(\d{4})$/); return { v: parseFloat(x?.valor), f: m ? `${m[3]}-${m[2]}-${m[1]}` : "" }; })
+    .filter((x: { v: number; f: string }) => isFinite(x.v) && x.f && x.f <= hoy);
+}
+
+/** Inflación de 12 meses a partir de la variación mensual del IPCA (serie 433), compuesta: [Π(1 + vᵢ/100) − 1] × 100.
+ * Con 13 meses da también la de 12 meses del mes anterior. Fecha: AAAA-MM del último mes. */
+export function ipca12m(meses: { v: number; f: string }[]): { valor: number; previo?: number; fecha: string } | null {
+  if (meses.length < 12) return null;
+  const comp = (xs: { v: number }[]) => Math.round((xs.reduce((a, x) => a * (1 + x.v / 100), 1) - 1) * 10000) / 100;
+  const n = meses.length;
+  return { valor: comp(meses.slice(n - 12)), previo: n >= 13 ? comp(meses.slice(n - 13, n - 1)) : undefined, fecha: meses[n - 1].f.slice(0, 7) };
 }
 
 const iso = (ms: number) => new Date(ms - 6 * 3600_000).toISOString().slice(0, 10);
@@ -127,13 +146,33 @@ async function chile(): Promise<Pais> {
   return p;
 }
 
-const CACHE_LATAM = "https://lanaconcafe.com/__cache/latam-v1";
+async function brasil(): Promise<Pais> {
+  const p: Pais = { id: "BR", nombre: "Brasil", moneda: "BRL" };
+  // API pública del Banco Central do Brasil (SGS). /ultimos/N acepta hasta 20.
+  const sgs = (n: number, k: number) => get(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${n}/dados/ultimos/${k}?formato=json`).catch(() => null);
+  const [fx, selic, ipca] = await Promise.all([sgs(1, 5), sgs(432, 5), sgs(433, 13)]);
+  const src = { fuente: "Banco Central do Brasil", url: "https://www.bcb.gov.br/" };
+  const d = parseSgs(fx), t = parseSgs(selic), i = ipca12m(parseSgs(ipca));
+  if (d.length) p.dolar = { valor: d[d.length - 1].v, previo: d[d.length - 2]?.v, fecha: d[d.length - 1].f, fuente: "Banco Central do Brasil (PTAX)", url: src.url };
+  // La meta Selic se repite cada día: sin "previo" (comparar con ayer no dice nada).
+  if (t.length) { const u = t[t.length - 1]; p.tasa = { valor: u.v, fecha: u.f, ...src, fuente: "Banco Central do Brasil (meta Selic)" }; }
+  if (i) p.inflacion = { ...i, fuente: "IBGE (IPCA), vía Banco Central do Brasil", url: "https://www.ibge.gov.br/explica/inflacao.php" };
+  return p;
+}
+
+// Países que usan el dólar estadounidense como moneda: no tienen tipo de cambio propio que mostrar.
+export const DOLARIZADOS = [
+  { id: "EC", nombre: "Ecuador" }, { id: "SV", nombre: "El Salvador" }, { id: "PA", nombre: "Panamá" },
+];
+
+const CACHE_LATAM = "https://lanaconcafe.com/__cache/latam-v2";
 
 async function calcularLatam(env: Env, ctx: ExecutionContext): Promise<{ actualizado: number; paises: Pais[] }> {
   const vacio = (id: string, nombre: string, moneda: string): Pais => ({ id, nombre, moneda });
-  const r = await Promise.allSettled([mexico(env, ctx), colombia(), argentina(), peru(), chile()]);
-  const base = [vacio("MX", "México", "MXN"), vacio("CO", "Colombia", "COP"), vacio("AR", "Argentina", "ARS"), vacio("PE", "Perú", "PEN"), vacio("CL", "Chile", "CLP")];
-  return { actualizado: Date.now(), paises: r.map((x, i) => (x.status === "fulfilled" ? x.value : base[i])) };
+  const r = await Promise.allSettled([mexico(env, ctx), colombia(), argentina(), peru(), chile(), brasil()]);
+  const base = [vacio("MX", "México", "MXN"), vacio("CO", "Colombia", "COP"), vacio("AR", "Argentina", "ARS"), vacio("PE", "Perú", "PEN"), vacio("CL", "Chile", "CLP"), vacio("BR", "Brasil", "BRL")];
+  const usd: Pais[] = DOLARIZADOS.map((x) => ({ id: x.id, nombre: x.nombre, moneda: "USD", usd: true }));
+  return { actualizado: Date.now(), paises: [...r.map((x, i) => (x.status === "fulfilled" ? x.value : base[i])), ...usd] };
 }
 
 /** Los mismos datos de /api/latam, para otras páginas (dólar por país). Usa la misma caché de 30 min. */
@@ -145,7 +184,7 @@ export async function datosLatam(env: Env, ctx: ExecutionContext): Promise<{ act
   return d;
 }
 
-/** /api/latam: los 5 primeros países del orden aprobado. Un país que falla sale sin datos, no rompe a los demás. */
+/** /api/latam: México, Colombia, Argentina, Perú, Chile y Brasil, más los países que usan el dólar. Un país que falla sale sin datos, no rompe a los demás. */
 export async function latamApi(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const d = await datosLatam(env, ctx);
   return new Response(JSON.stringify(d), {
@@ -175,7 +214,9 @@ export const INDICES = [
   { proName: "FX_IDC:USDMXN", title: "Dólar / peso MX (mercado)" },
 ];
 
-const BANDERA: Record<string, string> = { MX: "🇲🇽", CO: "🇨🇴", AR: "🇦🇷", PE: "🇵🇪", CL: "🇨🇱" };
+const BANDERA: Record<string, string> = { MX: "🇲🇽", CO: "🇨🇴", AR: "🇦🇷", PE: "🇵🇪", CL: "🇨🇱", BR: "🇧🇷", EC: "🇪🇨", SV: "🇸🇻", PA: "🇵🇦" };
+// Nombre de la moneda en "… por dólar" (si no está, "Pesos").
+const MONEDA_NOM: Record<string, string> = { PE: "Soles", BR: "Reales" };
 
 
 // Diseño v3 (12/12/2026, segundo comentario de Fraga): colores de la marca (café oscuro, dorado, crema),
@@ -195,7 +236,7 @@ export async function vistaPortada(env: Env, real = false): Promise<Response> {
   let grat = "";
   for (let lon = -110; lon <= -40; lon += 10) { const x = P(lon, 0)[0]; grat += `M${x} 0V${MAPA_H}`; }
   for (let lat = 30; lat >= -50; lat -= 10) { const y = P(0, lat)[1]; grat += `M0 ${y}H${MAPA_W}`; }
-  const CAP: Record<string, number[]> = { MX: P(-99.13, 19.43), CO: P(-74.07, 4.71), AR: P(-58.38, -34.6), PE: P(-77.04, -12.05), CL: P(-70.67, -33.45) };
+  const CAP: Record<string, number[]> = { MX: P(-99.13, 19.43), CO: P(-74.07, 4.71), AR: P(-58.38, -34.6), PE: P(-77.04, -12.05), CL: P(-70.67, -33.45), BR: P(-47.88, -15.79) };
   const tv = JSON.stringify({ symbols: INDICES, showSymbolLogo: false, isTransparent: true, displayMode: "regular", colorTheme: "dark", locale: "es" });
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 ${real ? `<title>Lana con Café · El pulso del dinero en Latinoamérica</title>
@@ -1071,11 +1112,11 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 </main>
 <section id="ediciones" class="wrap mas"><a class="glass" href="/edicion.html"><b>📰 Newsletter del día</b><span>La edición de hoy, lunes a viernes a las 5:17 a.m.</span></a><a class="glass" href="/guia"><b>📘 Guía gratis</b><span>Tu primera inversión en México.</span></a><a class="glass" href="/precios.html"><b>⚡ Plan Pro</b><span>Alertas al instante y radar personal.</span></a><a class="glass" href="/herramientas"><b>🧮 Calculadoras</b><span>CETES, inflación y más.</span></a></section>
 <footer><nav class="fl"><a href="/go/canal?s=portada" rel="noopener">Telegram</a><a href="/mercados.html">Mercados</a><a href="/dolar-hoy">Dólar hoy</a><a href="/bitcoin-hoy">Bitcoin hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/calculadora-inflacion">Calculadora de inflación</a><a href="/herramientas">Herramientas</a><a href="/guia">Guía</a><a href="/edicion.html">Newsletter</a><a href="/nosotros.html">Quiénes somos</a><a href="/reembolsos.html">Reembolsos</a><a href="/rss.xml">RSS</a></nav>
-<p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú y Chile ya tienen datos; los demás países llegan pronto.</p>
+<p>Información con fines educativos. No es asesoría financiera ni fiscal. Titulares enlazan a sus fuentes originales; resúmenes de redacción propia. Índices: TradingView. · México, Colombia, Argentina, Perú, Chile y Brasil ya tienen datos; Ecuador, El Salvador y Panamá usan el dólar; los demás países llegan pronto.</p>
 <p>Textura de la Tierra nocturna de <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, basada en datos de la NASA · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> · Proyección y color adaptados. Costas de <a href="https://www.naturalearthdata.com/" rel="noopener">Natural Earth</a>. Foto de la estación espacial · <a href="https://images.nasa.gov/details/iss040e090540" rel="noopener">NASA, ISS040-E-090540</a>. <a href="/assets/atlas-licenses.txt">Fuentes del atlas</a>.</p><p><a href="#paises-del-mundo">Explorar el atlas económico mundial</a> · <a href="#reto">Reto del día</a></p></footer><script src="/config.js" defer></script><script src="/app.js?v=duelo1" defer></script>${real ? `<script src="/cafecito.js" defer></script>` : ""}
 <script>
 (function(){
-var D={},sel="MX",CAP=${JSON.stringify(CAP)},VB0=[0,0,${MAPA_W},${MAPA_H}],vb=VB0.slice(),metric="dolar",M2=true,BAND=${JSON.stringify(BANDERA)},NOM=${JSON.stringify({ ...nombres, ...extra })};
+var D={},sel="MX",CAP=${JSON.stringify(CAP)},VB0=[0,0,${MAPA_W},${MAPA_H}],vb=VB0.slice(),metric="dolar",M2=true,BAND=${JSON.stringify(BANDERA)},MNOM=${JSON.stringify(MONEDA_NOM)},NOM=${JSON.stringify({ ...nombres, ...extra })};
 var fmt=function(v,d){return v.toLocaleString("es-MX",{minimumFractionDigits:d,maximumFractionDigits:d})};
 var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
 function fe(f){var b=String(f).split("/");if(b.length===3&&!isNaN(+b[1]))return (+b[0])+" "+MES[+b[1]-1]+" "+b[2];var p=String(f).split("-");if(p.length<2||isNaN(+p[1]))return f;return p.length>2?(+p[2])+" "+MES[+p[1]-1]+" "+p[0]:MES[+p[1]-1]+" "+p[0]}
@@ -1096,8 +1137,9 @@ function pinta(){var p=D[sel],det=document.getElementById("det");
  document.querySelectorAll("#paises path").forEach(function(e){e.classList.toggle("sel",e.dataset.id===sel)});
  document.querySelectorAll(".br").forEach(function(e){e.classList.toggle("sel",e.dataset.id===sel)});
  if(!p){det.innerHTML='<div class="flag">🌎</div><h2>'+(NOM[sel]||sel)+'</h2><div class="sub">Llega pronto</div><p class="soon">Estamos conectando su banco central como fuente oficial.</p>';return}
+ if(p.usd){det.innerHTML='<div class="flag">'+(BAND[p.id]||"🌎")+'</div><h2>'+p.nombre+'</h2><div class="sub">Moneda oficial: dólar estadounidense · USD</div><p class="soon">No tiene tipo de cambio propio: sus precios ya están en dólares. Su banco central y su inflación llegan pronto.</p>';return}
  var dol=p.dolar?dd(p.dolar.valor):2;
- det.innerHTML='<div class="flag">'+(BAND[p.id]||"")+'</div><h2>'+p.nombre+'</h2><div class="sub">'+(p.id==="PE"?"Soles":"Pesos")+' por dólar · '+p.moneda+'</div>'
+ det.innerHTML='<div class="flag">'+(BAND[p.id]||"")+'</div><h2>'+p.nombre+'</h2><div class="sub">'+(MNOM[p.id]||"Pesos")+' por dólar · '+p.moneda+'</div>'
   +fila(p.id==="MX"?"Dólar oficial (FIX)":"Dólar oficial",p.dolar,dol,"",false,"vs. día hábil anterior")+(p.id==="AR"?fila("Dólar blue",p.blue,2,"",false,"vs. día anterior"):"")
   +fila("Tasa del banco central",p.tasa,2," %",true,"vs. dato anterior")+fila("Inflación anual",p.inflacion,2," %",true,"vs. mes anterior");
  det.querySelectorAll(".v[data-v]").forEach(cuenta)}
@@ -1143,14 +1185,14 @@ function zoom(id){var el=document.getElementById("p-"+id);if(!el)return;var b=el
 reset.addEventListener("click",function(){animaVB(VB0);reset.hidden=true});
 document.querySelectorAll(".tabs button").forEach(function(b){b.addEventListener("click",function(){metric=b.dataset.m;document.querySelectorAll(".tabs button").forEach(function(x){x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});colorea()})});
 map.addEventListener("pointermove",function(e){if(!M2||e.pointerType!=="mouse")return;var t=e.target.closest("#paises path");if(!t){tip.hidden=true;return}var id=t.dataset.id,p=D[id],x=dato(p,metric),w=wrap.getBoundingClientRect();
- tip.innerHTML="<b>"+(BAND[id]||"🌎")+" "+(NOM[id]||id)+"</b>"+(x?'<small>'+MET[metric].t+'</small><div class="tv">'+vtxt(metric,x)+'</div>'+(ctxt(metric,x)?ctxt(metric,x)+' <small style="display:inline">'+MET[metric].vs+'</small>':'')+'<small>'+x.fuente+' · '+fe(x.fecha)+'</small>':'<small>'+(p?"Sin este dato oficial aún":"Llega pronto")+'</small>');
+ tip.innerHTML="<b>"+(BAND[id]||"🌎")+" "+(NOM[id]||id)+"</b>"+(x?'<small>'+MET[metric].t+'</small><div class="tv">'+vtxt(metric,x)+'</div>'+(ctxt(metric,x)?ctxt(metric,x)+' <small style="display:inline">'+MET[metric].vs+'</small>':'')+'<small>'+x.fuente+' · '+fe(x.fecha)+'</small>':'<small>'+(p&&p.usd?"Usa el dólar estadounidense":p?"Sin este dato oficial aún":"Llega pronto")+'</small>');
  tip.hidden=false;var tx=e.clientX-w.left+14,ty=e.clientY-w.top+14;if(tx+tip.offsetWidth>w.width)tx=e.clientX-w.left-tip.offsetWidth-14;if(ty+tip.offsetHeight>w.height)ty=e.clientY-w.top-tip.offsetHeight-14;tip.style.left=tx+"px";tip.style.top=ty+"px"});
 map.addEventListener("pointerleave",function(){tip.hidden=true});
 addEventListener("resize",ubica);
 map.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.dataset.id){e.preventDefault();elegir(e.target.dataset.id)}});
 fetch("/api/latam").then(function(r){return r.json()}).then(function(j){var rows=document.getElementById("rows"),g=document.getElementById("pings"),ns="http://www.w3.org/2000/svg",max=0.01,bars=[];
  rows.innerHTML="";var cu={};j.paises.forEach(function(p){if(p.dolar){var f=iso(p.dolar.fecha);cu[f]=(cu[f]||0)+1}});MAXF=Object.keys(cu).sort(function(x,y){return cu[y]-cu[x]||(y>x?1:-1)})[0]||"";document.getElementById("act").textContent="Revisado "+new Date(j.actualizado).toLocaleTimeString("es-MX",{hour:"2-digit",minute:"2-digit"});
- j.paises.forEach(function(p){if(!p.dolar&&!p.tasa)return;D[p.id]=p;var q=pct(p.dolar);if(q!==null)max=Math.max(max,Math.abs(q));
+ j.paises.forEach(function(p){if(!p.dolar&&!p.tasa&&!p.usd)return;D[p.id]=p;var q=pct(p.dolar);if(q!==null)max=Math.max(max,Math.abs(q));
   if(p.dolar){var a=document.createElement("div");a.className="br";a.tabIndex=0;a.setAttribute("role","button");a.dataset.id=p.id;
    a.innerHTML='<span class="f">'+(BAND[p.id]||"")+'</span><span class="n">'+p.nombre+(p.id==="AR"?" (oficial)":"")+'<small>'+p.moneda+'<span class="src"> · '+p.dolar.fuente.split(" (")[0]+'</span> · '+viejo(p.dolar)+fe(p.dolar.fecha)+'</small></span><span><span class="v" data-v="'+p.dolar.valor+'" data-d="'+dd(p.dolar.valor)+'">'+fmt(p.dolar.valor,dd(p.dolar.valor))+'</span><span class="c">'+(chg(p.dolar,false)||"&nbsp;")+'</span></span><span class="bar"><i></i></span>';
    a.addEventListener("click",function(){elegir(p.id,true)});a.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();elegir(p.id,true)}});
