@@ -168,7 +168,7 @@ node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html 
 - **Gancho automático** (`gancho_auto` en `engine.py`): si el reel no trae `gancho`, se arma solo con la primera oración de la voz de la escena 1 (máximo 5 trozos, que terminen antes de 6.5 s).
 - El motor agrega una capa HUD (`hud()` en `cine/runtime.js`): retícula, piso en perspectiva, línea de horizonte, barrido de luz y esquinas de pantalla. No dibuja texto.
 - En este estilo los planos de acento claro (`"claro:acento"`) se oscurecen solos para que el texto claro mantenga el contraste (`C.plano` en `cine/motion.js`).
-- **Letra:** D-DIN, la del sitio de SpaceX. Es de Datto, con licencia libre (SIL OFL 1.1): `cine/fuentes/d-din-*.woff2` y `OFL-D-DIN.txt`. Se carga local, sin red.
+- **Letra:** Space Grotesk, la misma de los titulares del sitio (desde el 24/12/2026; antes D-DIN). Licencia libre (SIL OFL 1.1): `cine/fuentes/space-grotesk-*.woff2` y `OFL-Space-Grotesk.txt`. Se carga local, sin red. D-DIN sigue en `cine/fuentes/` por si se quiere volver.
 - **La taza protagonista** (`taza()` en `cine/runtime.js`): taza de vidrio oscuro con borde cian-violeta, vapor en movimiento y la gráfica verde que se traza.
   - **Apertura** (`apertura()`, primer 1.2 s): fondo negro; la taza nace de la luz y vuela al sello de la marca mientras se abre la escena 1.
   - **Sello:** la taza va arriba a la izquierda en todo el video.

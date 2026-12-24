@@ -797,7 +797,7 @@ ${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}<g class="baja" f
     // espera a que se ejecuten todos los <script> (motion.js registra componentes) y a las fuentes
     await new Promise((r) => (document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", r) : r()));
     // carga explícita de las fuentes web locales (Fraunces) antes de medir textos: el render no depende del azar de la carga
-    await Promise.all(["700 100px Fraunces", "italic 700 100px Fraunces", "400 100px Fraunces", "700 100px D-DIN", "400 100px D-DIN", "italic 400 100px D-DIN"].map((f) => document.fonts.load(f, "Aá¿?$0").catch(() => {})));
+    await Promise.all(["700 100px Fraunces", "italic 700 100px Fraunces", "400 100px Fraunces", "700 100px D-DIN", "400 100px D-DIN", "italic 400 100px D-DIN", "700 100px 'Space Grotesk'", "500 100px 'Space Grotesk'", "400 100px 'Space Grotesk'"].map((f) => document.fonts.load(f, "Aá¿?$0").catch(() => {})));
     await document.fonts.ready;
     if (DATA.poster) { await poster(DATA.poster); hud(); UPD.forEach((f) => f(1.2)); window.seek = () => {}; window.done = true; return; }
     fondo(P.fondo, escenasCapa);

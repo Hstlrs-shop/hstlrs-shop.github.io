@@ -190,11 +190,11 @@
      "tazaVapor": "#E39A55"
     },
     "tipografia": {
-     "titulares": "'D-DIN', 'Inter Display', Inter, sans-serif",
-     "texto": "'D-DIN', Inter, sans-serif",
-     "display": "'D-DIN', 'Inter Display', Inter, sans-serif",
+     "titulares": "'Space Grotesk', 'Inter Display', Inter, sans-serif",
+     "texto": "'Space Grotesk', Inter, sans-serif",
+     "display": "'Space Grotesk', 'Inter Display', Inter, sans-serif",
      "mono": "'DejaVu Sans Mono', ui-monospace, monospace",
-     "nota": "D-DIN (Datto, SIL OFL 1.1), la letra de estilo SpaceX; va en cine/fuentes/ y se carga local, sin red."
+     "nota": "Space Grotesk (SIL OFL 1.1), la misma letra de titulares del sitio; aprobada por Fraga el 24/12/2026 en lugar de D-DIN. Va en cine/fuentes/ y se carga local, sin red. No tiene cursiva propia: el navegador inclina la normal."
     },
     "logo": "site/assets/lana-con-cafe-icono.svg"
    }
