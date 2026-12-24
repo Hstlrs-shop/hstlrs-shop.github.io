@@ -309,6 +309,8 @@ def con_estilo(marca, estilo):
     m = json.loads(json.dumps(marca)); v = m["v02"]
     v["roles"] = dict(v["roles"], **est["roles"]); v["rolesOscuro"] = dict(v["rolesOscuro"], **est["rolesOscuro"])
     v["tipografia"] = dict(v["tipografia"], **est["tipografia"]); v["estilo"] = estilo
+    if est.get("logo"):  # el estilo puede traer su propio logo (Lana con Café futurista: taza en línea aprobada el 24/12/2026)
+        m["logo"] = est["logo"]
     return m
 
 
