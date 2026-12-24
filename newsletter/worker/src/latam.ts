@@ -165,11 +165,13 @@ export const MAPA: { id: string; n: string; c: number; r: number }[] = [
 ];
 
 // Índices con TradingView (ya permitido en la CSP). Probados el 12/12/2026: BMV:ME y SP:IMV salen "solo en TradingView";
-// INDEX:ME e INDEX:IAR sí se ven. Perú (S&P/BVL) no tiene símbolo libre en el widget: queda fuera por ahora. TradingView muestra sus propios datos con el retraso de cada bolsa.
+// INDEX:ME e INDEX:IAR sí se ven. Perú (S&P/BVL) no está en los datos gratuitos de los widgets (lista "Available markets" de
+// TradingView, revisada el 24/12/2026): se sigue con el ETF EPU de iShares, que cotiza en EE. UU. en dólares (Cboe, con retraso).
+// TradingView muestra sus propios datos con el retraso de cada bolsa.
 export const INDICES = [
   { proName: "INDEX:ME", title: "S&P/BMV IPC (México)" }, { proName: "BMFBOVESPA:IBOV", title: "Ibovespa (Brasil)" },
   { proName: "INDEX:IAR", title: "S&P Merval (Argentina)" }, { proName: "BVC:ICAP", title: "MSCI COLCAP (Colombia)" },
-  { proName: "BCS:MXIPSAPC", title: "MSCI IPSA (Chile)" },
+  { proName: "BCS:MXIPSAPC", title: "MSCI IPSA (Chile)" }, { proName: "AMEX:EPU", title: "Perú · ETF EPU (en dólares)" },
   { proName: "FX_IDC:USDMXN", title: "Dólar / peso MX (mercado)" },
 ];
 
