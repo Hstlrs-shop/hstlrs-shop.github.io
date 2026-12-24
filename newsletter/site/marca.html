@@ -17,7 +17,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Lana con Café" href="/rss.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
 <script src="/config.js"></script>
 </head>
@@ -34,28 +34,35 @@
 <div class="panel"><p><b>Lana</b> es como se le dice al dinero en México; el <b>café</b> es el momento del día en que nos enteramos de las cosas. La marca es eso: un amigo que sabe de mercados y te lo cuenta claro mientras desayunas. La taza tiene adentro una gráfica al alza: el dinero que entiende lo que pasa.</p></div>
 
 <div class="section-title"><h2>Logo</h2></div>
+<p class="note">Aprobado el 24 de diciembre de 2026: la taza en línea con una gráfica al alza dentro, sobre fondo oscuro.</p>
 <div class="brand-grid">
-  <div class="logo-tile" style="background:#F6EFE6"><div class="logo" style="color:#2B1A12"><img src="/assets/logo-mark.svg" width="64" height="64" alt=""><span style="font-size:28px">Lana <em>con</em> Café</span></div></div>
-  <div class="logo-tile" style="background:#2B1A12"><div class="logo" style="color:#F6EFE6"><img src="/assets/logo-mark-light.svg" width="64" height="64" alt=""><span style="font-size:28px">Lana <em>con</em> Café</span></div></div>
-  <div class="logo-tile" style="background:#C8742B"><img src="/assets/favicon.svg" width="96" height="96" alt="Icono"></div>
+  <figure class="logo-tile mk-tile"><img src="/assets/lana-con-cafe-logo-completo.svg" width="368" height="80" alt="Logo completo de Lana con Café: taza en línea con una gráfica al alza y el nombre"><figcaption>Completo</figcaption></figure>
+  <figure class="logo-tile mk-tile"><img src="/assets/lana-con-cafe-icono.svg" width="96" height="96" alt="Ícono de Lana con Café: taza en línea"><figcaption>Ícono</figcaption></figure>
+  <figure class="logo-tile mk-tile"><img class="mk-avatar" src="/assets/lana-con-cafe-perfil-monograma-L.svg" width="128" height="128" alt="Foto de perfil de Lana con Café: monograma L con flecha al alza"><figcaption>Foto de perfil (cabe en recorte circular)</figcaption></figure>
 </div>
-<p class="note">Archivos: <a href="/assets/logo-mark.svg">logo-mark.svg</a> · <a href="/assets/logo-mark-light.svg">logo-mark-light.svg</a> · <a href="/assets/favicon.svg">favicon.svg</a> (sirve como foto de perfil del bot y del canal).</p>
+<p class="note">Archivos: <a href="/assets/lana-con-cafe-logo-completo.svg">lana-con-cafe-logo-completo.svg</a> · <a href="/assets/lana-con-cafe-icono.svg">lana-con-cafe-icono.svg</a> · <a href="/assets/lana-con-cafe-perfil-monograma-L.svg">lana-con-cafe-perfil-monograma-L.svg</a>. El logo del encabezado del sitio sigue siendo el anterior (<a href="/assets/logo-mark-light.svg">logo-mark-light.svg</a>) mientras se decide el cambio.</p>
 
 <div class="section-title"><h2>Colores</h2></div>
 <div class="swatches">
-  <div class="swatch"><div style="background:#2B1A12"></div><p><b>Espresso</b><br>#2B1A12 · texto y fondos oscuros</p></div>
-  <div class="swatch"><div style="background:#F6EFE6"></div><p><b>Crema</b><br>#F6EFE6 · fondo principal</p></div>
-  <div class="swatch"><div style="background:#6F4E37"></div><p><b>Café</b><br>#6F4E37 · secundario</p></div>
-  <div class="swatch"><div style="background:#C8742B"></div><p><b>Canela</b><br>#C8742B · acento, botones</p></div>
-  <div class="swatch"><div style="background:#1F9D55"></div><p><b>Verde lana</b><br>#1F9D55 · sube</p></div>
-  <div class="swatch"><div style="background:#D64545"></div><p><b>Rojo</b><br>#D64545 · baja / urgente</p></div>
-  <div class="swatch"><div style="background:#E2B33C"></div><p><b>Oro</b><br>#E2B33C · bancos centrales</p></div>
+  <div class="swatch"><div class="mk-sw" style="background:var(--bg)"></div><p><b>Noche</b><br>#040506 · fondo principal</p></div>
+  <div class="swatch"><div class="mk-sw" style="background:var(--paper)"></div><p><b>Panel</b><br>#101316 · tarjetas y paneles de vidrio</p></div>
+  <div class="swatch"><div style="background:var(--ink)"></div><p><b>Tinta</b><br>#F4F8FA · titulares y texto</p></div>
+  <div class="swatch"><div style="background:var(--muted)"></div><p><b>Tenue</b><br>#ADB7BE · texto secundario, fechas, fuentes</p></div>
+  <div class="swatch"><div style="background:var(--accent)"></div><p><b>Cian</b><br>#8CF6FF · color principal: palabra clave, botones, enlaces</p></div>
+  <div class="swatch"><div class="mk-sw" style="background:var(--accent-ink)"></div><p><b>Texto sobre cian</b><br>#051416 · letra encima de botones cian</p></div>
+  <div class="swatch"><div style="background:var(--brand)"></div><p><b>Violeta</b><br>#B9A6FF · apoyo: plan Pro, etiquetas</p></div>
+  <div class="swatch"><div style="background:var(--up)"></div><p><b>Sube</b><br>#78EABD · cifras al alza, siempre con ▲ y signo +</p></div>
+  <div class="swatch"><div style="background:var(--down)"></div><p><b>Baja</b><br>#FF988E · cifras a la baja, siempre con ▼ y signo −</p></div>
+  <div class="swatch"><div style="background:var(--mk-canela)"></div><p><b>Canela</b><br>#E39A55 · solo el vapor de la taza del logo</p></div>
 </div>
+<div class="panel mk-demo"><span class="btn sm">Únete gratis</span><span class="mk-up">▲ +1.2%</span><span class="mk-down">▼ −0.8%</span><span class="mk-label">Pro</span></div>
 
 <div class="section-title"><h2>Tipografía</h2></div>
 <div class="brand-grid">
-  <div class="panel"><p class="note">Titulares</p><p style="font:800 40px/1.1 var(--serif);margin:0">Fraunces</p><p class="note">Serif editorial, cálida, de cafetería.</p></div>
-  <div class="panel"><p class="note">Texto</p><p style="font:600 36px/1.1 var(--sans);margin:0">Inter</p><p class="note">Clara en pantallas y en tamaños pequeños.</p></div>
+  <div class="panel"><p class="note">Titulares y cifras</p><p class="mk-grotesk">Space Grotesk</p><p class="mk-grotesk mk-num"><span class="mk-up">▲ +2.4%</span> $17.28</p><p class="note">Peso 600 y 700. Moderna, de datos.</p></div>
+  <div class="panel"><p class="note">Texto</p><p style="font:600 36px/1.1 var(--sans);margin:0">Inter</p><p class="note">Peso 400 a 600. Clara en pantallas y en tamaños pequeños.</p></div>
+  <div class="panel"><p class="note">Marca</p><p class="mk-brand">Lana <em>con</em> Café</p><p class="note">Fraunces, solo en el nombre, con «con» en cursiva cian.</p></div>
+  <div class="panel"><p class="note">Etiquetas</p><p class="mk-mono">Bancos centrales</p><p class="note">JetBrains Mono 600, en mayúsculas.</p></div>
 </div>
 
 <div class="section-title"><h2>Tono</h2></div>
