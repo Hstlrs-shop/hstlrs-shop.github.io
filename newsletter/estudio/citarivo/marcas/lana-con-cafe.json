@@ -132,7 +132,7 @@
   },
   "estilos": {
    "futurista": {
-    "nota": "Estilo del sitio (rediseño de Codex, 18/12/2026) con la paleta y el logo aprobados por Fraga el 24/12/2026: fondo Noche #040506, paneles #101316, cian #8CF6FF, violeta #B9A6FF, sube #78EABD, baja #FF988E y la taza en línea (cuerpo en tinta, gráfica cian, base violeta, vapor canela #E39A55). Se elige con \"estilo\": \"futurista\" en el reel.",
+    "nota": "Estilo del sitio (rediseño de Codex, 18/12/2026) con la paleta y el logo aprobados por Fraga el 24/12/2026: fondo Noche #040506, paneles #101316, cian #8CF6FF, violeta #B9A6FF, sube #78EABD, baja #FF988E y la taza rellena del encabezado del sitio (logo-mark-light.svg: cuerpo crema, gráfica verde, base arena, vapor canela), que Fraga pidió conservar el 24/12/2026. Se elige con \"estilo\": \"futurista\" en el reel.",
     "roles": {
      "fondo": "#040506",
      "fondo2": "#101316",
@@ -161,10 +161,11 @@
      "positivo": "#78EABD",
      "cafe": "#2A170D",
      "crema": "#D9944A",
-     "tazaCuerpo": "#F4F8FA",
-     "tazaGrafica": "#8CF6FF",
-     "tazaBase": "#B9A6FF",
-     "tazaVapor": "#E39A55"
+     "tazaCuerpo": "#F6EFE6",
+     "tazaGrafica": "#1F9D55",
+     "tazaBase": "#C9B29B",
+     "tazaVapor": "#E39A55",
+     "tazaRelleno": "#F6EFE6"
     },
     "rolesOscuro": {
      "fondo": "#040506",
@@ -184,10 +185,11 @@
      "positivo": "#78EABD",
      "cafe": "#2A170D",
      "crema": "#D9944A",
-     "tazaCuerpo": "#F4F8FA",
-     "tazaGrafica": "#8CF6FF",
-     "tazaBase": "#B9A6FF",
-     "tazaVapor": "#E39A55"
+     "tazaCuerpo": "#F6EFE6",
+     "tazaGrafica": "#1F9D55",
+     "tazaBase": "#C9B29B",
+     "tazaVapor": "#E39A55",
+     "tazaRelleno": "#F6EFE6"
     },
     "tipografia": {
      "titulares": "'D-DIN', 'Inter Display', Inter, sans-serif",
@@ -196,7 +198,7 @@
      "mono": "'DejaVu Sans Mono', ui-monospace, monospace",
      "nota": "D-DIN (Datto, SIL OFL 1.1), la letra de estilo SpaceX; va en cine/fuentes/ y se carga local, sin red."
     },
-    "logo": "site/assets/lana-con-cafe-icono.svg"
+    "logo": "site/assets/logo-mark-light.svg"
    }
   },
   "estilo_defecto": "futurista"

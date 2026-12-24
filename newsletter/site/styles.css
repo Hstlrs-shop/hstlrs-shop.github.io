@@ -209,6 +209,11 @@ code.key { display: block; padding: 10px; background: var(--bg); border: 1px sol
 .mk-tile { margin: 0; gap: 12px; padding: 24px 16px 16px; background: var(--bg); border: 1px solid var(--line); align-content: center; }
 .mk-tile img { max-height: 96px; width: auto; }
 .mk-tile img.mk-avatar { max-height: 128px; border-radius: 50%; }
+.mk-tile.mk-light { background: var(--ink); }
+.mk-tile.mk-light figcaption { color: #4a555c; }
+.mk-wordmark { font-size: 28px; color: var(--ink); }
+.mk-tile .mk-wordmark img { max-height: 56px; }
+.mk-tile img.mk-favicon { border-radius: 18px; }
 .mk-tile figcaption { color: var(--muted); font-size: 13px; }
 .swatch .mk-sw { box-shadow: inset 0 -1px var(--line); }
 .mk-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
@@ -529,3 +534,22 @@ body.earth #w-origin a{color:var(--accent)}
  @keyframes world-entry{from{opacity:.25;transform:scale(.94)}}
  @keyframes headline-entry{from{opacity:.3;transform:translateY(22px)}}
 }
+
+/* ---------- Encabezado del sitio (24/12/2026): el mismo de la portada en todas las páginas ---------- */
+header.top.site-top .wrap { min-height: 72px; gap: 24px; }
+header.top.site-top nav { display: flex; gap: clamp(16px, 3vw, 40px); }
+header.top.site-top nav a { color: var(--muted); text-decoration: none; font: 500 14px var(--sans); padding: 10px 0; background: none; border-radius: 0; }
+header.top.site-top nav a:hover { color: var(--accent); background: none; }
+.st-actions { display: flex; align-items: center; gap: 22px; }
+.st-world, .st-pill, .st-pro { display: flex; align-items: center; min-height: 40px; text-decoration: none; white-space: nowrap; }
+.st-world { gap: 7px; color: var(--accent); font: 500 14px var(--sans); }
+.st-world svg { width: 18px; height: 18px; }
+.st-pill { gap: 8px; color: var(--muted); font: 500 12px "JetBrains Mono", var(--mono); letter-spacing: .08em; }
+.st-pill:before { content: ""; width: 14px; height: 13px; background: currentColor; clip-path: polygon(0 44%, 100% 0, 81% 100%, 49% 75%, 31% 89%, 31% 65%, 79% 22%, 22% 55%); }
+.st-pill:hover { color: var(--accent); }
+.st-pro { gap: 8px; padding: 0 16px; color: #efe7ff; background: linear-gradient(120deg, #bd86ff29, #5733b51a); border: 1px solid #b595ff7a; border-radius: 7px; font: 600 14px var(--sans); transition: border-color .2s; }
+.st-pro:before { content: ""; width: 15px; height: 15px; background: var(--brand); clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%); }
+.st-pro:hover { border-color: var(--brand); }
+@media (max-width: 1050px) { .st-pill { display: none; } }
+@media (max-width: 900px) { header.top.site-top nav { display: none; } }
+@media (max-width: 500px) { .st-actions { gap: 12px; } .st-world { font-size: 13px; gap: 4px; } .st-world svg { width: 16px; } .st-pro { padding: 0 10px; min-height: 36px; font-size: 13px; gap: 6px; } }
