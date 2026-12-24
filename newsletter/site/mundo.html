@@ -151,7 +151,7 @@
    </div>
    <div class="tv-box" id="w-chart"></div>
   </div>
-  <p class="note">Las horas son locales. Los precios de TradingView pueden tener retraso. Los ETF que se negocian en EE. UU. siguen el horario de esa bolsa. <a href="/mercados.html">Ver calendario económico y más activos →</a></p>
+  <p class="note">Las horas son locales. Los precios de TradingView pueden tener retraso. Los ETF que se negocian en EE. UU. siguen el horario de esa bolsa. En Latinoamérica sale primero el índice de cada bolsa; el de Lima (S&amp;P/BVL) no está en los datos gratuitos, así que Perú se sigue con el ETF EPU. <a href="/mercados.html">Ver calendario económico y más activos →</a></p>
  </section>
  <section class="w-section" id="noticias">
   <p class="eyebrow">Actualidad internacional</p>
@@ -253,6 +253,11 @@
     tick();
     const listing = ({INDA:"CBOE",ECH:"CBOE",ENZL:"NASDAQ",EGX30:"EGX"})[ticker] || "AMEX";
     const instruments = [[listing+":"+ticker, country+(listing==="EGX"?" · Índice ":" · ETF ")+ticker]];
+    // Índice de la bolsa local, cuando sus datos son gratuitos en los widgets de TradingView (con retraso de cada bolsa).
+    // Perú no tiene: el S&P/BVL no está en esos datos gratuitos, y se queda con el ETF EPU.
+    const local = ({EWZ:["BMFBOVESPA:IBOV","Ibovespa"],EWW:["INDEX:ME","S&P/BMV IPC"],ECH:["BCS:MXIPSAPC","MSCI IPSA"],
+      ARGT:["INDEX:IAR","S&P Merval"],COLO:["BVC:ICAP","MSCI COLCAP (cierre del día)"]})[ticker];
+    if (local) instruments.unshift([local[0], country+" · "+local[1]]);
     if (currency!=="USD") {
       const pair = ["EUR","AUD","GBP","NZD"].includes(currency) ? currency+"USD" : "USD"+currency;
       instruments.push(["FX_IDC:"+pair, pair.slice(0,3)+" / "+pair.slice(3)]);

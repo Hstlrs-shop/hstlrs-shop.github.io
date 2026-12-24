@@ -51,8 +51,10 @@ const SYM = {
 tv($("#ticker"), "ticker-tape", { symbols: Object.values(SYM), showSymbolLogo: true, displayMode: "adaptive" });
 
 const OVERVIEW_TABS = [
-  // Los widgets gratuitos no incluyen datos de la BMV: usamos el ETF de México y los ADR de emisoras mexicanas en Nueva York
-  { title: "México", symbols: [{ s: "FX_IDC:USDMXN", d: "Dólar / Peso" }, { s: "AMEX:EWW", d: "Bolsa México (ETF EWW)" }, { s: "NYSE:AMX", d: "América Móvil (ADR)" }, { s: "NYSE:CX", d: "Cemex (ADR)" }, { s: "NYSE:FMX", d: "Femsa (ADR)" }, { s: "NYSE:KOF", d: "Coca-Cola Femsa (ADR)" }] },
+  // Latinoamérica: índices de cada bolsa con retraso (TradingView, datos gratuitos). Perú no tiene índice gratuito: ETF EPU.
+  { title: "Latinoamérica", symbols: [{ s: "INDEX:ME", d: "S&P/BMV IPC (México)" }, { s: "BMFBOVESPA:IBOV", d: "Ibovespa (Brasil)" }, { s: "INDEX:IAR", d: "S&P Merval (Argentina)" }, { s: "BCS:MXIPSAPC", d: "MSCI IPSA (Chile)" }, { s: "BVC:ICAP", d: "MSCI COLCAP (Colombia)" }, { s: "AMEX:EPU", d: "Perú (ETF EPU, en dólares)" }] },
+  // La BMV directa no está en los widgets, pero el índice S&P/BMV IPC sí (INDEX:ME, con retraso); los ADR cotizan en Nueva York
+  { title: "México", symbols: [{ s: "FX_IDC:USDMXN", d: "Dólar / Peso" }, { s: "INDEX:ME", d: "S&P/BMV IPC" }, { s: "AMEX:EWW", d: "Bolsa México (ETF EWW)" }, { s: "NYSE:AMX", d: "América Móvil (ADR)" }, { s: "NYSE:CX", d: "Cemex (ADR)" }, { s: "NYSE:FMX", d: "Femsa (ADR)" }, { s: "NYSE:KOF", d: "Coca-Cola Femsa (ADR)" }] },
   { title: "EE.UU.", symbols: [{ s: "FOREXCOM:SPXUSD", d: "S&P 500" }, { s: "FOREXCOM:NSXUSD", d: "Nasdaq 100" }, { s: "FOREXCOM:DJI", d: "Dow Jones" }, { s: "NASDAQ:NVDA", d: "Nvidia" }, { s: "NASDAQ:AAPL", d: "Apple" }, { s: "NASDAQ:TSLA", d: "Tesla" }] },
   { title: "Cripto", symbols: [{ s: "BITSTAMP:BTCUSD", d: "Bitcoin" }, { s: "BITSTAMP:ETHUSD", d: "Ethereum" }, { s: "COINBASE:SOLUSD", d: "Solana" }, { s: "BITSTAMP:XRPUSD", d: "XRP" }] },
   { title: "Materias primas", symbols: [{ s: "TVC:USOIL", d: "Petróleo WTI" }, { s: "TVC:GOLD", d: "Oro" }, { s: "TVC:SILVER", d: "Plata" }, { s: "CAPITALCOM:COPPER", d: "Cobre" }] },
@@ -338,6 +340,11 @@ async function initEarth(planet) {
   const markets = [
     ["SPY", "Nueva York", -74, 40.7, "America/New_York"],
     ["EWZ", "São Paulo", -46.63, -23.55, "America/Sao_Paulo"],
+    ["EWW", "Ciudad de México", -99.13, 19.43, "America/Mexico_City"],
+    ["COLO", "Bogotá", -74.07, 4.71, "America/Bogota"],
+    ["EPU", "Lima", -77.04, -12.05, "America/Lima"],
+    ["ECH", "Santiago", -70.67, -33.45, "America/Santiago"],
+    ["ARGT", "Buenos Aires", -58.38, -34.6, "America/Argentina/Buenos_Aires"],
     ["EWU", "Londres", -.12, 51.5, "Europe/London"],
     ["EZA", "Johannesburgo", 28.04, -26.2, "Africa/Johannesburg"],
     ["EWS", "Singapur", 103.82, 1.35, "Asia/Singapore"],
