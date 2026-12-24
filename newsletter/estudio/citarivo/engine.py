@@ -702,6 +702,7 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     pv = None
     if not largo:
         pv = os.path.join(salida, f"{reel['id']}_portada_1080x1920.jpg"); render_poster(pos, pv, 1080, 1920, trabajo)
+        portada_al_inicio(final, pv)
     audit = auditar_build(trabajo)
     hoja = os.path.join(salida, f"{reel['id']}_hoja_cuadros.jpg")  # un cuadro a la mitad de cada escena, para revisar de un vistazo
     for k, (x, y) in enumerate(tms):
@@ -735,6 +736,19 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     json.dump(inf, open(os.path.join(salida, "informe.json"), "w"), ensure_ascii=False, indent=1)
     shutil.rmtree(os.path.join(trabajo, "fr"), ignore_errors=True)
     return inf
+
+
+PORTADA_SEG = 0.5  # pedido del dueño (24/12/2026): la portada es el primer cuadro del Reel
+
+
+def portada_al_inicio(video, portada, seg=PORTADA_SEG):
+    """Pone la portada encima de los primeros `seg` segundos, sin mover la voz ni los subtítulos."""
+    tmp = video + ".portada.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-loop", "1", "-t", f"{seg}", "-i", portada,
+                    "-filter_complex", f"[1:v]scale=1080:1920,format=yuv420p[p];[0:v][p]overlay=0:0:enable='lt(t,{seg})':eof_action=pass[v]",
+                    "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-c:a", "copy", "-movflags", "+faststart", tmp], check=True)
+    os.replace(tmp, video)
 
 
 def plantilla_reel(ruta_pieza):
