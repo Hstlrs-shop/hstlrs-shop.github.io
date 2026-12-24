@@ -204,6 +204,22 @@ code.key { display: block; padding: 10px; background: var(--bg); border: 1px sol
 .swatch p { margin: 0; padding: 10px 12px; font-size: 13px; }
 .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%,260px), 1fr)); gap: 18px; }
 .logo-tile { display: grid; place-items: center; min-height: 180px; border-radius: 10px; }
+/* Solo marca.html: identidad aprobada el 24/12/2026 */
+:root { --mk-canela: #e39a55; }
+.mk-tile { margin: 0; gap: 12px; padding: 24px 16px 16px; background: var(--bg); border: 1px solid var(--line); align-content: center; }
+.mk-tile img { max-height: 96px; width: auto; }
+.mk-tile img.mk-avatar { max-height: 128px; border-radius: 50%; }
+.mk-tile figcaption { color: var(--muted); font-size: 13px; }
+.swatch .mk-sw { box-shadow: inset 0 -1px var(--line); }
+.mk-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 14px; }
+.mk-up { color: var(--up); } .mk-down { color: var(--down); }
+.mk-demo .mk-up, .mk-demo .mk-down { font: 700 18px "Space Grotesk", var(--sans); font-variant-numeric: tabular-nums; }
+.mk-label { font: 600 12px/1 "JetBrains Mono", var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brand); padding: 6px 9px; border-radius: 8px; background: color-mix(in srgb, var(--brand) 16%, transparent); }
+.mk-grotesk { font: 700 36px/1.1 "Space Grotesk", var(--sans); letter-spacing: -.02em; margin: 0; }
+.mk-num { font-size: 24px; font-weight: 600; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.mk-brand { font: 800 34px/1.1 var(--serif); letter-spacing: -.02em; margin: 0; }
+.mk-brand em { font-style: italic; font-weight: 600; color: var(--accent); }
+.mk-mono { font: 600 20px/1.2 "JetBrains Mono", var(--mono); letter-spacing: .06em; text-transform: uppercase; margin: 0; color: var(--brand); }
 
 /* ---------- Dólar hoy / Bitcoin hoy ---------- */
 .seo { padding: 24px 16px 40px; }
