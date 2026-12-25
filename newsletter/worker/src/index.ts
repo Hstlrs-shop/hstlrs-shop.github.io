@@ -169,7 +169,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     if (p.startsWith("/sueldo-neto-")) {
       const sl = await import("./sueldo-latam");
       const ps = sl.sueldoLatamDePath(p);
-      if (ps) return sl.sueldoLatamPage(env, ps);
+      if (ps && sl.LATAM_PUBLICADO) return sl.sueldoLatamPage(env, ps);
     }
     if (p === "/calculadora-liquidacion" || p === "/calculadora-finiquito") return (await import("./liquidacion")).liquidacionPage(env);
     if (p === "/yo-a-los-65") return (await import("./yo65")).yo65Page(env, ctx);

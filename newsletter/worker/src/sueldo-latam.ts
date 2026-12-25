@@ -100,12 +100,17 @@ export const SUELDO_LATAM: PaisSueldo[] = [
   },
 ];
 
+/** Fuera de línea hasta confirmar en la fuente oficial las tasas de cada país (regla del plan de calculadoras).
+ *  El 25/12/2026 no se pudieron leer en DIAN/Ley 797, Superintendencia de Pensiones, ARCA/ANSES/Infoleg ni SBS/SUNAT. */
+export const LATAM_PUBLICADO = false;
+
 export const sueldoLatamDePath = (p: string) => SUELDO_LATAM.find((x) => x.path === p);
 
 const h = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 /** Selector de país de las calculadoras de sueldo neto (México incluido). Cambiarlo lleva a la página de ese país. */
 export function selectorPaises(actual: string): string {
+  if (!LATAM_PUBLICADO) return "";
   const ops = [["/sueldo-neto", "México · MXN"], ...SUELDO_LATAM.map((p) => [p.path, `${p.nombre} · ${p.moneda}`])];
   return `<label>País<select id="pais" onchange="if(this.value!==location.pathname)location.href=this.value">${ops.map(([v, t]) => `<option value="${v}"${v === actual ? " selected" : ""}>${h(t)}</option>`).join("")}</select></label>`;
 }

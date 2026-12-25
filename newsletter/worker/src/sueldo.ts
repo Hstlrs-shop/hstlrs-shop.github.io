@@ -109,7 +109,7 @@ export async function sueldoPage(env: Env): Promise<Response> {
 ${selectorPaises("/sueldo-neto")}
 <label>Sueldo bruto mensual (MXN)<input id="bruto" type="number" inputmode="decimal" min="0" step="any" value="15000"></label>
 <label>Zona del salario mínimo<select id="zona"><option value="general">Resto del país</option><option value="frontera">Zona Libre de la Frontera Norte</option></select></label>
-<p class="src">¿Trabajas en otro país? Elige Colombia, Chile, Argentina o Perú arriba.</p>
+${selectorPaises("/sueldo-neto") ? `<p class="src">¿Trabajas en otro país? Elige Colombia, Chile, Argentina o Perú arriba.</p>` : ""}
 </form>
 <div class="card" aria-live="polite">
 <p class="k">Te llega al mes (aprox.)</p><p class="v" id="neto">${h(pesos(ej.neto))}</p>
