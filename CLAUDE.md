@@ -240,6 +240,13 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 - **#5 Sueldo neto** (`worker/src/sueldo.ts`, `/sueldo-neto`, 21/12/2026): **solo México** por ahora (ISR del Anexo 8 RMF 2026, subsidio para el empleo 15.02 % de la UMA hasta $11,492.66, UMA 2026 de INEGI y cuota IMSS del trabajador de la Ley del Seguro Social). Colombia, Argentina, Perú y Chile faltan hasta verificar sus tablas oficiales. **Siguiente vuelta de la calculadora: estos 4 países, antes de la #6 finiquito** (Fraga, 22/12/2026: «Sí, los 4 países»). **En enero de 2027 hay que cambiar las tablas** (`MX_SUELDO`). Pruebas: `test/sueldo.test.ts`.
 - **Vista previa «Tu yo de 65 años»** (`worker/src/yo65.ts`, `/vista-yo65`, sin indexar ni enlazar): la foto se procesa solo en el navegador; espera el sí de Fraga.
 
+## Videos diarios desde la sesión del newsletter (25/12/2026, sí de Fraga)
+
+- A las 6:47 la rutina «LCC · Tendencias y guiones» manda a esta sesión los 2 guiones por send_message. El mensaje empieza con «GUIONES LCC · AAAA-MM-DD».
+- Esta sesión arma los 2 videos con el motor Citarivo, en estilo futurista y con la portada como primer cuadro. La voz es Valeria de Speko; si no hay saldo, salen sin voz y se avisa.
+- Cada mp4 se sube al KV `BOT_KV` con la llave `media:lcc-AAAA-MM-DD-N-<código>` y se sirve en `lanaconcafe.com/media/….mp4`. Quedan borradores sin publicar en vidIQ (YouTube y TikTok, e Instagram cuando se reconecte) a las 12:30 y 18:00.
+- Al terminar, esta sesión manda a la sesión del canal (session_013DNV1jpbcWYDXgJacHucEv) un mensaje que empieza con «VIDEOS LCC · AAAA-MM-DD», con los enlaces, títulos y pies. La rutina de las 8:41 hace el borrador de Metricool y arma el paquete. Se publica solo con el ✅ de Fraga.
+
 ## Seguridad del sitio (03/12/2026)
 
 - `worker/src/security.ts`: encabezados de seguridad en todas las respuestas (CSP, HSTS, nosniff, sin iframes ajenos), claves comparadas en tiempo constante, cuerpos de máximo 1–2 KB en `/api/react` y `/api/subscribe`, freno por IP (30 y 5 por minuto) y rechazo de métodos raros (405).
