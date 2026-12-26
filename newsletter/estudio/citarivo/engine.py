@@ -575,6 +575,7 @@ def datos_reel(reel, marca):
     if v.get("estilo") == "futurista":
         if reel.get("gancho"):
             d["gancho"] = reel["gancho"]
+        d["sinIntro"] = reel.get("sin_intro", True)  # formato nuevo del 26/12/2026: sin logo al inicio
         import base64  # Cafecito (imagen hecha con IA, aprobada el 28/11/2026) va incrustada: el motor no lee archivos sueltos
         d["marca"]["cafecito"] = "data:image/png;base64," + base64.b64encode(open(os.path.join(NEWS, "site/assets/cafecito.png"), "rb").read()).decode()
     return d
@@ -602,7 +603,7 @@ SFX = {  # cada sonido: cadena de filtros de ffmpeg (fuente + forma), mono 48 kH
 }
 
 
-def gancho_auto(voz, dur):
+def gancho_auto(voz, dur, inicio=1.2):
     """Frases gigantes del inicio a partir de la primera oración de la voz de la escena 1. Cada trozo cierra en una
     palabra con peso (5+ letras o una cifra); las palabras cortas se pegan a la siguiente. El tiempo de cada trozo sale
     de su posición en el texto (la voz habla a ritmo parejo). Sin oración corta al inicio, no hay gancho."""
@@ -627,7 +628,7 @@ def gancho_auto(voz, dur):
         trozos[k:k + 2] = [trozos[k] + trozos[k + 1]]
     cps = dur / max(1, len(voz)); ini = voz.find(m.group(1)); items, n = [], 0
     for t in trozos:
-        items.append({"texto": " ".join(t).strip(",;:"), "at": round(max(1.2, (ini + len(" ".join(pal[:n])) + (1 if n else 0)) * cps), 2)}); n += len(t)
+        items.append({"texto": " ".join(t).strip(",;:"), "at": round(max(inicio, (ini + len(" ".join(pal[:n])) + (1 if n else 0)) * cps), 2)}); n += len(t)
     for x, y in zip(items, items[1:]):  # al menos 0.45 s por trozo
         y["at"] = max(y["at"], round(x["at"] + 0.45, 2))
     fin = round(max(items[-1]["at"] + 0.7, (ini + len(m.group(1))) * cps + 0.25), 2)
@@ -670,7 +671,7 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     datos = datos_reel(reel, marca)
     if datos["marca"].get("estilo") == "futurista" and not datos.get("gancho") and con_voz:
         dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", os.path.join(voces, "voz_1.wav")], capture_output=True, text=True).stdout or 0)
-        g = gancho_auto(reel["escenas"][0]["voz"], dur)
+        g = gancho_auto(reel["escenas"][0]["voz"], dur, 0.05 if reel.get("sin_intro", True) else 1.2)  # sin intro: la cifra sale desde el primer instante
         if g:
             datos["gancho"] = g
     salida = os.path.abspath(salida or os.path.join(AQUI, "salida", reel["id"]))
@@ -702,7 +703,8 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
     pv = None
     if not largo:
         pv = os.path.join(salida, f"{reel['id']}_portada_1080x1920.jpg"); render_poster(pos, pv, 1080, 1920, trabajo)
-        portada_al_inicio(final, pv)
+        if reel.get("portada_al_inicio", False):  # desde el 26/12/2026 la portada va solo como miniatura, no como primer cuadro
+            portada_al_inicio(final, pv)
     audit = auditar_build(trabajo)
     hoja = os.path.join(salida, f"{reel['id']}_hoja_cuadros.jpg")  # un cuadro a la mitad de cada escena, para revisar de un vistazo
     for k, (x, y) in enumerate(tms):

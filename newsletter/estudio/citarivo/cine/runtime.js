@@ -675,7 +675,8 @@
   const FUT = DATA.marca.estilo === "futurista";
   // si hay gancho, la taza se queda arriba durante las frases y vuela al sello al terminar; sin gancho vuela de inmediato
   const GFIN = FUT && DATA.gancho?.items?.length ? DATA.gancho.fin ?? DATA.gancho.items[DATA.gancho.items.length - 1].at + 1.0 : null;
-  const ATERRIZA = GFIN ? GFIN + 0.5 : 1.15;
+  // formato nuevo (Fraga, 26/12/2026): sin logo al inicio, la cifra abre el video; la taza ya está en el sello desde t=0
+  const ATERRIZA = DATA.sinIntro ? 0 : GFIN ? GFIN + 0.5 : 1.15;
   const FUTTR = ["apple", "corte", "cafe", "apple", "taza", "cafe"];
   let NTZ = 0;
   // Taza en vidrio oscuro con borde de luz, vapor vivo y la gráfica verde que sube: café + mercados.
@@ -703,7 +704,7 @@ ${F(graf(6, 0.55, ` filter="url(#${u}g)"`))}${graf(3.4, 1, "")}<g class="baja" f
   }
   // Apertura tipo comercial: negro, la taza nace de la luz y vuela al sello de la marca mientras se abre la escena 1.
   function apertura() {
-    if (!FUT) return;
+    if (!FUT || DATA.sinIntro) return;
     const capa = h("div", "", `position:absolute;inset:0;pointer-events:none;background:${R.fondoProfundo}`); root.appendChild(capa);
     const cy0 = H * 0.42, halo = h("div", "", `position:absolute;left:${W / 2 - 480}px;top:${cy0 - 480}px;width:960px;height:960px;border-radius:50%;background:radial-gradient(circle, ${R.brillo} 0%, transparent 62%)`); capa.appendChild(halo);
     const barra = h("div", "", `position:absolute;left:0;right:0;top:${cy0 + 230}px;height:2px;background:linear-gradient(90deg, transparent, ${R.acento}, ${R.acento2}, transparent)`); capa.appendChild(barra);

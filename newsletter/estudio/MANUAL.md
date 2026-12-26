@@ -1,3 +1,5 @@
+**Formato nuevo (Fraga, 26/12/2026, desde el 27/12):** de lunes a viernes, «5 noticias de hoy» (máximo 45 s) a las 10:00 y «Dato curioso» (máximo 30 s) a las 20:00; sábado y domingo, solo el dato curioso a las 20:00. Desde el primer segundo, la voz dice la cifra más fuerte, en una oración corta (el motor la pone gigante desde el primer instante). Sin saludo ni logo al inicio (`sin_intro`, activo por defecto), y la portada va solo como miniatura, no como primer cuadro (`portada_al_inicio: true` la regresa). Todos cierran con una pregunta concreta.
+
 **Regla fija (Fraga, 26/12/2026): todo video sale con voz.** Si no hay saldo de voz (Speko) ni créditos de vidIQ, el video se arma pero **no se sube ni se publica**: se avisa a Fraga para que recargue.
 
 # Estudio Lana con Café: videos diarios para Instagram y TikTok
