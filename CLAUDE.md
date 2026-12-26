@@ -243,7 +243,7 @@ Lo que se sabe al 26/11/2026. Donde dice "no registrado", el dueño debe anotar 
 ## Videos diarios desde la sesión del newsletter (25/12/2026, sí de Fraga)
 
 - A las 6:47 la rutina «LCC · Tendencias y guiones» manda a esta sesión los 2 guiones por send_message. El mensaje empieza con «GUIONES LCC · AAAA-MM-DD».
-- Esta sesión arma los 2 videos con el motor Citarivo, en estilo futurista y con la portada como primer cuadro. La voz es Valeria de Speko; si no hay saldo, salen sin voz y se avisa.
+- Esta sesión arma los 2 videos con el motor Citarivo, en estilo futurista y con la portada como primer cuadro. Todo video sale con voz (regla de Fraga del 26/12/2026). Si no hay saldo de voz, el video no se sube: se avisa a Fraga para que recargue Speko.
 - Cada mp4 se sube al KV `BOT_KV` con la llave `media:lcc-AAAA-MM-DD-N-<código>` y se sirve en `lanaconcafe.com/media/….mp4`. Quedan borradores sin publicar en vidIQ (YouTube y TikTok, e Instagram cuando se reconecte) a las 12:30 y 18:00.
 - Al terminar, esta sesión manda a la sesión del canal (session_013DNV1jpbcWYDXgJacHucEv) un mensaje que empieza con «VIDEOS LCC · AAAA-MM-DD», con los enlaces, títulos y pies. La rutina de las 8:41 hace el borrador de Metricool y arma el paquete. Se publica solo con el ✅ de Fraga.
 

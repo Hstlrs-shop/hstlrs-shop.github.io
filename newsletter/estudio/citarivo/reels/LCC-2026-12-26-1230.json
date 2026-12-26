@@ -1,0 +1,365 @@
+{
+ "id": "LCC-2026-12-26-1230",
+ "marca": "lana-con-cafe",
+ "tema": "Inflación 4.68%, Banxico y el peso",
+ "portada": {
+  "titular": "Tu dinero vale menos que hace un mes",
+  "etiqueta": "Inflación"
+ },
+ "fuentes": [
+  {
+   "escena": 2,
+   "texto": "Fuente: INEGI vía Infobae · 24/12/2026",
+   "nombre": "Infobae, inflación 1.ª quincena de diciembre (dato del INEGI)",
+   "url": "https://www.infobae.com/mexico/",
+   "cita": "Inflación anual de 4.68% en la primera quincena de diciembre",
+   "consultada": "2026-12-26",
+   "y": 1180
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: Excélsior/Reuters · 24/12/2026",
+   "nombre": "Excélsior / Reuters, Banxico y tasa de interés",
+   "url": "https://www.excelsior.com.mx/",
+   "cita": "Tasa de Banxico en 6.25%",
+   "consultada": "2026-12-26",
+   "y": 1180
+  },
+  {
+   "escena": 4,
+   "texto": "Fuente: Banxico · FIX 24/12/2026",
+   "nombre": "Banco de México, tipo de cambio FIX",
+   "url": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=sp",
+   "cita": "FIX 24/12/2026: 19.9072",
+   "consultada": "2026-12-26",
+   "y": 1180
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "Tu dinero vale menos que hace un mes, y te digo por qué.",
+   "intencion": "pregunta_inicial",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "%",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Inflación"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tu dinero vale menos",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "menos"
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "La inflación en México subió a cuatro punto sesenta y ocho por ciento anual en la primera quincena de diciembre, según el INEGI. La meta de Banxico es tres por ciento.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "El dato"
+    },
+    {
+     "tipo": "texto",
+     "texto": "4.68 % anual",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "4.68 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Meta de Banxico: 3 %",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Ya van cinco meses seguidos de aceleración. La tasa de Banxico está en seis punto veinticinco por ciento, y con estos datos se ve difícil que baje pronto.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Banxico"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tasa en 6.25 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "6.25 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Cinco meses seguidos al alza",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "El peso también lo resintió: el veinticuatro de diciembre el dólar FIX de Banxico quedó en diecinueve punto noventa y uno pesos.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dólar"
+    },
+    {
+     "tipo": "texto",
+     "texto": "$19.91 por dólar",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$19.91"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "FIX de Banxico · 24/12/2026",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    },
+    {
+     "tipo": "icono",
+     "icono": "billete",
+     "x": 330,
+     "y": 860,
+     "size": 300,
+     "at": 0.8,
+     "color": "acento",
+     "capa": "medio",
+     "balanceo": 3
+    }
+   ]
+  },
+  {
+   "voz": "¿Tú ya notaste que todo está más caro en el súper? Cuéntamelo en los comentarios.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Tu súper"
+    },
+    {
+     "tipo": "texto",
+     "texto": "¿Lo notas en el súper?",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "súper"
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "Si quieres el resumen de cada mañana, únete a nuestro canal de Telegram. El enlace está en el perfil. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Lana con Café"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Únete al canal",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "canal"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 900,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}

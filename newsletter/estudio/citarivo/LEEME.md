@@ -8,6 +8,8 @@ Estilo: editorial premium. Papel cálido y escenas oscuras color café, titulare
 cifras en 3D, cubos isométricos, barras 3D, retícula, luz volumétrica, subtítulos automáticos, aviso legal al cierre.
 La voz es **Daniela** (Speko). Va con música de Mixkit bajo la voz, con ducking.
 
+**Regla fija (Fraga, 26/12/2026): todo video sale con voz.** Si no hay saldo de voz (Speko) ni créditos de vidIQ, el video se arma pero **no se sube ni se publica**: se avisa a Fraga para que recargue.
+
 ## Pasos (una pieza)
 
 1. **Datos.** Igual que siempre (ver `../MANUAL.md`): noticias de `https://lanaconcafe.com/api/news?limit=40` y

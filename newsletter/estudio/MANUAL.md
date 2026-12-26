@@ -1,3 +1,5 @@
+**Regla fija (Fraga, 26/12/2026): todo video sale con voz.** Si no hay saldo de voz (Speko) ni créditos de vidIQ, el video se arma pero **no se sube ni se publica**: se avisa a Fraga para que recargue.
+
 # Estudio Lana con Café: videos diarios para Instagram y TikTok
 
 Manual que siguen las tareas programadas de producción. Los IDs de cuentas y la carpeta de Drive
