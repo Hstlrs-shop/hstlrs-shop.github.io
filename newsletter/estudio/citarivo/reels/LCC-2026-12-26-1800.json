@@ -14,7 +14,7 @@
    "url": "https://www.infobae.com/mexico/",
    "cita": "Salario mínimo sube 10.5%: de 315.04 a 348.12 pesos diarios; zona fronteriza 462.91",
    "consultada": "2026-12-26",
-   "y": 1180
+   "y": 1060
   },
   {
    "escena": 4,
@@ -23,7 +23,7 @@
    "url": "https://www.bloomberglinea.com/",
    "cita": "Multas de 3,850 a 11,540 pesos desde el 1 de enero de 2027",
    "consultada": "2026-12-26",
-   "y": 1180
+   "y": 1060
   }
  ],
  "escenas": [
@@ -114,7 +114,7 @@
     },
     {
      "tipo": "texto",
-     "texto": "+10.5 %",
+     "texto": "+10.5 %",
      "fuente": "serif",
      "size": 120,
      "x": 120,
@@ -124,7 +124,7 @@
      "capa": "frente",
      "fit": 320,
      "enfasis": [
-      "+10.5 %"
+      "+10.5 %"
      ]
     },
     {
@@ -184,7 +184,7 @@
     },
     {
      "tipo": "texto",
-     "texto": "Frontera norte: $462.91 al día (+5 %)",
+     "texto": "Frontera norte: $462.91 al día (+5 %)",
      "fuente": "display",
      "size": 46,
      "x": 120,
@@ -195,17 +195,6 @@
      "peso": 700,
      "color": "tenue",
      "fit": 130
-    },
-    {
-     "tipo": "icono",
-     "icono": "billete",
-     "x": 330,
-     "y": 860,
-     "size": 300,
-     "at": 0.8,
-     "color": "acento",
-     "capa": "medio",
-     "balanceo": 3
     }
    ]
   },
@@ -360,7 +349,7 @@
     },
     {
      "tipo": "firma",
-     "y": 900,
+     "y": 700,
      "at": 2.4,
      "capa": "frente"
     }

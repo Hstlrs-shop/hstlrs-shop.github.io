@@ -14,7 +14,7 @@
    "url": "https://www.infobae.com/mexico/",
    "cita": "Inflación anual de 4.68% en la primera quincena de diciembre",
    "consultada": "2026-12-26",
-   "y": 1180
+   "y": 1060
   },
   {
    "escena": 3,
@@ -23,7 +23,7 @@
    "url": "https://www.excelsior.com.mx/",
    "cita": "Tasa de Banxico en 6.25%",
    "consultada": "2026-12-26",
-   "y": 1180
+   "y": 1060
   },
   {
    "escena": 4,
@@ -32,7 +32,7 @@
    "url": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=sp",
    "cita": "FIX 24/12/2026: 19.9072",
    "consultada": "2026-12-26",
-   "y": 1180
+   "y": 1060
   }
  ],
  "escenas": [
@@ -123,7 +123,7 @@
     },
     {
      "tipo": "texto",
-     "texto": "4.68 % anual",
+     "texto": "4.68 % anual",
      "fuente": "serif",
      "size": 120,
      "x": 120,
@@ -133,12 +133,12 @@
      "capa": "frente",
      "fit": 320,
      "enfasis": [
-      "4.68 %"
+      "4.68 %"
      ]
     },
     {
      "tipo": "texto",
-     "texto": "Meta de Banxico: 3 %",
+     "texto": "Meta de Banxico: 3 %",
      "fuente": "display",
      "size": 46,
      "x": 120,
@@ -178,7 +178,7 @@
     },
     {
      "tipo": "texto",
-     "texto": "Tasa en 6.25 %",
+     "texto": "Tasa: 6.25 %",
      "fuente": "serif",
      "size": 120,
      "x": 120,
@@ -188,7 +188,7 @@
      "capa": "frente",
      "fit": 320,
      "enfasis": [
-      "6.25 %"
+      "6.25 %"
      ]
     },
     {
@@ -259,17 +259,6 @@
      "peso": 700,
      "color": "tenue",
      "fit": 130
-    },
-    {
-     "tipo": "icono",
-     "icono": "billete",
-     "x": 330,
-     "y": 860,
-     "size": 300,
-     "at": 0.8,
-     "color": "acento",
-     "capa": "medio",
-     "balanceo": 3
     }
    ]
   },
@@ -355,7 +344,7 @@
     },
     {
      "tipo": "firma",
-     "y": 900,
+     "y": 700,
      "at": 2.4,
      "capa": "frente"
     }
