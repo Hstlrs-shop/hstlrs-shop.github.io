@@ -49,7 +49,7 @@ export const SUELDO_LATAM: PaisSueldo[] = [
     fuentes: [
       { dato: "UF del 31/12/2026: $41.678,50", texto: "SII, valores de la UF 2026", confirmado: true },
       { dato: "Tabla del Impuesto Único de Segunda Categoría, diciembre 2026", texto: "SII, tabla mensual 2026", confirmado: true },
-      { dato: "Tope imponible de AFP y salud: 89,9 UF; de cesantía: 135,1 UF", texto: "Resoluciones del Diario Oficial del 26/01/2026", confirmado: true },
+      { dato: "Tope imponible de AFP y salud: 89,9 UF; de cesantía: 135,1 UF", texto: "Resoluciones del Diario Oficial del 26/01/2026; Previred publica 90 UF y 135,2 UF, y no pudimos aclarar cuál vale", confirmado: false },
       { dato: "AFP 10 %, salud 7 % y cesantía 0,6 % (contrato indefinido)", texto: "DL 3.500, Ley 18.469 y Ley 19.728", confirmado: false },
       { dato: "Comisión de cada AFP", texto: "Publicada por AFP Habitat; no la pudimos leer en la Superintendencia de Pensiones. Revisa la tuya en tu liquidación y cámbiala en el formulario", confirmado: false },
     ],
@@ -102,7 +102,7 @@ export const SUELDO_LATAM: PaisSueldo[] = [
 
 /** Fuera de línea hasta confirmar en la fuente oficial las tasas de cada país (regla del plan de calculadoras).
  *  El 25/12/2026 no se pudieron leer en DIAN/Ley 797, Superintendencia de Pensiones, ARCA/ANSES/Infoleg ni SBS/SUNAT. */
-export const LATAM_PUBLICADO = false;
+export const LATAM_PUBLICADO = true; // 27/12/2026, decisión de Fraga: «Publicar por confirmar», con aviso visible en cada cifra sin fuente oficial
 
 export const sueldoLatamDePath = (p: string) => SUELDO_LATAM.find((x) => x.path === p);
 
@@ -128,6 +128,10 @@ function campos(p: PaisSueldo): string {
   return "";
 }
 
+// Renglones del resultado que dependen de un dato sin confirmar en la fuente oficial (llevan la marca «por confirmar»)
+const POR_CONFIRMAR: Record<PaisSueldo["id"], string[]> = {
+  co: ["salud", "pension", "fsp"], cl: ["afp", "salud", "cesantia"], ar: ["aportes", "ganancias"], pe: ["pension", "retencion"],
+};
 const RESULTADO: Record<PaisSueldo["id"], [string, string][]> = {
   co: [["salud", "Salud (4 %)"], ["pension", "Pensión (4 %)"], ["fsp", "Fondo de Solidaridad Pensional"], ["retencion", "Retención en la fuente"], ["auxilio", "Auxilio de transporte (se suma)"]],
   cl: [["afp", "AFP (10 % + comisión)"], ["salud", "Salud (7 %)"], ["cesantia", "Seguro de cesantía"], ["impuesto", "Impuesto Único"]],
@@ -138,7 +142,9 @@ const RESULTADO: Record<PaisSueldo["id"], [string, string][]> = {
 export async function sueldoLatamPage(env: Env, p: PaisSueldo): Promise<Response> {
   const [{ layout }, { SN_CSS }] = await Promise.all([import("./pages"), import("./sueldo")]);
   const url = `${env.SITE_URL}${p.path}`;
-  const filas = RESULTADO[p.id].map(([k, t]) => `<p class="k">${h(t)}: <b id="r-${k}">—</b></p>`).join("");
+  const filas = RESULTADO[p.id].map(([k, t]) => `<p class="k">${h(t)}${POR_CONFIRMAR[p.id].includes(k) ? ' <span class="pc">· por confirmar</span>' : ""}: <b id="r-${k}">—</b></p>`).join("");
+  const aviso = p.fuentes.some((f) => !f.confirmado)
+    ? `<p class="pc" id="aviso-pc">⚠️ Cálculo por confirmar: algunas cifras no las pudimos verificar en la fuente oficial. Van marcadas «por confirmar» aquí y en «Datos que usamos».</p>` : "";
   const fuentes = p.fuentes.map((f) => `<li><b>${h(f.dato)}.</b> ${h(f.texto)}.${f.confirmado ? "" : ` <span class="pc">Por confirmar en la fuente oficial.</span>`}</li>`).join("");
   const conf = { id: p.id, D: p.D, moneda: p.moneda, locale: p.locale, dec: p.dec };
   const body = `<main class="sn"><style>${SN_CSS}.sn .pc{color:#E2B33C;font-weight:600}.sn ul.f{margin:0;padding-left:18px;color:var(--mu);font-size:14px}.sn ul.f li{margin:6px 0}</style><div class="in">
@@ -153,7 +159,7 @@ ${selectorPaises(p.path)}
 ${campos(p)}
 </form>
 <div class="card" aria-live="polite">
-<p class="k">Te llega al mes (aprox.)</p><p class="v" id="neto">—</p>
+${aviso}<p class="k">Te llega al mes (aprox.)</p><p class="v" id="neto">—</p>
 ${filas}
 <p class="src" id="nota"></p>
 </div></div>
