@@ -149,11 +149,26 @@ function selector(of: Record<string, Oficial>, de: string, a: string, monto: num
 </div>`;
 }
 
+/** Preguntas frecuentes de /convertir, con los mismos tipos de cambio oficiales del día. */
+export function faqIndice(of: Record<string, { valor: number; fecha: string; fuente: string }>): [string, string][] {
+  const locales = MONEDAS.filter((m) => m.code !== "USD" && of[m.code]);
+  const cien = locales.map((m) => `${num(100 * of[m.code].valor, 2)} ${m.plural}`).join(", ");
+  return [
+    ["¿Cómo convierto pesos mexicanos a pesos colombianos?", "Elige MXN y COP y pon el monto. La conversión entre dos monedas que no son el dólar se calcula con el valor oficial de cada una frente al dólar."],
+    ["¿Cuánto llega si me mandan 100 dólares desde Estados Unidos?", cien ? `Al tipo de cambio oficial más reciente, 100 dólares son ${cien}. La empresa de envío cobra una comisión y usa su propio tipo de cambio, así que te llega menos. Pregunta las dos cosas antes de enviar.` : ""],
+    ["¿De dónde salen los tipos de cambio?", "De cada banco central o autoridad oficial: Banxico (FIX) para México, la Superintendencia Financiera (TRM) para Colombia, el BCRA para Argentina, el BCRP para Perú y el Banco Central de Chile. Cada dato muestra su fecha."],
+    ["¿Cada cuánto se actualiza?", "Revisamos los datos oficiales cada 30 minutos. Cada banco central publica su dato una vez por día hábil."],
+    ["¿Por qué mi banco me da otro precio?", "Bancos y casas de cambio agregan un margen sobre el dato oficial para cubrir sus costos y ganar."],
+  ].filter(([, a]) => a) as [string, string][];
+}
+
 export async function convertirIndex(env: Env, ctx: ExecutionContext): Promise<Response> {
+  const { faqDetails, faqLd } = await import("./faq");
   const { layout } = await import("./pages");
   const of = await oficiales(env, ctx);
   const url = `${env.SITE_URL}/convertir`;
   const pares = PARES.filter((p) => of[p.de.code] && of[p.a.code]);
+  const faq = faqIndice(of);
   const lista = MONEDAS.map((m) => `<h2 style="font-size:20px">Desde ${h(m.plural)} (${m.code})</h2><div class="otros">${pares.filter((p) => p.de === m).map((p) => `<a href="${p.path}">${p.de.code} a ${p.a.code}</a>`).join("")}</div>`).join("");
   const body = `<main class="cv">${CSS}<div class="in">
 <nav class="crumbs"><a href="/">Inicio</a> › <a href="/herramientas">Calculadoras</a> › <span>Convertir monedas</span></nav>
@@ -164,8 +179,9 @@ export async function convertirIndex(env: Env, ctx: ExecutionContext): Promise<R
 ${TELEGRAM}
 <div class="ad" id="ad-convertir" aria-label="Publicidad">Publicidad</div>
 ${lista}
+${faq.length ? `<h2>Preguntas frecuentes</h2>${faqDetails(faq)}` : ""}
 ${PIE}
-</div></main>${SCRIPT}`;
+</div></main>${SCRIPT}${faqLd(faq)}`;
   return respuesta(layout(env, {
     title: `Convertidor de monedas de Latinoamérica hoy · ${env.BRAND}`,
     description: "Convierte dólares, pesos mexicanos, colombianos, argentinos, chilenos y soles con el tipo de cambio oficial de cada banco central, con fuente y fecha.",

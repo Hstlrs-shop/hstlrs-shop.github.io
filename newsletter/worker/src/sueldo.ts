@@ -91,10 +91,20 @@ const pesos = (n: number) => new Intl.NumberFormat("es-MX", { style: "currency",
 const h = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 export async function sueldoPage(env: Env): Promise<Response> {
+  const { faqDetails, faqLd } = await import("./faq");
   const [{ layout }, { selectorPaises }] = await Promise.all([import("./pages"), import("./sueldo-latam")]);
   const url = `${env.SITE_URL}/sueldo-neto`;
   const M = MX_SUELDO;
   const ej = sueldoNetoMX(15000);
+  const faq: [string, string][] = [
+    [`¿Por qué es aproximado?`, `Tu recibo puede incluir otros conceptos: vales, horas extra, Infonavit, Fonacot, caja de ahorro o un salario base de cotización distinto. Aquí usamos un sueldo fijo mensual y las prestaciones mínimas de ley del primer año (aguinaldo de 15 días y 12 días de vacaciones con prima de 25 %).`],
+    [`¿Qué es el subsidio para el empleo?`, `Un apoyo del gobierno para quien gana poco: se descuenta del ISR. Desde 2024 no se paga en efectivo; si es mayor que tu ISR, el ISR queda en cero.`],
+    [`¿Y en enero de 2027?`, `El SAT publica tablas nuevas cada año y la UMA cambia el 1 de febrero. Actualizaremos la calculadora cuando salgan los datos oficiales.`],
+    ["¿Cuánto me queda si gano 15,000 pesos al mes?", `En 2026, con un sueldo bruto de $15,000 al mes te llegan aproximadamente ${pesos(ej.neto)}. Te retienen ${pesos(ej.isrNeto)} de ISR y ${pesos(ej.imss)} de IMSS.`],
+    ["¿Cuánto es el salario mínimo en 2026?", `${pesos(M.minimo.general)} diarios en general y ${pesos(M.minimo.frontera)} en la Zona Libre de la Frontera Norte (CONASAMI, DOF 09/12/2025).`],
+    ["¿Quién recibe el subsidio para el empleo en 2026?", `Quien gana hasta ${pesos(M.subsidioTope)} al mes. Equivale a ${pesos(r2(M.umaMensual * M.subsidioPct / 100))} y se resta del ISR (Decreto, DOF 31/12/2025).`],
+    ["¿Cuánto me descuenta el IMSS?", "2.375 % de tu salario base de cotización, más 0.40 % de la parte que pase de 3 UMA, con tope de 25 UMA. Si ganas el salario mínimo, esa cuota la paga tu patrón."],
+  ];
   const filas = M.tarifa.map(([li, c, p], i) => {
     const ls = i + 1 < M.tarifa.length ? pesos(r2(M.tarifa[i + 1][0] - 0.01)) : "En adelante";
     return `<tr><td>${pesos(li)}</td><td>${ls}</td><td>${pesos(c)}</td><td>${p.toFixed(2)} %</td></tr>`;
@@ -133,11 +143,9 @@ ${selectorPaises("/sueldo-neto") ? `<p class="src">¿Trabajas en otro país? Eli
 <p class="src"><b>Salario mínimo 2026:</b> ${h(pesos(M.minimo.general))} diarios en general y ${h(pesos(M.minimo.frontera))} en la frontera norte (CONASAMI, DOF 09/12/2025). Si ganas el mínimo, tu cuota del IMSS la paga tu patrón (art. 36 de la Ley del Seguro Social).</p>
 </div>
 <h2>Preguntas frecuentes</h2>
-<details><summary>¿Por qué es aproximado?</summary><p>Tu recibo puede incluir otros conceptos: vales, horas extra, Infonavit, Fonacot, caja de ahorro o un salario base de cotización distinto. Aquí usamos un sueldo fijo mensual y las prestaciones mínimas de ley del primer año (aguinaldo de 15 días y 12 días de vacaciones con prima de 25 %).</p></details>
-<details><summary>¿Qué es el subsidio para el empleo?</summary><p>Un apoyo del gobierno para quien gana poco: se descuenta del ISR. Desde 2024 no se paga en efectivo; si es mayor que tu ISR, el ISR queda en cero.</p></details>
-<details><summary>¿Y en enero de 2027?</summary><p>El SAT publica tablas nuevas cada año y la UMA cambia el 1 de febrero. Actualizaremos la calculadora cuando salgan los datos oficiales.</p></details>
+${faqDetails(faq)}
 <p class="pie">Información con fines educativos. No es asesoría financiera ni fiscal. El resultado es una estimación; tu recibo de nómina puede variar. Cálculo mensual de ${h(M.periodo)}; en enero de 2026 el subsidio usó la UMA de 2025.</p>
-</div></main>
+</div></main>${faqLd(faq)}
 <script>(function(){var F=document.getElementById("snf");if(!F)return;var M=JSON.parse(F.dataset.m);var $=function(i){return document.getElementById(i)};
 function r2(n){return Math.round(n*100)/100}
 function isr(b){if(!(b>0))return 0;var t=M.tarifa,i=t.length-1;while(i>0&&b<t[i][0])i--;return r2(t[i][1]+(b-t[i][0])*t[i][2]/100)}

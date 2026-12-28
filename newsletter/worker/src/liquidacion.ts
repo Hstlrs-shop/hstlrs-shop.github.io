@@ -27,7 +27,20 @@ const FILAS: [string, string][] = [
   ["primaAntig", "Prima de antigüedad"],
 ];
 
+/** Preguntas frecuentes de /calculadora-liquidacion (Ley Federal del Trabajo). */
+export const FAQ_LIQ: [string, string][] = [
+    [`¿Qué diferencia hay entre finiquito y liquidación?`, `El finiquito te toca siempre que termina tu trabajo: lo que ya ganaste (sueldo pendiente, aguinaldo, vacaciones y prima vacacional). La liquidación se suma cuando te despiden sin causa justificada: la indemnización y la prima de antigüedad.`],
+    [`¿Me quitan ISR?`, `Sí, en parte. La ley exenta 30 UMA del aguinaldo, 15 UMA de la prima vacacional y 90 UMA por cada año de servicio de la indemnización y la prima de antigüedad (Ley del ISR, art. 93). Aquí ves los montos antes de impuestos.`],
+    [`¿Por qué es aproximado?`, `Tu contrato puede dar más que la ley (más días de aguinaldo o vacaciones) y tu salario integrado puede incluir otras prestaciones, como vales o bonos. Contamos los años de 365 días. Si hay un juicio o un convenio, el monto lo fijan el Centro de Conciliación o el tribunal laboral.`],
+  ["¿Cuántos días de vacaciones me tocan?", "12 días el primer año y 2 más cada año, hasta 20 en el quinto. Desde el sexto año, 2 días más cada 5 años (art. 76 LFT, reforma DOF 27/12/2022)."],
+  ["¿Cuánto es el aguinaldo proporcional si me voy antes de diciembre?", "La ley da al menos 15 días de salario por año. Si sales antes, te toca la parte proporcional a los días que trabajaste ese año (art. 87 LFT)."],
+  ["¿Si renuncio me pagan prima de antigüedad?", "Solo si tienes 15 años o más. Son 12 días de salario por año, con el salario topado a dos salarios mínimos de tu zona (art. 162 LFT)."],
+  ["¿Cuándo me deben pagar los 20 días por año?", "Cuando el patrón se niega a reinstalarte o cuando te vas por una falta del patrón (arts. 50 y 52 LFT). No se paga en todos los despidos."],
+  ["¿A dónde voy si no me quieren pagar?", "A la PROFEDET (Procuraduría Federal de la Defensa del Trabajo), que asesora gratis."],
+];
+
 export async function liquidacionPage(env: Env): Promise<Response> {
+  const { faqDetails, faqLd } = await import("./faq");
   const [{ layout }, { SN_CSS }] = await Promise.all([import("./pages"), import("./sueldo")]);
   const url = `${env.SITE_URL}/calculadora-liquidacion`;
   const filas = FILAS.map(([k, t]) => `<p class="k">${h(t)}: <b id="r-${k}">—</b></p>`).join("");
@@ -68,11 +81,9 @@ ${filas}
 <p class="src"><b>Prima de antigüedad:</b> 12 días de salario por año, con un salario de al menos el mínimo y como máximo el doble del mínimo de tu zona (arts. 162, 485 y 486). Si renuncias, solo con 15 años o más. Salario mínimo 2026: $${LIQ_MX.minimo.general} diarios en general y $${LIQ_MX.minimo.frontera} en la frontera norte (CONASAMI, DOF 09/12/2025).</p>
 </div>
 <h2>Preguntas frecuentes</h2>
-<details><summary>¿Qué diferencia hay entre finiquito y liquidación?</summary><p>El finiquito te toca siempre que termina tu trabajo: lo que ya ganaste (sueldo pendiente, aguinaldo, vacaciones y prima vacacional). La liquidación se suma cuando te despiden sin causa justificada: la indemnización y la prima de antigüedad.</p></details>
-<details><summary>¿Me quitan ISR?</summary><p>Sí, en parte. La ley exenta 30 UMA del aguinaldo, 15 UMA de la prima vacacional y 90 UMA por cada año de servicio de la indemnización y la prima de antigüedad (Ley del ISR, art. 93). Aquí ves los montos antes de impuestos.</p></details>
-<details><summary>¿Por qué es aproximado?</summary><p>Tu contrato puede dar más que la ley (más días de aguinaldo o vacaciones) y tu salario integrado puede incluir otras prestaciones, como vales o bonos. Contamos los años de 365 días. Si hay un juicio o un convenio, el monto lo fijan el Centro de Conciliación o el tribunal laboral.</p></details>
+${faqDetails(FAQ_LIQ)}
 <p class="pie">Información con fines educativos. No es asesoría legal, financiera ni fiscal. Para tu caso, consulta a la Procuraduría Federal de la Defensa del Trabajo (PROFEDET), que es gratuita.</p>
-</div></main>
+</div></main>${faqLd(FAQ_LIQ)}
 <script type="module">import { liquidacionMX } from "/liquidacion.js";
 var F=document.getElementById("lqf"),L=JSON.parse(F.dataset.l),$=function(i){return document.getElementById(i)};
 var fm=function(n){return new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN"}).format(n)};
