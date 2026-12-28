@@ -1,0 +1,295 @@
+{
+ "id": "LCC-2026-12-28-2000",
+ "marca": "lana-con-cafe",
+ "tema": "Dato curioso: el signo $ nació en México",
+ "portada": {
+  "titular": "El signo $ nació en México",
+  "etiqueta": "Dato curioso"
+ },
+ "fuentes": [
+  {
+   "escena": 2,
+   "texto": "Fuente: México Desconocido",
+   "nombre": "México Desconocido, «El signo de pesos ($), una invención mexicana para el mundo»",
+   "url": "https://www.mexicodesconocido.com.mx/",
+   "cita": "El signo $ se usaba hacia 1770 para el peso de ocho reales; EE.UU. lo tomó en 1792",
+   "consultada": "2026-12-28",
+   "y": 1060
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "El signo de pesos nació en México.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "$",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dato curioso"
+    },
+    {
+     "tipo": "texto",
+     "texto": "El $ es mexicano",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$"
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "Hacia mil setecientos setenta ya se usaba para el peso de ocho reales, acuñado en la Ciudad de México.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Hacia 1770"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Peso de ocho reales",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "ocho reales"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Acuñado en la Ciudad de México",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Salió de abreviar pe ese, de peso. Y esa moneda circulaba por medio mundo.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "De «ps» a $"
+    },
+    {
+     "tipo": "texto",
+     "texto": "ps → $",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Circulaba por medio mundo",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Estados Unidos tomó el signo en mil setecientos noventa y dos para su dólar. ¿Lo sabías? Sí o no.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "1792"
+    },
+    {
+     "tipo": "texto",
+     "texto": "EE.UU. lo adoptó",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "1792"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Para su dólar",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Más datos en Telegram y en lana con café punto com. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Lana con Café"
+    },
+    {
+     "tipo": "texto",
+     "texto": "lanaconcafe.com",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "lanaconcafe"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 700,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}

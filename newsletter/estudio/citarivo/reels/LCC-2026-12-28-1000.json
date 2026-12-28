@@ -1,0 +1,400 @@
+{
+ "id": "LCC-2026-12-28-1000",
+ "marca": "lana-con-cafe",
+ "tema": "5 noticias de hoy: inflación, Banxico, dólar y crecimiento",
+ "portada": {
+  "titular": "Inflación 4.68 % y el dólar cerca de 20",
+  "etiqueta": "5 noticias de hoy"
+ },
+ "fuentes": [
+  {
+   "escena": 1,
+   "texto": "Fuente: INEGI vía La República · 23/12/2026",
+   "nombre": "La República, inflación 1.ª quincena de diciembre (dato del INEGI)",
+   "url": "https://www.larepublica.co/",
+   "cita": "Inflación anual de 4.68 % en la 1.ª quincena de diciembre",
+   "consultada": "2026-12-28",
+   "y": 1060
+  },
+  {
+   "escena": 2,
+   "texto": "Fuente: Banxico vía Crónica · 17/12/2026",
+   "nombre": "Crónica, decisión de política monetaria de Banxico",
+   "url": "https://www.cronica.com.mx/",
+   "cita": "Tasa en 6.25 %; pronóstico de inflación al cierre de 3.7 a 4 %",
+   "consultada": "2026-12-28",
+   "y": 1060
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: Infobae, datos de Dow Jones · 25/12/2026",
+   "nombre": "Infobae, tipo de cambio con datos de Dow Jones",
+   "url": "https://www.infobae.com/mexico/",
+   "cita": "Dólar cerró en 19.84 pesos el 25 de diciembre",
+   "consultada": "2026-12-28",
+   "y": 1060
+  },
+  {
+   "escena": 4,
+   "texto": "Fuente: Excélsior · 18/12/2026",
+   "nombre": "Excélsior, tipo de cambio del 18 de diciembre",
+   "url": "https://www.excelsior.com.mx/",
+   "cita": "El dólar pasó de 20 pesos el 18 de diciembre",
+   "consultada": "2026-12-28",
+   "y": 1060
+  },
+  {
+   "escena": 5,
+   "texto": "Fuente: BBVA Research · dic 2026",
+   "nombre": "BBVA Research, Situación México diciembre 2026",
+   "url": "https://www.bbvaresearch.com/",
+   "cita": "PIB: 1.9 % en 2026 y 2.3 % en 2027",
+   "consultada": "2026-12-28",
+   "y": 1060
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "Inflación: cuatro punto sesenta y ocho por ciento. En México subió a ese nivel anual en la primera quincena de diciembre.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "%",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Inflación"
+    },
+    {
+     "tipo": "texto",
+     "texto": "4.68 % anual",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "4.68 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "1.ª quincena de diciembre",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Banxico dejó su tasa en seis punto veinticinco por ciento, y subió su pronóstico de inflación para fin de año, de tres punto siete a cuatro por ciento.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Banxico"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tasa: 6.25 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "6.25 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Inflación al cierre: 3.7 % → 4 %",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "El dólar cerró en diecinueve pesos con ochenta y cuatro centavos el veinticinco de diciembre.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dólar"
+    },
+    {
+     "tipo": "texto",
+     "texto": "$19.84 por dólar",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$19.84"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Cierre del 25 de diciembre",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Y el dieciocho llegó a pasar de veinte pesos.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "El 18 de dic"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Pasó de $20",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$20"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Hace solo 10 días",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "BBVA espera que la economía crezca uno punto nueve por ciento este año, y dos punto tres en dos mil veintisiete.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Crecimiento"
+    },
+    {
+     "tipo": "texto",
+     "texto": "1.9 % → 2.3 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "2.3 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "PIB 2026 y 2027, según BBVA",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "¿Crees que el dólar termina el año arriba de veinte? Sí o no. Más noticias cada mañana en Telegram. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Tu opinión"
+    },
+    {
+     "tipo": "texto",
+     "texto": "¿Arriba de $20?",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$20"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 700,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}
