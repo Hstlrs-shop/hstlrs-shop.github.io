@@ -51,3 +51,13 @@ test("Dólar por país: direcciones limpias, en el catálogo (sitemap, /herramie
   }
   assert.equal(paisDolarDePath("/dolar-hoy"), undefined);
 });
+
+test("Revisión 27/12/2026: brecha con fechas distintas y FIX en /dolar-hoy", async () => {
+  const { notaBrecha, notaFix } = await import("../src/dolarpais.ts");
+  assert.equal(notaBrecha("2026-12-27", "2026-12-24"), "Compara el blue del 27 dic 2026 con el último oficial publicado, del 24 dic 2026.");
+  assert.equal(notaBrecha("2026-12-24", "2026-12-24"), "");
+  assert.equal(notaBrecha("", "2026-12-24"), "");
+  assert.match(notaFix({ valor: 19.851, fecha: "2026-12-24" }), /FIX de Banxico \$19\.8510 \(24 dic 2026\)/);
+  assert.equal(notaFix(null), "");
+  assert.equal(notaFix({ valor: 0, fecha: "2026-12-24" }), "");
+});

@@ -53,7 +53,7 @@ export async function interesPage(env: Env, ctx: ExecutionContext): Promise<Resp
     const p = data?.paises.find((x) => x.id.toLowerCase() === m.id);
     return { ...m, tasa: p?.tasa ?? null, inflacion: p?.inflacion ?? null };
   });
-  const filas = ref.map((r) => `<tr><td>${h(r.pais)} (${r.code})</td><td>${r.tasa ? `${pct(r.tasa.valor)} %<br><small>${h(r.tasa.fuente)}, ${h(r.tasa.fecha)}</small>` : "Sin dato oficial hoy"}</td><td>${r.inflacion ? `${pct(r.inflacion.valor)} %<br><small>${h(r.inflacion.fuente)}, ${h(r.inflacion.fecha)}</small>` : "Sin dato oficial hoy"}</td></tr>`).join("");
+  const filas = ref.map((r) => `<tr><td>${h(r.pais)} (${r.code})</td><td>${r.tasa ? `${pct(r.tasa.valor)} %<br><small>${h(r.tasa.fuente)}, ${h(r.tasa.fecha)}</small>` : "Aún sin fuente automática: escribe tu tasa"}</td><td>${r.inflacion ? `${pct(r.inflacion.valor)} %<br><small>${h(r.inflacion.fuente)}, ${h(r.inflacion.fecha)}</small>` : "Aún sin fuente automática: escribe tu tasa"}</td></tr>`).join("");
   const opciones = ref.map((r) => `<option value="${r.id}">${h(r.pais)} · ${r.code}</option>`).join("");
   const datos = JSON.stringify(Object.fromEntries(ref.map((r) => [r.id, { c: r.code, l: r.locale, t: r.tasa?.valor ?? null, tf: r.tasa ? `${r.tasa.fuente}, ${r.tasa.fecha}` : "", i: r.inflacion?.valor ?? null, f: r.inflacion ? `${r.inflacion.fuente}, ${r.inflacion.fecha}` : "" }])));
   const ej = interesCompuesto(10000, 1000, 10, 10);

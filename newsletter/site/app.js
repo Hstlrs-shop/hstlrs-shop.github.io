@@ -46,7 +46,6 @@ const SYM = {
   btc: { proName: "BITSTAMP:BTCUSD", title: "Bitcoin" },
   oil: { proName: "TVC:USOIL", title: "Petróleo WTI" },
   gold: { proName: "TVC:GOLD", title: "Oro" },
-  us10: { proName: "TVC:US10Y", title: "Bono 10A EE.UU." },
 };
 tv($("#ticker"), "ticker-tape", { symbols: Object.values(SYM), showSymbolLogo: true, displayMode: "adaptive" });
 

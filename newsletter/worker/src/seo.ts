@@ -56,15 +56,20 @@ const KINDS: Record<string, Kind> = {
   },
 };
 
-export async function marketPage(env: Env, key: "dolar" | "bitcoin"): Promise<Response> {
+export async function marketPage(env: Env, key: "dolar" | "bitcoin", ctx?: ExecutionContext): Promise<Response> {
   const k = KINDS[key];
   const { fecha, hora } = hoyCdmx();
-  let price = 0, second = "", rows = "";
+  let price = 0, second = "", rows = "", fixNota = "";
   try {
     if (key === "dolar") {
       const r = (await getJson("https://api.coinbase.com/v2/exchange-rates?currency=USD")).data.rates;
       price = parseFloat(r.MXN);
       const eur = price / parseFloat(r.EUR);
+      try {
+        const [{ datosLatam }, { notaFix }] = await Promise.all([import("./latam"), import("./dolarpais")]);
+        const mxDatos = ctx ? (await datosLatam(env, ctx).catch(() => null))?.paises.find((x) => x.id === "MX") : undefined;
+        fixNota = notaFix(mxDatos?.dolar);
+      } catch { /* sin FIX: la página sigue con el precio de mercado */ }
       second = `<div class="kpi"><span>Euro</span><b>$${mx(eur)}</b><small>pesos por euro</small></div><div class="kpi"><span>1 peso</span><b>$${mx(1 / price, 4)}</b><small>dólares</small></div>`;
     } else {
       const [mxn, usd] = await Promise.all([
@@ -95,6 +100,7 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin"): Promise<Re
       <p class="note">Actualizado el ${fecha} a las ${hora} h (CDMX) · Referencia de mercado</p>
       <div class="price-now" data-visual-value>1 ${k.unit} = <b>$${p}</b> <small>pesos mexicanos</small></div>
       <div class="kpis">${second}</div>
+      ${fixNota ? `<p class="note">${h(fixNota)}</p>` : ""}
     </div>
     <div class="converter" data-rate="${price}" data-base="${k.base}">
       <label>${k.base}<input type="number" inputmode="decimal" value="${key === "dolar" ? 100 : 0.01}" step="any" data-from></label>

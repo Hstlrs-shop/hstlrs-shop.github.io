@@ -35,6 +35,20 @@ export function cambioPct(valor: number, previo?: number): number | null {
 }
 /** Brecha del dólar blue sobre el oficial en Argentina, en % (1 decimal). */
 export function brecha(blue: number, oficial: number): number { return Math.round((blue / oficial - 1) * 1000) / 10; }
+
+/** Línea del FIX oficial de Banxico para /dolar-hoy, que muestra el precio de mercado: así cuadra con /convertir. */
+export function notaFix(fix: { valor: number; fecha: string } | null | undefined): string {
+  if (!fix || !(fix.valor > 0) || !fix.fecha) return "";
+  const v = fix.valor.toLocaleString("es-MX", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  return `Dato oficial: FIX de Banxico $${v} (${fecha(fix.fecha)}). Es el que usa el convertidor. Arriba va el precio de mercado, que cambia durante el día.`;
+}
+
+/** Aviso cuando la brecha compara datos de días distintos (el BCRA no publica en fines de semana ni feriados). */
+export function notaBrecha(fechaBlue: string, fechaOficial: string): string {
+  const b = fechaBlue.slice(0, 10), o = fechaOficial.slice(0, 10);
+  if (!b || !o || b === o) return "";
+  return `Compara el blue del ${fecha(b)} con el último oficial publicado, del ${fecha(o)}.`;
+}
 /** Filas de la tabla de conversión: [dólares, moneda local]. */
 export function tabla(tasa: number, montos = MONTOS_USD): [number, number][] { return montos.map((m) => [m, aLocal(m, tasa)]); }
 
@@ -71,7 +85,7 @@ export async function dolarPaisPage(env: Env, ctx: ExecutionContext, pd: PaisDol
       <p class="k">Dólar blue · referencia de mercado, <b>no oficial</b></p>
       <p class="v">$${num(blue.valor)} <small>${pd.moneda}</small></p>
       <p class="src">Fuente: <a href="${h(blue.url)}" rel="noopener" target="_blank">DolarApi</a> · ${h(fecha(blue.fecha))} · precio de venta</p>
-      <p class="src">Brecha con el oficial: <b>${num(brecha(blue.valor, d.valor), 1)}%</b></p>
+      <p class="src">Brecha con el oficial: <b>${num(brecha(blue.valor, d.valor), 1)}%</b>${notaBrecha(blue.fecha, d.fecha) ? `<br><small>${h(notaBrecha(blue.fecha, d.fecha))}</small>` : ""}</p>
     </div>` : "";
   const faq: [string, string][] = d ? [
     [`¿A cuánto está el dólar hoy en ${pd.nombre}?`, `El dato oficial más reciente es 1 dólar = ${num(tasa, dec)} ${pd.unidad} (${d.fuente}, ${fecha(d.fecha)}).`],

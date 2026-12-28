@@ -128,7 +128,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     // Visitas por herramienta (solo personas, en segundo plano) para el panel
     const tool = req.method === "GET" ? herramientaDePath(p) : undefined;
     if (tool) ctx.waitUntil(contarVista(env, tool.slug, req));
-    if (p === "/dolar-hoy" || p === "/precio-dolar-hoy") return marketPage(env, "dolar");
+    if (p === "/dolar-hoy" || p === "/precio-dolar-hoy") return marketPage(env, "dolar", ctx);
     if (p === "/bitcoin-hoy" || p === "/precio-bitcoin-hoy") return marketPage(env, "bitcoin");
     const dpais = req.method === "GET" || req.method === "HEAD" ? paisDolarDePath(p) : undefined;
     if (dpais) return dolarPaisPage(env, ctx, dpais);
