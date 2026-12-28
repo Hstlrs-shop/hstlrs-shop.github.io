@@ -15,9 +15,16 @@ export interface Pais {
 
 const UA = { "user-agent": "Mozilla/5.0 lanaconcafe", accept: "application/json, text/html" };
 async function get(url: string, tipo: "json" | "text" = "json"): Promise<any> {
-  const r = await fetch(url, { headers: UA, cf: { cacheTtl: 1800, cacheEverything: true }, signal: AbortSignal.timeout(7000) });
-  if (!r.ok) throw new Error(`${url}: ${r.status}`);
-  return tipo === "json" ? r.json() : r.text();
+  // Solo se guardan 30 min las respuestas buenas: un error de la fuente no se queda guardado.
+  // Cada falla se anota en el registro del Worker con su host y su causa, para saber por qué un país sale vacío.
+  try {
+    const r = await fetch(url, { headers: UA, cf: { cacheTtlByStatus: { "200-299": 1800, "300-599": -1 }, cacheEverything: true }, signal: AbortSignal.timeout(7000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return await (tipo === "json" ? r.json() : r.text());
+  } catch (e) {
+    console.warn(`latam: falló ${new URL(url).host}: ${e instanceof Error ? e.message : String(e)}`);
+    throw e;
+  }
 }
 
 const MESES: Record<string, string> = { Ene: "01", Feb: "02", Mar: "03", Abr: "04", May: "05", Jun: "06", Jul: "07", Ago: "08", Sep: "09", Oct: "10", Nov: "11", Dic: "12" };
