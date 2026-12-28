@@ -49,6 +49,26 @@ export function notaBrecha(fechaBlue: string, fechaOficial: string): string {
   if (!b || !o || b === o) return "";
   return `Compara el blue del ${fecha(b)} con el último oficial publicado, del ${fecha(o)}.`;
 }
+/** Preguntas nuevas de cada país, con el mismo dato del día que muestra la página. */
+export function faqPais(pd: PaisDolar, tasa: number, dec: number, d: { fecha: string }, blue?: { valor: number; fecha: string } | null): [string, string][] {
+  const cien = `${num(100 * tasa, 2)} ${pd.unidad}`;
+  if (pd.id === "CO") return [
+    ["¿Cuántos pesos colombianos son 100 dólares hoy?", `Con la TRM de hoy, 100 dólares son ${cien}. En ventanilla te pagarán un poco menos por el margen.`],
+    ["¿Cómo se calcula la TRM?", "La calcula y certifica la Superintendencia Financiera de Colombia con las compras y ventas de dólares del día hábil anterior."],
+  ];
+  if (pd.id === "AR") return [
+    ["¿Cuántos pesos argentinos son 100 dólares hoy?", `Al dólar oficial del BCRA, 100 dólares son ${cien}.${blue ? ` Al blue (informal, solo de referencia) serían ${num(100 * blue.valor, 2)} ${pd.unidad}.` : ""}`],
+    ["¿Qué es la brecha entre el dólar oficial y el blue?", blue ? `Es cuánto más caro está el blue que el oficial, en porcentaje. Hoy es de ${num(brecha(blue.valor, tasa), 1)}%, con el oficial del ${fecha(d.fecha)} y el blue del ${fecha(blue.fecha)}.` : ""],
+  ];
+  if (pd.id === "PE") return [
+    ["¿Cuántos soles son 100 dólares hoy?", `Con el tipo de cambio del BCRP, 100 dólares son ${cien}. En una casa de cambio te pagarán un poco menos por el margen.`],
+    ["¿Qué dato del dólar usan aquí?", "El tipo de cambio interbancario promedio de venta que publica el Banco Central de Reserva del Perú (BCRP)."],
+  ];
+  return [
+    ["¿Cuántos pesos chilenos son 100 dólares hoy?", `Con el dólar observado de hoy, 100 dólares son ${cien}. En ventanilla te pagarán un poco menos por el margen.`],
+    ["¿Cuándo cambia el dólar observado?", "El Banco Central de Chile lo publica cada día hábil, con las operaciones del día anterior. Esta página revisa el dato cada 30 minutos."],
+  ];
+}
 /** Filas de la tabla de conversión: [dólares, moneda local]. */
 export function tabla(tasa: number, montos = MONTOS_USD): [number, number][] { return montos.map((m) => [m, aLocal(m, tasa)]); }
 
@@ -91,7 +111,8 @@ export async function dolarPaisPage(env: Env, ctx: ExecutionContext, pd: PaisDol
     [`¿A cuánto está el dólar hoy en ${pd.nombre}?`, `El dato oficial más reciente es 1 dólar = ${num(tasa, dec)} ${pd.unidad} (${d.fuente}, ${fecha(d.fecha)}).`],
     [`¿Qué es este precio del dólar?`, pd.queEs],
     [`¿Por qué mi banco o casa de cambio cobra otro precio?`, "Bancos y casas de cambio agregan un margen sobre el dato oficial para cubrir sus costos y ganar. Por eso compran un poco más barato y venden un poco más caro."],
-  ] : [];
+    ...faqPais(pd, tasa, dec, d, blue),
+  ].filter(([, a]) => a) as [string, string][] : [];
 
   const body = `<main class="dp">
 <style>

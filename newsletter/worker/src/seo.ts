@@ -56,6 +56,22 @@ const KINDS: Record<string, Kind> = {
   },
 };
 
+/** Preguntas que dependen del precio del día (las arma la página con el mismo dato que muestra arriba). */
+export function faqDelDia(key: "dolar" | "bitcoin", price: number): [string, string][] {
+  const ok = price > 0;
+  if (key === "dolar") return [
+    ["¿Cuántos pesos son 100 dólares hoy?", ok ? `Al precio de referencia de hoy, 100 dólares son $${mx(100 * price)} pesos. En un banco o casa de cambio te darán menos, porque compran más barato.` : ""],
+    ["¿Dónde cambio dólares más barato, en el banco o en una casa de cambio?", "Todos agregan un margen sobre el precio de referencia, que puede ir de 50 centavos a 1 peso. Antes de cambiar, compara el precio de venta de cada lugar con el dato de arriba."],
+    ["¿Conviene comprar dólares hoy?", "Nadie sabe si el dólar va a subir o bajar mañana, y esta página no da recomendaciones. Si los necesitas para un viaje o un pago, lo que sí puedes controlar es el margen: compara varios lugares."],
+  ];
+  return [
+    ["¿Cuánto bitcoin compro con 1,000 pesos?", ok ? `Al precio de referencia de hoy, 1,000 pesos son ${mx(1000 / price, 6)} bitcoin, antes de las comisiones de cada plataforma.` : ""],
+    ["¿Qué es un satoshi?", "La parte más pequeña de un bitcoin: un bitcoin se divide en 100 millones de satoshis."],
+    ["¿Por qué Bitso o Binance muestran otro precio?", "Cada plataforma tiene su propio precio de compra y venta y cobra comisiones, así que puede haber una diferencia pequeña con el precio de referencia de esta página."],
+    ["¿Es seguro invertir en bitcoin?", "El bitcoin es un activo muy volátil y no es una inversión segura: su precio puede caer mucho en poco tiempo. Infórmate bien antes de invertir."],
+  ];
+}
+
 export async function marketPage(env: Env, key: "dolar" | "bitcoin", ctx?: ExecutionContext): Promise<Response> {
   const k = KINDS[key];
   const { fecha, hora } = hoyCdmx();
@@ -81,6 +97,7 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin", ctx?: Execu
   } catch (e) {
     console.warn("precio", (e as Error).message);
   }
+  const faq = [...k.faq, ...faqDelDia(key, price)].filter(([, a]) => a);
   const p = price ? mx(price, key === "bitcoin" ? 0 : 2) : "—";
   rows = price ? k.amounts.map((a) => `<tr><td>${a.toLocaleString("es-MX", { maximumFractionDigits: 4 })} ${k.base}</td><td><b>$${mx(a * price, key === "bitcoin" && a >= 0.1 ? 0 : 2)} MXN</b></td></tr>`).join("") : "";
 
@@ -120,7 +137,7 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin", ctx?: Execu
       <h2>¿Por qué sube o baja?</h2>
       <p>${h(k.explainer)}</p>
       <h2>Preguntas frecuentes</h2>
-      <div class="faq">${k.faq.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div>
+      <div class="faq">${faq.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></details>`).join("")}</div>
     </section>
     <aside class="stack">
       ${rows ? `<div class="panel"><h3>Tabla de conversión</h3><table class="conv"><tbody>${rows}</tbody></table></div>` : ""}
@@ -135,7 +152,7 @@ export async function marketPage(env: Env, key: "dolar" | "bitcoin", ctx?: Execu
 </main>
 <script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: k.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   }).replace(/</g, "\\u003c")}</script>`;
 
   return new Response(layout(env, { title: `${title} · ${env.BRAND}`, description, image: `${env.SITE_URL}/assets/cat-${key === "dolar" ? "divisas" : "cripto"}.jpg`, url, body }), {

@@ -7,6 +7,7 @@ import { num, type Env } from "./env";
 import { layout } from "./pages";
 import { htmlHerramientas } from "./herramientas";
 import { calcCetes, CAMBIO_ISR_MS } from "./cetes";
+import { faqDetails, faqLd } from "./faq";
 
 const h = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const mx = (n: number, d = 2) => n.toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -45,9 +46,6 @@ export async function getRates(env: Env, ctx?: ExecutionContext): Promise<Rates>
 const inflation = (env: Env) => ({ pct: num(env.INFLATION_PCT, 3.75), period: env.INFLATION_PERIOD ?? "octubre de 2026" });
 const real = (nom: number, inf: number) => ((1 + nom / 100) / (1 + inf / 100) - 1) * 100;
 
-function faqLd(faq: [string, string][]) {
-  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>`;
-}
 const cta = `<div class="panel" style="margin:28px 0;padding:20px;border-radius:16px;background:#2B1A12;color:#F6EBDD">
   <b style="font-size:18px">¿Primera vez invirtiendo?</b>
   <p style="margin:6px 0 14px;opacity:.9">Lee gratis el capítulo 1 de la guía <i>Tu primera inversión en México</i> y únete al canal de Telegram con las noticias que mueven tu dinero.</p>
@@ -69,6 +67,10 @@ export async function cetesPage(env: Env, ctx: ExecutionContext): Promise<Respon
     ["¿Los CETES le ganan a la inflación?", `Con una inflación anual de ${inf.pct}% (INEGI, ${inf.period}), los CETES a 28 días dan un rendimiento real aproximado de ${mx(real(r.c28, inf.pct))}% anual: sí le ganan, aunque por poco.`],
     ["¿Cuál es el mínimo para invertir en CETES?", "En Cetesdirecto, el programa oficial del gobierno, el mínimo es de $100 y no se cobran comisiones por abrir la cuenta, invertir o retirar."],
     ["¿Por qué cambian las tasas de los CETES?", `Siguen de cerca a la tasa objetivo del Banco de México (${isFinite(r.target) ? r.target + "%" : "consulta Banxico"}). Cuando Banxico baja su tasa, los CETES suelen pagar menos en las siguientes subastas.`],
+    [`¿Cuánto ISR me quitan en CETES en ${isrPer}?`, `Te retienen ${isrSig}% anual sobre tu capital por los días desde el 1 de enero de 2027, según la Ley de Ingresos ${isrPer}. Por los días de 2026 la retención es de ${mx(RET_ISR * 100)}%. El impuesto definitivo se calcula en tu declaración anual sobre el interés real.`],
+    ["¿Qué plazo de CETES elijo: 28, 91, 182 o 364 días?", `Depende de cuándo vas a necesitar el dinero. La tabla de arriba muestra la tasa de cada plazo en la última subasta de Banxico (${r.date}). La calculadora supone la misma tasa todo el tiempo, pero en la realidad cambia cada semana.`],
+    ["¿Me conviene más CETES o la cuenta de mi app?", "Usa el comparador de esta página: pon tu dinero y la tasa anual de tu cuenta. Te muestra, a un año, cuánto ganas después de la retención de ISR y cuánto le ganas a la inflación. Revisa la GAT de tu institución, porque algunas tasas solo aplican hasta cierto monto."],
+    ["¿Cómo invierto en CETES sin ir al banco?", "En Cetesdirecto, el programa oficial del gobierno, desde $100 y sin comisiones por abrir la cuenta, invertir o retirar. Te registras en su sitio o en su app."],
   ];
   const body = `<main class="wrap" style="max-width:860px;padding:32px 16px 60px">
 <div class="photo-band" style="background-image:url(/assets/cat-bancos-centrales-2.jpg)" role="img" aria-label=""><small>Foto: Mixkit</small></div>
@@ -141,6 +143,9 @@ export async function inflationPage(env: Env, ctx: ExecutionContext): Promise<Re
     ["¿Cuánto pierde mi dinero guardado por la inflación?", `Con una inflación anual de ${inf.pct}% (INEGI, ${inf.period}), $10,000 guardados sin rendimiento compran en un año lo que hoy cuestan unos $${mx(10000 / (1 + inf.pct / 100))}.`],
     ["¿Qué es el rendimiento real?", "Es lo que gana tu dinero después de descontar la inflación: (1 + rendimiento) ÷ (1 + inflación) − 1. Si es negativo, pierdes poder de compra aunque veas más pesos en tu cuenta."],
     ["¿Qué inversiones le ganan a la inflación?", `Hoy los CETES a 28 días pagan ${r.c28}% anual (subasta del ${r.date}), un rendimiento real aproximado de ${mx(real(r.c28, inf.pct))}%. Compara siempre la GAT real de cualquier cuenta o pagaré.`],
+    ["¿Mi cuenta de ahorro le gana a la inflación?", "Pon la tasa de tu cuenta en «Rendimiento anual de tu inversión». Si el rendimiento real sale positivo, tu dinero gana poder de compra; si sale negativo, lo pierde. La fórmula es (1 + rendimiento) ÷ (1 + inflación) − 1."],
+    ["¿De dónde sale la inflación que usan?", `Del Índice Nacional de Precios al Consumidor (INPC) de INEGI, del último mes publicado (${inf.period}).`],
+    ["¿El cálculo incluye impuestos y comisiones?", "No. Supone rendimiento e inflación constantes, y no descuenta impuestos ni comisiones."],
   ];
   const body = `<main class="wrap" style="max-width:860px;padding:32px 16px 60px">
 <div class="photo-band" style="background-image:url(/assets/cat-inflacion.jpg)" role="img" aria-label=""><small>Foto: Mixkit</small></div>
@@ -176,10 +181,17 @@ $("out").innerHTML="Guardados sin rendimiento, tus $"+f(m)+" en "+y+" año"+(y>1
 }
 
 // ---------- /herramientas ----------
+/** Preguntas frecuentes de /herramientas. */
+export const FAQ_HERRAMIENTAS: [string, string][] = [
+  ["¿Para qué países sirven las calculadoras?", "Dólar hoy, el convertidor de monedas, interés compuesto y sueldo neto sirven para México, Colombia, Argentina, Perú y Chile (en sueldo neto, las cifras de los otros 4 países están por confirmar). CETES, inflación, finiquito y liquidación, y Tu yo de 65 años son solo para México."],
+  ["¿De dónde salen los datos?", "De bancos centrales e institutos oficiales de cada país. Cada dato muestra su fuente y su fecha."],
+  ["¿Las calculadoras son asesoría financiera?", "No. Son información con fines educativos."],
+];
+
 export function herramientasPage(env: Env): Response {
   return new Response(layout(env, {
     title: `Calculadoras financieras para México · ${env.BRAND}`,
     description: "Calculadoras gratis con datos oficiales: CETES, inflación y rendimiento real, dólar y bitcoin hoy.",
-    image: `${env.SITE_URL}/assets/og.jpg`, url: `${env.SITE_URL}/herramientas`, body: htmlHerramientas(),
+    image: `${env.SITE_URL}/assets/og.jpg`, url: `${env.SITE_URL}/herramientas`, body: htmlHerramientas() + `<section class="wrap" style="max-width:860px;padding:0 16px 48px"><h2>Preguntas frecuentes</h2>${faqDetails(FAQ_HERRAMIENTAS)}<p style="font-size:14px;font-weight:600">Información con fines educativos. No es asesoría financiera ni fiscal.</p></section>${faqLd(FAQ_HERRAMIENTAS)}`,
   }), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=900" } });
 }

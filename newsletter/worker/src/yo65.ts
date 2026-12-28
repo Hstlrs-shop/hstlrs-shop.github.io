@@ -58,7 +58,18 @@ export function calcYo65(edad: number, ahorro: number, mensual: number, r: numbe
 const h = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const mx = (n: number, d = 0) => n.toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
 
+/** Preguntas frecuentes de /yo-a-los-65. */
+export const FAQ_YO65: [string, string][] = [
+    [`¿Por qué "en pesos de hoy"?`, `Usamos el rendimiento real: lo que gana tu dinero después de descontar la inflación. Así la cifra se lee como poder de compra de hoy, no como un número inflado de dentro de 30 años.`],
+    [`¿De dónde sale el rendimiento?`, `De entrada usamos la tasa de CETES a 28 días de la última subasta del Banco de México menos la inflación anual del INEGI. Puedes cambiarlo: por ejemplo, si tu AFORE o tu inversión te da otro rendimiento, escríbelo. No incluye comisiones ni impuestos.`],
+    [`¿Y mi AFORE?`, `Esto es tu ahorro voluntario. Si quieres sumar tu AFORE, pon su saldo en "lo que ya tienes ahorrado" y lo que se deposita cada mes en "lo que ahorras cada mes". El saldo y los depósitos de tu AFORE salen en tu estado de cuenta o en la app AFORE Móvil. 65 años es la edad de pensión por vejez en la Ley del Seguro Social de 1997.`],
+    [`¿Qué pasa con mi foto?`, `Nada sale de tu teléfono: la foto se procesa en tu navegador y no se manda a ningún servidor. Si compartes la tarjeta, tú eliges con quién.`],
+  ["¿Cuánto voy a tener para mi retiro si ahorro cada mes?", "Pon tu edad, lo que ya tienes ahorrado y lo que puedes guardar al mes. La página calcula cuánto tendrías a los 65 en pesos de hoy y cuánto te alcanzaría al mes de los 65 a los 85."],
+  ["¿A qué edad me puedo pensionar en México?", "La calculadora usa 65 años, la edad de pensión por vejez de la Ley del Seguro Social de 1997."],
+];
+
 export async function yo65Page(env: Env, ctx: ExecutionContext): Promise<Response> {
+  const { faqDetails, faqLd } = await import("./faq");
   const [{ layout }, { getRates }] = await Promise.all([import("./pages"), import("./tools")]);
   const rates = await getRates(env, ctx).catch(() => null);
   const inf = parseFloat(env.INFLATION_PCT ?? "");
@@ -169,14 +180,11 @@ export async function yo65Page(env: Env, ctx: ExecutionContext): Promise<Respons
 </div>
 
 <h2>Cómo lo calculamos</h2>
-<details><summary>¿Por qué "en pesos de hoy"?</summary><p>Usamos el rendimiento <b>real</b>: lo que gana tu dinero después de descontar la inflación. Así la cifra se lee como poder de compra de hoy, no como un número inflado de dentro de 30 años.</p></details>
-<details><summary>¿De dónde sale el rendimiento?</summary><p>De entrada usamos la tasa de CETES a 28 días de la última subasta del Banco de México menos la inflación anual del INEGI. Puedes cambiarlo: por ejemplo, si tu AFORE o tu inversión te da otro rendimiento, escríbelo. No incluye comisiones ni impuestos.</p></details>
-<details><summary>¿Y mi AFORE?</summary><p>Esto es tu ahorro voluntario. Si quieres sumar tu AFORE, pon su saldo en "lo que ya tienes ahorrado" y lo que se deposita cada mes en "lo que ahorras cada mes". El saldo y los depósitos de tu AFORE salen en tu estado de cuenta o en la app AFORE Móvil. 65 años es la edad de pensión por vejez en la Ley del Seguro Social de 1997.</p></details>
-<details><summary>¿Qué pasa con mi foto?</summary><p>Nada sale de tu teléfono: la foto se procesa en tu navegador y no se manda a ningún servidor. Si compartes la tarjeta, tú eliges con quién.</p></details>
+${faqDetails(FAQ_YO65)}
 
 <p class="pie">Estimación con fines educativos, no asesoría financiera. Los rendimientos pasados no garantizan los futuros; el resultado real puede ser mayor o menor. Información, no asesoría financiera.</p>
 </div>
-</main>
+</main>${faqLd(FAQ_YO65)}
 <script>(function(){${MATH_JS}
 var $=function(i){return document.getElementById(i)};
 function mx(n){return "$"+Math.round(n).toLocaleString("es-MX")}

@@ -45,6 +45,7 @@ const h = (s: unknown) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "
 const pct = (n: number) => n.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 export async function interesPage(env: Env, ctx: ExecutionContext): Promise<Response> {
+  const { faqDetails, faqLd } = await import("./faq");
   const [{ datosLatam }, { layout }] = await Promise.all([import("./latam"), import("./pages")]);
   const data = await datosLatam(env, ctx).catch(() => null);
   const url = `${env.SITE_URL}/interes-compuesto`;
@@ -58,6 +59,16 @@ export async function interesPage(env: Env, ctx: ExecutionContext): Promise<Resp
   const datos = JSON.stringify(Object.fromEntries(ref.map((r) => [r.id, { c: r.code, l: r.locale, t: r.tasa?.valor ?? null, tf: r.tasa ? `${r.tasa.fuente}, ${r.tasa.fecha}` : "", i: r.inflacion?.valor ?? null, f: r.inflacion ? `${r.inflacion.fuente}, ${r.inflacion.fecha}` : "" }])));
   const ej = interesCompuesto(10000, 1000, 10, 10);
   const mx = MONEDAS_IC[0];
+  const mxRef = ref[0];
+  const ejMx = mxRef.tasa ? interesCompuesto(10000, 1000, mxRef.tasa.valor, 10) : null;
+  const faq: [string, string][] = [
+    [`¿Qué es el interés compuesto?`, `Es ganar intereses sobre tus intereses: lo que ganas cada mes se suma a tu dinero y el mes siguiente también genera intereses. Por eso el plazo pesa tanto.`],
+    [`¿Cómo se calcula aquí?`, `La tasa es anual efectiva. Tu ahorro y los intereses se suman cada mes, al final de cada mes. No incluye comisiones ni impuestos.`],
+    [`¿Qué tasa pongo?`, `La que te ofrece tu banco o inversión. Al elegir tu país ponemos la tasa del banco central como punto de partida, pero puedes cambiarla.`],
+    ["¿Cuánto tendré si ahorro 1,000 pesos al mes durante 10 años?", ejMx && mxRef.tasa ? `Con $10,000 de inicio, $1,000 al mes y la tasa de ${mxRef.tasa.fuente} de ${pct(mxRef.tasa.valor)} % (${mxRef.tasa.fecha}), en 10 años tendrías ${dinero(ejMx.final, mx)}. Tú pusiste ${dinero(ejMx.aportado, mx)} y ${dinero(ejMx.intereses, mx)} son intereses.${mxRef.inflacion ? ` Descontando una inflación de ${pct(mxRef.inflacion.valor)} % al año (${mxRef.inflacion.fuente}, ${mxRef.inflacion.fecha}), equivale a ${dinero(enDineroDeHoy(ejMx.final, mxRef.inflacion.valor, 10), mx)} de hoy.` : ""}` : ""],
+    ["¿Qué tasa pongo si no sé cuánto paga mi banco?", "La página parte de la tasa del banco central de tu país, pero es solo una referencia. Lo que te paga una cuenta o inversión puede ser mayor o menor."],
+    ["¿Incluye impuestos y comisiones?", "No. Los resultados son estimaciones sin comisiones ni impuestos."],
+  ].filter(([, a]) => a) as [string, string][];
 
   const body = `<main class="ic"><style>
 .ic{--bg:#140c08;--bg2:#1f140e;--bd:rgba(226,179,60,.2);--tx:#F5F1EA;--mu:#CFC6BA;--gd:#E2B33C;background:var(--bg);color:var(--tx);padding:28px 16px 48px}
@@ -108,11 +119,9 @@ export async function interesPage(env: Env, ctx: ExecutionContext): Promise<Resp
 <div class="card"><table><tr><td><b>País</b></td><td><b>Tasa del banco central</b></td><td><b>Inflación anual</b></td></tr>${filas}</table>
 <p class="src">La tasa del banco central es una referencia: lo que te paga una cuenta o inversión puede ser mayor o menor. Datos oficiales, se actualizan cada 30 minutos.</p></div>
 <h2>Preguntas frecuentes</h2>
-<details><summary>¿Qué es el interés compuesto?</summary><p>Es ganar intereses sobre tus intereses: lo que ganas cada mes se suma a tu dinero y el mes siguiente también genera intereses. Por eso el plazo pesa tanto.</p></details>
-<details><summary>¿Cómo se calcula aquí?</summary><p>La tasa es anual efectiva. Tu ahorro y los intereses se suman cada mes, al final de cada mes. No incluye comisiones ni impuestos.</p></details>
-<details><summary>¿Qué tasa pongo?</summary><p>La que te ofrece tu banco o inversión. Al elegir tu país ponemos la tasa del banco central como punto de partida, pero puedes cambiarla.</p></details>
+${faqDetails(faq)}
 <p class="pie">Información con fines educativos. No es asesoría financiera ni fiscal. Los resultados son estimaciones; no incluyen comisiones ni impuestos. Revisa siempre las condiciones de tu banco o institución.</p>
-</div></main>
+</div></main>${faqLd(faq)}
 <script>(function(){var F=document.getElementById("icf");if(!F)return;var D=JSON.parse(F.dataset.d);${MATH_JS}
 var $=function(i){return document.getElementById(i)};
 function fm(n,d){var dec=(d.c==="COP"||d.c==="CLP")?0:2;try{return new Intl.NumberFormat(d.l,{style:"currency",currency:d.c,minimumFractionDigits:dec,maximumFractionDigits:dec}).format(n)}catch(e){return n.toFixed(dec)+" "+d.c}}
