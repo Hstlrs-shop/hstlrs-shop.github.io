@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseBcra, parseBcrp, parseFix, parseTrm, parseSgs, ipca12m, DOLARIZADOS, MAPA, maxAgeLatam } from "../src/latam.ts";
+import { parseBcra, parseBcrp, parseFix, parseTrm, parseSgs, ipca12m, DOLARIZADOS, MAPA, maxAgeLatam, parseOlinda } from "../src/latam.ts";
 
 test("Perú (BCRP): ignora n.d. y toma los 2 últimos días con dato", () => {
   const j = { periods: [{ name: "04.Dic.26", values: ["3.4767"] }, { name: "07.Dic.26", values: ["3.4679"] }, { name: "08.Dic.26", values: ["n.d."] }] };
@@ -69,4 +69,10 @@ test("Revisión 28/12/2026: si un país con fuente llega sin dólar, /api/latam 
   assert.equal(maxAgeLatam(todos), 1800);
   const sinCO = todos.map((p) => (p.id === "CO" ? { id: "CO", nombre: "CO", moneda: "COP" } : p));
   assert.equal(maxAgeLatam(sinCO), 120);
+});
+
+test("Brasil 28/12/2026: PTAX de Olinda, del más viejo al más nuevo", () => {
+  const r = parseOlinda({ value: [{ cotacaoVenda: 5.6512, dataHoraCotacao: "2026-12-24 13:04:11.2" }, { cotacaoVenda: 5.6691, dataHoraCotacao: "2026-12-28 13:05:22.123" }, { cotacaoVenda: "x", dataHoraCotacao: "2026-12-28" }] });
+  assert.deepEqual(r, [{ v: 5.6512, f: "2026-12-24" }, { v: 5.6691, f: "2026-12-28" }]);
+  assert.deepEqual(parseOlinda(null), []);
 });

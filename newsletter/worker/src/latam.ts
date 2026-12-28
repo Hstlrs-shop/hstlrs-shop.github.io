@@ -70,6 +70,13 @@ export function parseSgs(j: any, hoy = new Date().toISOString().slice(0, 10)): {
     .filter((x: { v: number; f: string }) => isFinite(x.v) && x.f && x.f <= hoy);
 }
 
+/** PTAX del portal de datos abiertos del BCB (Olinda): { value: [{ cotacaoVenda, dataHoraCotacao: "2026-12-28 13:05:22.123" }, …] }, del más viejo al más nuevo. */
+export function parseOlinda(j: any): { v: number; f: string }[] {
+  return (Array.isArray(j?.value) ? j.value : [])
+    .map((x: any) => ({ v: Number(x?.cotacaoVenda), f: String(x?.dataHoraCotacao ?? "").slice(0, 10) }))
+    .filter((x: { v: number; f: string }) => isFinite(x.v) && x.v > 0 && /^\d{4}-\d{2}-\d{2}$/.test(x.f));
+}
+
 /** Inflación de 12 meses a partir de la variación mensual del IPCA (serie 433), compuesta: [Π(1 + vᵢ/100) − 1] × 100.
  * Con 13 meses da también la de 12 meses del mes anterior. Fecha: AAAA-MM del último mes. */
 export function ipca12m(meses: { v: number; f: string }[]): { valor: number; previo?: number; fecha: string } | null {
@@ -160,7 +167,14 @@ async function brasil(): Promise<Pais> {
   const [fx, selic, ipca] = await Promise.all([sgs(1, 5), sgs(432, 5), sgs(433, 13)]);
   const src = { fuente: "Banco Central do Brasil", url: "https://www.bcb.gov.br/" };
   const d = parseSgs(fx), t = parseSgs(selic), i = ipca12m(parseSgs(ipca));
-  if (d.length) p.dolar = { valor: d[d.length - 1].v, previo: d[d.length - 2]?.v, fecha: d[d.length - 1].f, fuente: "Banco Central do Brasil (PTAX)", url: src.url };
+  let px = d;
+  if (!px.length) {
+    // La API SGS responde 403 a las consultas que salen de Cloudflare (registro del 28/12/2026). Segundo intento: el mismo PTAX en el portal Olinda del BCB.
+    const mdy = (ms: number) => { const [y, m, dd] = iso(ms).split("-"); return `${m}-${dd}-${y}`; };
+    const url = `https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo(dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='${mdy(Date.now() - 10 * 86400_000)}'&@dataFinalCotacao='${mdy(Date.now())}'&$format=json&$select=cotacaoVenda,dataHoraCotacao`;
+    px = parseOlinda(await get(url).catch(() => null));
+  }
+  if (px.length) p.dolar = { valor: px[px.length - 1].v, previo: px[px.length - 2]?.v, fecha: px[px.length - 1].f, fuente: "Banco Central do Brasil (PTAX)", url: src.url };
   // La meta Selic se repite cada día: sin "previo" (comparar con ayer no dice nada).
   if (t.length) { const u = t[t.length - 1]; p.tasa = { valor: u.v, fecha: u.f, ...src, fuente: "Banco Central do Brasil (meta Selic)" }; }
   if (i) p.inflacion = { ...i, fuente: "IBGE (IPCA), vía Banco Central do Brasil", url: "https://www.ibge.gov.br/explica/inflacao.php" };
