@@ -1033,8 +1033,8 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 }
 
 /* Portada México (28/12/2026): el botón de Telegram es un botón lleno, visible sin bajar en el celular. */
-.ctas .btn.tg{background:var(--gd);color:var(--ink);padding:12px 20px;border-radius:8px;min-height:46px;font:600 15px var(--sans);box-shadow:inset 0 1px #e4ffffbd}
-.ctas .btn.tg:hover,.ctas .btn.tg:focus-visible{background:#c9fcff;color:var(--ink);text-decoration:none}
+.ctas .btn.tg{background:#e2b33c;color:#1b1203;padding:12px 20px;border-radius:8px;min-height:46px;font:600 15px var(--sans);box-shadow:inset 0 1px #fff3cf99}
+.ctas .btn.tg:hover,.ctas .btn.tg:focus-visible{background:#f0c75a;color:#1b1203;text-decoration:none}
 @media(max-width:740px){.hero .intro .ctas{flex-wrap:wrap;gap:10px;margin:2px 0 4px}.ctas .btn.tg{flex:1 1 100%;justify-content:center;font-size:15px}.ctas .btn.tg+.btn.p:before{display:none}}
 </style></head><body id="inicio">
 <header><div class="nav"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
