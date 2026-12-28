@@ -40,7 +40,7 @@ export function brecha(blue: number, oficial: number): number { return Math.roun
 export function notaFix(fix: { valor: number; fecha: string } | null | undefined): string {
   if (!fix || !(fix.valor > 0) || !fix.fecha) return "";
   const v = fix.valor.toLocaleString("es-MX", { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-  return `Dato oficial: FIX de Banxico $${v} (${fecha(fix.fecha)}). Es el que usa el convertidor. Arriba va el precio de mercado, que cambia durante el día.`;
+  return `Dato oficial: FIX de Banxico $${v} (${fecha(fix.fecha)}). Es el que usa el convertidor de monedas (/convertir). Arriba va el precio de mercado, que cambia durante el día, y con ese se hacen las cuentas de esta página.`;
 }
 
 /** Aviso cuando la brecha compara datos de días distintos (el BCRA no publica en fines de semana ni feriados). */

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseBcra, parseBcrp, parseFix, parseTrm, parseSgs, ipca12m, DOLARIZADOS, MAPA } from "../src/latam.ts";
+import { parseBcra, parseBcrp, parseFix, parseTrm, parseSgs, ipca12m, DOLARIZADOS, MAPA, maxAgeLatam } from "../src/latam.ts";
 
 test("Perú (BCRP): ignora n.d. y toma los 2 últimos días con dato", () => {
   const j = { periods: [{ name: "04.Dic.26", values: ["3.4767"] }, { name: "07.Dic.26", values: ["3.4679"] }, { name: "08.Dic.26", values: ["n.d."] }] };
@@ -60,4 +60,13 @@ test("Brasil (IPCA): inflación de 12 meses compuesta con la variación mensual"
 test("Países que usan el dólar: Ecuador, El Salvador y Panamá están en el mosaico", () => {
   for (const { id } of DOLARIZADOS) assert.ok(MAPA.some((t) => t.id === id), id);
   assert.ok(MAPA.some((t) => t.id === "BR"));
+});
+
+test("Revisión 28/12/2026: si un país con fuente llega sin dólar, /api/latam se guarda 2 min y no 30", () => {
+  const d = { valor: 1, fecha: "2026-12-28", fuente: "x", url: "https://x" };
+  const ids = ["MX", "CO", "AR", "PE", "CL", "BR"];
+  const todos = [...ids.map((id) => ({ id, nombre: id, moneda: "X", dolar: d })), { id: "EC", nombre: "Ecuador", moneda: "USD", usd: true }];
+  assert.equal(maxAgeLatam(todos), 1800);
+  const sinCO = todos.map((p) => (p.id === "CO" ? { id: "CO", nombre: "CO", moneda: "COP" } : p));
+  assert.equal(maxAgeLatam(sinCO), 120);
 });

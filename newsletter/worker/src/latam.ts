@@ -175,12 +175,19 @@ async function calcularLatam(env: Env, ctx: ExecutionContext): Promise<{ actuali
   return { actualizado: Date.now(), paises: [...r.map((x, i) => (x.status === "fulfilled" ? x.value : base[i])), ...usd] };
 }
 
+/** Segundos de caché para /api/latam: 30 min si los 6 países con fuente trajeron su dólar; 2 min si falló alguno. */
+export function maxAgeLatam(paises: Pais[]): number {
+  return paises.filter((p) => !p.usd).every((p) => p.dolar) ? 1800 : 120;
+}
+
 /** Los mismos datos de /api/latam, para otras páginas (dólar por país). Usa la misma caché de 30 min. */
 export async function datosLatam(env: Env, ctx: ExecutionContext): Promise<{ actualizado: number; paises: Pais[] }> {
   const hit = await caches.default.match(new Request(CACHE_LATAM));
   if (hit) return hit.json();
   const d = await calcularLatam(env, ctx);
-  ctx.waitUntil(caches.default.put(new Request(CACHE_LATAM), new Response(JSON.stringify(d), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=1800" } })));
+  // Si algún país con fuente no trajo su dólar (falla pasajera de su API), se guarda solo 2 min y no 30, para que el tablero no se quede sin él.
+  const ttl = maxAgeLatam(d.paises);
+  ctx.waitUntil(caches.default.put(new Request(CACHE_LATAM), new Response(JSON.stringify(d), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${ttl}` } })));
   return d;
 }
 
@@ -188,7 +195,7 @@ export async function datosLatam(env: Env, ctx: ExecutionContext): Promise<{ act
 export async function latamApi(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const d = await datosLatam(env, ctx);
   return new Response(JSON.stringify(d), {
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=900" },
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${Math.min(900, maxAgeLatam(d.paises))}` },
   });
 }
 
