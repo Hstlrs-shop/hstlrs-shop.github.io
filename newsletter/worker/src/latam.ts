@@ -1016,6 +1016,11 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 @media(prefers-reduced-motion:no-preference){
  #post[open]{animation:rise .32s var(--ease)}
 }
+
+/* Portada México (28/12/2026): el botón de Telegram es un botón lleno, visible sin bajar en el celular. */
+.ctas .btn.tg{background:var(--gd);color:var(--ink);padding:12px 20px;border-radius:8px;min-height:46px;font:600 15px var(--sans);box-shadow:inset 0 1px #e4ffffbd}
+.ctas .btn.tg:hover,.ctas .btn.tg:focus-visible{background:#c9fcff;color:var(--ink);text-decoration:none}
+@media(max-width:740px){.hero .intro .ctas{flex-wrap:wrap;gap:10px;margin:2px 0 4px}.ctas .btn.tg{flex:1 1 100%;justify-content:center;font-size:15px}.ctas .btn.tg+.btn.p:before{display:none}}
 </style></head><body id="inicio">
 <header><div class="nav"><a class="logo" href="/"><img src="/assets/logo-mark-light.svg" alt="" width="30" height="30"><span>Lana <em>con</em> Café</span></a>
 <nav><a href="#paises-del-mundo">Países</a><a href="/dolar-hoy">Dólar hoy</a><a href="/cetes-hoy">CETES hoy</a><a href="/herramientas">Herramientas</a></nav><div class="actions"><button class="finder" hidden aria-label="Buscar en Lana con Café" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><kbd>⌘ K</kbd></button><a class="world-link" href="/mundo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12H22"/></svg>Mundo</a>${real ? `<a class="pill" href="/go/canal?s=portada" rel="noopener">TELEGRAM</a>` : `<span class="pill">VISTA PREVIA</span>`}<a class="pro" href="/precios.html">Pro</a></div></div></header>
@@ -1046,7 +1051,7 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 <section class="hero"><div class="intro">${nueva ? `<div class="kick in">MÉXICO · DATOS OFICIALES</div>
 <h1 class="in d1">El pulso de tu <b>dinero</b> <span>en <strong>México</strong></span></h1>
 <p class="lead in d2">El dólar, la tasa de Banxico y la inflación del INEGI, cada dato con su fuente oficial y su fecha. Explicado con el primer café.</p>
-<div class="ctas in d3"><a class="btn s" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a><a class="btn p" href="/herramientas">Calculadoras →</a></div>
+<div class="ctas in d3"><a class="btn s tg" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a><a class="btn p" href="/herramientas">Calculadoras →</a></div>
 ${mexicoHoyHtml(mx)}
 <p class="aviso in d3">Información, no asesoría financiera.</p>` : `<div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
 <h1 class="in d1">El pulso del <b>dinero</b> <span>en <strong>Latinoamérica</strong></span></h1>
