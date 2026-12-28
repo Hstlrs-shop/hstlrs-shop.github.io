@@ -1,7 +1,8 @@
 // "Pregúntale a Cafecito": globo de chat del sitio. Habla con /api/cafecito (Claude Haiku, 3 preguntas al día).
 (function () {
   if (window.__cafecito) return; window.__cafecito = true;
-  var css = "#cf-btn{position:fixed;right:16px;bottom:16px;z-index:9999;width:68px;height:68px;border-radius:50%;border:0;background:#2B1A12;box-shadow:0 6px 20px #0005;cursor:pointer;padding:6px}" +
+  var css = "#cf-btn .cf-ia{position:absolute;right:0;bottom:calc(100% + 4px);white-space:nowrap;font:500 10px/1.3 Inter,system-ui,sans-serif;background:#101316e6;color:#d7dee2;border:1px solid #ffffff2b;border-radius:6px;padding:2px 6px;pointer-events:none}" +
+    "#cf-btn{position:fixed;right:16px;bottom:16px;z-index:9999;width:68px;height:68px;border-radius:50%;border:0;background:#2B1A12;box-shadow:0 6px 20px #0005;cursor:pointer;padding:6px}" +
     "#cf-btn img{width:100%;height:100%;object-fit:contain}#cf-btn span{position:absolute;right:62px;bottom:46px;background:#E2B33C;color:#2B1A12;font:600 13px Inter,system-ui,sans-serif;padding:6px 10px;border-radius:12px;white-space:nowrap;box-shadow:0 3px 10px #0003}" +
     "@media(max-width:640px){#cf-btn span{display:none}#cf-btn{width:58px;height:58px}}" +
     "#cf-box{position:fixed;right:16px;bottom:96px;z-index:9999;width:min(370px,calc(100vw - 32px));height:min(540px,calc(100vh - 130px));display:none;flex-direction:column;background:#F6EFE6;border-radius:18px;box-shadow:0 12px 40px #0006;overflow:hidden;font:15px/1.45 Inter,system-ui,sans-serif;color:#2B1A12}" +
@@ -13,9 +14,9 @@
     "#cf-form button{border:0;border-radius:12px;background:#E2B33C;color:#2B1A12;font-weight:700;padding:0 14px;cursor:pointer}#cf-foot{font-size:11px;color:#6F4E37;text-align:center;padding:0 10px 8px;background:#fff}#cf-foot a{color:#6F4E37}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
   var btn = document.createElement("button"); btn.id = "cf-btn"; btn.setAttribute("aria-label", "Pregúntale a Cafecito");
-  btn.innerHTML = '<img src="/assets/cafecito.png" alt=""><span>¿Dudas? Pregúntame ☕</span>';
+  btn.innerHTML = '<img src="/assets/cafecito.png" alt="Cafecito, imagen hecha con IA"><span>¿Dudas? Pregúntame ☕</span><small class="cf-ia">Imagen hecha con IA</small>';
   var box = document.createElement("div"); box.id = "cf-box"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Chat con Cafecito");
-  box.innerHTML = '<div id="cf-head"><img src="/assets/cafecito.png" alt=""><div><b>Cafecito</b><small>Asistente con IA · 3 preguntas gratis al día</small></div><button aria-label="Cerrar">×</button></div>' +
+  box.innerHTML = '<div id="cf-head"><img src="/assets/cafecito.png" alt=""><div><b>Cafecito</b><small>Asistente con IA · Imagen hecha con IA · 3 preguntas gratis al día</small></div><button aria-label="Cerrar">×</button></div>' +
     '<div id="cf-log" aria-live="polite"></div><div id="cf-chips"></div>' +
     '<form id="cf-form"><input maxlength="400" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta"><button>Enviar</button></form>' +
     '<div id="cf-foot">Cafecito es una IA y puede equivocarse. Información, no asesoría financiera. <a href="/nosotros.html">Más info</a></div>';

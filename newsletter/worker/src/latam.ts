@@ -11,6 +11,8 @@ export interface Pais {
   dolar?: Dato; blue?: Dato; tasa?: Dato; inflacion?: Dato;
   /** El país usa el dólar estadounidense como moneda (no tiene tipo de cambio propio). */
   usd?: boolean;
+  /** El dólar vino del último dato guardado en KV porque su fuente falló en este cálculo. */
+  respaldo?: boolean;
 }
 
 const UA = { "user-agent": "Mozilla/5.0 lanaconcafe", accept: "application/json, text/html" };
@@ -182,16 +184,81 @@ async function calcularLatam(env: Env, ctx: ExecutionContext): Promise<{ actuali
   return { actualizado: Date.now(), paises: [...r.map((x, i) => (x.status === "fulfilled" ? x.value : base[i])), ...usd] };
 }
 
+const ESC: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = (x: unknown) => String(x ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
+const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+/** Igual que fe() del navegador: "2026-12-28" → "28 dic 2026"; "22/12/2026" → "22 dic 2026"; "2026-11" → "nov 2026"; texto libre tal cual. */
+export function fechaCorta(f: string): string {
+  const b = String(f).split("/");
+  if (b.length === 3 && !isNaN(+b[1])) return `${+b[0]} ${MESES_CORTOS[+b[1] - 1]} ${b[2]}`;
+  const q = String(f).split("-");
+  if (q.length < 2 || isNaN(+q[1])) return String(f);
+  return q.length > 2 ? `${+q[2]} ${MESES_CORTOS[+q[1] - 1]} ${q[0]}` : `${MESES_CORTOS[+q[1] - 1]} ${q[0]}`;
+}
+const numMx = (v: number, d: number) => v.toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
+const decs = (v: number) => (v < 100 ? 4 : 2);
+
+/** Franja "México hoy" de la portada, con el dato que haya en el servidor (el navegador no hace falta). */
+export function mexicoHoyHtml(mx: Pais | undefined): string {
+  const celda = (t: string, x: Dato | undefined, dec: number, suf: string) => x
+    ? `<div><small>${t}</small><b>${suf === "$" ? "$" : ""}${numMx(x.valor, dec)}${suf === "%" ? " %" : ""}</b><span><a href="${esc(x.url)}" rel="noopener">${esc(x.fuente.split(" (")[0])}</a> · ${esc(fechaCorta(x.fecha))}</span></div>`
+    : `<div><small>${t}</small><b>—</b><span>Sin dato en este momento</span></div>`;
+  return `<div class="mxhoy in d3" aria-label="México hoy">${celda("Dólar oficial (FIX)", mx?.dolar, 4, "$")}${celda("Tasa de Banxico", mx?.tasa, 2, "%")}${celda("Inflación anual", mx?.inflacion, 2, "%")}</div>`;
+}
+
+/** Filas del tablero "Dólar hoy en la región", con el mismo marcado que pinta el navegador. */
+export function filasRegionHtml(paises: Pais[]): string {
+  const cu: Record<string, number> = {};
+  for (const x of paises) if (x.dolar) { const f = x.dolar.fecha.slice(0, 10); cu[f] = (cu[f] ?? 0) + 1; }
+  const maxf = Object.keys(cu).sort((a, b) => cu[b] - cu[a] || (b > a ? 1 : -1))[0] ?? "";
+  const filas = paises.filter((x) => x.dolar).map((x) => {
+    const d = x.dolar!, viejo = maxf && d.fecha.slice(0, 10) < maxf ? "último dato publicado · " : "";
+    return `<div class="br" data-id="${esc(x.id)}"><span class="f">${BANDERA[x.id] ?? ""}</span><span class="n">${esc(x.nombre)}${x.id === "AR" ? " (oficial)" : ""}<small>${esc(x.moneda)}<span class="src"> · ${esc(d.fuente.split(" (")[0])}</span> · ${viejo}${esc(fechaCorta(d.fecha))}</small></span><span><span class="v">${numMx(d.valor, decs(d.valor))}</span><span class="c">&nbsp;</span></span><span class="bar"><i></i></span></div>`;
+  });
+  return filas.length ? filas.join("") : `<p class="soon">Sin datos oficiales en este momento.</p>`;
+}
+
+/** Ficha de México (columna central) en el servidor; el navegador la reemplaza al cargar. */
+export function fichaMexicoHtml(mx: Pais | undefined): string {
+  if (!mx) return `<p class="soon">Sin datos oficiales en este momento.</p>`;
+  const fila = (t: string, x: Dato | undefined, dec: number, suf: string) => x
+    ? `<div class="row"><div class="k"><span>${t}</span></div><div class="v">${numMx(x.valor, dec)}${suf}</div><div class="s"><a href="${esc(x.url)}" rel="noopener">${esc(x.fuente)}</a> · ${esc(fechaCorta(x.fecha))}</div></div>`
+    : `<div class="row"><div class="k"><span>${t}</span></div><div class="soon">Pronto</div></div>`;
+  return `<div class="flag">🇲🇽</div><h2>México</h2><div class="sub">Pesos por dólar · MXN</div>${fila("Dólar oficial (FIX)", mx.dolar, 4, "")}${fila("Tasa del banco central", mx.tasa, 2, " %")}${fila("Inflación anual", mx.inflacion, 2, " %")}`;
+}
+
+/** Últimos videos en el HTML, con el mismo marcado que arma app.js. */
+export function videosHtml(videos: { id: string; title: string; short: boolean }[]): string {
+  const ok = videos.filter((v) => /^[\w-]{11}$/.test(v.id)).slice(0, 3);
+  if (!ok.length) return "Todavía no hay videos publicados.";
+  return ok.map((v) => `<a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer"><div><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><i aria-hidden="true"></i></div><small>${v.short ? "Short" : "Video"}</small><strong>${esc(v.title)}</strong></a>`).join("");
+}
+
+const KV_ULTIMO = "latam:ultimo";
+/** Si un país llega sin dólar, usa el último dato bueno guardado en KV (con su fecha real). Guarda en KV solo cuando algo cambió. */
+async function conRespaldo(env: Env, d: { actualizado: number; paises: Pais[] }): Promise<{ actualizado: number; paises: Pais[] }> {
+  if (!env.BOT_KV) return d;
+  const guardado: Record<string, Dato> = await env.BOT_KV.get(KV_ULTIMO, "json").catch(() => null) ?? {};
+  const nuevo: Record<string, Dato> = { ...guardado };
+  const paises = d.paises.map((x) => {
+    if (x.usd) return x;
+    if (x.dolar) { nuevo[x.id] = x.dolar; return x; }
+    return guardado[x.id] ? { ...x, dolar: guardado[x.id], respaldo: true } : x;
+  });
+  if (JSON.stringify(nuevo) !== JSON.stringify(guardado)) await env.BOT_KV.put(KV_ULTIMO, JSON.stringify(nuevo)).catch(() => {});
+  return { ...d, paises };
+}
+
 /** Segundos de caché para /api/latam: 30 min si los 6 países con fuente trajeron su dólar; 2 min si falló alguno. */
 export function maxAgeLatam(paises: Pais[]): number {
-  return paises.filter((p) => !p.usd).every((p) => p.dolar) ? 1800 : 120;
+  return paises.filter((p) => !p.usd).every((p) => p.dolar && !p.respaldo) ? 1800 : 120;
 }
 
 /** Los mismos datos de /api/latam, para otras páginas (dólar por país). Usa la misma caché de 30 min. */
 export async function datosLatam(env: Env, ctx: ExecutionContext): Promise<{ actualizado: number; paises: Pais[] }> {
   const hit = await caches.default.match(new Request(CACHE_LATAM));
   if (hit) return hit.json();
-  const d = await calcularLatam(env, ctx);
+  const d = await conRespaldo(env, await calcularLatam(env, ctx));
   // Si algún país con fuente no trajo su dólar (falla pasajera de su API), se guarda solo 2 min y no 30, para que el tablero no se quede sin él.
   const ttl = maxAgeLatam(d.paises);
   ctx.waitUntil(caches.default.put(new Request(CACHE_LATAM), new Response(JSON.stringify(d), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, max-age=${ttl}` } })));
@@ -237,7 +304,13 @@ const MONEDA_NOM: Record<string, string> = { PE: "Soles", BR: "Reales" };
 // tablero del dólar a la derecha del título, cifras que cuentan desde 0 (nunca negativas),
 // tasas e inflación con cambio en puntos (no en %), y cada cambio dice contra qué periodo se compara.
 // Desde el 12/12/2026 (aprobado por Fraga) es la portada real en "/". Con real=false sirve la vista previa sin indexar.
-export async function vistaPortada(env: Env, real = false): Promise<Response> {
+export async function vistaPortada(env: Env, real = false, ctx?: ExecutionContext, nueva = !real): Promise<Response> {
+  // Portada con México primero y datos ya puestos en el HTML (pedido de Fraga, 28/12/2026). Mientras no la apruebe, solo sale en /vista-portada.
+  const datos = nueva && ctx ? await datosLatam(env, ctx).catch(() => null) : null;
+  const mx = datos?.paises.find((x) => x.id === "MX");
+  const { latestVideos } = await import("./youtube");
+  const vids = nueva ? await latestVideos(env).catch(() => []) : [];
+  const conDolar = datos ? datos.paises.filter((x) => x.dolar).length : 5;
   // Import dinámico: las pruebas leen este archivo sin cargar el mapa (70 KB)
   const { MAPA_H, MAPA_PATHS, MAPA_W } = await import("./latam-map");
   const nombres: Record<string, string> = Object.fromEntries(MAPA.map((t) => [t.id, t.n]));
@@ -253,12 +326,12 @@ export async function vistaPortada(env: Env, real = false): Promise<Response> {
   const CAP: Record<string, number[]> = { MX: P(-99.13, 19.43), CO: P(-74.07, 4.71), AR: P(-58.38, -34.6), PE: P(-77.04, -12.05), CL: P(-70.67, -33.45), BR: P(-47.88, -15.79) };
   const tv = JSON.stringify({ symbols: INDICES, showSymbolLogo: false, isTransparent: true, displayMode: "regular", colorTheme: "dark", locale: "es" });
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-${real ? `<title>Lana con Café · El pulso del dinero en Latinoamérica</title>
+${real || nueva ? `<title>${nueva ? "Lana con Café · Dólar hoy, Banxico e inflación en México" : "Lana con Café · El pulso del dinero en Latinoamérica"}</title>
 <meta name="description" content="Dólar, tasas de los bancos centrales e inflación de México y Latinoamérica con fuente oficial, bolsas de la región y las noticias que mueven tu dinero, explicadas en 1 minuto.">
 <link rel="canonical" href="https://lanaconcafe.com/"><meta property="og:site_name" content="Lana con Café"><meta property="og:type" content="website">
-<meta property="og:title" content="Lana con Café · El pulso del dinero en Latinoamérica"><meta property="og:description" content="Dólar, tasas e inflación de Latinoamérica con fuente oficial y las noticias que mueven tu dinero.">
+<meta property="og:title" content="${nueva ? "Lana con Café · Dólar hoy, Banxico e inflación en México" : "Lana con Café · El pulso del dinero en Latinoamérica"}"><meta property="og:description" content="Dólar, tasas e inflación de Latinoamérica con fuente oficial y las noticias que mueven tu dinero.">
 <meta property="og:image" content="https://lanaconcafe.com/assets/og-home.jpg"><meta property="og:url" content="https://lanaconcafe.com/"><meta name="twitter:card" content="summary_large_image">
-<link rel="alternate" type="application/rss+xml" title="Lana con Café" href="/rss.xml">` : `<title>Vista previa · Portada · ${env.BRAND}</title><meta name="robots" content="noindex,nofollow">`}<meta name="theme-color" content="#040506">
+<link rel="alternate" type="application/rss+xml" title="Lana con Café" href="/rss.xml">${real ? "" : `<meta name="robots" content="noindex,nofollow">`}` : `<title>Vista previa · Portada · ${env.BRAND}</title><meta name="robots" content="noindex,nofollow">`}<meta name="theme-color" content="#040506">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -307,6 +380,12 @@ h1{font:500 clamp(2.8rem,5vw,4.52rem)/1.07 var(--sans);margin:26px 0 22px;letter
 h1 span{display:block;width:fit-content;padding-right:.06em;padding-bottom:.055em;background:linear-gradient(102deg,#f5fbff,#a0f5ff 55%,#bdb8ff);background-clip:text;color:transparent}
 .lead{color:var(--mu);max-width:46ch;margin:0;font-size:clamp(16px,1.31vw,18px);line-height:1.7;letter-spacing:-.012em}
 .ctas{gap:12px;flex-wrap:wrap;margin:32px 0 28px}
+.mxhoy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px;max-width:560px}
+.mxhoy>div{border:1px solid var(--bd2,#ffffff22);border-radius:10px;padding:12px 14px;background:#0b1014cc;display:flex;flex-direction:column;gap:4px;min-width:0}
+.mxhoy small{font:500 11px var(--mono);letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
+.mxhoy b{font:600 clamp(20px,2vw,26px)/1.1 var(--sans);color:#a0f5ff;letter-spacing:-.02em}
+.mxhoy span{font-size:12px;color:var(--mu)}.mxhoy a{color:inherit}
+.aviso{font-size:13px;color:var(--mu);margin:0 0 18px}
 .btn{min-height:50px;justify-content:center;gap:8px;padding:14px 22px;border-radius:8px;font:600 15px var(--sans);text-decoration:none;transition:background .2s,transform .2s,box-shadow .2s}
 .btn:active,.pro:active,.mas a:active{transform:scale(.98)}
 .btn.s{background:var(--gd);color:var(--ink);box-shadow:inset 0 1px #e4ffffbd}
@@ -444,6 +523,8 @@ body #cf-box :is(#cf-foot,#cf-foot a){color:var(--mu)}
  h1{font-size:clamp(2rem,9.65vw,3.6rem);margin:14px 0}h1 span,.lead{margin-inline:0}
  .lead{line-height:1.56;font-size:15px}.ctas{margin:20px 0 16px;gap:8px}
  .ctas .btn{padding:13px 10px;font-size:13px;min-height:46px}.ctas .btn.p{flex:1}.ctas .btn.s{flex:0 1 39%}
+ .mxhoy{gap:6px;margin-top:2px}.mxhoy>div{padding:9px 10px}.mxhoy small{font-size:10px;letter-spacing:.04em}.mxhoy b{font-size:18px}.mxhoy span{font-size:11px}
+ .aviso{font-size:12px;margin-bottom:12px}
  .trust{gap:4px 10px;font-size:12px;justify-content:center}.trust span{white-space:normal}.trust span+span{padding:0;border:0}
  .tabs button{font-size:13px;padding:10px}.mapbox h3{font-size:12px}.tabs{gap:0}
  .chip{font-size:10px;padding:4px 5px}.tape small{font-size:11px;padding-inline:4px}
@@ -962,12 +1043,17 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
  </div>
 </dialog>
 <main class="wrap">
-<section class="hero"><div class="intro"><div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
+<section class="hero"><div class="intro">${nueva ? `<div class="kick in">MÉXICO · DATOS OFICIALES</div>
+<h1 class="in d1">El pulso de tu <b>dinero</b> <span>en <strong>México</strong></span></h1>
+<p class="lead in d2">El dólar, la tasa de Banxico y la inflación del INEGI, cada dato con su fuente oficial y su fecha. Explicado con el primer café.</p>
+<div class="ctas in d3"><a class="btn s" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a><a class="btn p" href="/herramientas">Calculadoras →</a></div>
+${mexicoHoyHtml(mx)}
+<p class="aviso in d3">Información, no asesoría financiera.</p>` : `<div class="kick in">LATINOAMÉRICA · DATOS OFICIALES</div>
 <h1 class="in d1">El pulso del <b>dinero</b> <span>en <strong>Latinoamérica</strong></span></h1>
-<p class="lead in d2">Dólar, tasas de los bancos centrales e inflación de la región en un solo lugar, cada dato con su fuente oficial y su fecha. Explicado con el primer café.</p>
+<p class="lead in d2">Dólar, tasas de los bancos centrales e inflación de la región en un solo lugar, cada dato con su fuente oficial y su fecha. Explicado con el primer café.</p>`}
 <div class="launch in d3"><a href="#paises-del-mundo" id="ax-open"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20M4 6q8 4 16 0M4 18q8-4 16 0"/></svg>Explorar 250 países y territorios <span>→</span></a></div>
-<div class="ctas in d3"><a class="btn s" href="/herramientas">Calculadoras →</a><a class="btn p" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a></div>
-<div class="trust in d4"><span><b>5</b> países con dólar oficial</span><span><b>100 %</b> fuentes oficiales</span><span>Se revisa cada <b>30 min</b></span></div></div>
+${nueva ? "" : `<div class="ctas in d3"><a class="btn s" href="/herramientas">Calculadoras →</a><a class="btn p" href="/go/canal?s=portada" rel="noopener">☕ Únete gratis en Telegram</a></div>`}
+<div class="trust in d4"><span><b>${nueva && datos ? conDolar : 5}</b> ${nueva ? "países de la región con dólar oficial" : "países con dólar oficial"}</span><span><b>100 %</b> fuentes oficiales</span><span>Se revisa cada <b>30 min</b></span></div></div>
 <section id="atlas" hidden aria-label="Atlas económico internacional">
  <div class="ax-tools"><a class="ax-exit" href="#inicio">← Portada</a><button class="ax-choose" type="button">Buscar país <span>⌕</span></button><button type="button" class="ax-pin" aria-pressed="false">Guardar</button></div>
  <div id="ax-card">
@@ -1062,10 +1148,10 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 <script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>${tv}</script></div>
 <small>Índices de TradingView: cambio en el día con el retraso de cada bolsa (no es tiempo real). El dólar de esta cinta es el precio de mercado; el del tablero es el tipo de cambio oficial que publica cada banco central, por eso pueden no coincidir.</small></div>
 <section class="grid">
-<div class="glass board in d2" id="board"><div class="bh"><h2><span class="dot"></span>Dólar hoy en la región</h2><small id="act">Cargando…</small></div>
-<div id="rows"><p class="soon">Cargando datos oficiales…</p></div>
+<div class="glass board in d2" id="board"><div class="bh"><h2><span class="dot"></span>Dólar hoy en la región</h2><small id="act">${datos ? "Revisado " + new Date(datos.actualizado - 6 * 3600_000).toISOString().slice(11, 16) + " h (CDMX)" : "Cargando…"}</small></div>
+<div id="rows">${datos ? filasRegionHtml(datos.paises) : `<p class="soon">Cargando datos oficiales…</p>`}</div>
 <p class="note">Cambio contra el día hábil anterior, con el dato oficial de cada banco central. La cinta de arriba mide el mercado durante el día, por eso a veces va en otra dirección.</p></div>
-<div class="glass card in d3" id="det" aria-live="polite"><p class="soon">Cargando datos oficiales…</p></div>
+<div class="glass card in d3" id="det" aria-live="polite">${datos ? fichaMexicoHtml(mx) : `<p class="soon">Cargando datos oficiales…</p>`}</div>
 <aside id="noticias" class="glass news in d4" aria-live="polite"><h3><span class="dot"></span>Noticias</h3><ul id="news"></ul><p class="note">Con 15 minutos de retraso. Al instante en el canal de Telegram.</p></aside>
 </section>
 <section id="reto" aria-labelledby="reto-title" hidden>
@@ -1116,7 +1202,7 @@ nav.discover a:is(:hover,:focus-visible):after{transform:scaleX(1)}
 </section>
 <section id="videos" data-world-videos="3" class="home-reels">
  <div><h2>Lana con Café en video</h2><a data-channel target="_blank" rel="noopener" hidden>Ver el canal →</a></div>
- <div class="reel-list" aria-live="polite">Cargando videos…</div>
+ <div class="reel-list" aria-live="polite">${nueva ? videosHtml(vids) : "Cargando videos…"}</div>
  <div class="discover"><a href="/mundo.html#videos">Ver más videos →</a></div>
 </section>
 <section class="join">
