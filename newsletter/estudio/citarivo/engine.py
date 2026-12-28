@@ -407,7 +407,7 @@ def producir_v2(ruta_pieza, salida=None, preset=None, referencia_v01=None):
         "limitaciones": ["Sin música (solo voz)."] if con_voz else ["Muestra silenciosa: la sincronización con voz real sigue pendiente (voz no autorizada; Speko consume créditos). "
                          f"Tiempos estimados a {PALABRAS_POR_SEG} palabras/s."],
         "segundos_render_video": t_render, "segundos_totales": round(time.time() - t0, 1),
-        "costo_incremental": (f"{json.load(open(os.path.join(dv, 'REGISTRO.json')))['costo_usd']} USD de voz en Speko (pagado una vez al generar las voces; volver a renderizar no cuesta)"
+        "costo_incremental": (f"{json.load(open(os.path.join(dv, 'REGISTRO.json')))['costo_usd']} USD de voz en {json.load(open(os.path.join(dv, 'REGISTRO.json'))).get('proveedor', 'Speko')} (pagado una vez al generar las voces; volver a renderizar no cuesta)"
                               if con_voz and os.path.exists(os.path.join(dv, "REGISTRO.json")) else "0 MXN (sin llamadas de pago)"),
     }
     json.dump(informe, open(os.path.join(salida, "informe.json"), "w"), ensure_ascii=False, indent=1)
