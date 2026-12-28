@@ -238,7 +238,7 @@ const KV_ULTIMO = "latam:ultimo";
 /** Si un país llega sin dólar, usa el último dato bueno guardado en KV (con su fecha real). Guarda en KV solo cuando algo cambió. */
 async function conRespaldo(env: Env, d: { actualizado: number; paises: Pais[] }): Promise<{ actualizado: number; paises: Pais[] }> {
   if (!env.BOT_KV) return d;
-  const guardado: Record<string, Dato> = await env.BOT_KV.get(KV_ULTIMO, "json").catch(() => null) ?? {};
+  const guardado: Record<string, Dato> = ((await env.BOT_KV.get(KV_ULTIMO, "json").catch(() => null)) as Record<string, Dato> | null) ?? {};
   const nuevo: Record<string, Dato> = { ...guardado };
   const paises = d.paises.map((x) => {
     if (x.usd) return x;
