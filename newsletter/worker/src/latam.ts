@@ -155,7 +155,17 @@ async function chile(): Promise<Pais> {
   return p;
 }
 
-async function brasil(): Promise<Pais> {
+/** Llave de KV donde se guarda 1 vez al día el dólar PTAX de Brasil, traído desde fuera de Cloudflare (scripts/ptax-kv.mjs). */
+export const PTAX_KV = "brasil:ptax";
+
+/** Lee el PTAX guardado en KV: { valor, previo?, fecha: "AAAA-MM-DD" }. Devuelve null si falta o no es válido. */
+export function ptaxGuardado(x: any): { valor: number; previo?: number; fecha: string } | null {
+  const v = Number(x?.valor), pv = x?.previo == null ? undefined : Number(x.previo);
+  if (!isFinite(v) || v <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(String(x?.fecha ?? ""))) return null;
+  return { valor: v, previo: pv !== undefined && isFinite(pv) && pv > 0 ? pv : undefined, fecha: x.fecha };
+}
+
+async function brasil(env?: Env): Promise<Pais> {
   const p: Pais = { id: "BR", nombre: "Brasil", moneda: "BRL" };
   // API pública del Banco Central do Brasil (SGS). /ultimos/N acepta hasta 20.
   const sgs = (n: number, k: number) => get(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${n}/dados/ultimos/${k}?formato=json`).catch(() => null);
@@ -163,6 +173,11 @@ async function brasil(): Promise<Pais> {
   const src = { fuente: "Banco Central do Brasil", url: "https://www.bcb.gov.br/" };
   const d = parseSgs(fx), t = parseSgs(selic), i = ipca12m(parseSgs(ipca));
   if (d.length) p.dolar = { valor: d[d.length - 1].v, previo: d[d.length - 2]?.v, fecha: d[d.length - 1].f, fuente: "Banco Central do Brasil (PTAX)", url: src.url };
+  else {
+    // El BCB responde 403 a Cloudflare (registro del 28/12/2026). Fraga eligió traer el PTAX 1 vez al día desde fuera y guardarlo en KV.
+    const k = ptaxGuardado(await env?.BOT_KV?.get(PTAX_KV, "json").catch(() => null));
+    if (k) p.dolar = { ...k, fuente: "Banco Central do Brasil (PTAX)", url: src.url };
+  }
   // La meta Selic se repite cada día: sin "previo" (comparar con ayer no dice nada).
   if (t.length) { const u = t[t.length - 1]; p.tasa = { valor: u.v, fecha: u.f, ...src, fuente: "Banco Central do Brasil (meta Selic)" }; }
   if (i) p.inflacion = { ...i, fuente: "IBGE (IPCA), vía Banco Central do Brasil", url: "https://www.ibge.gov.br/explica/inflacao.php" };
@@ -178,7 +193,7 @@ const CACHE_LATAM = "https://lanaconcafe.com/__cache/latam-v2";
 
 async function calcularLatam(env: Env, ctx: ExecutionContext): Promise<{ actualizado: number; paises: Pais[] }> {
   const vacio = (id: string, nombre: string, moneda: string): Pais => ({ id, nombre, moneda });
-  const r = await Promise.allSettled([mexico(env, ctx), colombia(), argentina(), peru(), chile(), brasil()]);
+  const r = await Promise.allSettled([mexico(env, ctx), colombia(), argentina(), peru(), chile(), brasil(env)]);
   const base = [vacio("MX", "México", "MXN"), vacio("CO", "Colombia", "COP"), vacio("AR", "Argentina", "ARS"), vacio("PE", "Perú", "PEN"), vacio("CL", "Chile", "CLP"), vacio("BR", "Brasil", "BRL")];
   const usd: Pais[] = DOLARIZADOS.map((x) => ({ id: x.id, nombre: x.nombre, moneda: "USD", usd: true }));
   return { actualizado: Date.now(), paises: [...r.map((x, i) => (x.status === "fulfilled" ? x.value : base[i])), ...usd] };

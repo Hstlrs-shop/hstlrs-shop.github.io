@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseBcra, parseBcrp, parseFix, parseTrm, parseSgs, ipca12m, DOLARIZADOS, MAPA, maxAgeLatam } from "../src/latam.ts";
+import { parseBcra, parseBcrp, parseFix, parseTrm, parseSgs, ipca12m, DOLARIZADOS, MAPA, maxAgeLatam, ptaxGuardado } from "../src/latam.ts";
 
 test("Perú (BCRP): ignora n.d. y toma los 2 últimos días con dato", () => {
   const j = { periods: [{ name: "04.Dic.26", values: ["3.4767"] }, { name: "07.Dic.26", values: ["3.4679"] }, { name: "08.Dic.26", values: ["n.d."] }] };
@@ -99,4 +99,19 @@ test("Portada 28/12/2026: un dólar de respaldo (KV) deja la caché en 2 min", (
   const ps = ["MX", "CO", "AR", "PE", "CL", "BR"].map((id) => ({ id, nombre: id, moneda: "X", dolar: d }));
   assert.equal(maxAgeLatam(ps), 1800);
   assert.equal(maxAgeLatam(ps.map((p) => (p.id === "BR" ? { ...p, respaldo: true } : p))), 120);
+});
+
+test("Brasil 28/12/2026: PTAX 1 vez al día desde fuera de Cloudflare, guardado en KV", async () => {
+  const { ptaxDesdeOlinda } = await import("../scripts/ptax-kv.mjs");
+  const r = ptaxDesdeOlinda({ value: [
+    { cotacaoVenda: 5.6691, dataHoraCotacao: "2026-12-28 13:05:22.123" },
+    { cotacaoVenda: 5.6512, dataHoraCotacao: "2026-12-24 13:04:11.2" },
+    { cotacaoVenda: 5.6600, dataHoraCotacao: "2026-12-28 10:10:00.0" },
+    { cotacaoVenda: "x", dataHoraCotacao: "2026-12-27" }] });
+  assert.deepEqual(r, { valor: 5.6691, previo: 5.6512, fecha: "2026-12-28" });
+  assert.equal(ptaxDesdeOlinda({ value: [] }), null);
+  assert.deepEqual(ptaxGuardado(r), r);
+  assert.deepEqual(ptaxGuardado({ valor: 5.6, fecha: "2026-12-28" }), { valor: 5.6, previo: undefined, fecha: "2026-12-28" });
+  assert.equal(ptaxGuardado({ valor: -1, fecha: "2026-12-28" }), null);
+  assert.equal(ptaxGuardado(null), null);
 });
