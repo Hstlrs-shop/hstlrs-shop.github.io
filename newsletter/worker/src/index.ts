@@ -112,7 +112,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
     }
 
     // Portada nueva (aprobada por Fraga el 12/12/2026). La anterior sigue en site/index.html por si hay que volver.
-    if (p === "/" && (req.method === "GET" || req.method === "HEAD")) return vistaPortada(env, true);
+    if (p === "/" && (req.method === "GET" || req.method === "HEAD")) return vistaPortada(env, true, ctx, false);
     const page = req.method === "GET" || req.method === "HEAD" ? SITE[p] : undefined;
     if (page) {
       const body = page.b64 ? Uint8Array.from(atob(page.b64), (c) => c.charCodeAt(0)) : page.body;
@@ -163,7 +163,7 @@ async function handle(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
       return new Response(req.method === "HEAD" ? null : buf, { headers: { ...base, "content-length": String(size) } });
     }
     if (p === "/herramientas") return herramientasPage(env);
-    if (p === "/vista-portada") return vistaPortada(env);
+    if (p === "/vista-portada") return vistaPortada(env, false, ctx, true);
     if (p === "/interes-compuesto") return (await import("./interes")).interesPage(env, ctx);
     if (p === "/sueldo-neto") return (await import("./sueldo")).sueldoPage(env);
     if (p.startsWith("/sueldo-neto-")) {

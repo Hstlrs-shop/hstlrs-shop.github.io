@@ -70,3 +70,33 @@ test("Revisión 28/12/2026: si un país con fuente llega sin dólar, /api/latam 
   const sinCO = todos.map((p) => (p.id === "CO" ? { id: "CO", nombre: "CO", moneda: "COP" } : p));
   assert.equal(maxAgeLatam(sinCO), 120);
 });
+
+test("Portada 28/12/2026: México hoy, tablero, ficha y videos salen en el HTML del servidor", async () => {
+  const { mexicoHoyHtml, filasRegionHtml, fichaMexicoHtml, videosHtml, fechaCorta } = await import("../src/latam.ts");
+  assert.equal(fechaCorta("2026-12-28"), "28 dic 2026");
+  assert.equal(fechaCorta("22/12/2026"), "22 dic 2026");
+  assert.equal(fechaCorta("2026-11"), "nov 2026");
+  assert.equal(fechaCorta("noviembre de 2026"), "noviembre de 2026");
+  const mx = { id: "MX", nombre: "México", moneda: "MXN",
+    dolar: { valor: 19.9152, fecha: "2026-12-28", fuente: "Banxico (FIX)", url: "https://www.banxico.org.mx/tipo-cambio/" },
+    tasa: { valor: 6.25, fecha: "22/12/2026", fuente: "Banxico", url: "https://www.banxico.org.mx/" },
+    inflacion: { valor: 3.88, fecha: "noviembre de 2026", fuente: "INEGI", url: "https://www.inegi.org.mx/temas/inpc/" } };
+  const hoy = mexicoHoyHtml(mx);
+  assert.match(hoy, /\$19\.9152/); assert.match(hoy, /6\.25 %/); assert.match(hoy, /3\.88 %/); assert.match(hoy, /28 dic 2026/); assert.match(hoy, /INEGI/);
+  assert.match(mexicoHoyHtml(undefined), /Sin dato en este momento/);
+  const pe = { id: "PE", nombre: "Perú", moneda: "PEN", dolar: { valor: 3.4956, fecha: "2026-12-23", fuente: "BCRP", url: "https://x" } };
+  const filas = filasRegionHtml([mx, pe, { id: "BR", nombre: "Brasil", moneda: "BRL" }]);
+  assert.match(filas, /19\.9152/); assert.match(filas, /último dato publicado · 23 dic 2026/); assert.doesNotMatch(filas, /Brasil/);
+  assert.match(filasRegionHtml([]), /Sin datos oficiales/);
+  assert.match(fichaMexicoHtml(mx), /Dólar oficial \(FIX\)/);
+  const v = videosHtml([{ id: "2cUhTRk80gA", title: "ISR <2027>", short: true }, { id: "malo", title: "x", short: false }]);
+  assert.match(v, /2cUhTRk80gA/); assert.match(v, /ISR &lt;2027&gt;/); assert.doesNotMatch(v, /malo/);
+  assert.equal(videosHtml([]), "Todavía no hay videos publicados.");
+});
+
+test("Portada 28/12/2026: un dólar de respaldo (KV) deja la caché en 2 min", () => {
+  const d = { valor: 1, fecha: "2026-12-28", fuente: "x", url: "https://x" };
+  const ps = ["MX", "CO", "AR", "PE", "CL", "BR"].map((id) => ({ id, nombre: id, moneda: "X", dolar: d }));
+  assert.equal(maxAgeLatam(ps), 1800);
+  assert.equal(maxAgeLatam(ps.map((p) => (p.id === "BR" ? { ...p, respaldo: true } : p))), 120);
+});
