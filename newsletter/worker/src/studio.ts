@@ -252,18 +252,18 @@ export async function bioPage(env: Env, src: string, ctx: ExecutionContext, req?
   const g = (d: string) => `/go/${d}?s=${src}`;
   const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lana con Café · enlaces</title><meta name="description" content="Las noticias que mueven tu dinero, con el primer café. Canal gratis de Telegram, guía para empezar a invertir y alertas Pro.">
-<meta property="og:title" content="Lana con Café"><meta property="og:image" content="${env.SITE_URL}/assets/og.jpg"><meta name="theme-color" content="#2B1A12">
+<meta property="og:title" content="Lana con Café"><meta property="og:image" content="${env.SITE_URL}/assets/og.jpg"><meta name="theme-color" content="#040506">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#2B1A12;--card:#3A251B;--cream:#F6EBDD;--muted:#C9B29B;--gold:#E2B33C;--line:#ffffff1a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.45 Inter,system-ui,sans-serif;min-height:100vh}
+:root{--bg:#040506;--card:#101316;--cream:#F4F8FA;--muted:#ADB7BE;--gold:#8CF6FF;--violet:#B9A6FF;--line:#e1f4ff22}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 520px 300px at 50% 0,#10262d80,transparent),var(--bg);color:var(--cream);font:16px/1.45 Inter,system-ui,sans-serif;min-height:100vh}
 main{max-width:460px;margin:0 auto;padding:36px 16px 40px;text-align:center}
-img.logo{width:72px;height:72px}h1{font:800 30px/1.1 Fraunces,serif;margin:12px 0 6px}h1 em{color:var(--gold);font-style:italic}
+img.logo{width:72px;height:72px}h1{font:800 30px/1.1 Fraunces,serif;margin:12px 0 6px}h1 em{color:var(--violet);font-style:italic}
 p.tag{color:var(--muted);margin:0 0 26px}
 a.b{display:block;text-decoration:none;color:var(--cream);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px;text-align:left}
-a.b strong{display:block;font-size:17px}a.b span{color:var(--muted);font-size:14px}
-a.b.main{background:var(--gold);color:#2B1A12;border:0}a.b.main span{color:#4a3222}
+a.b strong{display:block;font:700 17px/1.3 "Space Grotesk",Inter,sans-serif}a.b span{color:var(--muted);font-size:14px}
+a.b.main{background:var(--gold);color:#051416;border:0}a.b.main span{color:#0b3a40}
 small{display:block;color:var(--muted);margin-top:22px;font-size:12px}
 </style></head><body><main>
 <img class="logo" src="/assets/logo-mark-light.svg" alt="">
@@ -273,6 +273,7 @@ small{display:block;color:var(--muted);margin-top:22px;font-size:12px}
 <a class="b" href="${g("guia")}"><strong>📖 Guía gratis: Tu primera inversión en México</strong><span>20 páginas con datos oficiales: CETES, Afore, Sofipos y cómo evitar fraudes</span></a>
 <a class="b" href="${g("prueba")}"><strong>⭐ Prueba Pro gratis 7 días</strong><span>Alertas al instante, radar personal y pregúntale a la IA</span></a>
 ${env.YT_CHANNEL_ID ? `<a class="b" href="https://www.youtube.com/channel/${env.YT_CHANNEL_ID}?sub_confirmation=1"><strong>▶️ Videos en YouTube</strong><span>El resumen de la semana y explicaciones a fondo</span></a>` : ""}
+<a class="b" href="/creadores.html?s=${src}"><strong>🎬 ¿Creas contenido de finanzas?</strong><span>Kit diario a las 6:30: 3 noticias con guion de 45 s. 14 días gratis</span></a>
 <a class="b" href="/dolar-hoy"><strong>💵 Dólar hoy en México</strong><span>Tipo de cambio actualizado y gráfica</span></a>
 <a class="b" href="/"><strong>📰 Todas las noticias</strong><span>lanaconcafe · sitio web</span></a>
 <small>Información, no asesoría financiera.</small>

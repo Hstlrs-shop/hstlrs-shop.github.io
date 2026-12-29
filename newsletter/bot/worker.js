@@ -45,42 +45,42 @@ const NOMBRE = { bitcoin: "Bitcoin", ethereum: "Ethereum", solana: "Solana", rip
   "avalanche-2": "Avalanche", chainlink: "Chainlink", polkadot: "Polkadot", litecoin: "Litecoin", tether: "Tether" };
 
 const AYUDA =
-`<b>Lana con Café ☕ · Mercados e IA</b>
-
-<b>Precios</b>
-/precio btc · precio de una cripto (btc, eth, sol, xrp, bnb, ada, doge, ton…)
-/mercado · resumen de las principales
-
-<b>Alertas</b>
-/alerta btc 73000 · te aviso cuando toque ese precio
-/misalertas · ver tus alertas
-/borrar 1 · borrar una alerta (o /borrar todas)
-
-<b>Señales de scalping (Bitcoin, velas de 15 min)</b>
-/analisis · lectura actual: precio, VWAP, medias y plan
-/senales on · recibir señales automáticas de lunes a viernes, 8:30–10:30 (/senales off para apagar)
+`<b>Lana con Café ☕ · Tu dinero en México, explicado claro</b>
 
 <b>🤖 Pregúntale a Lana</b>
 Escríbeme cualquier duda y te respondo con las noticias de hoy (y recuerdo la charla). Ej.: <i>¿por qué sube el dólar?</i>
-/analiza · análisis profundo (Pro) · /nueva · empezar de cero
 📰 <b>¿Y eso a mí qué?</b> Reenvíame cualquier noticia o pégame su link y te explico qué significa para tu dinero
+/analiza · análisis profundo (Pro) · /nueva · empezar de cero
 
-<b>Noticias</b>
-/noticias · las 5 noticias que mueven el mercado
-/termometro · qué tan agitado está el mercado hoy
-/ahorro · compara tu ahorro contra la inflación y CETES (ej. /ahorro Nu 8% 10000)
-/accion · precio de una acción de Wall Street (ej. /accion apple)
-/radar peso · te aviso cuando salga algo de lo que sigues
-/audio · la edición del día en 1 minuto, en audio 🎧
-/misemana · tu resumen de la semana con tus temas (te llega solo cada domingo a las 10:00)
+<b>Noticias y datos</b>
+/noticias · las 5 noticias que mueven tu dinero
 /dolar · dólar, euro y bitcoin en pesos
+/ahorro · compara tu ahorro contra la inflación y CETES (ej. /ahorro Nu 8% 10000)
 /agenda · eventos importantes con recordatorio
+/termometro · qué tan agitado está el mercado hoy
+/audio · la edición del día en 1 minuto, en audio 🎧
+/misemana · tu resumen de la semana con tus temas (cada domingo a las 10:00)
+
+<b>🎯 Tu radar</b>
+/radar peso · te aviso cuando salga algo de lo que sigues
+/temas · elige temas con un toque
+
+<b>Gratis para empezar</b>
+/guia · guía gratis: tu primera inversión en México
 
 <b>⭐ Pro</b>
 /pro · qué incluye · /prueba · 7 días gratis
 /invita · 3 amigos = 7 días Pro · /micuenta · tu plan
 
-Precios: CoinGecko y Coinbase. Alertas y señales se revisan cada 5 minutos. Las señales son para practicar en demo.` + AVISO;
+<b>🎬 ¿Creas contenido de finanzas?</b>
+/creador · kit diario a las 6:30 con 3 noticias, gancho y guion de 45 s
+
+<b>Bolsa y cripto</b>
+/accion apple · precio de una acción de Wall Street
+/precio btc · precio de una cripto · /mercado · resumen de las principales
+/alerta btc 73000 · te aviso cuando toque ese precio · /misalertas · /borrar 1
+
+Precios: CoinGecko y Coinbase. Las alertas de precio se revisan cada 5 minutos.` + AVISO;
 
 // Botones de abajo del chat: texto del botón → comando
 const BOTONES = {
@@ -89,15 +89,15 @@ const BOTONES = {
   "🔔 Mis alertas": "/misalertas", "📡 Señales": "/senales",
   "🌡️ Termómetro": "/termometro", "🎯 Mi radar": "/radar",
   "💵 Dólar": "/dolar", "⭐ Pro": "/pro", "💰 Mi ahorro": "/ahorro", "📈 Acciones": "/accion",
-  "❓ Ayuda": "/ayuda",
+  "❓ Ayuda": "/ayuda", "📘 Guía gratis": "/guia", "🎬 Para creadores": "/creador",
 };
 const TECLADO = {
-  keyboard: [["📰 Noticias", "💰 Mi ahorro"], ["📈 Acciones", "💵 Dólar"], ["🎯 Mi radar", "🌡️ Termómetro"], ["📊 Mercado", "🧭 Análisis BTC"], ["📅 Agenda", "🔔 Mis alertas"], ["⭐ Pro", "❓ Ayuda"]],
+  keyboard: [["📰 Noticias", "💵 Dólar"], ["💰 Mi ahorro", "🎯 Mi radar"], ["📅 Agenda", "🌡️ Termómetro"], ["📘 Guía gratis", "🎬 Para creadores"], ["⭐ Pro", "❓ Ayuda"]],
   resize_keyboard: true, is_persistent: true,
 };
 // Botones bajo cada publicación del canal: abren el bot con un comando (t.me/<bot>?start=<clave>)
-const START = { pro: "/pro", guia: "/guia", plan: "/plan", prueba: "/prueba", mercado: "/mercado", noticias: "/noticias", analisis: "/analisis", agenda: "/agenda", alertas: "/misalertas", ayuda: "/ayuda", ahorro: "/ahorro", accion: "/accion", radar: "/radar", misemana: "/misemana" };
-const FILAS_CANAL = [[["📊 Mercado", "mercado"], ["📰 Noticias", "noticias"]], [["🧭 Análisis BTC", "analisis"], ["📅 Agenda", "agenda"]], [["🔔 Crear alertas", "alertas"], ["☕ Abrir el bot", "ayuda"]]];
+const START = { creador: "/creador", creadores: "/creador", pro: "/pro", guia: "/guia", plan: "/plan", prueba: "/prueba", mercado: "/mercado", noticias: "/noticias", analisis: "/analisis", agenda: "/agenda", alertas: "/misalertas", ayuda: "/ayuda", ahorro: "/ahorro", accion: "/accion", radar: "/radar", misemana: "/misemana" };
+const FILAS_CANAL = [[["📰 Noticias", "noticias"], ["📅 Agenda", "agenda"]], [["🎯 Mi radar", "radar"], ["📘 Guía gratis", "guia"]], [["☕ Pregúntale a Lana", "ayuda"]]];
 async function usuarioBot(env) {
   let u = await env.DB.get("botuser");
   if (!u) { const r = await tg(env, "getMe", {}); u = r && r.ok && r.result && r.result.username; if (u) await env.DB.put("botuser", u); }
@@ -110,28 +110,45 @@ async function botonesCanal(env) {
 }
 // Lista del botón azul "Menú"
 const MENU = [
-  { command: "mercado", description: "Resumen de las principales cripto" },
-  { command: "precio", description: "Precio de una cripto: /precio btc" },
-  { command: "analisis", description: "Lectura de Bitcoin (VWAP y medias)" },
-  { command: "senales", description: "Señales automáticas: on / off" },
-  { command: "alerta", description: "Crear alerta: /alerta btc 74000" },
-  { command: "misalertas", description: "Ver tus alertas" },
-  { command: "noticias", description: "Las 5 noticias del día" },
-  { command: "agenda", description: "Eventos importantes de la semana" },
-  { command: "termometro", description: "Qué tan agitado está el mercado" },
-  { command: "radar", description: "Tu radar: /radar peso" },
+  { command: "noticias", description: "Las 5 noticias que mueven tu dinero" },
   { command: "dolar", description: "Dólar, euro y bitcoin en pesos" },
+  { command: "ahorro", description: "Tu ahorro contra la inflación y CETES" },
   { command: "pregunta", description: "Pregúntale a Lana (IA)" },
-  { command: "analiza", description: "Análisis profundo con IA (Pro)" },
-  { command: "nueva", description: "Empezar una charla nueva con Lana" },
-  { command: "pro", description: "Qué incluye Lana con Café Pro" },
+  { command: "radar", description: "Tu radar: /radar peso" },
+  { command: "agenda", description: "Eventos importantes de la semana" },
   { command: "guia", description: "Guía gratis: tu primera inversión en México" },
-  { command: "plan", description: "Tu plan de inversión en 30 días (premium)" },
+  { command: "pro", description: "Qué incluye Lana con Café Pro" },
   { command: "prueba", description: "7 días de Pro gratis" },
+  { command: "creador", description: "Kit diario para creadores de finanzas" },
+  { command: "plan", description: "Tu plan de inversión en 30 días (premium)" },
   { command: "invita", description: "3 amigos = 7 días Pro" },
   { command: "micuenta", description: "Tu plan y tus límites" },
   { command: "ayuda", description: "Ver todos los comandos" },
 ];
+// Perfil del bot (lo aplica /configurar): lo que se ve antes de tocar Iniciar y en la ficha del bot
+const PERFIL_CORTO = "Pregúntale a Lana: tu dinero en México explicado claro, con las noticias del día y fuentes oficiales ☕";
+const PERFIL_LARGO = `☕ Hola, soy Lana. Te aviso de las noticias que mueven tu dinero en México y te las explico en español claro, con su fuente.
+
+• Elige qué seguir: dólar, Banxico, CETES…
+• Pregúntame lo que quieras, como a un amigo que sabe de dinero
+• Guía gratis: tu primera inversión en México
+• ¿Creas contenido de finanzas? Pide tu kit diario
+
+Información, no asesoría financiera.`;
+const KIT_CREADOR =
+`🎬 <b>Kit diario para creadores de finanzas</b>
+
+Cada mañana a las 6:30 te llegan las 3 noticias que mueven el dinero en México, cada una con:
+• gancho para los primeros 3 segundos
+• guion de 45 segundos
+• pie de publicación, hashtags y mensaje para WhatsApp
+
+Además: alertas al instante, el bot en Pro y un grupo privado de creadores con mesa semanal de 30 min.
+
+<b>Precio de fundador:</b> $790 MXN al mes para los primeros 12 (después $1,190). <b>14 días gratis</b> para probarlo con tu canal.
+
+Ya le avisé a Alejandro que te interesa: te escribe por aquí para activarte la prueba. Si quieres, cuéntame en un mensaje cuál es tu canal.`;
+
 
 // Compara claves tardando lo mismo aunque difieran pronto (evita adivinarlas midiendo tiempos).
 function secretOk(got, secret) {
@@ -379,12 +396,14 @@ const TEMAS_INICIO = [["💵 Dólar / peso", "peso"], ["🏦 Banxico", "banxico"
 const BIENVENIDA =
 `☕ <b>¡Bienvenido a Lana con Café!</b>
 
-Te aviso de las noticias que mueven tu dinero y te las explico en español claro.
+Te aviso de las noticias que mueven tu dinero en México y te las explico en español claro, siempre con su fuente.
 
 <b>1️⃣ Elige qué quieres seguir</b> (toca uno) y te aviso cuando salga algo:
 
 <b>2️⃣ Pregúntame lo que quieras</b>, como a un amigo que sabe de dinero:
-<i>“¿Me conviene ahorrar en dólares?”</i> · <i>“¿Qué pasa si Banxico baja la tasa?”</i>`;
+<i>“¿Me conviene ahorrar en dólares?”</i> · <i>“¿Qué pasa si Banxico baja la tasa?”</i>
+
+📘 Tu guía gratis para empezar a invertir: /guia`;
 const tecladoTemas = () => ({ inline_keyboard: [0, 2, 4].map((i) => TEMAS_INICIO.slice(i, i + 2).map(([t, k]) => ({ text: t, callback_data: `radar:${k}` }))) });
 
 // Cambia la fila de botones de una decisión por su respuesta (las demás filas se quedan)
@@ -600,12 +619,16 @@ async function manejar(update, env) {
     case "/configurar": {
       if (!esAdmin) return enviar(env, chat, "Solo el administrador puede usar este comando.");
       const r = await tg(env, "setMyCommands", { commands: MENU });
+      // 2027: textos del perfil del bot (ficha y pantalla antes de Iniciar)
+      const p1 = await tg(env, "setMyShortDescription", { short_description: PERFIL_CORTO });
+      const p2 = await tg(env, "setMyDescription", { description: PERFIL_LARGO });
       // v8: pedir a Telegram también los avisos de altas en canales (chat_member), conservando la URL y el secreto actuales
       const info = await tg(env, "getWebhookInfo", {});
       const w = info && info.ok && info.result && info.result.url
         ? await tg(env, "setWebhook", { url: info.result.url, secret_token: env.WEBHOOK_SECRET, allowed_updates: UPDATES })
         : { ok: false };
       return enviar(env, chat, (r.ok ? "✅ Menú azul configurado. Cierra y vuelve a abrir el chat para verlo." : "No se pudo configurar el menú.") +
+        (p1 && p1.ok && p2 && p2.ok ? "\n✅ Perfil del bot actualizado." : "\n⚠️ No pude actualizar el perfil del bot.") +
         (w.ok ? "\n✅ Webhook: altas del canal Pro activadas." : "\n⚠️ No pude actualizar el webhook (avisos del canal Pro)."));
     }
 
@@ -793,6 +816,17 @@ async function manejar(update, env) {
     // ---- v14: guía ----
     case "/guia": case "/guía":
       return guiaGratis(env, chat, from);
+
+    // 2027: plan Creador (kit diario). Avisa al dueño para que active la prueba de 14 días a mano.
+    case "/creador": case "/creadores": case "/kitcreador": {
+      if (env.ADMIN_ID && !esAdmin) {
+        const u = msg.from || {};
+        const quien = u.username ? "@" + u.username : (u.first_name || "sin nombre");
+        await enviar(env, env.ADMIN_ID, `🎬 <b>Interesado en el plan Creador</b>: ${esc(quien)} (ID ${esc(String(from))}).\nEscríbele para activar sus 14 días gratis.`);
+      }
+      return tg(env, "sendMessage", { chat_id: chat, text: KIT_CREADOR + AVISO, parse_mode: "HTML", disable_web_page_preview: true,
+        reply_markup: { inline_keyboard: [[{ text: "Ver el kit en la web", url: "https://lanaconcafe.com/creadores.html" }]] } });
+    }
     case "/plan": {
       const g = await news(env, "/bot/guide", { tg: from });
       const p = g.plan || {};
@@ -994,6 +1028,8 @@ async function manejar(update, env) {
     case "/senales": case "/señales": {
       const s = new Set(JSON.parse((await env.DB.get("sen")) || "[]"));
       const op = (args[0] || "").toLowerCase();
+      // Regla 8 de CLAUDE.md: las señales de Bitcoin son solo para el dueño.
+      if (op === "on" && !esAdmin) return enviar(env, chat, "Las señales automáticas no están abiertas al público. Puedes crear alertas de precio con /alerta btc 73000." + AVISO);
       if (op === "on") s.add(String(chat));
       else if (op === "off") s.delete(String(chat));
       else return enviar(env, chat, `Señales: <b>${s.has(String(chat)) ? "activadas" : "apagadas"}</b>\nUsa /senales on o /senales off`);
