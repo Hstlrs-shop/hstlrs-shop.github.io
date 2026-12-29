@@ -6,9 +6,9 @@ cierre de semana, "IA y tu dinero" y el video largo del domingo) se hacen con es
 
 Estilo: editorial premium. Papel cálido y escenas oscuras color café, titulares en **Fraunces** (incluida, licencia OFL),
 cifras en 3D, cubos isométricos, barras 3D, retícula, luz volumétrica, subtítulos automáticos, aviso legal al cierre.
-La voz es **Dora** (Kokoro, gratis, desde el 27/12/2026; antes Daniela de Speko). Va con música de Mixkit bajo la voz, con ducking.
+La voz es **Valeria** (Speko, desde el 29/12/2026); si Speko no tiene saldo, **Dora** (Kokoro, gratis). Va con música de Mixkit bajo la voz, con ducking.
 
-**Regla fija (Fraga, 26/12/2026): todo video sale con voz.** Desde el 27/12/2026 la voz por defecto es **Kokoro «Dora»**, gratis y local (`citarivo/voz_kokoro.py`, elegida por Fraga), así que la falta de saldo en Speko ya no frena los videos. Si Kokoro falla, el video se arma pero **no se sube ni se publica**, y se avisa a Fraga.
+**Regla fija (Fraga, 26/12/2026): todo video sale con voz.** Desde el 29/12/2026 la voz es **Valeria de Speko** (Fraga: «Valeria de Speko»; Dora le sonaba robótica y la prioridad es retener audiencia). Antes de grabar, revisa el saldo con Speko `credits_balance_get`: si alcanza para el guion (~0.022 USD por minuto), graba con Valeria. Si no alcanza, graba con **Kokoro «Dora»** (`citarivo/voz_kokoro.py`, gratis) y dile a Fraga en una línea que el video salió con Dora porque Speko no tiene saldo. Recargar Speko es de Fraga. Si ninguna de las dos voces funciona, el video se arma pero **no se sube ni se publica**, y se avisa a Fraga.
 
 **Formato nuevo (Fraga, 26/12/2026, desde el 27/12):** de lunes a viernes, «5 noticias de hoy» (máximo 45 s) a las 10:00 y «Dato curioso» (máximo 30 s) a las 20:00; sábado y domingo, solo el dato curioso a las 20:00. Desde el primer segundo, la voz dice la cifra más fuerte, en una oración corta (el motor la pone gigante desde el primer instante). Sin saludo ni logo al inicio (`sin_intro`, activo por defecto), y la portada va solo como miniatura, no como primer cuadro (`portada_al_inicio: true` la regresa). Todos cierran con una pregunta concreta.
 
@@ -30,17 +30,15 @@ La voz es **Dora** (Kokoro, gratis, desde el 27/12/2026; antes Daniela de Speko)
      - `intencion`: ver la tabla de abajo;
      - `comp`: los componentes. Su `at` cuenta los segundos desde el inicio de la escena; si la voz dura más, la escena se estira.
 4. **Revisa antes de gastar voz:** `python3 engine.py validar-reel <reel.json>`. Si dice BLOQUEADO, corrige lo que indica.
-5. **Voz (Kokoro «Dora», gratis, elegida por Fraga el 27/12/2026):**
-
-   ```bash
-   pip install -r requirements-voz.txt   # solo la primera vez (Fraga eligió esta voz para el motor)
-   python3 voz_kokoro.py <reel.json>      # deja voces/<id>/voz_N.wav y REGISTRO.json
-   ```
-
-   - Pasa solo los números a palabras (1993, $19.91, 6.25 %, 24/12) para que se lean bien.
-   - La primera vez descarga el modelo (~350 MB) de GitHub y verifica su huella; luego no usa internet.
-   - Unos 3 s de máquina por cada 15 s de voz. Costo: 0. La carpeta `voces/` no se sube al repositorio.
-   - Speko (Daniela, `5c5ad5e7-1020-476b-8b91-fdcbe9cc313c`, `sonic-3`, `es-MX`) queda solo de respaldo, y solo con el permiso de Fraga, porque cuesta.
+5. **Voz: Valeria de Speko (elegida por Fraga el 29/12/2026), con Dora de respaldo.**
+   - Primero `credits_balance_get` de Speko. Con saldo: Speko `audio_synthesize`, una llamada por escena, con
+     `voice` `es-MX-Valeria:MAI-Voice-2.1`, `model` `MAI-Voice-2.1`, `speed` 1.1, `constraints.allowedProviders.tts` `["azure"]`,
+     `intent.language` `es-MX` e instrucciones de locutora de radio financiera (cálida, segura, pausas naturales, énfasis en cifras).
+     Junta las voces con `python3 ../historia/voces.py voces/<id> <resultado_1> … <resultado_N>` (deja `voces/<id>/voz_N.wav`)
+     y escribe `voces/<id>/REGISTRO.json` con `proveedor` «Speko, Valeria (MAI-Voice-2.1)» y `costo_usd`.
+     Cuesta unos 0.022 USD por minuto de voz (precio de Speko del 29/12/2026).
+   - Sin saldo: `python3 voz_kokoro.py <reel.json>` (Dora, gratis; `pip install -r requirements-voz.txt` la primera vez) y avisa a Fraga en una línea.
+   - La carpeta `voces/` no se sube al repositorio. Revisa que el video quede dentro de su duración máxima después de grabar.
 6. **Render + auditoría:** el comando es
 
    ```bash
@@ -87,7 +85,7 @@ Mismo motor, mismos candados y mismo estilo, en **horizontal 1920x1080, de 8 a 1
 4. **Capítulos.** Pon `"capitulo": "Título"` en la primera escena de cada bloque. Se necesitan al menos 3, y el primero va en la escena 1.
    - El motor escribe `<id>_capitulos.txt` (`00:00 Título…`): pégalo en la descripción de YouTube.
    - Cada capítulo debe durar 10 s o más, porque así lo pide YouTube.
-5. **Voz.** Igual que en los Reels: `python3 voz_kokoro.py <reel.json>`, con Dora. Costo: 0.
+5. **Voz.** Igual que en los Reels: Valeria de Speko con saldo, Dora (`voz_kokoro.py`) sin saldo.
 6. **Render.** El comando es
 
    ```bash
@@ -164,7 +162,7 @@ node tests/render_check.js salida/<id>/_trabajo/_build.json $PWD/cine/cine.html 
 
 - Fraunces: SIL OFL 1.1 (`cine/fuentes/OFL-Fraunces.txt`).
 - Música y fotos: Mixkit (licencia libre de Mixkit).
-- Voz: Kokoro-82M (Apache 2.0, uso comercial permitido), local y gratis. Respaldo: Speko, pagada por uso.
+- Voz: Valeria de Speko (Azure MAI-Voice-2.1), pagada por uso. Respaldo: Kokoro-82M (Apache 2.0, uso comercial permitido), local y gratis.
 - Sin servicios de IA de imagen ni de video.
 
 ## Estilo futurista (estilo por defecto desde el 19/12/2026, aprobado por el dueño)
