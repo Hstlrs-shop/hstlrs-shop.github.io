@@ -126,7 +126,7 @@ export async function handleStudioApi(env: Env, path: string, b: Record<string, 
     case "/bot/guide": {
       const bought = okTg ? !!(await env.DB.prepare("SELECT 1 FROM purchases WHERE tg = ?1 AND product = ?2 AND refunded = 0").bind(tg, PLAN.id).first()) : false;
       return Response.json({
-        title: GUIDE.title, subtitle: GUIDE.subtitle, free_url: `${env.SITE_URL}/guia/guia-basica.pdf`, page: `${env.SITE_URL}/guia`,
+        title: GUIDE.title, subtitle: GUIDE.subtitle, free_url: `${env.SITE_URL}/guia/guia-basica.pdf?v=2027`, // ?v=: Telegram guarda copia por enlace; cambiarlo con cada edición page: `${env.SITE_URL}/guia`,
         plan: { title: PLAN.title, subtitle: PLAN.subtitle, stars: guideStars(env), mxn: guideMxn(env), ready: !!(await env.BOT_KV?.get("plan30_ready")), bought },
         // compatibilidad con el bot v14
         stars: guideStars(env), mxn: guideMxn(env), bought, ready: !!(await env.BOT_KV?.get("plan30_ready")),
@@ -282,7 +282,9 @@ ${env.YT_CHANNEL_ID ? `<a class="b" href="https://www.youtube.com/channel/${env.
 }
 
 // ---------- Página de la guía ----------
-export function guidePage(env: Env): Response {
+export async function guidePage(env: Env): Promise<Response> {
+  // Igual que /plan en el bot: el botón de compra sale solo cuando el plan está a la venta (plan30_ready en el KV)
+  const listo = !!(await env.BOT_KV?.get("plan30_ready"));
   const body = `<main class="wrap" style="max-width:780px;padding:40px 16px 60px">
 <div class="photo-band" style="background-image:url(/assets/hero-cafe.jpg)" role="img" aria-label=""><small>Foto: Mixkit</small></div>
 <p class="eyebrow">Guía gratuita · Lana con Café</p>
@@ -308,9 +310,10 @@ export function guidePage(env: Env): Response {
 <li><b>Sin enlaces de afiliado</b> ni menciones pagadas.</li>
 </ul>
 <div style="margin:28px 0;padding:20px;border-radius:16px;background:#2B1A12;color:#F6EBDD">
-<b style="font-size:20px">Próximamente: ${h(PLAN.title)}</b>
-<p style="opacity:.9">${h(PLAN.subtitle)}. Comparativas actualizadas cada mes de dónde poner tu dinero, portafolios modelo según tu perfil, plan día por día, impuestos paso a paso, casos resueltos y una hoja de cálculo. $${guideMxn(env)} MXN.</p>
-<a class="btn" style="background:#E2B33C;color:#2B1A12;border-color:#E2B33C" href="/go/plan?s=web">Avísame cuando salga</a></div>
+<b style="font-size:20px">📘 ${h(PLAN.title)}</b>
+<p style="opacity:.9">${h(PLAN.subtitle)}. Comparativas actualizadas cada mes de dónde poner tu dinero, portafolios modelo según tu perfil, plan día por día, impuestos paso a paso, casos resueltos y una hoja de cálculo.</p>
+<p style="opacity:.9">Fuentes oficiales · sin afiliados · sin promesas de rendimiento · garantía de 7 días. <b>${guideStars(env)} ⭐</b> (aprox. $${guideMxn(env)} MXN), en el bot de Telegram.</p>
+<a class="btn" style="background:#E2B33C;color:#2B1A12;border-color:#E2B33C" href="/go/plan?s=web">${listo ? `⭐ Comprar en el bot · ${guideStars(env)} Stars` : "🔔 Avísame cuando salga"}</a></div>
 <p class="legal" style="opacity:.7;font-size:14px">Material educativo. No es asesoría de inversión personalizada ni una recomendación de productos financieros.</p>
 </main>`;
   return new Response(layout(env, { title: `${GUIDE.title} · Guía gratis · Lana con Café`, description: `${GUIDE.subtitle}: CETES, Afore, Sofipos, fondos y cómo evitar fraudes.`, image: `${env.SITE_URL}/assets/og.jpg`, url: `${env.SITE_URL}/guia`, body }), {
