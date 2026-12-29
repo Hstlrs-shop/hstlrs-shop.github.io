@@ -728,7 +728,7 @@ def producir_reel(ruta, salida=None, voces=None, musica=None, musica_inicio="6")
         mmss = lambda x: f"{int(x) // 60:02d}:{int(x) % 60:02d}"
         capitulos = [f"{mmss(a)} {sc['capitulo']}" for sc, (a, _) in zip(reel["escenas"], tms) if sc.get("capitulo")]
         open(os.path.join(salida, f"{reel['id']}_capitulos.txt"), "w").write("\n".join(capitulos) + "\n")
-    inf = {"reel": reel["id"], "formato": reel.get("formato", "vertical"), "capitulos": capitulos, "motor": "Citarivo Motion v0.4 (citarivo/cine/cine.html) grabado con historia/build.py",
+    inf = {"reel": reel["id"], "formato": reel.get("formato", "vertical"), "estilo": datos["marca"].get("estilo") or "clasico", "capitulos": capitulos, "motor": "Citarivo Motion v0.4 (citarivo/cine/cine.html) grabado con historia/build.py",
            "video": {"archivo": os.path.basename(final), "ancho": v["width"], "alto": v["height"], "duracion_s": dur, "kb": os.path.getsize(final) // 1024,
                      "audio_hz": a.get("sample_rate"), "max_volume_db": maxv},
            "escenas": [{"n": i + 1, "intencion": sc["intencion"], "inicio": x, "fin": y} for i, (sc, (x, y)) in enumerate(zip(reel["escenas"], tms))],
