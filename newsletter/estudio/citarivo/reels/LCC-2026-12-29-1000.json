@@ -1,0 +1,400 @@
+{
+ "id": "LCC-2026-12-29-1000",
+ "marca": "lana-con-cafe",
+ "tema": "5 noticias de hoy: Bolsa, Wall Street, petróleo, oro y Pemex",
+ "portada": {
+  "titular": "La Bolsa mexicana subió 0.5 %",
+  "etiqueta": "5 noticias de hoy"
+ },
+ "fuentes": [
+  {
+   "escena": 1,
+   "texto": "Fuente: El Financiero · 28/12/2026",
+   "nombre": "El Financiero, cierre de mercados del 28 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/28/bmv-wall-street-hoy-28-de-diciembre-de-2026/",
+   "cita": "S&P/BMV IPC +0.5 % a 71,155 unidades",
+   "consultada": "2026-12-29",
+   "y": 1060
+  },
+  {
+   "escena": 2,
+   "texto": "Fuente: El Financiero · 28/12/2026",
+   "nombre": "El Financiero, cierre de mercados del 28 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/28/bmv-wall-street-hoy-28-de-diciembre-de-2026/",
+   "cita": "S&P 500 −0.2 % a 7,419; ataque de EU a Cuba y restricciones de chips a China",
+   "consultada": "2026-12-29",
+   "y": 1060
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: El Financiero · 28/12/2026",
+   "nombre": "El Financiero, cierre de mercados del 28 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/28/bmv-wall-street-hoy-28-de-diciembre-de-2026/",
+   "cita": "WTI −1.0 % a 80.1 dólares por barril",
+   "consultada": "2026-12-29",
+   "y": 1060
+  },
+  {
+   "escena": 4,
+   "texto": "Fuente: El Financiero · 28/12/2026",
+   "nombre": "El Financiero, cierre de mercados del 28 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/28/bmv-wall-street-hoy-28-de-diciembre-de-2026/",
+   "cita": "Oro −1.08 % a 3,607 dólares la onza",
+   "consultada": "2026-12-29",
+   "y": 1060
+  },
+  {
+   "escena": 5,
+   "texto": "Fuente: Pemex vía El Financiero · 22/12/2026",
+   "nombre": "El Financiero, envíos de Pemex a Cuba",
+   "url": "https://www.elfinanciero.com.mx/economia/2026/12/22/pemex-cierra-la-llave-del-petroleo-a-cuba-reduce-974-sus-envios-respecto-al-ultimo-ano-de-amlo/",
+   "cita": "De 34,200 a 900 barriles diarios (ene–sep 2024 vs. 2026)",
+   "consultada": "2026-12-29",
+   "y": 1060
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "La Bolsa mexicana subió cero punto cinco por ciento. Cerró el lunes en setenta y un mil ciento cincuenta y cinco puntos.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "▲",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Bolsa mexicana"
+    },
+    {
+     "tipo": "texto",
+     "texto": "+0.5 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "+0.5 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "71,155 puntos el lunes",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "En Wall Street, el S&P quinientos bajó cero punto dos por ciento, por el ataque de Estados Unidos a Cuba y los límites a los chips para China.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Wall Street"
+    },
+    {
+     "tipo": "texto",
+     "texto": "S&P 500: −0.2 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "−0.2 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Ataque a Cuba y chips para China",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "El petróleo de Texas bajó uno por ciento, a ochenta punto un dólares por barril.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Petróleo"
+    },
+    {
+     "tipo": "texto",
+     "texto": "WTI: $80.1",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$80.1"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "−1.0 % por barril",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Y el oro cayó uno punto cero ocho por ciento, a tres mil seiscientos siete dólares la onza.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Oro"
+    },
+    {
+     "tipo": "texto",
+     "texto": "$3,607 la onza",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$3,607"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "−1.08 % en el día",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Pemex casi dejó de enviar petróleo a Cuba: de treinta y cuatro mil doscientos a novecientos barriles diarios.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Pemex y Cuba"
+    },
+    {
+     "tipo": "texto",
+     "texto": "34,200 → 900",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "900"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Barriles diarios, 2024 vs. 2026",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Más noticias cada mañana en Telegram, el link está en la bio. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Telegram"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Link en la bio",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "bio"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 700,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}

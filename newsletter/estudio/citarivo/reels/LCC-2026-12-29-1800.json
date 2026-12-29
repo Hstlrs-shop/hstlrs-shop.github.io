@@ -1,0 +1,272 @@
+{
+ "id": "LCC-2026-12-29-1800",
+ "marca": "lana-con-cafe",
+ "tema": "Dato curioso: en Zimbabue, 700 millones para un pan",
+ "portada": {
+  "titular": "700 millones para comprar pan",
+  "etiqueta": "Dato curioso"
+ },
+ "fuentes": [
+  {
+   "escena": 1,
+   "texto": "Fuente: BBVA",
+   "nombre": "BBVA, «Los diez billetes más curiosos»",
+   "url": "https://www.bbva.com/es/los-diez-billetes-mas-curiosos/",
+   "cita": "Zimbabue 2008: 700 millones servían para comprar algo de pan",
+   "consultada": "2026-12-29",
+   "y": 1060
+  },
+  {
+   "escena": 2,
+   "texto": "Fuente: BBVA",
+   "nombre": "BBVA, «Los diez billetes más curiosos»",
+   "url": "https://www.bbva.com/es/los-diez-billetes-mas-curiosos/",
+   "cita": "Zimbabue 2008: 700 millones servían para comprar algo de pan",
+   "consultada": "2026-12-29",
+   "y": 1060
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: BBVA",
+   "nombre": "BBVA, «Los diez billetes más curiosos»",
+   "url": "https://www.bbva.com/es/los-diez-billetes-mas-curiosos/",
+   "cita": "Para resolverlo se optó por usar dólares estadounidenses",
+   "consultada": "2026-12-29",
+   "y": 1060
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "Setecientos millones, para comprar un pan.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "Z$",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dato curioso"
+    },
+    {
+     "tipo": "texto",
+     "texto": "700 millones",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "700"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "…para comprar pan",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Pasó en Zimbabue en dos mil ocho: la inflación fue tan alta que se necesitaban billetes con muchísimos ceros.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Zimbabue, 2008"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Billetes con muchos ceros",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "ceros"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "La inflación se disparó",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Al final, el país dejó su moneda y empezó a usar dólares estadounidenses.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "La salida"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Usar dólares",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "dólares"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "El país dejó su moneda",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "¿Lo sabías? Más datos en Telegram, link en la bio. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Telegram"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Link en la bio",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "bio"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 700,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}
