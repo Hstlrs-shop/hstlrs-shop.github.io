@@ -1,0 +1,401 @@
+{
+ "id": "LCC-2026-12-30-1000",
+ "marca": "lana-con-cafe",
+ "estilo": "futurista",
+ "tema": "5 noticias de hoy: Bolsa, Nasdaq, Alphabet, petróleo y dólar",
+ "portada": {
+  "titular": "La Bolsa mexicana bajó 0.34 %",
+  "etiqueta": "5 noticias de hoy"
+ },
+ "fuentes": [
+  {
+   "escena": 1,
+   "texto": "Fuente: El Financiero · 29/12/2026",
+   "nombre": "El Financiero, mercados del 29 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/29/bmv-wall-street-hoy-29-de-diciembre-de-2026/",
+   "cita": "S&P/BMV IPC −0.34 % a 70,801.19 unidades",
+   "consultada": "2026-12-30",
+   "y": 1060
+  },
+  {
+   "escena": 2,
+   "texto": "Fuente: El Financiero · 29/12/2026",
+   "nombre": "El Financiero, mercados del 29 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/29/bmv-wall-street-hoy-29-de-diciembre-de-2026/",
+   "cita": "Nasdaq Composite −0.62 % a 24,936.33 unidades",
+   "consultada": "2026-12-30",
+   "y": 1060
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: El Financiero · 29/12/2026",
+   "nombre": "El Financiero, mercados del 29 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/29/bmv-wall-street-hoy-29-de-diciembre-de-2026/",
+   "cita": "Alphabet −1.6 % a 285.6 dólares tras el hackeo a Google",
+   "consultada": "2026-12-30",
+   "y": 1060
+  },
+  {
+   "escena": 4,
+   "texto": "Fuente: El Financiero · 29/12/2026",
+   "nombre": "El Financiero, mercados del 29 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/29/bmv-wall-street-hoy-29-de-diciembre-de-2026/",
+   "cita": "WTI −1.43 % a 78.75 dólares por barril",
+   "consultada": "2026-12-30",
+   "y": 1060
+  },
+  {
+   "escena": 5,
+   "texto": "Fuente: Banxico · FIX del 29/12/2026",
+   "nombre": "Banco de México, tipo de cambio FIX",
+   "url": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=sp",
+   "cita": "FIX 19.8885 pesos por dólar el 29/12/2026; 19.9152 el 28/12/2026",
+   "consultada": "2026-12-30",
+   "y": 1060
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "La Bolsa mexicana bajó cero punto treinta y cuatro por ciento. Cerró el martes en setenta mil ochocientos un puntos.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "▼",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Bolsa mexicana"
+    },
+    {
+     "tipo": "texto",
+     "texto": "−0.34 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "−0.34 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "70,801 puntos el martes",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "En Wall Street, el Nasdaq cayó cero punto sesenta y dos por ciento, presionado por las empresas de tecnología.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Wall Street"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Nasdaq: −0.62 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "−0.62 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Presión en tecnología",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Alphabet bajó uno punto seis por ciento, después de que Google informó un hackeo y el robo de copias de su código.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Alphabet"
+    },
+    {
+     "tipo": "texto",
+     "texto": "−1.6 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "−1.6 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tras el hackeo a Google",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "El petróleo de Texas bajó uno punto cuarenta y tres por ciento, a setenta y ocho punto setenta y cinco dólares por barril.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Petróleo"
+    },
+    {
+     "tipo": "texto",
+     "texto": "WTI: $78.75",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$78.75"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "−1.43 % por barril",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Y el dólar FIX de Banxico bajó a diecinueve punto ochenta y ocho pesos, desde diecinueve punto noventa y uno.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dólar FIX"
+    },
+    {
+     "tipo": "texto",
+     "texto": "$19.8885",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$19.8885"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Antes: $19.9152",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Más noticias cada mañana en Telegram, el link está en la bio. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Telegram"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Link en la bio",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "bio"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 700,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}
