@@ -1,0 +1,328 @@
+{
+ "id": "LCC-2026-12-31-1800",
+ "marca": "lana-con-cafe",
+ "estilo": "futurista",
+ "tema": "Dato curioso: los billetes de Australia que se pueden mojar",
+ "portada": {
+  "titular": "Billetes que se pueden mojar",
+  "etiqueta": "Dato curioso"
+ },
+ "fuentes": [
+  {
+   "escena": 1,
+   "texto": "Fuente: BBVA",
+   "nombre": "BBVA, «Los diez billetes más curiosos»",
+   "url": "https://www.bbva.com/es/los-diez-billetes-mas-curiosos/",
+   "cita": "En 1983 el Banco Australiano decidió utilizar polímero de polipropileno",
+   "consultada": "2026-12-31",
+   "y": 1060
+  },
+  {
+   "escena": 2,
+   "texto": "Fuente: BBVA",
+   "nombre": "BBVA, «Los diez billetes más curiosos»",
+   "url": "https://www.bbva.com/es/los-diez-billetes-mas-curiosos/",
+   "cita": "Para dificultar la falsificación de billetes",
+   "consultada": "2026-12-31",
+   "y": 1060
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: BBVA",
+   "nombre": "BBVA, «Los diez billetes más curiosos»",
+   "url": "https://www.bbva.com/es/los-diez-billetes-mas-curiosos/",
+   "cita": "El uso de este material hizo que los billetes fueran sumergibles",
+   "consultada": "2026-12-31",
+   "y": 1060
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "Hay billetes que puedes meter al agua. Son de Australia.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "A$",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dato curioso"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Billetes al agua",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "agua"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Y no se echan a perder",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "En mil novecientos ochenta y tres, el banco de Australia decidió hacerlos de un plástico llamado polipropileno.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Australia, 1983"
+    },
+    {
+     "tipo": "texto",
+     "texto": "De plástico",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "plástico"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Polímero de polipropileno",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "La idea era que fueran más difíciles de falsificar.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "¿Para qué?"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Contra falsos",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "falsos"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Más difíciles de copiar",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Y de paso quedaron sumergibles: aguantan el agua, según BBVA.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "El extra"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Sumergibles",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "Sumergibles"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Según BBVA",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "¿Lo sabías? Más datos en Telegram, link en la bio. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Telegram"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Link en la bio",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "bio"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 700,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}

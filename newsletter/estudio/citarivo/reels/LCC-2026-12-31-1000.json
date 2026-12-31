@@ -1,0 +1,401 @@
+{
+ "id": "LCC-2026-12-31-1000",
+ "marca": "lana-con-cafe",
+ "estilo": "futurista",
+ "tema": "5 noticias de hoy: dólar en 20, minutas de la Fed, Dow, S&P 500 y petróleo",
+ "portada": {
+  "titular": "El dólar volvió a 20 pesos",
+  "etiqueta": "5 noticias de hoy"
+ },
+ "fuentes": [
+  {
+   "escena": 1,
+   "texto": "Fuente: Banxico · FIX del 30/12/2026",
+   "nombre": "Banco de México, tipo de cambio FIX",
+   "url": "https://www.banxico.org.mx/tipcamb/tipCamMIAction.do?idioma=sp",
+   "cita": "FIX 20.0067 pesos por dólar el 30/12/2026; 19.8885 el 29/12/2026",
+   "consultada": "2026-12-31",
+   "y": 1060
+  },
+  {
+   "escena": 2,
+   "texto": "Fuente: El Financiero · 30/12/2026",
+   "nombre": "El Financiero, mercados del 30 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/30/bmv-wall-street-hoy-30-de-diciembre-de-2026/",
+   "cita": "Minutas de la Fed: inflación alta en el corto plazo; la política restrictiva podría extenderse a 2027",
+   "consultada": "2026-12-31",
+   "y": 1060
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: El Financiero · 30/12/2026",
+   "nombre": "El Financiero, mercados del 30 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/30/bmv-wall-street-hoy-30-de-diciembre-de-2026/",
+   "cita": "Dow Jones −0.98 % a 49,963 puntos",
+   "consultada": "2026-12-31",
+   "y": 1060
+  },
+  {
+   "escena": 4,
+   "texto": "Fuente: El Financiero · 30/12/2026",
+   "nombre": "El Financiero, mercados del 30 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/30/bmv-wall-street-hoy-30-de-diciembre-de-2026/",
+   "cita": "S&P 500 −0.84 % a 7,331; los 11 sectores cerraron a la baja (Edward Jones)",
+   "consultada": "2026-12-31",
+   "y": 1060
+  },
+  {
+   "escena": 5,
+   "texto": "Fuente: El Financiero · 30/12/2026",
+   "nombre": "El Financiero, mercados del 30 de diciembre",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/30/bmv-wall-street-hoy-30-de-diciembre-de-2026/",
+   "cita": "WTI a 77.3 dólares por barril, caída neta de 1.6 dólares",
+   "consultada": "2026-12-31",
+   "y": 1060
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "El dólar volvió a veinte pesos: el FIX de Banxico quedó en veinte punto cero uno.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "$",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dólar FIX"
+    },
+    {
+     "tipo": "texto",
+     "texto": "$20.0067",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$20.0067"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Antes: $19.8885",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Las minutas de la Fed: la inflación seguirá alta un tiempo, y las tasas altas podrían seguir en dos mil veintisiete.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Minutas de la Fed"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Inflación alta",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "alta"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Tasas altas podrían seguir en 2027",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "En Wall Street, el Dow Jones bajó cero punto noventa y ocho por ciento.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dow Jones"
+    },
+    {
+     "tipo": "texto",
+     "texto": "−0.98 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "−0.98 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "49,963 puntos",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "El S&P quinientos cayó cero punto ochenta y cuatro por ciento, y sus once sectores cerraron a la baja.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "S&P 500"
+    },
+    {
+     "tipo": "texto",
+     "texto": "−0.84 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "−0.84 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Los 11 sectores a la baja",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Y el petróleo de Texas bajó a setenta y siete punto tres dólares por barril.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Petróleo"
+    },
+    {
+     "tipo": "texto",
+     "texto": "WTI: $77.3",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "$77.3"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "−1.6 dólares por barril",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Más noticias cada mañana en Telegram, el link está en la bio. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Telegram"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Link en la bio",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "bio"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 700,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}
