@@ -1,0 +1,401 @@
+{
+ "id": "LCC-2027-01-01-1000",
+ "marca": "lana-con-cafe",
+ "estilo": "futurista",
+ "tema": "5 noticias de hoy: así cerraron los mercados en 2026 (BMV, S&P 500, Nasdaq, Dow y petróleo)",
+ "portada": {
+  "titular": "La Bolsa mexicana ganó 9.7 % en 2026",
+  "etiqueta": "5 noticias de hoy"
+ },
+ "fuentes": [
+  {
+   "escena": 1,
+   "texto": "Fuente: El Financiero · 31/12/2026",
+   "nombre": "El Financiero, así cerraron los mercados en 2026",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/31/bmv-wall-street-hoy-31-de-diciembre-de-2026/",
+   "cita": "S&P/BMV IPC +9.7 % en 2026, a 70,558 unidades",
+   "consultada": "2027-01-01",
+   "y": 1060
+  },
+  {
+   "escena": 2,
+   "texto": "Fuente: El Financiero · 31/12/2026",
+   "nombre": "El Financiero, así cerraron los mercados en 2026",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/31/bmv-wall-street-hoy-31-de-diciembre-de-2026/",
+   "cita": "S&P 500 +6.1 % en 2026, a 7,266",
+   "consultada": "2027-01-01",
+   "y": 1060
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: El Financiero · 31/12/2026",
+   "nombre": "El Financiero, así cerraron los mercados en 2026",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/31/bmv-wall-street-hoy-31-de-diciembre-de-2026/",
+   "cita": "Nasdaq Composite +5.4 % en 2026, a 24,493",
+   "consultada": "2027-01-01",
+   "y": 1060
+  },
+  {
+   "escena": 4,
+   "texto": "Fuente: El Financiero · 31/12/2026",
+   "nombre": "El Financiero, así cerraron los mercados en 2026",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/31/bmv-wall-street-hoy-31-de-diciembre-de-2026/",
+   "cita": "Dow Jones +3.0 % en 2026, a 49,521",
+   "consultada": "2027-01-01",
+   "y": 1060
+  },
+  {
+   "escena": 5,
+   "texto": "Fuente: El Financiero · 31/12/2026",
+   "nombre": "El Financiero, así cerraron los mercados en 2026",
+   "url": "https://www.elfinanciero.com.mx/mercados/2026/12/31/bmv-wall-street-hoy-31-de-diciembre-de-2026/",
+   "cita": "WTI +40.84 % en 2026, a 80.87 dólares por barril",
+   "consultada": "2027-01-01",
+   "y": 1060
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "La Bolsa mexicana ganó nueve punto siete por ciento en dos mil veintiséis. Cerró en setenta mil quinientos cincuenta y ocho puntos.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "▲",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Bolsa mexicana · 2026"
+    },
+    {
+     "tipo": "texto",
+     "texto": "+9.7 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "+9.7 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "70,558 puntos al cierre",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "En Wall Street, el S&P quinientos subió seis punto uno por ciento en el año.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "S&P 500 · 2026"
+    },
+    {
+     "tipo": "texto",
+     "texto": "+6.1 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "+6.1 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "7,266 puntos",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "El Nasdaq ganó cinco punto cuatro por ciento, frenado por las dudas sobre la inteligencia artificial.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Nasdaq · 2026"
+    },
+    {
+     "tipo": "texto",
+     "texto": "+5.4 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "+5.4 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Dudas sobre la IA",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "El Dow Jones subió tres por ciento en el año.",
+   "intencion": "comparacion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dow Jones · 2026"
+    },
+    {
+     "tipo": "texto",
+     "texto": "+3.0 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "+3.0 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "49,521 puntos",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Y el petróleo de Texas se disparó cuarenta punto ocho por ciento, a ochenta punto ochenta y siete dólares.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Petróleo · 2026"
+    },
+    {
+     "tipo": "texto",
+     "texto": "+40.8 %",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "+40.8 %"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "WTI: $80.87 por barril",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Más noticias cada mañana en Telegram, el link está en la bio. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "06",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Telegram"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Link en la bio",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "bio"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 700,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}

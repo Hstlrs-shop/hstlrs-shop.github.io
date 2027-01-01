@@ -1,0 +1,328 @@
+{
+ "id": "LCC-2027-01-01-1800",
+ "marca": "lana-con-cafe",
+ "estilo": "futurista",
+ "tema": "Dato curioso: el efectivo en euros cumple 25 años (1 de enero de 2002)",
+ "portada": {
+  "titular": "El euro en efectivo cumple 25 años",
+  "etiqueta": "Dato curioso"
+ },
+ "fuentes": [
+  {
+   "escena": 1,
+   "texto": "Fuente: Banco Central Europeo",
+   "nombre": "Banco Central Europeo, «Nuestra moneda»",
+   "url": "https://www.ecb.europa.eu/euro/intro/html/index.es.html",
+   "cita": "El efectivo en euros no entró en circulación hasta el 1 de enero de 2002",
+   "consultada": "2027-01-01",
+   "y": 1060
+  },
+  {
+   "escena": 2,
+   "texto": "Fuente: Banco Central Europeo",
+   "nombre": "Banco Central Europeo, «Nuestra moneda»",
+   "url": "https://www.ecb.europa.eu/euro/intro/html/index.es.html",
+   "cita": "El 1 de enero de 1999, el euro pasó a ser la moneda de más de 300 millones de europeos",
+   "consultada": "2027-01-01",
+   "y": 1060
+  },
+  {
+   "escena": 3,
+   "texto": "Fuente: Banco Central Europeo",
+   "nombre": "Banco Central Europeo, «Nuestra moneda»",
+   "url": "https://www.ecb.europa.eu/euro/intro/html/index.es.html",
+   "cita": "Reemplazó a los billetes y monedas nacionales, como el franco belga o el marco alemán, a tipos de conversión irrevocables",
+   "consultada": "2027-01-01",
+   "y": 1060
+  }
+ ],
+ "escenas": [
+  {
+   "voz": "Hace veinticinco años, un día como hoy, llegó el euro en efectivo.",
+   "intencion": "titular_impacto",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "luzvol",
+     "x": 760,
+     "y": -200,
+     "haces": 4,
+     "abanico": [
+      8,
+      40
+     ],
+     "at": -0.2
+    },
+    {
+     "tipo": "fantasma",
+     "texto": "€",
+     "x": 60,
+     "y": 1000,
+     "size": 330,
+     "fuente": "serif",
+     "at": 0.0
+    },
+    {
+     "tipo": "kicker",
+     "num": "01",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Dato curioso"
+    },
+    {
+     "tipo": "texto",
+     "texto": "25 años",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "25"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "1 de enero de 2002",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Pero el euro ya existía desde mil novecientos noventa y nueve, como moneda de más de trescientos millones de europeos.",
+   "intencion": "explicacion_conceptual",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "02",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Desde 1999"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Sin billetes",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "Sin billetes"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Más de 300 millones de europeos",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Los billetes y monedas llegaron hasta el primero de enero de dos mil dos.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "03",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "1 de enero de 2002"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Llega el efectivo",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "efectivo"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Según el Banco Central Europeo",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "Y reemplazaron para siempre monedas como el marco alemán o el franco belga.",
+   "intencion": "desarrollo_narrativo",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "04",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Adiós"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Marco y franco",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "Marco"
+     ]
+    },
+    {
+     "tipo": "texto",
+     "texto": "Conversión irrevocable",
+     "fuente": "display",
+     "size": 46,
+     "x": 120,
+     "y": 760,
+     "w": 756,
+     "at": 1.6,
+     "capa": "frente",
+     "peso": 700,
+     "color": "tenue",
+     "fit": 130
+    }
+   ]
+  },
+  {
+   "voz": "¿Lo sabías? Más datos en Telegram, link en la bio. Información, no asesoría financiera.",
+   "intencion": "conclusion",
+   "comp": [
+    {
+     "tipo": "reticula",
+     "columnas": 6,
+     "x0": 96,
+     "x1": 900,
+     "at": -0.3
+    },
+    {
+     "tipo": "polvo",
+     "n": 14
+    },
+    {
+     "tipo": "kicker",
+     "num": "05",
+     "x": 120,
+     "y": 300,
+     "at": 0.0,
+     "capa": "frente",
+     "texto": "Telegram"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Link en la bio",
+     "fuente": "serif",
+     "size": 120,
+     "x": 120,
+     "y": 350,
+     "w": 756,
+     "at": 0.05,
+     "capa": "frente",
+     "fit": 320,
+     "enfasis": [
+      "bio"
+     ]
+    },
+    {
+     "tipo": "firma",
+     "y": 700,
+     "at": 2.4,
+     "capa": "frente"
+    }
+   ]
+  }
+ ]
+}
